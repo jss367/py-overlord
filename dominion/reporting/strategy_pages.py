@@ -51,6 +51,14 @@ class CuratedStrategyGuide:
 
 CURATED_STRATEGY_GUIDES = (
     CuratedStrategyGuide(
+        filename="blind-strategy-search.html",
+        display_name="Finding Dominion Strategies from the Board Alone",
+        description="Ten kingdoms, two searches with equal game budgets and a final test against hidden opponents. Includes repeat runs on Suzhou and Workshop with Gardens.",
+        kingdom_cards=("Groundskeeper", "Crossroads", "Ironworks", "Great Hall", "Workshop", "Gardens",
+                       "Militia", "Market", "Witch", "Courtier", "Stables", "Margrave", "Hunting Party", "Magnate"),
+        source_label="Independent tests of exported players with both starting seats on each shuffle",
+    ),
+    CuratedStrategyGuide(
         filename="challenger-search-results.html",
         display_name="Finding Stronger Strategies on Eight Dominion Boards",
         description="Four recommended changes, a Workshop counterstrategy, and three boards where the original player held up. Includes the search command and fresh tests against other opponents.",
@@ -2357,6 +2365,14 @@ def render_search_page(strategy, board, record) -> str:
     low, high = direct["interval"]
     decision = "Adopt the challenger" if record["promoted"] else "Keep the incumbent"
     opponent = escape(record["incumbent_name"])
+    discovery = ""
+    if record.get("blind"):
+        discovery = (
+            "<p>The search used the board alone and skipped the strategy library. "
+            "The final check measures performance against a money strategy. "
+            "Other decks can pose a different challenge.</p>"
+            f"<p><strong>Tested plan</strong> · {escape(record['challenger'])}</p>"
+        )
     check = record.get("control")
     comparison = ""
     if check:
@@ -2378,6 +2394,7 @@ def render_search_page(strategy, board, record) -> str:
 <header class="hero">
   <p class="eyebrow">{escape(title)} · {decision}</p>
   <h1>{escape(strategy.name)}</h1>
+  {discovery}
   <p>The challenger scored {direct['win_share']:.1%} against {opponent} in {direct['games']:,} fresh
   games ({escape(direct["status"])}). The paired 95% interval was {low:.1%} to {high:.1%}.
   Ties count half. Games stopped at the turn limit count zero for both players.</p>

@@ -4,6 +4,7 @@ import logging
 import re
 from dataclasses import dataclass
 from datetime import datetime
+from functools import cached_property
 from logging import getLogger
 from pathlib import Path
 from typing import Any, Optional
@@ -143,13 +144,17 @@ class StrategyBattle:
 
         self.kingdom_cards = board_config.kingdom_cards if board_config else kingdom_cards
         self.logger = GameLogger(log_folder=log_folder, log_frequency=log_frequency)
-        self.strategy_loader = StrategyLoader()  # Now automatically loads all strategies
         self.use_shelters = use_shelters
         self.verbose = verbose
 
     # ------------------------------------------------------------------
     # Worker-process support
     # ------------------------------------------------------------------
+    @cached_property
+    def strategy_loader(self):
+        """Anonymous matches and their workers never need to discover named players."""
+        return StrategyLoader()
+
     def spec(self) -> BattleSpec:
         """Describe this battle system so a worker process can rebuild it."""
         return BattleSpec(

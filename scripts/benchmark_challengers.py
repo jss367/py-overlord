@@ -147,6 +147,7 @@ def main():
             f"boards/{board}.txt",
             case_dir(args.output_dir, case),
             incumbent=incumbent,
+            classic=True,
             seed=seed,
             pairs=10,
             validation_pairs=1000,

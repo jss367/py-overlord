@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding Dominion Strategies from the Board Alone</title>
+<style>
+*{box-sizing:border-box}
+body{background:#faf9f5;color:#1a342f;font:16px/1.6 system-ui,sans-serif;margin:0}
+main{max-width:1100px;margin:auto;padding:28px clamp(16px,4vw,52px) 64px}
+nav{display:flex;gap:10px 24px;flex-wrap:wrap;font-size:.9rem}
+a{color:#096552;text-underline-offset:.18em}
+header{margin:48px 0 28px;border-bottom:2px solid #214d43;padding-bottom:15px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.12;font-weight:normal;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6vw,4.6rem);letter-spacing:-.04em;margin:14px 0 24px;max-width:21ch}
+h2{font-size:clamp(1.7rem,4vw,2.35rem);margin:44px 0 14px}h3{font-size:1.5rem;margin:0 0 10px}
+p,li{max-width:78ch}header p{font-size:1.14rem;max-width:68ch}
+.eyebrow,th{font:700 .77rem/1.4 system-ui,sans-serif;letter-spacing:.065em;text-transform:uppercase;color:#49645d}
+.scroll{overflow-x:auto}table{font-size:.94rem;font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse;text-align:right}
+td,th{padding:12px 9px;border-bottom:1px solid #cbd7d1;white-space:nowrap}
+td:first-child,th:first-child{padding-left:0;text-align:left;white-space:normal;min-width:166px}
+td small{display:block;color:#526560;font-size:.84rem}td strong{font-weight:640}
+.positive{color:#006653;font-weight:650}.negative{color:#963f0e;font-weight:650}.note{color:#485f59;font-size:.92rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+article{padding:22px;background:#fff;border:1px solid #d6ded8;border-radius:9px}
+article p{margin:0}article p+p{margin-top:12px}
+code,pre{font:.89rem/1.65 ui-monospace,monospace}code{overflow-wrap:anywhere}pre{padding:18px;color:#eaf3ed;background:#183b35;border-radius:8px;overflow-x:auto}
+@media(max-width:680px){.two{grid-template-columns:1fr}td,th{padding:10px 7px}header{margin-top:36px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">Strategy index</a><a href="../boards/index.html">Boards</a><a href="#replay">Reproduce the tests</a><a href="../research/blind-strategy-search.json">Match data</a></nav>
+<header>
+<div class="eyebrow">Strategy search · Ten kingdoms</div>
+<h1>Finding Dominion strategies from the board alone</h1>
+<p>Across ten kingdoms, the new search scored <strong>48.8%</strong> against hidden specialists, up from <strong>37.3%</strong> with the earlier search. Both used the same number of games. Suzhou and Gardens account for much of the gain. On the other eight boards the average improvement was 6.65 percentage points.</p>
+</header>
+<h2>How often did the search beat the specialist?</h2>
+<p>Four new players finished clearly above 50% against their hidden opponent. Four finished below, and two were too close to call. The earlier search already won on the same four boards. The main gain was in closing large gaps, especially on boards where money decks missed a way to score.</p>
+<div class="scroll"><table><thead><tr><th>Kingdom and hidden player</th><th>Earlier</th><th>New</th><th>Change</th><th>95% interval for change</th></tr></thead><tbody>
+<tr><td><strong>Suzhou</strong><small>Suzhou Groundskeeper Engine</small></td><td>21.75%</td><td><strong>45.50%</strong></td><td class="positive">+23.75</td><td>+20.00 to +27.50</td></tr>
+<tr><td><strong>First Game</strong><small>First Game Militia Market</small></td><td>43.90%</td><td><strong>50.50%</strong></td><td class="positive">+6.60</td><td>+3.60 to +9.60</td></tr>
+<tr><td><strong>Gardens Workshop</strong><small>Workshop First Gardens</small></td><td>11.20%</td><td><strong>50.00%</strong></td><td class="positive">+38.80</td><td>+36.92 to +40.68</td></tr>
+<tr><td><strong>Chapel Witch</strong><small>Chapel Witch Classic</small></td><td>61.40%</td><td><strong>68.50%</strong></td><td class="positive">+7.10</td><td>+3.91 to +10.29</td></tr>
+<tr><td><strong>Minion Courtier</strong><small>Minion Courtier Best Found</small></td><td>55.90%</td><td><strong>58.70%</strong></td><td class="positive">+2.80</td><td>+0.73 to +4.87</td></tr>
+<tr><td><strong>Stables Highway</strong><small>Stables Highway Best Found</small></td><td>59.50%</td><td><strong>59.20%</strong></td><td>−0.30</td><td>−2.65 to +2.05</td></tr>
+<tr><td><strong>Groundskeeper Margrave</strong><small>Margrave Library Monument Engine</small></td><td>27.10%</td><td><strong>40.30%</strong></td><td class="positive">+13.20</td><td>+9.26 to +17.14</td></tr>
+<tr><td><strong>Old Witch Rabble</strong><small>Old Witch Rabble Best Found</small></td><td>21.50%</td><td><strong>30.70%</strong></td><td class="positive">+9.20</td><td>+6.13 to +12.27</td></tr>
+<tr><td><strong>Sentry Hunting Party</strong><small>Sentry Hunting Party Best Found</small></td><td>54.60%</td><td><strong>64.20%</strong></td><td class="positive">+9.60</td><td>+5.79 to +13.41</td></tr>
+<tr><td><strong>Oslo</strong><small>Oslo Workers Village Magnate Multi Colony Engine</small></td><td>15.80%</td><td><strong>20.80%</strong></td><td class="positive">+5.00</td><td>+1.74 to +8.26</td></tr>
+</tbody></table></div>
+<p class="note">Each score gives one point for a win and half for a tie. Change and its interval are in percentage points. The two searches faced the same opponent on the same 500 pairs of shuffles. Each interval uses the paired differences with a Student’s t distribution. These are individual 95% intervals for fixed players, without adjustment for multiple comparisons. They do not measure variation across search runs.</p>
+<h2>What the search found</h2>
+<div class="two">
+<article><h3>Suzhou</h3><p>Open with Ironworks when affordable. Use the first Crossroads to draw and add actions. Play Groundskeepers before Ironworks, then gain Great Hall ahead of Mill. That scores tokens while adding Victory cards that help Crossroads draw.</p><p>The first search targeted four Groundskeepers, three Ironworks and four Crossroads, backed by Laboratory, Market, Bridge and Village. It started aiming for Provinces on turn 12 or when four remained. It scored 89% against Big Money but only 45.5% against the specialist.</p></article>
+<article><h3>Gardens and Workshop</h3><p>The first run used both purchases and free gains to take Workshops ahead of Gardens. It effectively mirrored the hidden player, splitting every pair. The last repeat found a stronger counter. Keep buying Workshops, but use their free gains to claim Gardens immediately.</p><p>That switch earned 90.75% against the Workshop-first opponent, with a 95% interval of 89.13% to 92.37%. It scored just 69.75% against Big Money, where the first plan scored 88.75%. The stronger choice depends on who sits across the table.</p></article>
+</div>
+<p>On First Game the search opened with Militia and capped Militia and Market at three each. On Sentry Hunting Party it combined an early Hunting Party with a Sentry, Bazaar and extra buys. Simpler players also survived selection. On Chapel Witch the winning policy prioritized two Witches ahead of Gold.</p>
+<p><strong>Oslo remains a clear miss.</strong> The new player added two Magnates and two Hoards behind Gold. It scored 64.75% against the money control with Platinum and Colony, then just 20.8% against the multi-Colony engine. A good score against money alone gives little assurance against an engine that can score several times per turn.</p>
+<h2>Can it find the same idea twice?</h2>
+<p>Two additional searches per featured board used fresh seeds. The table includes the original runs for context. Only the original ten scores contribute to the headline average. All three Suzhou searches found the same core, with some variation in support cards and scoring time. All three Gardens searches found the rush, but only one prioritized Gardens for free gains.</p>
+<div class="scroll"><table><thead><tr><th>Kingdom and seed</th><th>Earlier</th><th>New</th><th>Change</th><th>95% interval for change</th></tr></thead><tbody>
+<tr><td><strong>Suzhou</strong><small>Seed 501</small></td><td>21.75%</td><td><strong>45.50%</strong></td><td class="positive">+23.75</td><td>+20.00 to +27.50</td></tr>
+<tr><td><strong>Suzhou</strong><small>Seed 601</small></td><td>20.85%</td><td><strong>43.05%</strong></td><td class="positive">+22.20</td><td>+18.29 to +26.11</td></tr>
+<tr><td><strong>Suzhou</strong><small>Seed 701</small></td><td>17.55%</td><td><strong>47.00%</strong></td><td class="positive">+29.45</td><td>+25.68 to +33.22</td></tr>
+<tr><td><strong>Gardens Workshop</strong><small>Seed 503</small></td><td>11.20%</td><td><strong>50.00%</strong></td><td class="positive">+38.80</td><td>+36.92 to +40.68</td></tr>
+<tr><td><strong>Gardens Workshop</strong><small>Seed 602</small></td><td>12.60%</td><td><strong>50.00%</strong></td><td class="positive">+37.40</td><td>+35.39 to +39.41</td></tr>
+<tr><td><strong>Gardens Workshop</strong><small>Seed 702</small></td><td>12.90%</td><td><strong>90.75%</strong></td><td class="positive">+77.85</td><td>+75.16 to +80.54</td></tr>
+</tbody></table></div>
+<p class="note">Every search used the same fixed budget. These two boards received repeat runs because they exercised the new scoring and pile-rush plans. The other eight boards have only one search seed each. Repeating the entire suite would give a better estimate of how reliably the gains transfer.</p>
+<h2>How the test works</h2>
+<p>Each search gets the same board, seed and 3,000 selection games. Both can use Big Money Late Points, which also buys Platinum and Colony on Oslo. Both can try individual cards, combinations, generic engines and card interactions. Neither can look up or play a registered specialist during selection.</p>
+<p>The new search also assembles deck plans from card roles. It varies openings, card counts, when to start scoring and what to gain for free. It reserves 600 games for a round robin among five finalists, weighting those results at 60% and performance against Big Money at 40% after screening for incomplete games and losses. The earlier search uses 240 games among three finalists and gives that round robin 20% weight. This comparison measures the combined change.</p>
+<p>Each method locks one challenger, plays 400 fresh games against Big Money and keeps the baseline if the lower end of the challenger’s 95% interval fails to clear 50% or a game hits the turn limit. The test loads the saved recommendations only after both searches finish. Each recommendation plays 1,000 games against the same named opponent as its counterpart. All games in a pair use the same random seed with starting seats reversed. Ties count half.</p>
+<p>The ten kingdoms and the expert players were chosen in advance from the repository. These are familiar boards, and their mechanics informed the card roles. The test measures how well a search can rediscover a strategy without access to those players. A win here cannot establish that a deck is optimal or predict its performance on an arbitrary new board.</p>
+<h2 id="replay">Reproduce the tests</h2>
+<p>Run from the repository root. The first command searches Suzhou and saves the runnable player and guide. The second runs all ten boards. The loop repeats the two featured boards with fresh search and evaluation seeds.</p>
+<pre>python -m dominion.search --board boards/suzhou.txt --blind \
+  --seed 501 --search-games 3000 --validation-pairs 200 --workers 8
+
+PYTHONPATH=. python scripts/benchmark_blind_search.py --workers 8
+
+for seed in 601 701; do
+  PYTHONPATH=. python scripts/benchmark_blind_search.py --workers 8 \
+    --board suzhou --board calibration/gardens_workshop \
+    --seed "$seed" --output-dir "reports/search/repeat-$seed"
+done</pre>
+<p>The first command writes <code>reports/search/suzhou/blind-seed-501/index.html</code> and <code>strategy.py</code>. Add <code>--classic</code> to try the earlier method. The benchmark saves both players, their selection logs and <code>summary.json</code> under <code>reports/search/blind/</code>. The <a href="../research/blind-strategy-search.json">recorded results</a> include both repeats and the seeds, intervals and plan descriptions for each run.</p>
+</main>
+</body>
+</html>

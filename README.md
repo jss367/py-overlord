@@ -38,6 +38,31 @@ Choose `--output-dir` to keep separate runs with the same board and seed.
 Read the [eight-board results and reproduction commands](reports/strategies/challenger-search-results.html)
 for the winning policies, failed challenges and limits of the comparison.
 
+### Discover a deck from the board alone
+
+`--blind` skips the strategy library. It uses Big Money Late Points as the
+baseline, constructs deck plans from card roles and plays the leading
+candidates against one another. A plan can specify opening buys, target
+counts, free gains, play order and when to switch to points. The search
+also tries simpler money and interaction strategies. If the winner fails
+the independent check against Big Money, the recommendation is Big Money.
+
+```bash
+python -m dominion.search --board boards/suzhou.txt --blind --search-games 3000 --seed 501 --validation-pairs 200 --workers 8
+```
+
+The example saves the recommendation in `reports/search/suzhou/blind-seed-501/`.
+`--search-games` sets an even selection budget for blind runs, overriding
+`--pairs`. The example adds 400 validation games to that budget. Omit
+`--blind` to use the new proposals against library players or a specific
+incumbent. Use `--classic` to replay the earlier generator and ranking.
+
+[Read the ten-board blind benchmark](reports/strategies/blind-strategy-search.html)
+or repeat it with `PYTHONPATH=. python scripts/benchmark_blind_search.py --workers 8`.
+Both methods finish selecting and exporting players before the benchmark
+loads the named opponents. Scores include runs that kept the baseline.
+The benchmark writes its detailed results to `reports/search/blind/summary.json`.
+
 ## Development
 
 Install the package with its development and reinforcement-learning dependencies:

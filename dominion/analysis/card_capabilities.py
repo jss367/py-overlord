@@ -39,6 +39,13 @@ class CardCapabilities:
     is_multiplier: bool  # plays another Action card multiple times
     is_trasher: bool     # trashes cards from the player's own deck
     is_attack: bool
+    # Only unrestricted, repeatable coin-limited gains. Remodel, Mine, etc.
+    # still have is_gainer=True but cannot reliably feed an arbitrary pile.
+    gain_limit: int | None = None
+    scores_on_gain: str | None = None
+    draws_per_victory: bool = False
+    scores_deck_size: bool = False
+    discounts: bool = False
 
 
 # Hand-annotated corrections for cards whose CardStats misrepresent their
@@ -105,7 +112,29 @@ _OVERRIDES: dict[str, dict] = {
 }
 
 
-def capabilities_for(name: str) -> Optional[CardCapabilities]:
+# Keep the original features available for replaying pre-composition searches.
+_PLAN_ROLES = {
+    "Ironworks": dict(is_gainer=True, gain_limit=4),
+    "Workshop": dict(gain_limit=4),
+    "Anvil": dict(gain_limit=4),
+    "Artisan": dict(is_gainer=True, gain_limit=5),
+    "Armory": dict(gain_limit=4),
+    "Sculptor": dict(gain_limit=4),
+    "Engineer": dict(is_gainer=True, gain_limit=4),
+    "Groundskeeper": dict(scores_on_gain="victory"),
+    "Collection": dict(scores_on_gain="action"),
+    "Gardens": dict(scores_deck_size=True),
+    "Crossroads": dict(draws_per_victory=True),
+    "Bridge": dict(discounts=True),
+    "Highway": dict(discounts=True),
+    "Hunting Party": dict(draw=2.0),
+    "Sentry": dict(is_trasher=True),
+    "Junk Dealer": dict(is_trasher=True),
+    "Library": dict(draw=3.0),
+}
+
+
+def capabilities_for(name: str, *, classic: bool = False) -> Optional[CardCapabilities]:
     """Return the capabilities of ``name``, or ``None`` for unknown cards."""
 
     try:
@@ -128,10 +157,12 @@ def capabilities_for(name: str) -> Optional[CardCapabilities]:
         "is_attack": card.is_attack,
     }
     fields.update(_OVERRIDES.get(card.name, {}))
+    if not classic:
+        fields.update(_PLAN_ROLES.get(card.name, {}))
     return CardCapabilities(**fields)
 
 
-def kingdom_capabilities(kingdom_cards: list[str]) -> dict[str, CardCapabilities]:
+def kingdom_capabilities(kingdom_cards: list[str], *, classic: bool = False) -> dict[str, CardCapabilities]:
     """Capabilities for every resolvable kingdom card, keyed by canonical name.
 
     Boards may spell cards through registry aliases ("Wealthy village");
@@ -141,7 +172,7 @@ def kingdom_capabilities(kingdom_cards: list[str]) -> dict[str, CardCapabilities
 
     out: dict[str, CardCapabilities] = {}
     for name in kingdom_cards:
-        caps = capabilities_for(name)
+        caps = capabilities_for(name, classic=classic)
         if caps is not None:
             out[caps.name] = caps
     return out

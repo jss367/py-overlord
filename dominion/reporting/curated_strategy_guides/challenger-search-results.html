@@ -81,11 +81,11 @@ code,pre{font: .9rem/1.65 ui-monospace,monospace}code{overflow-wrap:anywhere}pre
 <p>The opponent was visible during search. The test used new random seeds. Each seed supplied two games with starting seats reversed. Each 95% Student’s t interval uses the 1,000 pair averages as observations. It measures uncertainty for that policy and opponent. Changing the search seed, the library, the simulator or the opponent can change the answer.</p>
 <p>The Gardens result prompted a second check. In the exploratory comparison, each original and challenger played 1,000 games against Big Money Late Points. All four recommended players improved there, by 5.0 to 17.3 percentage points. The command now retests direct winners against Big Money on a separate panel, comparing both players on the same shuffles. It keeps the original if the entire 95% interval for the change is below zero or a validation game hits the turn limit. This check can still miss weaknesses against other decks.</p>
 <h2 id="replay">Reproduce the search</h2>
-<p>From the repository root, run a board-only search, repeat the original Suzhou comparison or reproduce the entire study.</p>
-<pre>python -m dominion.search --board boards/old_witch_rabble.txt \
+<p>From the repository root, run the original library tournament, repeat the original Suzhou comparison or reproduce the entire study.</p>
+<pre>python -m dominion.search --classic --board boards/old_witch_rabble.txt \
   --seed 61 --pairs 10 --validation-pairs 1000 --workers 8
 
-python -m dominion.search --board boards/suzhou.txt \
+python -m dominion.search --classic --board boards/suzhou.txt \
   --incumbent "Suzhou Groundskeeper Engine" --seed 41 \
   --pairs 10 --validation-pairs 1000 --workers 8
 
