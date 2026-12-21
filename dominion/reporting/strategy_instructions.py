@@ -361,7 +361,44 @@ def _stables_highway(strategy) -> dict[str, DecisionInstructions]:
     }
 
 
+def _suzhou(strategy) -> dict[str, DecisionInstructions]:
+    from dominion.strategy.strategies.suzhou_groundskeeper import CARD_KEYS, ENGINE_ORDER, GREEN
+
+    p = strategy.params
+
+    def targets(cards):
+        return ", ".join(
+            f"{name} (up to {p[CARD_KEYS[name]]})" if p[CARD_KEYS[name]] < 99 else name
+            for name in cards if name in CARD_KEYS and p[CARD_KEYS[name]]
+        ) or "none"
+
+    steps = []
+    if p["opening"]:
+        steps.append(f"On the first two turns, try to obtain your first {p['opening']}.")
+    steps.extend([
+        f"Build in this order, skipping unaffordable cards and targets already met — {targets(ENGINE_ORDER)}.",
+        f"Prioritize Province from turn {p['green']} or when four or fewer remain. "
+        f"At that point, take Duchy next when a Groundskeeper is in play or at most {p['duchy']} Provinces remain.",
+        f"The remaining Victory targets are {targets(GREEN)}."
+        + (" Include Estate last with a Groundskeeper in play." if p["estate_vp"] else ""),
+        "During scoring, take these Victory targets before building. Earlier, favor them on extra buys "
+        "and use them as a fallback on your first buy"
+        + (f" once at least {p['green_gate']} Groundskeepers are in play." if p["green_gate"] else "."),
+        ("Use the separate free-gain list for Ironworks, regardless of these purchase limits."
+         if strategy.free_gain_priority is not None else
+         "For Ironworks, use the same priorities as an extra buy. If none apply, prefer Victory cards, then Treasures."),
+    ])
+    return {
+        "choose_gain": DecisionInstructions("Use the first available target in each group.", tuple(steps)),
+        "choose_card_modes": DecisionInstructions(
+            "Choose the Nobles bonus according to your remaining Actions.",
+            ("With no Actions left and Bridge or Crossroads in hand, take two Actions. Otherwise draw three cards.",)),
+        "choose_treasure": DecisionInstructions("Play money in descending order.", ("Gold, then Silver, then Copper.",)),
+    }
+
+
 _PROVIDERS = {
+    "dominion.strategy.strategies.suzhou_groundskeeper.SuzhouGroundskeeper": _suzhou,
     "dominion.strategy.strategies.stables_highway.StablesHighway": _stables_highway,
     "dominion.strategy.strategies.shepherd_tragic_hero.ShepherdTragicHero": _shepherd_tragic_hero,
     "dominion.strategy.strategies.collection_imperial_envoy.CollectionImperialEnvoy": _collection_imperial_envoy,

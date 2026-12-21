@@ -338,7 +338,7 @@
     names.append(&quot;Crossroads&quot;)
     return self.pick(choices, names)
 </code></pre></details></td></tr>
-<tr><td data-label="Hook"><span class="behavior-name">Choose card modes</span></td><td data-label="What it does">Readable instructions are missing. See the source for details.<details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def choose_card_modes(self, state, player, card, options, minimum, maximum, defaults):
+<tr><td data-label="Hook"><span class="behavior-name">Choose card modes</span></td><td data-label="What it does"><p>Choose the Nobles bonus according to your remaining Actions.</p><ol class="decision-instructions"><li>With no Actions left and Bridge or Crossroads in hand, take two Actions. Otherwise draw three cards.</li></ol><details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def choose_card_modes(self, state, player, card, options, minimum, maximum, defaults):
     if card.name == &quot;Nobles&quot;:
         # ``True`` is +3 Cards, ``False`` is +2 Actions.
         stranded = player.actions == 0 and any(
@@ -347,10 +347,10 @@
         return [not stranded]
     return defaults
 </code></pre></details></td></tr>
-<tr><td data-label="Hook"><span class="behavior-name">Choose treasure</span></td><td data-label="What it does">Readable instructions are missing. See the source for details.<details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def choose_treasure(self, state, player, choices):
+<tr><td data-label="Hook"><span class="behavior-name">Choose treasure</span></td><td data-label="What it does"><a href="#instructions-treasure">Read the treasure instructions below.</a><details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def choose_treasure(self, state, player, choices):
     return self.pick(choices, [&quot;Gold&quot;, &quot;Silver&quot;, &quot;Copper&quot;])
 </code></pre></details></td></tr>
-<tr><td data-label="Hook"><span class="behavior-name">Choose gain</span></td><td data-label="What it does">Readable instructions are missing. See the source for details.<details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def choose_gain(self, state, player, choices, *, mandatory=None):
+<tr><td data-label="Hook"><span class="behavior-name">Choose gain</span></td><td data-label="What it does"><a href="#instructions-gain">Read the gain instructions below.</a><details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def choose_gain(self, state, player, choices, *, mandatory=None):
     p = self.params
     counts = Counter(card.name for card in player.all_cards())
     provinces = state.supply.get(&quot;Province&quot;, 8)
@@ -430,7 +430,7 @@
 
 <section class="section section-gain">
   <div class="section-heading"><span class="section-icon" aria-hidden="true">↓</span><h2>Gain Decisions</h2></div>
-  <p class="section-note">Custom decision logic controls these choices. The static list alone does not describe the order or conditions used during play; it may supply references or fallback choices. See Custom Behaviors for the decision logic.</p><details class="technical-details"><summary>Static list for implementation reference</summary><p>A missing list condition does not mean this card is always chosen. The custom logic may limit, reorder, or skip it.</p>
+  <div id="instructions-gain"><p>Use the first available target in each group.</p><ol class="decision-instructions"><li>On the first two turns, try to obtain your first Ironworks.</li><li>Build in this order, skipping unaffordable cards and targets already met — Groundskeeper (up to 3), Ironworks (up to 3), Laboratory (up to 2), Market (up to 2), Bridge (up to 1), Village (up to 2), Crossroads (up to 3), Gold, Silver (up to 2).</li><li>Prioritize Province from turn 12 or when four or fewer remain. At that point, take Duchy next when a Groundskeeper is in play or at most 4 Provinces remain.</li><li>The remaining Victory targets are Mill (up to 4), Great Hall. Include Estate last with a Groundskeeper in play.</li><li>During scoring, take these Victory targets before building. Earlier, favor them on extra buys and use them as a fallback on your first buy.</li><li>For Ironworks, use the same priorities as an extra buy. If none apply, prefer Victory cards, then Treasures.</li></ol></div><p class="section-note">Custom decision logic controls these choices. The static list alone does not describe the order or conditions used during play; it may supply references or fallback choices. See Custom Behaviors for the decision logic.</p><details class="technical-details"><summary>Static list for implementation reference</summary><p>A missing list condition does not mean this card is always chosen. The custom logic may limit, reorder, or skip it.</p>
   <table class="priority-table">
     <thead><tr><th>#</th><th>Card or Event</th><th>Condition</th></tr></thead>
     <tbody><tr><td data-label="Priority"><span class="priority-number">1</span></td><td data-label="Card"><span class="card-chip type-victory" aria-label="Province, Victory card"><span>Province</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
@@ -474,7 +474,7 @@
 </section>
 <section class="section section-treasure">
   <div class="section-heading"><span class="section-icon" aria-hidden="true">$</span><h2>Treasure Decisions</h2></div>
-  <p class="section-note">Custom decision logic controls these choices. The static list alone does not describe the order or conditions used during play; it may supply references or fallback choices. See Custom Behaviors for the decision logic.</p><details class="technical-details"><summary>Static list for implementation reference</summary><p>A missing list condition does not mean this card is always chosen. The custom logic may limit, reorder, or skip it.</p>
+  <div id="instructions-treasure"><p>Play money in descending order.</p><ol class="decision-instructions"><li>Gold, then Silver, then Copper.</li></ol></div><p class="section-note">Custom decision logic controls these choices. The static list alone does not describe the order or conditions used during play; it may supply references or fallback choices. See Custom Behaviors for the decision logic.</p><details class="technical-details"><summary>Static list for implementation reference</summary><p>A missing list condition does not mean this card is always chosen. The custom logic may limit, reorder, or skip it.</p>
   <table class="priority-table">
     <thead><tr><th>#</th><th>Card</th><th>Condition</th></tr></thead>
     <tbody><tr><td data-label="Priority"><span class="priority-number">1</span></td><td data-label="Card"><span class="card-chip type-treasure card-gold" aria-label="Gold, Treasure card"><span>Gold</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>

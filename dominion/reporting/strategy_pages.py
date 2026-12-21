@@ -51,6 +51,16 @@ class CuratedStrategyGuide:
 
 CURATED_STRATEGY_GUIDES = (
     CuratedStrategyGuide(
+        filename="challenger-search-results.html",
+        display_name="Finding Stronger Strategies on Eight Dominion Boards",
+        description="Four recommended changes, a Workshop counterstrategy, and three boards where the original player held up. Includes the search command and fresh tests against other opponents.",
+        kingdom_cards=("Groundskeeper", "Ironworks", "Great Hall", "Mill", "Witch",
+                       "Courtier", "Margrave", "Workshop", "Gardens", "Wharf", "Smithy", "Militia"),
+        source_label="Eight fixed matchups, fresh seat-balanced games and independent comparisons against Big Money",
+        strategy_slugs=("suzhou-great-hall-engine", "double-witch-early-estates",
+                        "double-courtier-money", "gold-before-margrave", "buy-workshop-gain-gardens"),
+    ),
+    CuratedStrategyGuide(
         filename="oslo-reflective-proposals-and-final-recommendations.html",
         display_name="Oslo: Reflective Proposals and Final Search Recommendations",
         description="Fresh comparisons of saved reflective proposals, final assisted recommendations and genetic-only controls, with paired results and uncertainty across search runs.",
@@ -2290,28 +2300,7 @@ def _page_shell(title: str, body: str, *, extra_styles: str = "") -> str:
 """
 
 
-def render_strategy_page(
-    item: RenderedStrategy,
-    *,
-    index_href: str = "index.html",
-    leaderboard_href: str | None = None,
-) -> str:
-    strategy = item.strategy
-    display_name = (item.retirement.display_name if item.retirement else None) or item.display_name
-    retirement_notice = ""
-    if item.retirement:
-        replacement_href = f"{strategy_slug(item.retirement.replacement)}.html"
-        retirement_notice = (
-            '  <p class="hero-description"><strong>Archived strategy.</strong> '
-            f'{escape(item.retirement.reason)} Retained replacement: '
-            f'<a href="{escape(replacement_href)}">{escape(item.retirement.replacement)}</a>. '
-            '<a href="strategy-retirement-review.html">Read the evaluation evidence</a>. '
-            'Available for explicit comparisons; excluded from default tournaments.</p>\n'
-        )
-    references = "".join(
-        f"<dt>{escape(label)}</dt><dd>{_reference_list(values, label)}</dd>"
-        for label, values in item.references.items()
-    )
+def _strategy_sections(strategy, references):
     custom_rows = _custom_behavior_rows(strategy)
     custom_section = (
         f"""
@@ -2342,6 +2331,88 @@ def render_strategy_page(
 """
         if bounty_hunter_exile_rules
         else ""
+    )
+    free_gains = ""
+    if strategy.free_gain_priority is not None:
+        free_gains = "\n" + _decision_priority_section(strategy, "free_gain", "Free Gain", "+")
+    return f"""{custom_section}
+{_decision_priority_section(strategy, "gain", "Gain", "↓", references)}{free_gains}
+{_decision_priority_section(strategy, "action", "Action", "A")}{bounty_hunter_exile_section}
+{_decision_priority_section(strategy, "trash", "Trash", "×")}
+{_decision_priority_section(strategy, "treasure", "Treasure", "$")}
+
+<section class="section section-way">
+  <div class="section-heading"><span class="section-icon" aria-hidden="true">W</span><h2>Way Policy</h2></div>
+  <table class="priority-table">
+    <thead><tr><th>#</th><th>Card</th><th>Way</th><th>Condition</th></tr></thead>
+    <tbody>{_way_rows(getattr(strategy, "way_policy", []) or [])}</tbody>
+  </table>
+</section>
+"""
+
+
+def render_search_page(strategy, board, record) -> str:
+    """Show the recommendation, including any reason for keeping the incumbent."""
+    direct = record["validation"]
+    low, high = direct["interval"]
+    decision = "Adopt the challenger" if record["promoted"] else "Keep the incumbent"
+    opponent = escape(record["incumbent_name"])
+    check = record.get("control")
+    comparison = ""
+    if check:
+        comparison = (
+            f'<p>Against {escape(check["opponent"])}, the incumbent scored '
+            f'{check["original"]["win_share"]:.1%} and the challenger scored '
+            f'{check["challenger"]["win_share"]:.1%} over {check["original"]["games"]:,} games each '
+            f'({escape(check["status"])}).</p>'
+        )
+    settings = ""
+    if params := strategy.strategy_parameters():
+        settings = ('<details class="technical-details"><summary>Player settings</summary><dl class="meta">'
+                    + "".join(f"<dt>{escape(key)}</dt><dd>{escape(str(value))}</dd>"
+                              for key, value in params.items()) + "</dl></details>")
+    title = f'{Path(record["board"]).stem.replace("_", " ").title()} recommendation'
+    body = f"""
+<nav><a href="strategy.py">Recommended player</a><a href="challenger.py">Challenger</a>
+<a href="result.json">Match data</a></nav>
+<header class="hero">
+  <p class="eyebrow">{escape(title)} · {decision}</p>
+  <h1>{escape(strategy.name)}</h1>
+  <p>The challenger scored {direct['win_share']:.1%} against {opponent} in {direct['games']:,} fresh
+  games ({escape(direct["status"])}). The paired 95% interval was {low:.1%} to {high:.1%}.
+  Ties count half. Games stopped at the turn limit count zero for both players.</p>
+  {comparison}
+  <p>{record["search_games"]:,} games went into selection. The rules below describe the recommended player.</p>
+  {_typed_value_list(board.kingdom_cards, "Kingdom Cards")}
+  {settings}
+</header>
+"""
+    references = {"Events": board.events, "Projects": board.projects, "Ways": board.ways,
+                  "Landmarks": board.landmarks, "Allies": board.allies}
+    return _page_shell(title, body + _strategy_sections(strategy, references))
+
+
+def render_strategy_page(
+    item: RenderedStrategy,
+    *,
+    index_href: str = "index.html",
+    leaderboard_href: str | None = None,
+) -> str:
+    strategy = item.strategy
+    display_name = (item.retirement.display_name if item.retirement else None) or item.display_name
+    retirement_notice = ""
+    if item.retirement:
+        replacement_href = f"{strategy_slug(item.retirement.replacement)}.html"
+        retirement_notice = (
+            '  <p class="hero-description"><strong>Archived strategy.</strong> '
+            f'{escape(item.retirement.reason)} Retained replacement: '
+            f'<a href="{escape(replacement_href)}">{escape(item.retirement.replacement)}</a>. '
+            '<a href="strategy-retirement-review.html">Read the evaluation evidence</a>. '
+            'Available for explicit comparisons; excluded from default tournaments.</p>\n'
+        )
+    references = "".join(
+        f"<dt>{escape(label)}</dt><dd>{_reference_list(values, label)}</dd>"
+        for label, values in item.references.items()
     )
     leaderboard_nav = (
         f'<a href="{escape(leaderboard_href)}">Leaderboard</a>'
@@ -2384,21 +2455,8 @@ def render_strategy_page(
     </dl>
   </details>
 </header>
-{custom_section}
-{_decision_priority_section(strategy, "gain", "Gain", "↓", item.references)}
-{_decision_priority_section(strategy, "action", "Action", "A")}{bounty_hunter_exile_section}
-{_decision_priority_section(strategy, "trash", "Trash", "×")}
-{_decision_priority_section(strategy, "treasure", "Treasure", "$")}
-
-<section class="section section-way">
-  <div class="section-heading"><span class="section-icon" aria-hidden="true">W</span><h2>Way Policy</h2></div>
-  <table class="priority-table">
-    <thead><tr><th>#</th><th>Card</th><th>Way</th><th>Condition</th></tr></thead>
-    <tbody>{_way_rows(getattr(strategy, "way_policy", []) or [])}</tbody>
-  </table>
-</section>
 """
-    return _page_shell(f"{display_name} Strategy", body)
+    return _page_shell(f"{display_name} Strategy", body + _strategy_sections(strategy, item.references))
 
 
 def render_strategy_index(

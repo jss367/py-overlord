@@ -50,6 +50,7 @@ def save_strategy_as_python(
     clean_for_publication: bool = True,
     board_config: BoardConfig | None = None,
     factory_name: str | None = None,
+    description: str = "Auto-generated strategy from genetic training",
 ) -> EnhancedStrategy:
     """Save a Python module and return the player rebuilt from its exact source.
 
@@ -125,7 +126,7 @@ def save_strategy_as_python(
         "    def __init__(self) -> None:",
         f"        super().__init__(**{params!r})" if params else "        super().__init__()",
         f"        self.name = {strategy.name!r}",
-        "        self.description = \"Auto-generated strategy from genetic training\"",
+        f"        self.description = {description!r}",
         "        self.version = \"1.0\"",
         "",
     ]

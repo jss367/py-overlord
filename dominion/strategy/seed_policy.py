@@ -73,6 +73,15 @@ def parameter_seed(strategy: EnhancedStrategy) -> type:
     return getattr(strategy, "_parameter_seed", type(strategy))
 
 
+def rebuild_parameter_seed(strategy: EnhancedStrategy, params: dict) -> EnhancedStrategy:
+    """Keep an independent gain plan while rebuilding constructor-derived rules."""
+    child = parameter_seed(strategy)(**params)
+    if (child.free_gain_priority is None and strategy.free_gain_priority is not None
+            and type(child).choose_free_gain is EnhancedStrategy.choose_free_gain):
+        child.free_gain_priority = deepcopy(strategy.free_gain_priority)
+    return child
+
+
 def mutate_parameters(strategy: EnhancedStrategy, rate: float, rng) -> EnhancedStrategy:
     """Nudge live caps and thresholds, rebuilding any derived rules and caches."""
     if rate <= 0:
@@ -93,4 +102,4 @@ def mutate_parameters(strategy: EnhancedStrategy, rate: float, rng) -> EnhancedS
     for container, index, limit in selected:
         value = container[index]
         container[index] = rng.choice([n for n in (value - 1, value + 1) if 0 <= n <= limit])
-    return parameter_seed(strategy)(**params)
+    return rebuild_parameter_seed(strategy, params)

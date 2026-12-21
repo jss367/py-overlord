@@ -25,7 +25,9 @@ from dominion.simulation.strategy_battle import StrategyBattle, canonical_way_na
 from dominion.simulation.simulation_budget import SimulationBudget
 from dominion.strategy.enhanced_strategy import PriorityRule, WayRule
 from dominion.strategy.strategies.base_strategy import BaseStrategy
-from dominion.strategy.seed_policy import has_seed_conditions, mutate_parameters, parameter_seed
+from dominion.strategy.seed_policy import (
+    has_seed_conditions, mutate_parameters, parameter_seed, rebuild_parameter_seed,
+)
 
 log = logging.getLogger(__name__)
 coloredlogs.install(level="INFO", logger=log)
@@ -1118,7 +1120,7 @@ class GeneticTrainer:
                 for key in parent1.parameter_limits:
                     if random.random() < 0.5:
                         params[key] = other[key]
-                return parameter_seed(parent1)(**deepcopy(params))
+                return rebuild_parameter_seed(parent1, deepcopy(params))
             return deepcopy(parent1)
         # Don't transfer opaque conditions away from their defining seed.
         if has_seed_conditions(parent2):
