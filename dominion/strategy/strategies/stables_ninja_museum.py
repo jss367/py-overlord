@@ -10,6 +10,15 @@ KINGDOM = ("Catapult", "Watchtower", "Conclave", "Harbor Village", "Innkeeper",
 class StablesNinjaMuseum(EnhancedStrategy):
     """Build draw and attack, then diverse Treasures and Colony scoring."""
 
+    parameter_limits = dict(
+        dict.fromkeys((
+            "stables", "silks", "villages", "ninjas", "catapults", "watchtowers",
+            "conclaves", "innkeepers", "figurines", "pendants", "silvers", "golds",
+            "platinums",
+        ), 10),
+        green_turn=30, province_at=8, keep_copper=7,
+    )
+
     def __init__(self, *, opening="Ninja", second="Catapult", stables=4,
                  silks=2, villages=2, ninjas=1, catapults=1, watchtowers=1,
                  conclaves=1, innkeepers=0, figurines=1, pendants=3,

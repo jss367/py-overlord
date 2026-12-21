@@ -26,8 +26,35 @@ The compiler attaches the typed genome to an ordinary `BaseStrategy` as
 recompiles the phenotype. Semantic crossover exchanges whole modules between
 parents. Hand-written or older generated strategies are conservatively
 promoted when their rule lists round-trip through the typed compiler exactly.
-Strategies with unsupported custom or conditional play rules continue through
-the previous structured-list operators without behavior changes.
+Other list-driven strategies use the structured list operators.
+
+### Hand-written policies and exports
+
+Some strategies choose buys in Python and publish priority lists for the
+catalog. Editing those lists can leave every decision unchanged. These
+strategies declare `parameter_limits` for the integer constructor arguments
+that control their decisions. The trainer changes caps and thresholds by one
+within each declared range. A positive mutation rate produces at least one
+edit when eligible fields exist. Values outside the range, such as 99 for
+unlimited purchases, stay fixed. Ordered `targets` lists retain their card
+order while each cap can change independently.
+
+`strategy_parameters()` supplies the complete constructor arguments,
+including the board identifier when required. Rebuilding the child also
+refreshes derived card limits and resets per-game counters. Crossover mixes
+these settings only within the same policy class and board. A strategy that
+requires a specific supply pile for its hooks can declare
+`required_kingdom_cards` to exclude incompatible reuse candidates.
+
+The exporter rebuilds the seed and restores every decision list. Conditions
+without a portable rule expression must match a predicate on that seed.
+Their generated references depend on the seed module and its rule order.
+Keep the source revision with a saved winner for reproducible play. The
+exporter constructs the generated player and compares its fingerprint with
+the cleaned winner before writing a file. The runner validates that rebuilt
+player on seat-swapped game pairs and reports the weakest matchup alongside
+the mean. The panel still includes training opponents, so an independent
+benchmark is needed to measure improvement.
 
 The initial representability targets are all covered directly:
 
@@ -101,13 +128,12 @@ arm also carries its preceding champion, so a comparison does not confuse
 opponent-pool improvements with random restarts. Exact seeds take precedence
 over mutated neighbors when the population cannot hold both.
 
-League membership and trainer confirmation share one rule fingerprint.
-Predicates with canonical source use that source; custom predicates use a
-digest of their serialized callable, including captured values. Two instances
-of the same custom Colony gate with different thresholds therefore remain
-distinct, while copies of the same gate deduplicate. These fingerprints are
-for comparisons within a run, not persistent identifiers across Python or
-dependency versions.
+League membership, export verification and trainer confirmation share a
+fingerprint of the decision lists, custom hook implementations, constructor
+settings and tactical policies. Predicates use canonical rule expressions
+or a structural digest of the callable and its captured values. Copies of
+the same gate deduplicate while different thresholds remain distinct. The
+fingerprint is intended for comparisons within one run.
 
 ### Champion confirmation
 

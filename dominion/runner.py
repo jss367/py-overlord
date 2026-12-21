@@ -1,5 +1,8 @@
 import argparse
+import importlib
+import keyword
 import logging
+import random
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -14,6 +17,8 @@ from dominion.simulation.genetic_trainer import GeneticTrainer
 from dominion.simulation.adversarial_league import genome_signature
 from dominion.strategy.enhanced_strategy import EnhancedStrategy, PriorityRule, WayRule
 from dominion.strategy.lint import cleanup_for_publication, lint_strategy
+from dominion.strategy.condition_signature import condition_signature
+from dominion.strategy.seed_policy import portable_condition
 
 logger = logging.getLogger(__name__)
 coloredlogs.install(level="INFO", logger=logger)
@@ -45,45 +50,58 @@ def save_strategy_as_python(
     clean_for_publication: bool = True,
     board_config: BoardConfig | None = None,
     factory_name: str | None = None,
-) -> None:
-    """Serialize an EnhancedStrategy as a Python module.
+) -> EnhancedStrategy:
+    """Save a Python module and return the player rebuilt from its exact source.
 
     A strategy evolved from a hand-written seed subclass keeps that class as
     its base (imported from the seed's module), so decision hooks the seed
     defines in code (multiplier targets, Steward mode, ...) survive export.
     """
+    factory_name = factory_name or "create_" + class_name.lower()
+    for name in (class_name, factory_name):
+        if not name.isidentifier() or keyword.iskeyword(name):
+            raise ValueError(f"Invalid Python identifier: {name!r}")
     seed_base = _importable_seed_base(strategy)
     multiplier_priority = list(getattr(strategy, "multiplier_priority", None) or [])
     if clean_for_publication:
         strategy = cleanup_for_publication(strategy, board_config=board_config)
 
-    def format_list(name: str, rules: list[PriorityRule]) -> list[str]:
+    params = strategy.strategy_parameters()
+    seed = None
+    if params and seed_base is None:
+        raise ValueError(f"Cannot export parameters without an importable seed for {strategy.name!r}")
+    if seed_base is not None:
+        module_name, seed_class = seed_base
+        seed = getattr(importlib.import_module(module_name), seed_class)(**params)
+
+    def condition_arg(name, rule):
+        if rule.condition is None:
+            return ""
+        source = getattr(rule.condition, "_source", None)
+        if portable_condition(source):
+            return f", {source}"
+        # The RHS is evaluated before replacing the entire list. Look up
+        # closures by behavior, since evolution can reorder or remove rules.
+        signature = condition_signature(rule.condition)
+        for i, original in enumerate(getattr(seed, name, None) or []):
+            if condition_signature(original.condition) == signature:
+                return f", self.{name}[{i}].condition"
+        raise ValueError(
+            f"Cannot export condition for {name} rule {rule.card_name!r} "
+            "without a portable rule builder or matching seed predicate"
+        )
+
+    def format_list(name: str, rules: list[PriorityRule | WayRule]) -> list[str]:
         if not rules:
             return [f"        self.{name} = []"]
         lines = [f"        self.{name} = ["]
         for rule in rules:
-            cond_source = getattr(rule.condition, "_source", None) if rule.condition else None
-            if cond_source:
-                lines.append(f"            PriorityRule({rule.card_name!r}, {cond_source}),")
-            else:
-                lines.append(f"            PriorityRule({rule.card_name!r}),")
-        lines.append("        ]")
-        return lines
-
-    def format_way_policy(rules: list[WayRule]) -> list[str]:
-        if not rules:
-            return ["        self.way_policy = []"]
-        lines = ["        self.way_policy = ["]
-        for rule in rules:
-            cond_source = getattr(rule.condition, "_source", None) if rule.condition else None
-            if cond_source:
-                lines.append(
-                    f"            WayRule({rule.card_name!r}, {rule.way_name!r}, {cond_source}),"
-                )
-            else:
-                lines.append(
-                    f"            WayRule({rule.card_name!r}, {rule.way_name!r}),"
-                )
+            builder = "PriorityRule"
+            args = repr(rule.card_name)
+            if name == "way_policy":
+                builder = "WayRule"
+                args += f", {rule.way_name!r}"
+            lines.append(f"            {builder}({args}{condition_arg(name, rule)}),")
         lines.append("        ]")
         return lines
 
@@ -103,8 +121,9 @@ def save_strategy_as_python(
         "",
         "",
         f"class {class_name}({base_name}):",
+        *(["    _parameter_seed = _SeedBase", ""] if params else []),
         "    def __init__(self) -> None:",
-        "        super().__init__()",
+        f"        super().__init__(**{params!r})" if params else "        super().__init__()",
         f"        self.name = {strategy.name!r}",
         "        self.description = \"Auto-generated strategy from genetic training\"",
         "        self.version = \"1.0\"",
@@ -146,26 +165,27 @@ def save_strategy_as_python(
     emit("discard_priority", getattr(strategy, "discard_priority", None))
     for attribute, default in (
         ("balanced_gain_source", None), ("balanced_gain_targets", []),
-        ("protected_multipliers", []),
+        ("protected_multipliers", []), ("landscapes", []),
     ):
         if hasattr(strategy, attribute):
             lines.append(f"        self.{attribute} = {getattr(strategy, attribute, default)!r}")
     lines.append("")
-    if needs_way_rule or always:
-        lines.extend(format_way_policy(list(getattr(strategy, "way_policy", None) or [])))
-        lines.append("")
-    if always:
-        lines.extend(format_list("multiplier_priority", multiplier_priority))
-        lines.append("")
+    emit("way_policy", getattr(strategy, "way_policy", None))
+    emit("multiplier_priority", multiplier_priority)
+    lines.extend([
+        f"def {factory_name}() -> EnhancedStrategy:",
+        f"    return {class_name}()",
+    ])
 
-    lines.extend(
-        [
-            f"def {factory_name or ('create_' + class_name.lower())}() -> EnhancedStrategy:",
-            f"    return {class_name}()",
-        ]
-    )
-
-    path.write_text("\n".join(lines), encoding="utf-8")
+    # Verify the exact generated module before overwriting a previous winner.
+    source = "\n".join(lines) + "\n"
+    namespace = {"__name__": "_export_check"}
+    exec(compile(source, str(path), "exec"), namespace)
+    restored = namespace[factory_name]()
+    if genome_signature(restored) != genome_signature(strategy):
+        raise ValueError(f"Export changed the decision policy for {strategy.name!r}")
+    path.write_text(source, encoding="utf-8")
+    return restored
 
 
 def _importable_seed_base(strategy: EnhancedStrategy) -> tuple[str, str] | None:
@@ -180,11 +200,11 @@ def _importable_seed_base(strategy: EnhancedStrategy) -> tuple[str, str] | None:
     Walking the MRO keeps the seed's coded hooks for such strategies instead
     of exporting them as plain ``EnhancedStrategy`` subclasses.
     """
-    import importlib
-
     for cls in type(strategy).__mro__:
         if cls.__name__ in {"EnhancedStrategy", "BaseStrategy", "object"}:
             return None
+        if "_parameter_seed" in vars(cls):
+            continue
         module_name = cls.__module__
         if not module_name.startswith(("dominion.strategy.strategies", "generated_strategies")):
             continue
@@ -393,7 +413,6 @@ def main():
     # Load strategies from module:function paths
     def _load_strategy(spec: str):
         module_path, func_name = spec.rsplit(":", 1)
-        import importlib
         mod = importlib.import_module(module_path)
         return getattr(mod, func_name)()
 
@@ -551,14 +570,28 @@ def main():
             condition_str = f" (condition: {rule.condition})" if rule.condition else ""
             logger.info("  %s%s", rule.card_name, condition_str)
 
-        # Validate against panel (or single baseline) and report — always save.
+        # Validate the exported player. Training metrics describe the winner
+        # before publication cleanup and are reported separately.
+        strategies_dir = Path("generated_strategies")
+        strategies_dir.mkdir(exist_ok=True)
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        strategy_path = strategies_dir / f"strategy_{timestamp}.py"
+        best_strategy = save_strategy_as_python(
+            best_strategy, strategy_path, f"Strategy{timestamp}", clean_for_publication=False
+        )
+        logger.info("Saved strategy to %s", strategy_path)
+        logger.info("Training win share: %.1f%%", metrics.get("win_rate", 0.0))
+
         if panel:
             from dominion.simulation.strategy_battle import StrategyBattle
             from dominion.ai.genetic_ai import GeneticAI
             from dominion.simulation.genetic_trainer import _distribute_games
 
             n_validation = 100
-            games_for_opp = _distribute_games(n_validation, len(panel))
+            # Keep both seats on the same shuffle seed, including for panels
+            # whose size does not divide the validation budget evenly.
+            pairs = _distribute_games(n_validation // 2, len(panel))
+            games_for_opp = [2 * count for count in pairs]
             logger.info(
                 "Validating: %d games distributed across %d-strategy panel (%s)...",
                 sum(games_for_opp), len(panel), games_for_opp,
@@ -571,45 +604,24 @@ def main():
             for idx, opp in enumerate(panel):
                 games_per_opp = games_for_opp[idx]
                 wins = 0
-                for i in range(games_per_opp):
-                    ai1 = GeneticAI(best_strategy)
-                    ai2 = GeneticAI(opp)
-                    if i % 2 == 0:
-                        game = validation_battle.run_game(ai1, ai2, validation_kingdom)
-                    else:
-                        game = validation_battle.run_game(ai2, ai1, validation_kingdom)
-                    wins += game.win_share(ai1)
+                for _ in range(pairs[idx]):
+                    seed = random.getrandbits(31)
+                    for first in (True, False):
+                        ai = GeneticAI(deepcopy(best_strategy))
+                        opponent = GeneticAI(deepcopy(opp))
+                        seats = (ai, opponent) if first else (opponent, ai)
+                        game = validation_battle._run_seeded_game(seed, *seats, validation_kingdom)
+                        wins += game.win_share(ai)
                 rate = wins / games_per_opp * 100
                 per_opp.append((opp.name, rate))
                 logger.info("  vs %s: %.1f%%", opp.name, rate)
+            validation_battle.close()
             mean_rate = sum(r for _, r in per_opp) / len(per_opp)
-            logger.info("Validation mean win rate: %.1f%%", mean_rate)
+            logger.info("Validation mean win share: %.1f%%", mean_rate)
+            hardest, lowest = min(per_opp, key=lambda match: match[1])
+            logger.info("Lowest win share: %.1f%% against %s", lowest, hardest)
             if mean_rate <= 50:
-                logger.info("⚠️  Strategy did not beat panel mean (%.1f%%). Saving anyway for inspection.", mean_rate)
-
-        # Automatically save the strategy as a Python class
-        strategies_dir = Path("generated_strategies")
-        strategies_dir.mkdir(exist_ok=True)
-
-        # Create a timestamped filename
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        strategy_filename = f"strategy_{timestamp}.py"
-        strategy_path = strategies_dir / strategy_filename
-        class_name = f"Strategy{timestamp}"
-
-        # Save the strategy
-        try:
-            save_strategy_as_python(
-                best_strategy,
-                strategy_path,
-                class_name,
-                board_config=board_config,
-            )
-            logger.info("✅ Strategy automatically saved to: %s", strategy_path)
-            logger.info("Class name: %s", class_name)
-            logger.info("Win rate vs BigMoney: %.1f%%", metrics.get('win_rate', 0.0))
-        except Exception:
-            logger.exception("❌ Error saving strategy")
+                logger.info("⚠️  Strategy did not beat panel mean (%.1f%%). Saved for inspection.", mean_rate)
 
 
 if __name__ == "__main__":

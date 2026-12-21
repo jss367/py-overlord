@@ -9,6 +9,9 @@ from generated_strategies.lucky_coin_ruins import RUINS, LuckyCoinRuins
 
 
 class LuckyCoinCleanup(LuckyCoinRuins):
+    def strategy_parameters(self) -> dict:
+        return dict(self.p, cleanup=self.cleanup)
+
     def __init__(self, *, cleanup=None, **kwargs):
         super().__init__(**kwargs)
         self.cleanup = dict(

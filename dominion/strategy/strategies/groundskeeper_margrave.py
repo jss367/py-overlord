@@ -86,6 +86,15 @@ class GroundskeeperMargrave(EnhancedStrategy):
     first two buys.
     """
 
+    parameter_limits = dict(
+        dict.fromkeys((
+            "groundskeeper", "margrave", "library", "monument", "moneylender",
+            "junk_dealer", "fishing_village", "border_village", "oasis", "cellar",
+            "silvers", "golds",
+        ), 10),
+        green=25, duchy=8,
+    )
+
     def __init__(
         self,
         *,

@@ -75,6 +75,15 @@ _JUNK = ("Curse", "Estate", "Copper")
 class Jerusalem(EnhancedStrategy):
     """One parameterized deck plan for the Jerusalem board."""
 
+    parameter_limits = dict(
+        dict.fromkeys((
+            "goons", "sea_hag", "governor", "ambassador", "minion", "old_witch",
+            "scrying_pool", "fortress", "igg", "bridge_troll", "potion", "silver",
+            "gold",
+        ), 10),
+        green=25, duchy=8, estate=8,
+    )
+
     def __init__(self, **params):
         super().__init__()
         unknown = set(params) - DEFAULTS.keys()

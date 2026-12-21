@@ -1,4 +1,4 @@
-# Calibration suite: boards with known answers
+# Calibrating the search against fixed reference players
 
 ## Why this exists
 
@@ -15,11 +15,9 @@ and they need different fixes:
    language could express.
 4. **Evaluation noise** — the fitness signal was too noisy to rank candidates.
 
-Until now the repo had no way to tell these apart, because every result was
-measured against opponents the pipeline itself produced. The calibration
-suite adds an external reference: boards where the Dominion community
-established the best (or near-best) strategy years ago, paired with clean
-hand-written encodings of those strategies.
+Each board has a fixed reference player selected independently of the run
+being scored. The suite measures how close a champion comes to that player.
+A win establishes a result for that matchup only.
 
 ## The boards
 
@@ -28,37 +26,43 @@ with deliberately weak support (Big Money plus one focal kingdom card),
 because those have the most
 settled community answers.
 
-| Board | Known best | The known answer |
+| Board | Reference player | What it tests |
 |---|---|---|
 | `smithy_bm` | Double Smithy | Big Money plus two Smithies beats straight Big Money (classic simulation result) |
 | `witch_bm` | Double Witch | Witch money crushes Big Money on support-free boards |
 | `chapel_witch` | Chapel Witch Classic | Chapel thinning into Witch beats unthinned Witch money |
-| `gardens_workshop` | Gardens Workshop Rush | Workshop-gains-Gardens rush beats money on weak-money boards |
+| `gardens_workshop` | Workshop First Gardens | Prioritize uncapped Workshops for both buys and free gains before taking Gardens |
 | `wharf_bm` | Big Money Wharf | Big Money with Wharf was the strongest classic focal-card strategy |
 | `rebuild_duchy` | Rebuild Rush | Rebuild/Duchy (no Gold) beats money strategies outright |
 | `jack_bm` | Double Jack | Double Jack was the Isotropic-era benchmark |
 | `mountebank_bm` | Mountebank Money | Mountebank money is a standard strong baseline |
 | `courtyard_bm` | Courtyard Money | Two Courtyards on $2–4 hands beats straight Big Money |
-| `first_game` | First Game Smithy Militia | Smithy money (+Militia) wins the base-set First Game kingdom |
+| `first_game` | First Game Militia Market | Militia and Market money from the First Game tournament |
 
-The known-best strategies are in
-`dominion/strategy/strategies/calibration_known_best.py`; the board/strategy
-pairing lives in `dominion/analysis/calibration.py` (`CALIBRATION_SUITE`).
+The pairings live in `CALIBRATION_SUITE` in `dominion/analysis/calibration.py`.
+The field `known_best` keeps its original name for compatibility. The policies
+live in `dominion/strategy/strategies/`.
 
 ## How to run it
 
-**Sanity mode** — validates the simulator + strategy encodings. Each
-known-best battles Big Money; every board should PASS (CI lower bound above
-50%). A FAIL means the simulator or the encoding is broken on that board —
-fix that before trusting any evolution result there.
+**Sanity mode** checks each reference against Big Money Late Points. This
+control passes below $3 during the build, buys Duchies at four Provinces
+remaining and Estates at two. The trainer uses it by default. Explicitly
+requesting Big Money still selects the historical player.
+
+A PASS requires a 95% interval entirely above 50%. WEAK means the point
+estimate exceeds 50% but the interval includes parity. FAIL means the point
+estimate is at or below parity. Check the reference, its opponent and the
+simulation before interpreting a gap on a flagged board. The committed
+[sanity report](../reports/calibration/sanity.md) uses the full board list
+and the default random seed of 1.
 
 ```bash
 PYTHONPATH=. python scripts/calibration_suite.py --mode sanity --games 400
 ```
 
-**Evolve mode** — the actual benchmark. Runs the genetic trainer on each
-board with out-of-the-box settings, then battles the champion against the
-known-best for `--games` games:
+**Evolve mode** runs the trainer on each board, then tests its champion
+against the fixed reference for `--games` games.
 
 ```bash
 PYTHONPATH=. python scripts/calibration_suite.py --mode evolve \
@@ -88,16 +92,16 @@ To judge a pipeline change, run the same budget before and after and pass
 the earlier JSON as `--baseline` (or use `scripts/calibration_summary.py` on
 two saved reports). The comparison adds a per-board Welch test on the
 across-seed win rates and a paired t-test over boards on the suite mean gap.
-With one seed per arm the per-board test cannot be resolved and says so; the
+Boards whose reference player changed are excluded from both comparisons.
+With one seed per arm the per-board test cannot be resolved. The
 `n=1` numbers in the tables below should be read with that in mind.
 
 ## How to read the numbers
 
 Per board, the **gap** is how many percentage points the champion's win rate
-vs the known-best falls below 50. The suite-level number is the **mean gap**:
+against the reference falls below 50. Average those gaps for the **mean gap**.
 
-- **0** — champions tie or beat every known answer. The pipeline is finding
-  the good strategies the community found.
+- **0** — champions tie or beat every reference on the measured games.
 - **small (≤5)** — search is close; tuning (budgets, seeds, vocabulary) may
   close it.
 - **large on specific boards** — read those boards' verdicts. A big gap on
@@ -109,13 +113,24 @@ When comparing pipeline changes, run evolve mode before and after with the
 same settings and compare mean gaps; the JSON output is meant for exactly
 that kind of regression tracking.
 
+## Changes to the benchmark
+
+The historical Gardens results used ten Gardens. Two-player games now start
+with eight. The old Gardens Workshop Rush bought Gardens first and capped
+Workshops at three. Its historical win rate does not describe the current
+simulation. The First Game reference also changed after the existing
+Militia Market player beat Smithy Militia in direct play. Both earlier
+players remain registered for reproducing older runs.
+
+The following evolution results predate those changes. Compare future runs
+using the same game rules, budget, reference players and random seeds.
+
 ## First results (2026-07-04)
 
 Baseline run: population 30, generations 30, games-per-eval 15, 400
 confirmation games, out-of-the-box trainer settings (Big Money panel).
-**Mean gap: 4.7pp; champions behind on 4 of 10 boards.** Full tables in
-`reports/calibration/evolve.md` and `sanity.md`. The failures split into
-exactly the categories the suite was designed to separate:
+The historical mean gap was 4.7 percentage points, with champions behind on
+four of ten boards. The original table remains in `reports/calibration/evolve.md`.
 
 - **Representability failure — `rebuild_duchy` (32.8%).** The Rebuild rush
   needs "buy Duchy over Gold, unconditionally"; the structured genome's
@@ -131,13 +146,9 @@ exactly the categories the suite was designed to separate:
   something that beats Big Money without matching the tuned focal-card mirror.
   Fixed weak panels give no gradient toward mirror-optimal play; this is the
   motivation for a coevolution / champion-pool outer loop.
-- **Legitimate wins — `gardens_workshop` (93.2%), `courtyard_bm` (57.8%).**
-  On the Gardens board genetic search found a genuinely better plan than the
-  community archetype: play money, contest the Gardens pile from the money
-  deck, and win the long game on Provinces. Hand-buffed rush variants
-  (uncapped Workshops, earlier Estates) still lose ~90% to the champion's
-  saved genome. The known-best label stays as a reference, but the community
-  answer is not the best strategy on this exact board in this simulator.
+- **Historical wins** on `gardens_workshop` (93.2%) and `courtyard_bm`
+  (57.8%) describe the old matchups. The Gardens result cannot establish
+  the strength of the current rush under the corrected pile size.
 
 ## Widened greening-gate vocabulary (2026-07-05)
 

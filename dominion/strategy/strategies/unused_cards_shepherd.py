@@ -6,6 +6,14 @@ from dominion.strategy.enhanced_strategy import EnhancedStrategy, PriorityRule
 
 
 class UnusedCardsShepherd(EnhancedStrategy):
+    parameter_limits = dict(
+        dict.fromkeys((
+            "shepherd", "village", "draw", "university", "embassy", "counting",
+            "bauble", "fish", "silvers", "golds",
+        ), 10),
+        green=25, duchy=8,
+    )
+
     def __init__(
         self,
         *,

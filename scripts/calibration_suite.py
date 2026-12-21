@@ -1,9 +1,7 @@
-"""Run the ground-truth calibration suite.
+"""Run the strategy calibration suite.
 
-Sanity mode (fast, run this first): battles each board's known-best strategy
-against Big Money. Every board should PASS — a FAIL means the simulator or
-the known-best encoding is broken on that board, and evolution results there
-cannot be trusted.
+Sanity mode checks each board's reference player against Big Money Late
+Points. Investigate weak or failing matchups before interpreting search gaps.
 
     PYTHONPATH=. python scripts/calibration_suite.py --mode sanity --games 400
 
@@ -32,6 +30,7 @@ this on saved reports).
 
 import argparse
 import logging
+import random
 from pathlib import Path
 
 import coloredlogs
@@ -98,7 +97,7 @@ def main() -> None:
         "--seed-base",
         type=int,
         default=1,
-        help="Evolve mode: first seed; run k uses seed-base + k (default: 1)",
+        help="Seed for sanity mode or first seed for evolution (default 1)",
     )
     parser.add_argument(
         "--baseline",
@@ -116,6 +115,7 @@ def main() -> None:
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
     if args.mode == "sanity":
+        random.seed(args.seed_base)
         outcomes = run_sanity(entries, args.games, workers=args.workers)
         report = render_sanity_report(outcomes)
         report_path = args.output_dir / "sanity.md"

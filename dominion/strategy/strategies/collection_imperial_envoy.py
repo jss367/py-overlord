@@ -6,6 +6,14 @@ from dominion.strategy.enhanced_strategy import EnhancedStrategy, PriorityRule
 
 
 class CollectionImperialEnvoy(EnhancedStrategy):
+    parameter_limits = dict(
+        dict.fromkeys((
+            "collection", "envoy", "village", "swindler", "ghost", "sleigh", "fish",
+            "mystic", "ship", "forts", "silver", "gold",
+        ), 10),
+        green=25, duchy=8,
+    )
+
     def __init__(
         self,
         *,

@@ -1,14 +1,16 @@
-# Calibration sanity: known-best vs baseline
+# Calibration of reference players against a money baseline
 
-| Board | Known best | Baseline | Games | Win rate | 95% CI | Verdict |
-|---|---|---|---|---|---|---|
-| smithy_bm | Double Smithy | Big Money | 400 | 92.8% | [89.8%, 94.9%] | PASS |
-| witch_bm | Double Witch | Big Money | 400 | 99.2% | [97.8%, 99.7%] | PASS |
-| chapel_witch | Chapel Witch Classic | Big Money | 400 | 95.8% | [93.3%, 97.3%] | PASS |
-| gardens_workshop | Gardens Workshop Rush | Big Money | 400 | 93.5% | [90.6%, 95.5%] | PASS |
-| wharf_bm | Big Money Wharf | Big Money | 400 | 97.0% | [94.8%, 98.3%] | PASS |
-| rebuild_duchy | Rebuild Rush | Big Money | 400 | 97.0% | [94.8%, 98.3%] | PASS |
-| jack_bm | Double Jack | Big Money | 400 | 96.2% | [93.9%, 97.7%] | PASS |
-| mountebank_bm | Mountebank Money | Big Money | 400 | 97.5% | [95.5%, 98.6%] | PASS |
-| courtyard_bm | Courtyard Money | Big Money | 400 | 86.2% | [82.5%, 89.3%] | PASS |
-| first_game | First Game Smithy Militia | Big Money | 400 | 90.8% | [87.5%, 93.2%] | PASS |
+| Board | Reference | Baseline | Games | Ties | Capped | Win share | 95% CI | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| smithy_bm | Double Smithy | Big Money Late Points | 400 | 0 | 0 | 74.0% | [69.5%, 78.1%] | PASS |
+| witch_bm | Double Witch | Big Money Late Points | 400 | 0 | 0 | 96.5% | [94.2%, 97.9%] | PASS |
+| chapel_witch | Chapel Witch Classic | Big Money Late Points | 400 | 0 | 0 | 82.2% | [78.2%, 85.7%] | PASS |
+| gardens_workshop | Workshop First Gardens | Big Money Late Points | 400 | 0 | 0 | 89.0% | [85.6%, 91.7%] | PASS |
+| wharf_bm | Big Money Wharf | Big Money Late Points | 400 | 0 | 0 | 85.2% | [81.4%, 88.4%] | PASS |
+| rebuild_duchy | Rebuild Rush | Big Money Late Points | 400 | 1 | 0 | 76.9% | [70.1%, 83.7%] | PASS |
+| jack_bm | Double Jack | Big Money Late Points | 400 | 0 | 0 | 75.0% | [70.5%, 79.0%] | PASS |
+| mountebank_bm | Mountebank Money | Big Money Late Points | 400 | 0 | 0 | 92.5% | [89.5%, 94.7%] | PASS |
+| courtyard_bm | Courtyard Money | Big Money Late Points | 400 | 0 | 0 | 54.0% | [49.1%, 58.8%] | WEAK |
+| first_game | First Game Militia Market | Big Money Late Points | 400 | 0 | 0 | 82.2% | [78.2%, 85.7%] | PASS |
+
+Ties earn half a win. Capped games earn none and remain in the denominator. Intervals use Wilson for decisive-only data and Hoeffding bounds when ties or caps occur.

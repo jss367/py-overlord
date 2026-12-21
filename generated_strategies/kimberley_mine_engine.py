@@ -14,6 +14,14 @@ class KimberleyMine(EnhancedStrategy):
     Throne Room and King's Court, while Sewers, Tomb, Priest, and Market
     Square pay out on every Treasure Mine trashes."""
 
+    parameter_limits = dict(
+        dict.fromkeys((
+            "mines", "kings", "thrones", "labs", "smithies", "villages", "priests",
+            "squares", "hoards", "banks", "platinums", "golds", "silvers",
+        ), 10),
+        keep_coppers=7, green_turn=30, province_colonies=8,
+    )
+
     def __init__(
         self,
         *,
@@ -102,7 +110,7 @@ class KimberleyMine(EnhancedStrategy):
             PriorityRule("Estate"),
             PriorityRule(
                 "Copper",
-                lambda s, me: me.count("Copper") > self.params["keep_coppers"],
+                PriorityRule.has_cards(["Copper"], keep_coppers + 1),
             ),
         ]
         self.gain_priority = [

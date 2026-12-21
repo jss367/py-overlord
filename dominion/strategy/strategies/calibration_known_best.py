@@ -138,6 +138,22 @@ class GardensWorkshopRush(EnhancedStrategy):
         ]
 
 
+def create_workshop_first_gardens() -> EnhancedStrategy:
+    """Build uncapped Workshop gains before taking the eight Gardens."""
+    strategy = GardensWorkshopRush()
+    strategy.name = "Workshop First Gardens"
+    strategy.description = "Prioritize Workshops over Gardens for both purchases and free gains."
+    strategy.gain_priority = [
+        PriorityRule("Province"),
+        PriorityRule("Workshop"),
+        PriorityRule("Gardens"),
+        PriorityRule("Estate", PriorityRule.empty_piles(">=", 1)),
+        PriorityRule("Silver"),
+        PriorityRule("Copper", PriorityRule.has_cards(["Gardens"], 3)),
+    ]
+    return strategy
+
+
 class BigMoneyWharf(EnhancedStrategy):
     """Big Money plus two Wharves — the strongest classic BM+X."""
 
