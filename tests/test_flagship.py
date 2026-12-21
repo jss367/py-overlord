@@ -49,6 +49,9 @@ def test_flagship_effect_persists_to_next_turn():
     state.handle_buy_phase()
     state.handle_cleanup_phase()
 
+    # A pending replay must not enter the shuffle for Village's two draws.
+    assert flagship in player.in_play
+    assert flagship not in player.discard
     assert len(player.flagship_pending) == 1
     assert any(card.name == "Flagship" for card in player.duration)
 
