@@ -1,0 +1,836 @@
+{
+  "primary": [
+    {
+      "board": "boards/suzhou.txt",
+      "seed": 41,
+      "pairs": 10,
+      "incumbent": "Suzhou Groundskeeper Engine",
+      "incumbent_name": "Suzhou Groundskeeper Engine",
+      "challenger": "Free gains: Province, Great Hall, Mill, Nobles, Duchy, Estate / groundskeeper=4, bridge=2, crossroads=4, laboratory=3",
+      "family": "settings",
+      "stages": {
+        "Screen": 1040,
+        "Refine": 2560,
+        "Shortlist": 1200,
+        "Final": 720,
+        "Cross-play": 240
+      },
+      "search_games": 5760,
+      "control_seed": 428000000,
+      "validation_seed": 429000000,
+      "validation_pairs": 1000,
+      "validation": {
+        "games": 2000,
+        "win_share": 0.64675,
+        "mean_margin": 5.5555,
+        "ties": 17,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.6276868542215195,
+          0.6658131457784806
+        ],
+        "simultaneous_interval": [
+          0.6201305426401729,
+          0.6733694573598272
+        ]
+      },
+      "control": {
+        "opponent": "Big Money Late Points",
+        "original": {
+          "games": 2000,
+          "win_share": 0.8925,
+          "mean_margin": 18.4165,
+          "ties": 4,
+          "capped": 0
+        },
+        "challenger": {
+          "games": 2000,
+          "win_share": 0.9475,
+          "mean_margin": 22.9515,
+          "ties": 2,
+          "capped": 0
+        },
+        "difference_interval": [
+          0.03891751719012504,
+          0.07108248280987496
+        ],
+        "status": "no clear regression"
+      },
+      "promoted": true,
+      "recommended": "Suzhou Challenger"
+    },
+    {
+      "board": "boards/calibration/chapel_witch.txt",
+      "seed": 42,
+      "pairs": 10,
+      "incumbent": "Chapel Witch Classic",
+      "incumbent_name": "Chapel Witch Classic",
+      "challenger": "2 Witch before Gold, Duchy 4, Estate 3",
+      "family": "money",
+      "stages": {
+        "Screen": 620,
+        "Refine": 1920,
+        "Shortlist": 1200,
+        "Final": 720,
+        "Cross-play": 240
+      },
+      "search_games": 4700,
+      "control_seed": 438000000,
+      "validation_seed": 439000000,
+      "validation_pairs": 1000,
+      "validation": {
+        "games": 2000,
+        "win_share": 0.708,
+        "mean_margin": 6.885,
+        "ties": 0,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.6883436127532471,
+          0.7276563872467529
+        ],
+        "simultaneous_interval": [
+          0.6805521501937076,
+          0.7354478498062923
+        ]
+      },
+      "control": {
+        "opponent": "Big Money Late Points",
+        "original": {
+          "games": 2000,
+          "win_share": 0.79925,
+          "mean_margin": 9.291,
+          "ties": 1,
+          "capped": 0
+        },
+        "challenger": {
+          "games": 2000,
+          "win_share": 0.95125,
+          "mean_margin": 17.1105,
+          "ties": 3,
+          "capped": 0
+        },
+        "difference_interval": [
+          0.13245077997803512,
+          0.17154922002196488
+        ],
+        "status": "no clear regression"
+      },
+      "promoted": true,
+      "recommended": "Chapel Witch Challenger"
+    },
+    {
+      "board": "boards/minion_courtier.txt",
+      "seed": 43,
+      "pairs": 10,
+      "incumbent": "Minion Courtier Best Found",
+      "incumbent_name": "Minion Courtier Best Found",
+      "challenger": "2 Courtier after Gold, Duchy 4, Estate 3",
+      "family": "money",
+      "stages": {
+        "Screen": 820,
+        "Refine": 2360,
+        "Shortlist": 1200,
+        "Final": 720,
+        "Cross-play": 240
+      },
+      "search_games": 5340,
+      "control_seed": 448000000,
+      "validation_seed": 449000000,
+      "validation_pairs": 1000,
+      "validation": {
+        "games": 2000,
+        "win_share": 0.584,
+        "mean_margin": 2.678,
+        "ties": 0,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.5624978889854153,
+          0.6055021110145846
+        ],
+        "simultaneous_interval": [
+          0.5539748124496255,
+          0.6140251875503744
+        ]
+      },
+      "control": {
+        "opponent": "Big Money Late Points",
+        "original": {
+          "games": 2000,
+          "win_share": 0.5525,
+          "mean_margin": 1.167,
+          "ties": 0,
+          "capped": 0
+        },
+        "challenger": {
+          "games": 2000,
+          "win_share": 0.671,
+          "mean_margin": 4.3525,
+          "ties": 0,
+          "capped": 0
+        },
+        "difference_interval": [
+          0.09131610582695204,
+          0.14568389417304795
+        ],
+        "status": "no clear regression"
+      },
+      "promoted": true,
+      "recommended": "Minion Courtier Challenger"
+    },
+    {
+      "board": "boards/stables_highway.txt",
+      "seed": 44,
+      "pairs": 10,
+      "incumbent": "Stables Highway Best Found",
+      "incumbent_name": "Stables Highway Best Found",
+      "challenger": "2 Margrave after Gold, Duchy 4, Estate 2",
+      "family": "money",
+      "stages": {
+        "Screen": 1040,
+        "Refine": 2560,
+        "Shortlist": 1200,
+        "Final": 720,
+        "Cross-play": 240
+      },
+      "search_games": 5760,
+      "control_seed": 458000000,
+      "validation_seed": 459000000,
+      "validation_pairs": 1000,
+      "validation": {
+        "games": 2000,
+        "win_share": 0.5955,
+        "mean_margin": 2.7275,
+        "ties": 0,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.5758540333849953,
+          0.6151459666150048
+        ],
+        "simultaneous_interval": [
+          0.568066701389282,
+          0.6229332986107181
+        ]
+      },
+      "control": {
+        "opponent": "Big Money Late Points",
+        "original": {
+          "games": 2000,
+          "win_share": 0.789,
+          "mean_margin": 8.6145,
+          "ties": 0,
+          "capped": 0
+        },
+        "challenger": {
+          "games": 2000,
+          "win_share": 0.8335,
+          "mean_margin": 9.996,
+          "ties": 0,
+          "capped": 0
+        },
+        "difference_interval": [
+          0.024693798657445618,
+          0.06430620134255438
+        ],
+        "status": "no clear regression"
+      },
+      "promoted": true,
+      "recommended": "Stables Highway Challenger"
+    },
+    {
+      "board": "boards/calibration/wharf_bm.txt",
+      "seed": 45,
+      "pairs": 10,
+      "incumbent": "Big Money Wharf",
+      "incumbent_name": "Big Money Wharf",
+      "challenger": "2 Wharf before Gold, Duchy 4, Estate 2",
+      "family": "money",
+      "stages": {
+        "Screen": 620,
+        "Refine": 1920,
+        "Shortlist": 1200,
+        "Final": 720,
+        "Cross-play": 240
+      },
+      "search_games": 4700,
+      "control_seed": 468000000,
+      "validation_seed": 469000000,
+      "validation_pairs": 1000,
+      "validation": {
+        "games": 2000,
+        "win_share": 0.5095,
+        "mean_margin": 0.428,
+        "ties": 0,
+        "capped": 0,
+        "status": "inconclusive",
+        "interval": [
+          0.4904487057787416,
+          0.5285512942212583
+        ],
+        "simultaneous_interval": [
+          0.48289709195610353,
+          0.5361029080438964
+        ]
+      },
+      "promoted": false,
+      "recommended": "Big Money Wharf"
+    },
+    {
+      "board": "boards/calibration/first_game.txt",
+      "seed": 46,
+      "pairs": 10,
+      "incumbent": "First Game Militia Market",
+      "incumbent_name": "First Game Militia Market",
+      "challenger": "2 Market + 2 Militia after Gold, Duchy 4, Estate 2",
+      "family": "combination",
+      "stages": {
+        "Screen": 660,
+        "Refine": 1920,
+        "Shortlist": 1200,
+        "Final": 720,
+        "Cross-play": 240
+      },
+      "search_games": 4740,
+      "control_seed": 478000000,
+      "validation_seed": 479000000,
+      "validation_pairs": 1000,
+      "validation": {
+        "games": 2000,
+        "win_share": 0.4615,
+        "mean_margin": -1.02,
+        "ties": 0,
+        "capped": 0,
+        "status": "worse",
+        "interval": [
+          0.4430022271634938,
+          0.47999777283650624
+        ],
+        "simultaneous_interval": [
+          0.43567001994345583,
+          0.4873299800565442
+        ]
+      },
+      "promoted": false,
+      "recommended": "First Game Militia Market"
+    },
+    {
+      "board": "boards/calibration/smithy_bm.txt",
+      "seed": 47,
+      "pairs": 10,
+      "incumbent": "Double Smithy",
+      "incumbent_name": "Double Smithy",
+      "challenger": "2 Smithy after Gold, Duchy 4, Estate 2",
+      "family": "money",
+      "stages": {
+        "Screen": 620,
+        "Refine": 1920,
+        "Shortlist": 1200,
+        "Final": 720,
+        "Cross-play": 240
+      },
+      "search_games": 4700,
+      "control_seed": 488000000,
+      "validation_seed": 489000000,
+      "validation_pairs": 1000,
+      "validation": {
+        "games": 2000,
+        "win_share": 0.5,
+        "mean_margin": 0.0,
+        "ties": 0,
+        "capped": 0,
+        "status": "inconclusive",
+        "interval": [
+          0.5,
+          0.5
+        ],
+        "simultaneous_interval": [
+          0.5,
+          0.5
+        ]
+      },
+      "promoted": false,
+      "recommended": "Double Smithy"
+    },
+    {
+      "board": "boards/calibration/gardens_workshop.txt",
+      "seed": 48,
+      "pairs": 10,
+      "incumbent": "Workshop First Gardens",
+      "incumbent_name": "Workshop First Gardens",
+      "challenger": "Free gains: Province, Duchy, Gardens, Estate",
+      "family": "gain",
+      "stages": {
+        "Screen": 840,
+        "Refine": 1840,
+        "Shortlist": 1200,
+        "Final": 720,
+        "Cross-play": 240
+      },
+      "search_games": 4840,
+      "control_seed": 498000000,
+      "validation_seed": 499000000,
+      "validation_pairs": 1000,
+      "validation": {
+        "games": 2000,
+        "win_share": 0.9005,
+        "mean_margin": 3.594,
+        "ties": 62,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.8885213539980767,
+          0.9124786460019232
+        ],
+        "simultaneous_interval": [
+          0.8837732194265329,
+          0.9172267805734671
+        ]
+      },
+      "control": {
+        "opponent": "Big Money Late Points",
+        "original": {
+          "games": 2000,
+          "win_share": 0.8715,
+          "mean_margin": 8.385,
+          "ties": 0,
+          "capped": 0
+        },
+        "challenger": {
+          "games": 2000,
+          "win_share": 0.2755,
+          "mean_margin": -7.339,
+          "ties": 0,
+          "capped": 0
+        },
+        "difference_interval": [
+          -0.6188357381083921,
+          -0.5731642618916079
+        ],
+        "status": "regression"
+      },
+      "promoted": false,
+      "recommended": "Workshop First Gardens"
+    }
+  ],
+  "repeats": [
+    {
+      "board": "boards/suzhou.txt",
+      "seed": 141,
+      "pairs": 10,
+      "incumbent": "Suzhou Groundskeeper Engine",
+      "incumbent_name": "Suzhou Groundskeeper Engine",
+      "challenger": "Free gains: Province, Duchy, Nobles, Mill, Great Hall, Estate",
+      "family": "gain",
+      "stages": {
+        "Screen": 1060,
+        "Refine": 2520,
+        "Shortlist": 1200,
+        "Final": 720,
+        "Cross-play": 240
+      },
+      "search_games": 5740,
+      "control_seed": 1428000000,
+      "validation_seed": 1429000000,
+      "validation_pairs": 1000,
+      "validation": {
+        "games": 2000,
+        "win_share": 0.5695,
+        "mean_margin": 2.4355,
+        "ties": 10,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.5527489565466867,
+          0.5862510434533134
+        ]
+      },
+      "control": {
+        "opponent": "Big Money Late Points",
+        "original": {
+          "games": 2000,
+          "win_share": 0.8865,
+          "mean_margin": 18.0295,
+          "ties": 2,
+          "capped": 0
+        },
+        "challenger": {
+          "games": 2000,
+          "win_share": 0.97475,
+          "mean_margin": 26.182,
+          "ties": 1,
+          "capped": 0
+        },
+        "difference_interval": [
+          0.07337538772932274,
+          0.10312461227067725
+        ],
+        "status": "no clear regression"
+      },
+      "promoted": true,
+      "recommended": "Suzhou Challenger"
+    },
+    {
+      "board": "boards/suzhou.txt",
+      "seed": 241,
+      "pairs": 10,
+      "incumbent": "Suzhou Groundskeeper Engine",
+      "incumbent_name": "Suzhou Groundskeeper Engine",
+      "challenger": "Free gains: Province, Duchy, Great Hall, Mill, Nobles, Estate / ironworks=4, bridge=2, nobles=1, mill=3, green=11",
+      "family": "settings",
+      "stages": {
+        "Screen": 1060,
+        "Refine": 2560,
+        "Shortlist": 1200,
+        "Final": 720,
+        "Cross-play": 240
+      },
+      "search_games": 5780,
+      "control_seed": 2428000000,
+      "validation_seed": 2429000000,
+      "validation_pairs": 1000,
+      "validation": {
+        "games": 2000,
+        "win_share": 0.66075,
+        "mean_margin": 5.2395,
+        "ties": 15,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.6413789580140042,
+          0.6801210419859957
+        ]
+      },
+      "control": {
+        "opponent": "Big Money Late Points",
+        "original": {
+          "games": 2000,
+          "win_share": 0.8975,
+          "mean_margin": 18.499,
+          "ties": 0,
+          "capped": 0
+        },
+        "challenger": {
+          "games": 2000,
+          "win_share": 0.92675,
+          "mean_margin": 19.8615,
+          "ties": 3,
+          "capped": 0
+        },
+        "difference_interval": [
+          0.012096806815636262,
+          0.04640319318436374
+        ],
+        "status": "no clear regression"
+      },
+      "promoted": true,
+      "recommended": "Suzhou Challenger"
+    }
+  ],
+  "board_only": [
+    {
+      "board": "boards/bazaar_council.txt",
+      "seed": 61,
+      "pairs": 10,
+      "incumbent": "Big Money Late Points",
+      "incumbent_name": "Big Money Late Points",
+      "challenger": "3 Bishop before Gold, Duchy 4, Estate 2",
+      "family": "money",
+      "stages": {
+        "Screen": 740,
+        "Refine": 1920,
+        "Shortlist": 1200,
+        "Final": 720,
+        "Cross-play": 240
+      },
+      "search_games": 4820,
+      "control_seed": 628000000,
+      "validation_seed": 629000000,
+      "validation_pairs": 1000,
+      "validation": {
+        "games": 2000,
+        "win_share": 0.9635,
+        "mean_margin": 18.0025,
+        "ties": 0,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.9554246168512208,
+          0.9715753831487792
+        ]
+      },
+      "promoted": true,
+      "recommended": "Bazaar Council Challenger"
+    },
+    {
+      "board": "boards/old_witch_rabble.txt",
+      "seed": 61,
+      "pairs": 10,
+      "incumbent": "dominion.strategy.strategies.three_unused_kingdoms:create_old_witch_rabble_best_found",
+      "incumbent_name": "Old Witch Rabble Best Found",
+      "challenger": "Old Witch Rabble Best Found / targets=[['Warehouse', 1], ['Soothsayer', 2], ['Caravan', 1], ['Spices', 6]] / targets=[['Warehouse', 1], ['Soothsayer', 1], ['Caravan', 1], ['Spices', 6]], green=7",
+      "family": "settings",
+      "stages": {
+        "Choose incumbent": 40,
+        "Screen": 880,
+        "Refine": 2520,
+        "Shortlist": 1200,
+        "Final": 720,
+        "Cross-play": 240
+      },
+      "search_games": 5600,
+      "control_seed": 628000000,
+      "validation_seed": 629000000,
+      "validation_pairs": 1000,
+      "validation": {
+        "games": 2000,
+        "win_share": 0.5355,
+        "mean_margin": 1.7835,
+        "ties": 0,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.518498282774709,
+          0.552501717225291
+        ]
+      },
+      "control": {
+        "opponent": "Big Money Late Points",
+        "original": {
+          "games": 2000,
+          "win_share": 0.939,
+          "mean_margin": 13.205,
+          "ties": 0,
+          "capped": 0
+        },
+        "challenger": {
+          "games": 2000,
+          "win_share": 0.949,
+          "mean_margin": 14.28,
+          "ties": 0,
+          "capped": 0
+        },
+        "difference_interval": [
+          -0.0029341144789650324,
+          0.022934114478965033
+        ],
+        "status": "no clear regression"
+      },
+      "promoted": true,
+      "recommended": "Old Witch Rabble Challenger"
+    }
+  ],
+  "suzhou_components": {
+    "first_seed": 3600000000,
+    "matches": {
+      "both": {
+        "games": 1000,
+        "win_share": 0.6745,
+        "mean_margin": 5.871,
+        "ties": 5,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.6465930259179007,
+          0.7024069740820993
+        ]
+      },
+      "caps_only": {
+        "games": 1000,
+        "win_share": 0.5245,
+        "mean_margin": 0.918,
+        "ties": 3,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.5005297221325617,
+          0.5484702778674382
+        ]
+      },
+      "gains_only": {
+        "games": 1000,
+        "win_share": 0.6355,
+        "mean_margin": 4.396,
+        "ties": 7,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.607202140372345,
+          0.6637978596276549
+        ]
+      }
+    }
+  },
+  "other_opponents": [
+    {
+      "board": "suzhou",
+      "opponent": "Big Money Late Points",
+      "first_seed": 3700410000,
+      "original": {
+        "games": 1000,
+        "win_share": 0.9025,
+        "mean_margin": 18.454,
+        "ties": 1,
+        "capped": 0
+      },
+      "challenger": {
+        "games": 1000,
+        "win_share": 0.9525,
+        "mean_margin": 22.509,
+        "ties": 1,
+        "capped": 0
+      },
+      "difference_interval": [
+        0.027447206276058914,
+        0.07255279372394109
+      ],
+      "status": "no clear regression"
+    },
+    {
+      "board": "calibration/chapel_witch",
+      "opponent": "Big Money Late Points",
+      "first_seed": 3700420000,
+      "original": {
+        "games": 1000,
+        "win_share": 0.778,
+        "mean_margin": 8.659,
+        "ties": 0,
+        "capped": 0
+      },
+      "challenger": {
+        "games": 1000,
+        "win_share": 0.9505,
+        "mean_margin": 17.533,
+        "ties": 1,
+        "capped": 0
+      },
+      "difference_interval": [
+        0.14401766994087786,
+        0.2009823300591221
+      ],
+      "status": "no clear regression"
+    },
+    {
+      "board": "calibration/chapel_witch",
+      "opponent": "Double Witch",
+      "first_seed": 3700421000,
+      "original": {
+        "games": 1000,
+        "win_share": 0.317,
+        "mean_margin": -6.293,
+        "ties": 0,
+        "capped": 0
+      },
+      "challenger": {
+        "games": 1000,
+        "win_share": 0.524,
+        "mean_margin": 0.523,
+        "ties": 0,
+        "capped": 0
+      },
+      "difference_interval": [
+        0.17557577470294755,
+        0.23842422529705243
+      ],
+      "status": "no clear regression"
+    },
+    {
+      "board": "minion_courtier",
+      "opponent": "Big Money Late Points",
+      "first_seed": 3700430000,
+      "original": {
+        "games": 1000,
+        "win_share": 0.556,
+        "mean_margin": 1.167,
+        "ties": 0,
+        "capped": 0
+      },
+      "challenger": {
+        "games": 1000,
+        "win_share": 0.681,
+        "mean_margin": 4.528,
+        "ties": 0,
+        "capped": 0
+      },
+      "difference_interval": [
+        0.08657383934429215,
+        0.16342616065570786
+      ],
+      "status": "no clear regression"
+    },
+    {
+      "board": "stables_highway",
+      "opponent": "Big Money Late Points",
+      "first_seed": 3700440000,
+      "original": {
+        "games": 1000,
+        "win_share": 0.776,
+        "mean_margin": 8.507,
+        "ties": 0,
+        "capped": 0
+      },
+      "challenger": {
+        "games": 1000,
+        "win_share": 0.846,
+        "mean_margin": 9.908,
+        "ties": 0,
+        "capped": 0
+      },
+      "difference_interval": [
+        0.04016059692916587,
+        0.09983940307083414
+      ],
+      "status": "no clear regression"
+    },
+    {
+      "board": "calibration/gardens_workshop",
+      "opponent": "Big Money Late Points",
+      "first_seed": 3700480000,
+      "original": {
+        "games": 1000,
+        "win_share": 0.877,
+        "mean_margin": 8.368,
+        "ties": 0,
+        "capped": 0
+      },
+      "challenger": {
+        "games": 1000,
+        "win_share": 0.281,
+        "mean_margin": -7.266,
+        "ties": 0,
+        "capped": 0
+      },
+      "difference_interval": [
+        -0.6273173274956919,
+        -0.564682672504308
+      ],
+      "status": "regression"
+    },
+    {
+      "board": "calibration/gardens_workshop",
+      "opponent": "Gardens Workshop Rush",
+      "first_seed": 3700481000,
+      "original": {
+        "games": 1000,
+        "win_share": 0.0245,
+        "mean_margin": -5.756,
+        "ties": 9,
+        "capped": 0
+      },
+      "challenger": {
+        "games": 1000,
+        "win_share": 0.6575,
+        "mean_margin": -0.017,
+        "ties": 7,
+        "capped": 0
+      },
+      "difference_interval": [
+        0.6038542394644503,
+        0.6621457605355497
+      ],
+      "status": "no clear regression"
+    }
+  ]
+}

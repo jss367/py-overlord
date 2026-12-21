@@ -26,6 +26,7 @@ include = ["dominion*", "generated_strategies"]
 "dominion.reporting.curated_strategy_guides" = ["*.html"]
 
 [project.scripts]
+dominion-search = "dominion.search:main"
 dominion-trainer = "dominion.runner:main"
 
 [project.optional-dependencies]

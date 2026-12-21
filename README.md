@@ -2,6 +2,42 @@
 
 Requires Python 3.14 or newer.
 
+## Find a stronger player for a board
+
+Give the search a text file with one kingdom card per line. The same
+[board format](dominion/boards/loader.py) supports landscapes and traits.
+
+```bash
+python -m dominion.search --board boards/old_witch_rabble.txt --workers 8 --seed 61 --pairs 10 --validation-pairs 1000
+```
+
+The installed command is `dominion-search`. By default, a short tournament
+between Big Money Late Points and up to five compatible library players
+chooses the player to beat. A library player must beat Big Money in that
+screen to qualify. Use `--incumbent "Suzhou Groundskeeper Engine"`
+on `boards/suzhou.txt` to target a specific registered strategy.
+
+The search tries individual cards, combinations, engines, free-gain priorities
+and variations on the existing player's settings. It saves one challenger
+before playing fresh games in both seats. It adopts that player when the
+95% interval clears 50% with at least 100 pairs, subject to a second check
+for a clear drop against Big Money. A capped validation game blocks adoption.
+Search, validation and the second check use separate shuffles. Reusing a
+seed on the same board replays those shuffles.
+
+By default the example writes to `reports/search/old_witch_rabble/seed-61/`.
+Choose `--output-dir` to keep separate runs with the same board and seed.
+
+- `index.html` explains the decision and shows the recommended player’s rules.
+- `strategy.py` exposes `create_recommendation()` for the selected player,
+  including the original when the evidence for switching is weak.
+- `challenger.py` exposes `create_challenger()` for the exact policy tested.
+- `selection.json` records the search before validation. `result.json` adds
+  the match results, control comparison when applicable and final decision.
+
+Read the [eight-board results and reproduction commands](reports/strategies/challenger-search-results.html)
+for the winning policies, failed challenges and limits of the comparison.
+
 ## Development
 
 Install the package with its development and reinforcement-learning dependencies:

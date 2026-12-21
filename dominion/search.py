@@ -1,0 +1,293 @@
+"""Search for an improvement over a fixed incumbent on a supplied board.
+
+Run with python -m dominion.search --board boards/suzhou.txt --workers 8
+"""
+
+import argparse
+from copy import deepcopy
+from itertools import combinations
+import json
+from pathlib import Path
+import random
+from statistics import fmean
+
+from dominion.analysis.challenge_matches import compare_control, play_matches, verdict
+from dominion.analysis.challengers import (
+    Candidate,
+    distinct,
+    diverse_leaders,
+    money_control,
+    opening_candidates,
+    refinements,
+)
+from dominion.analysis.strategy_library import find_compatible_strategies
+from dominion.boards.loader import load_board
+from dominion.cards.registry import get_card
+from dominion.reporting.strategy_pages import render_search_page
+from dominion.runner import save_strategy_as_python
+from dominion.simulation.adversarial_league import genome_signature
+from dominion.simulation.strategy_battle import StrategyBattle
+
+
+def library_players(board):
+    """Only nominate policies whose referenced kingdom piles are available."""
+    kingdom = {get_card(name).name for name in board.kingdom_cards}
+    entries = find_compatible_strategies(kingdom, min_overlap=1, top_k=None)
+    landscapes = set(
+        board.landmarks + board.events + board.ways + board.allies + board.projects
+    )
+    players = []
+    for entry in entries:
+        if entry.missing_cards:
+            continue
+        player = entry.factory()
+        if set(player.landscapes) - landscapes:
+            continue
+        if any(rule.way_name not in landscapes for rule in player.way_policy):
+            continue
+        players.append(Candidate("library", entry.spec, player))
+    return list(distinct(players, money_control(board)))[:5]
+
+
+class Search:
+    """Keep selection games separate from one final test of the saved policy."""
+
+    def __init__(self, battle, seed, pairs):
+        if seed < 0 or not 1 <= pairs <= 10000:
+            raise ValueError("Use a nonnegative seed and 1 to 10,000 screening pairs")
+        self.battle = battle
+        self.board = battle.board_config
+        self.rng = random.Random(seed)
+        self.pairs = pairs
+        self.history = []
+        # Distinct run seeds give disjoint ranges for every stage, independent of
+        # candidate count, worker scheduling and the number of RNG draws.
+        self.base = (seed + 1) * 10_000_000
+
+    def stage(self, name, matches, pairs):
+        first_seed = self.base + len(self.history) * 1_000_000
+        print(f"{name}: {len(matches)} matches, {2 * pairs} games each", flush=True)
+        scores = play_matches(
+            self.battle,
+            [(a.player, b.player) for a, b in matches],
+            first_seed=first_seed,
+            pairs=pairs,
+        )
+        self.history.append(
+            dict(
+                stage=name,
+                first_seed=first_seed,
+                matches=[
+                    dict(left=a.label, right=b.label, **score.summary())
+                    for (a, b), score in zip(matches, scores, strict=True)
+                ],
+            )
+        )
+        return scores
+
+    def incumbent(self, name):
+        if name:
+            player = self.battle.strategy_loader.get_strategy(name)
+            if player is None:
+                raise ValueError(f"Unknown incumbent {name!r}")
+            if not player.required_kingdom_cards.issubset(
+                get_card(c).name for c in self.board.kingdom_cards
+            ):
+                raise ValueError(f"Missing required piles for {name!r}")
+            return Candidate("reference", name, player)
+        money = money_control(self.board)
+        options = [
+            Candidate("reference", money.name, money),
+            *library_players(self.board),
+        ]
+        if len(options) == 1:
+            return options[0]
+        scores = self.tournament(
+            "Choose incumbent", options, self.pairs * 2, require_win_over_first=True
+        )
+        return options[max(range(len(scores)), key=scores.__getitem__)]
+
+    def tournament(self, name, candidates, pairs, *, require_win_over_first=False):
+        indices = list(combinations(range(len(candidates)), 2))
+        results = self.stage(
+            name, [(candidates[i], candidates[j]) for i, j in indices], pairs
+        )
+        # For library selection the first player is Big Money. A specialist
+        # can win a round robin against other specialists while losing
+        # badly to money. Require a direct edge in this screening match.
+        eligible = {0} if require_win_over_first else set(range(len(candidates)))
+        shares = [[] for _ in candidates]
+        for (i, j), result in zip(indices, results, strict=True):
+            if i == 0 and not result.capped and result.share < 0.5:
+                eligible.add(j)
+            shares[i].append(result.share)
+            shares[j].append(1 - result.share - result.capped / (2 * pairs))
+        return [fmean(row) if i in eligible else -1 for i, row in enumerate(shares)]
+
+    def rank(self, name, candidates, reference, multiplier):
+        matches = [(c, reference) for c in distinct(candidates, reference.player)]
+        if not matches:
+            raise ValueError("No distinct challenges available for this kingdom")
+        scores = self.stage(name, matches, self.pairs * multiplier)
+        ranked = sorted(
+            zip(matches, scores, strict=True), key=lambda row: row[1].rank, reverse=True
+        )
+        return [(c, score) for (c, _), score in ranked]
+
+    def select(self, reference):
+        initial = opening_candidates(self.board, reference.player, self.rng)
+        screened = self.rank("Screen", initial, reference, 1)
+        expanded = refinements(self.board, [c for c, _ in screened], self.rng)
+        ranked = self.rank("Refine", expanded, reference, 2)
+        survivors = diverse_leaders([c for c, _ in ranked], 10)
+        finalists = self.rank("Shortlist", survivors, reference, 6)[:3]
+        final = self.rank("Final", [c for c, _ in finalists], reference, 12)
+        if len(final) == 1:
+            return final[0][0]
+        # Prefer direct improvements. Cross-play breaks close calls in favor
+        # of a policy that also performs well against other plausible decks.
+        cross = self.tournament("Cross-play", [c for c, _ in final], self.pairs * 4)
+
+        def objective(i):
+            match = final[i][1]
+            return (
+                not match.capped,
+                match.share >= 0.5,
+                0.8 * match.share + 0.2 * cross[i],
+            )
+
+        return final[max(range(len(final)), key=objective)][0]
+
+
+def run(
+    board_path,
+    output,
+    *,
+    incumbent=None,
+    seed=1,
+    pairs=12,
+    validation_pairs=800,
+    workers=4,
+):
+    """Write a runnable challenger, full selection record and promotion decision."""
+    if not 1 <= validation_pairs <= 1_000_000:
+        raise ValueError("Use 1 to 1,000,000 validation pairs")
+    board = load_board(board_path)
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    with StrategyBattle(board_config=board, workers=workers, log_frequency=0) as battle:
+        search = Search(battle, seed, pairs)
+        reference = search.incumbent(incumbent)
+        print(f"Incumbent: {reference.player.name}", flush=True)
+        winner = search.select(reference)
+        player = deepcopy(winner.player)
+        player.name = f"{Path(board_path).stem.replace('_', ' ').title()} Challenger"
+        saved = save_strategy_as_python(
+            player,
+            output / "challenger.py",
+            "Challenger",
+            clean_for_publication=False,
+            description=winner.label,
+        )
+        record = dict(
+            board=str(board_path),
+            seed=seed,
+            pairs=pairs,
+            incumbent=reference.label,
+            incumbent_name=reference.player.name,
+            challenger=winner.label,
+            family=winner.family,
+            stages=search.history,
+            search_games=sum(
+                row["games"] for stage in search.history for row in stage["matches"]
+            ),
+            control_seed=search.base + 8_000_000,
+            validation_seed=search.base + 9_000_000,
+            validation_pairs=validation_pairs,
+        )
+        print(f"Locked: {winner.label}", flush=True)
+        (output / "selection.json").write_text(json.dumps(record, indent=2) + "\n")
+        (match,) = play_matches(
+            battle,
+            [(saved, reference.player)],
+            first_seed=record["validation_seed"],
+            pairs=validation_pairs,
+        )
+        summary = verdict(match)
+        record["validation"] = summary
+        improved = summary["status"] == "improved"
+        # A direct counter can be a poor general recommendation. Check both
+        # policies against the same simple opponent without reopening selection.
+        control = money_control(board)
+        if improved and genome_signature(reference.player) != genome_signature(control):
+            print(f"Checking both players against {control.name}", flush=True)
+            original, challenger = play_matches(
+                battle,
+                [(reference.player, control), (saved, control)],
+                first_seed=record["control_seed"],
+                pairs=validation_pairs,
+            )
+            check = compare_control(original, challenger)
+            record["control"] = dict(opponent=control.name, **check)
+            improved = check["status"] == "no clear regression"
+            print(
+                f"{control.name}: {original.share:.1%} to {challenger.share:.1%} "
+                f"({check['status']})",
+                flush=True,
+            )
+        record["promoted"] = improved
+        selected = saved if improved else reference.player
+        record["recommended"] = selected.name
+        save_strategy_as_python(
+            selected,
+            output / "strategy.py",
+            "Recommendation",
+            clean_for_publication=False,
+            description=selected.description,
+        )
+        (output / "result.json").write_text(json.dumps(record, indent=2) + "\n")
+        (output / "index.html").write_text(
+            render_search_page(selected, board, record), encoding="utf-8"
+        )
+        low, high = summary["interval"]
+        print(
+            f"Direct match {summary['status']}: {match.share:.1%} ({low:.1%} to {high:.1%}) "
+            f"against {reference.player.name}. Recommended: {selected.name}",
+            flush=True,
+        )
+        return record
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--board", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument(
+        "--incumbent",
+        help="Registered strategy name. Default: run a library tournament.",
+    )
+    parser.add_argument("--seed", type=int, default=1)
+    parser.add_argument(
+        "--pairs", type=int, default=12, help="Seat pairs per opening match"
+    )
+    parser.add_argument("--validation-pairs", type=int, default=800)
+    parser.add_argument("--workers", type=int, default=4)
+    args = parser.parse_args()
+    output = (
+        args.output_dir
+        or Path("reports/search") / args.board.stem / f"seed-{args.seed}"
+    )
+    run(
+        args.board,
+        output,
+        incumbent=args.incumbent,
+        seed=args.seed,
+        pairs=args.pairs,
+        validation_pairs=args.validation_pairs,
+        workers=args.workers,
+    )
+    print(f"Results in {output}")
+
+
+if __name__ == "__main__":
+    main()

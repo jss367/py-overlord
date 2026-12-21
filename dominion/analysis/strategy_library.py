@@ -143,7 +143,7 @@ def _iter_strategy_factories(
 def find_compatible_strategies(
     board_cards: Iterable[str],
     *,
-    top_k: int = 5,
+    top_k: int | None = 5,
     min_overlap: int = 2,
     locations: Sequence[tuple[Path, str]] | None = None,
 ) -> list[StrategyLibraryEntry]:
@@ -198,4 +198,4 @@ def find_compatible_strategies(
         ),
         reverse=True,
     )
-    return entries[: max(0, top_k)]
+    return entries if top_k is None else entries[: max(0, top_k)]
