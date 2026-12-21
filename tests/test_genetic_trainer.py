@@ -742,7 +742,7 @@ class TestPanelEvaluation:
         panel = trainer.build_default_baseline_panel()
         names = {strategy.name for strategy in panel}
 
-        assert "BigMoney" in names
+        assert "Big Money Late Points" in names
         assert "BigMoneySmithy" in names
         assert "ChapelWitch" in names
 

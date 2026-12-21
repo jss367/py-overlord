@@ -614,7 +614,6 @@ class PlayerState:
             self.trickster_set_aside,
             self.pending_gain_set_aside,
             self.delayed_cards,
-            self.flagship_pending,
             self.clerk_pending_replay,
             self.tavern_mat,
             self.save_set_aside,
@@ -656,7 +655,9 @@ class PlayerState:
                 elsewhere.update(
                     id(card) for zone in other._physical_card_zones() for card in zone
                 )
-        zones += [self.duration, self.multiplied_durations]
+        # A pending Flagship is a replay instruction, not a physical move.
+        # Cleanup must still see the card in play until that instruction fires.
+        zones += [self.duration, self.multiplied_durations, self.flagship_pending]
         cards: list[Card] = []
         seen_ids: set[int] = elsewhere
         for zone in zones:

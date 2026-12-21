@@ -366,29 +366,35 @@ class PriorityRule:
     # Logical combinators -------------------------------------------------
     @staticmethod
     def and_(*conds: Optional[Callable[[GameState, PlayerState], bool]]):
-        conds = [c for c in conds if c]
+        conds = [c for c in conds if c is not None]
 
         if not conds:
             return PriorityRule.always_true()
 
         fn = lambda s, me: all(c(s, me) for c in conds)
-        sources = ", ".join(getattr(c, "_source", "None") for c in conds)
+        if not all(getattr(c, "_source", None) for c in conds):
+            return fn
+        sources = ", ".join(c._source for c in conds)
         return PriorityRule._tag_source(fn, f"PriorityRule.and_({sources})")
 
     @staticmethod
     def not_(cond: Callable[[GameState, PlayerState], bool]):
         fn = lambda s, me: not cond(s, me)
-        return PriorityRule._tag_source(fn, f"PriorityRule.not_({getattr(cond, '_source', 'None')})")
+        if not getattr(cond, "_source", None):
+            return fn
+        return PriorityRule._tag_source(fn, f"PriorityRule.not_({cond._source})")
 
     @staticmethod
     def or_(*conds: Optional[Callable[[GameState, PlayerState], bool]]):
-        conds = [c for c in conds if c]
+        conds = [c for c in conds if c is not None]
 
         if not conds:
             return PriorityRule.always_true()
 
         fn = lambda s, me: any(c(s, me) for c in conds)
-        sources = ", ".join(getattr(c, "_source", "None") for c in conds)
+        if not all(getattr(c, "_source", None) for c in conds):
+            return fn
+        sources = ", ".join(c._source for c in conds)
         return PriorityRule._tag_source(fn, f"PriorityRule.or_({sources})")
 
 
@@ -413,6 +419,21 @@ class EnhancedStrategy:
     It simply keeps ordered lists of :class:`PriorityRule` objects that the
     engine can later interpret.
     """
+
+    # Mandatory dependencies for custom decisions, beyond ordinary card overlap.
+    required_kingdom_cards: ClassVar[frozenset[str]] = frozenset()
+    # Opt in when decisions read constructor settings instead of priority lists.
+    # Values are inclusive upper limits. The lower limit is zero, and values
+    # outside the interval (e.g. 99 for unlimited) are preserved.
+    parameter_limits: ClassVar[dict[str, int]] = {}
+
+    def strategy_parameters(self) -> dict:
+        """Constructor arguments that control play, excluding per-game state.
+
+        Parameterized seeds conventionally keep these in params. Override
+        for required arguments or settings stored elsewhere.
+        """
+        return dict(getattr(self, "params", {}))
 
     def __init__(self) -> None:
         self.name: str = "Unnamed"

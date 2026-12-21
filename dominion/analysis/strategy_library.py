@@ -108,7 +108,7 @@ def default_strategy_locations(root: Path | None = None) -> list[tuple[Path, str
     """Return the built-in strategy locations and import prefixes."""
 
     if root is None:
-        root = Path.cwd()
+        root = Path(__file__).resolve().parents[2]
     return [
         (root / "generated_strategies", "generated_strategies"),
         (
@@ -157,6 +157,7 @@ def find_compatible_strategies(
     if locations is None:
         locations = default_strategy_locations()
 
+    board_cards = frozenset(board_cards)
     entries: list[StrategyLibraryEntry] = []
     seen_specs: set[str] = set()
     for spec, factory in _iter_strategy_factories(locations):
@@ -169,6 +170,8 @@ def find_compatible_strategies(
             logger.debug("Skipping strategy factory %s: %s", spec, exc)
             continue
 
+        if not getattr(strategy, "required_kingdom_cards", frozenset()).issubset(board_cards):
+            continue
         score, core, matched, missing = score_strategy_for_board(strategy, board_cards)
         if len(matched) < min_overlap:
             continue

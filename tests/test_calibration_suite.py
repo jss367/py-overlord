@@ -252,3 +252,39 @@ def test_evolve_and_evaluate_is_reproducible_from_seed(tmp_path):
     assert first == second
     assert champion_a.gain_priority[0].card_name == champion_b.gain_priority[0].card_name
     assert len(champion_a.gain_priority) == len(champion_b.gain_priority)
+
+
+def test_money_control_passes_on_copper_and_scores_late(loader):
+    from tests.test_shared_card_tactics import make_state
+
+    control = loader.get_strategy("Big Money Late Points")
+    state, player = make_state()
+    assert control.choose_gain(state, player, [get_card("Copper"), None]) is None
+    choices = [get_card(c) for c in ("Gold", "Duchy", "Estate", "Silver")]
+    for remaining, expected in ((5, "Gold"), (4, "Duchy"), (2, "Estate")):
+        state.supply["Province"] = remaining
+        assert control.choose_gain(state, player, choices).name == expected
+        if remaining == 4:
+            choices = [get_card("Estate"), get_card("Silver")]
+    assert loader.get_strategy("Big Money").gain_priority[-1].card == "Copper"
+
+
+def test_current_gardens_reference_takes_workshops_even_after_three(loader):
+    from dominion.ai.gain_context import FreeGainContext
+    from tests.test_shared_card_tactics import make_state
+
+    reference = loader.get_strategy(entries_for_keys(["gardens_workshop"])[0].known_best)
+    state, player = make_state(names=("Gardens", "Workshop"))
+    player.deck = [get_card("Workshop") for _ in range(3)]
+    choices = [get_card("Gardens"), get_card("Workshop")]
+    assert reference.choose_gain(state, player, choices).name == "Workshop"
+    context = FreeGainContext.build(state, player, "Workshop")
+    assert reference.choose_free_gain(state, player, choices, context).name == "Workshop"
+
+
+def test_calibration_comparison_excludes_changed_opponents():
+    baseline = [_outcome(board="first_game", strategy_b="First Game Smithy Militia")]
+    candidate = [_outcome(board="first_game", strategy_b="First Game Militia Market")]
+    report = render_comparison(baseline, candidate)
+    assert "Excluded boards with changed reference players: first_game" in report
+    assert "Mean gap" not in report

@@ -27,6 +27,19 @@ START = ("Lucky Coin", *RUINS, "Copper", "Copper", "Copper", "Copper")
 
 
 class LuckyCoinRuins(EnhancedStrategy):
+    required_kingdom_cards = frozenset({"Tea House"})
+
+    parameter_limits = dict(
+        dict.fromkeys((
+            "tea", "lost", "daimyo", "shrine", "change", "spice", "highway", "mining",
+            "fool", "battle", "warlord",
+        ), 10),
+        green=8,
+    )
+
+    def strategy_parameters(self) -> dict:
+        return dict(self.p)
+
     def __init__(
         self,
         *,

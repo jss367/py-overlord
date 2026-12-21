@@ -24,6 +24,14 @@ CARD_KEYS = {
 
 
 class RecruiterKitsune(EnhancedStrategy):
+    parameter_limits = dict(
+        dict.fromkeys((
+            "recruiter", "kitsune", "inventor", "treasurer", "villa", "village",
+            "courtyard", "counterfeit", "anvil", "engineer", "silver", "gold",
+        ), 10),
+        green=25, duchy=8,
+    )
+
     def __init__(self, **params):
         super().__init__()
         unknown = set(params) - DEFAULTS.keys()

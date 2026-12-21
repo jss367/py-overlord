@@ -25,6 +25,7 @@ import re
 from dataclasses import dataclass, field
 
 from dominion.cards.registry import get_card
+from dominion.strategy.condition_signature import condition_signature
 from dominion.strategy.enhanced_strategy import PriorityRule
 from dominion.strategy.strategies.base_strategy import BaseStrategy
 
@@ -692,7 +693,7 @@ def normalize_menu(strategy: BaseStrategy, info: KingdomInfo) -> BaseStrategy:
             continue
         if rule.card_name == "Copper" and rule.condition is None:
             continue
-        key = (rule.card_name, getattr(rule.condition, "_source", None) if rule.condition else None)
+        key = (rule.card_name, condition_signature(rule.condition))
         if key in seen:
             continue
         seen.add(key)

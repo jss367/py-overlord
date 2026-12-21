@@ -9,6 +9,17 @@ from dominion.strategy.strategies.collection_imperial_envoy import (
 
 
 class VillageEnvoyEngine(CollectionImperialEnvoy):
+    parameter_limits = dict(
+        dict.fromkeys((
+            "collection", "envoy", "village", "swindler", "ghost", "fish", "mystic",
+            "ship", "silver", "gold",
+        ), 10),
+        green=25, farm_turn=25, farm_collections=8, min_draw=7,
+    )
+
+    def strategy_parameters(self) -> dict:
+        return dict(self.engine_params)
+
     def __init__(
         self,
         *,
@@ -191,6 +202,9 @@ class VillageEnvoyEngine(CollectionImperialEnvoy):
 
 class SelectiveEnvoyEngine(CollectionImperialEnvoy):
     """Keep the earlier buying policy while improving terminal play decisions."""
+
+    def strategy_parameters(self) -> dict:
+        return self.params | self.engine_params
 
     def __init__(self, *, min_draw=1, attack_first=False, **kwargs):
         super().__init__(**kwargs)

@@ -110,6 +110,11 @@ DEAD_IN_HAND = frozenset({"Curse", "Estate", "Duchy", "Province"})
 class SuzhouGroundskeeper(EnhancedStrategy):
     """One parameterized deck plan for the Suzhou board."""
 
+    parameter_limits = dict(
+        dict.fromkeys(CARD_KEYS.values(), 10),
+        green=25, duchy=8, green_gate=5,
+    )
+
     def __init__(self, **params):
         super().__init__()
         unknown = set(params) - DEFAULTS.keys()

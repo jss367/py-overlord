@@ -21,6 +21,14 @@ SETUPS = {
 
 
 class MineGuildhall(TeaHouseEmperor):
+    parameter_limits = dict(
+        dict.fromkeys(("mines", "envoys", "teas", "masterminds", "silvers", "buried"), 10),
+        green_turn=25,
+    )
+
+    def strategy_parameters(self) -> dict:
+        return dict(self.combo_params)
+
     def __init__(
         self,
         *,

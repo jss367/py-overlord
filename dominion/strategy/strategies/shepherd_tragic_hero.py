@@ -19,6 +19,14 @@ KINGDOM = (
 
 
 class ShepherdTragicHero(EnhancedStrategy):
+    parameter_limits = dict(
+        dict.fromkeys((
+            "shepherd", "hero", "monastery", "cave", "hound", "exorcist", "cobbler",
+            "crypt", "guardian", "herbalist", "silver", "gold",
+        ), 10),
+        green=25, duchy=8, estate=8,
+    )
+
     def __init__(
         self,
         *,

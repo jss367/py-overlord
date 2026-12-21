@@ -254,6 +254,9 @@ class OsloWorkersVillageMagnateMultiColonyEngine(OsloWorkersVillageMagnateRefine
         province_turn: int = 18,
     ) -> None:
         super().__init__()
+        self.params = dict(
+            min_colonies=min_colonies, fallback_turn=fallback_turn, province_turn=province_turn
+        )
         self.name = "Oslo Workers' Village Magnate Multi Colony Engine"
         self.version = "1.1"
         self.description = (

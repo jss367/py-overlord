@@ -6,6 +6,11 @@ from dominion.strategy.enhanced_strategy import EnhancedStrategy, PriorityRule
 
 
 class TeaHouseEmperor(EnhancedStrategy):
+    parameter_limits = dict(
+        dict.fromkeys(("silvers", "tea_target", "envoy", "mastermind", "buried", "mine", "anvil"), 10),
+        green=8,
+    )
+
     def __init__(
         self,
         *,

@@ -90,6 +90,14 @@ ACTION_ORDER = {
 class UnusedKingdomPolicy(EnhancedStrategy):
     """Ordered deck targets with tunable opening, greening and money density."""
 
+    parameter_limits = dict(
+        dict.fromkeys(("targets", "silver", "gold"), 10),
+        green=25, duchy=8,
+    )
+
+    def strategy_parameters(self) -> dict:
+        return dict(self.params, board=self.board)
+
     def __init__(
         self,
         board,

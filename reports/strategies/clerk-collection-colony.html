@@ -361,7 +361,7 @@ Configured values: card_name = &#x27;Festival&#x27;, limit = 4</code></pre></det
 <tr><td data-label="Priority"><span class="priority-number">2</span></td><td data-label="Card"><span class="card-chip type-victory" aria-label="Estate, Victory card"><span>Estate</span></span></td><td data-label="Condition"><details class="condition-detail"><summary><span class="condition">Colonies remaining: more than 3</span></summary><pre><code>cmp(state.supply.get(&#x27;Colony&#x27;, 0), amount)
 
 Configured values: amount = 3</code></pre></details></td></tr>
-<tr><td data-label="Priority"><span class="priority-number">3</span></td><td data-label="Card"><span class="card-chip type-treasure card-copper" aria-label="Copper, Treasure card"><span>Copper</span></span></td><td data-label="Condition"><details class="condition-detail"><summary><span class="condition">You own at least 3 total copies of Platinum or Gold</span></summary><pre><code>PriorityRule.and_(PriorityRule.has_cards([&#x27;Platinum&#x27;, &#x27;Gold&#x27;], 3), None)</code></pre></details></td></tr></tbody>
+<tr><td data-label="Priority"><span class="priority-number">3</span></td><td data-label="Card"><span class="card-chip type-treasure card-copper" aria-label="Copper, Treasure card"><span>Copper</span></span></td><td data-label="Condition"><details class="condition-detail"><summary><span class="condition">All((c(s, me) for c in conds))</span></summary><pre><code>all((c(s, me) for c in conds))</code></pre></details></td></tr></tbody>
   </table>
 </section>
 <section class="section section-treasure">

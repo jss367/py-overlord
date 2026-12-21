@@ -11,6 +11,11 @@ KEYS = ("develop", "dog", "weaver", "cartographer", "haggler", "highway",
 
 
 class StablesHighway(EnhancedStrategy):
+    parameter_limits = dict(
+        dict.fromkeys(KEYS, 10),
+        green=25, duchy=8, terminal_limit=5, gain_silver=8,
+    )
+
     def __init__(self, *, develop=0, dog=0, weaver=0, cartographer=0, haggler=0,
                  highway=0, inn=0, margrave=0, stables=0, hut=0, silver=3,
                  gold=99, green=0, duchy=4, opening="Silver", order="draw",

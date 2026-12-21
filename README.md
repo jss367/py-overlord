@@ -434,10 +434,10 @@ on another fresh set of games.
 
 ## Calibration suite
 
-`boards/calibration/` pairs boards with community-known best strategies so
-the evolution pipeline can be scored against external ground truth instead of
-only against itself. Run the fast sanity check (known-best vs Big Money) or
-the full benchmark (evolved champion vs known-best):
+`boards/calibration/` pairs boards with fixed reference players. Sanity mode
+checks those players against Big Money Late Points. Evolve mode tests the
+trained champion against the reference for its board. The original Big Money
+player remains available by name for historical comparisons.
 
 ```
 PYTHONPATH=. python scripts/calibration_suite.py --mode sanity --games 400

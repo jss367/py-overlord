@@ -31,6 +31,11 @@ ACTION_ORDER = (
 class HuntingGroundsPolicy(EnhancedStrategy):
     """Deck targets, adaptive village support and conservative trashing."""
 
+    parameter_limits = dict(
+        dict.fromkeys(("targets", "silver", "gold"), 10),
+        green=25, duchy=8, copper_floor=7,
+    )
+
     def __init__(
         self,
         *,

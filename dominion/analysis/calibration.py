@@ -1,17 +1,8 @@
-"""Ground-truth calibration suite.
+"""Calibration against fixed, independently chosen reference players.
 
-Each entry pairs a board with a community-known best strategy (encoded as a
-hand-written strategy in ``dominion/strategy/strategies/``). The suite gives
-the evolution pipeline an external reference: instead of only measuring
-champions against the panel they were trained on, we can ask two questions
-with well-established answers:
-
-1. Sanity: does the known-best archetype beat Big Money on its board in this
-   simulator? If not, the simulator or the strategy encoding is broken —
-   evolution results on that board cannot be trusted.
-2. Gap: does an evolved champion beat, tie, or lose to the known-best
-   strategy? The per-board gap (percentage points of win rate below 50%)
-   separates "search failure" from "policy ceiling" board by board.
+Sanity checks the references against a money control. Evolution then tests a
+champion against the board's reference away from its training opponents.
+A reference gives a reproducible benchmark. Optimal play remains an open question.
 """
 
 import json
@@ -33,7 +24,7 @@ BOARDS_DIR = REPO_ROOT / "boards" / "calibration"
 
 @dataclass(frozen=True)
 class CalibrationEntry:
-    """A board with a community-known best strategy."""
+    """A board and its fixed reference strategy."""
 
     key: str
     known_best: str  # display name registered in StrategyLoader
@@ -65,8 +56,8 @@ CALIBRATION_SUITE: tuple[CalibrationEntry, ...] = (
     ),
     CalibrationEntry(
         key="gardens_workshop",
-        known_best="Gardens Workshop Rush",
-        archetype="Workshops gain Gardens every turn; fatten deck and end on piles",
+        known_best="Workshop First Gardens",
+        archetype="Prioritize uncapped Workshops, then gain Gardens and end on piles",
         source="Classic rush: Workshop/Gardens beats Big Money on weak-money boards",
     ),
     CalibrationEntry(
@@ -101,9 +92,9 @@ CALIBRATION_SUITE: tuple[CalibrationEntry, ...] = (
     ),
     CalibrationEntry(
         key="first_game",
-        known_best="First Game Smithy Militia",
-        archetype="Smithy money with a Militia on the base-set First Game kingdom",
-        source="Community consensus for the First Game kingdom: Smithy-BM (+Militia) wins",
+        known_best="First Game Militia Market",
+        archetype="Militia and Market money on the base-set First Game kingdom",
+        source="Paired-seat tournament in scripts/search_first_game.py",
     ),
 )
 
@@ -326,7 +317,7 @@ def run_match(
 def run_sanity(
     entries: Sequence[CalibrationEntry],
     games: int,
-    baselines: Sequence[str] = ("Big Money",),
+    baselines: Sequence[str] = ("Big Money Late Points",),
     *,
     log_folder: str = "battle_logs/calibration",
     workers: int = 1,
@@ -427,11 +418,11 @@ def render_sanity_report(outcomes: Sequence[MatchOutcome]) -> str:
             ]
         )
     table = _markdown_table(
-        ["Board", "Known best", "Baseline", "Games", "Ties", "Capped", "Win share", "95% CI", "Verdict"],
+        ["Board", "Reference", "Baseline", "Games", "Ties", "Capped", "Win share", "95% CI", "Verdict"],
         rows,
     )
-    return ("# Calibration sanity: known-best vs baseline\n\n" + table + "\n\n"
-            "Ties earn half a win; capped games earn none and remain in the denominator. "
+    return ("# Calibration of reference players against a money baseline\n\n" + table + "\n\n"
+            "Ties earn half a win. Capped games earn none and remain in the denominator. "
             "Intervals use Wilson for decisive-only data and Hoeffding bounds when ties or caps occur.\n")
 
 
@@ -518,7 +509,12 @@ def render_comparison(
 
     base_by_board = {s.board: s for s in summarize_by_board(baseline)}
     cand_by_board = {s.board: s for s in summarize_by_board(candidate)}
-    shared = [board for board in cand_by_board if board in base_by_board]
+    common = [board for board in cand_by_board if board in base_by_board]
+    changed = [
+        board for board in common
+        if cand_by_board[board].known_best != base_by_board[board].known_best
+    ]
+    shared = [board for board in common if board not in changed]
 
     rows = []
     for board in shared:
@@ -557,8 +553,10 @@ def render_comparison(
             f"**Mean gap over {len(shared)} shared boards: {base_mean:.1f} -> {cand_mean:.1f} pp "
             f"({cand_mean - base_mean:+.1f}); paired t over boards p = {_fmt_p(pvalue)}.**"
         )
-    else:
+    elif not common:
         lines.append("No boards in common between the two reports.")
+    if changed:
+        lines.append(f"Excluded boards with changed reference players: {', '.join(changed)}.")
     missing = [board for board in cand_by_board if board not in base_by_board]
     if missing:
         lines.append(f"Boards only in {candidate_label}: {', '.join(missing)}.")

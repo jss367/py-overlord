@@ -29,6 +29,7 @@ Public API: :class:`AdversarialLeague`, :func:`aggregate_fitness`,
 :func:`build_seeded_league`.
 """
 
+import json
 import logging
 from copy import deepcopy
 from dataclasses import dataclass, field
@@ -37,6 +38,7 @@ from typing import Iterable, Optional
 from dominion.boards.loader import BoardConfig
 from dominion.strategy.strategies.base_strategy import BaseStrategy
 from dominion.strategy.condition_signature import condition_signature
+from dominion.strategy.seed_policy import decision_hooks
 
 log = logging.getLogger(__name__)
 
@@ -275,6 +277,13 @@ def genome_signature(strategy: BaseStrategy) -> tuple:
         tuple(getattr(strategy, "balanced_gain_targets", [])),
         tuple(getattr(strategy, "protected_multipliers", [])),
         policy_signature(strategy),
+        rule_sig(getattr(strategy, "discard_priority", [])),
+        rule_sig(getattr(strategy, "multiplier_priority", [])),
+        rule_sig(getattr(strategy, "captain_target_priority", [])),
+        rule_sig(getattr(strategy, "band_of_misfits_target_priority", [])),
+        decision_hooks(type(strategy)),
+        json.dumps(getattr(strategy, "strategy_parameters", dict)(), sort_keys=True),
+        tuple(getattr(strategy, "landscapes", [])),
     )
 
 

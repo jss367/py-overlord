@@ -25,6 +25,7 @@ from dominion.simulation.strategy_battle import StrategyBattle, canonical_way_na
 from dominion.simulation.simulation_budget import SimulationBudget
 from dominion.strategy.enhanced_strategy import PriorityRule, WayRule
 from dominion.strategy.strategies.base_strategy import BaseStrategy
+from dominion.strategy.seed_policy import has_seed_conditions, mutate_parameters, parameter_seed
 
 log = logging.getLogger(__name__)
 coloredlogs.install(level="INFO", logger=log)
@@ -255,7 +256,7 @@ class GeneticTrainer:
             self._kingdom_ways = [canonical_way_name(w) for w in board_config.ways]
 
     _DEFAULT_BASELINE_NAMES = (
-        "Big Money",
+        "Big Money Late Points",
         "Big Money Smithy",
         "Chapel Witch",
         "Village Smithy Lab",
@@ -285,7 +286,7 @@ class GeneticTrainer:
             panel.append(strategy)
 
         if not panel:
-            big_money = self.battle_system.strategy_loader.get_strategy("Big Money")
+            big_money = self.battle_system.strategy_loader.get_strategy("Big Money Late Points")
             if big_money is not None:
                 panel.append(big_money)
         return panel
@@ -535,9 +536,9 @@ class GeneticTrainer:
                 self._default_baseline_panel_cache = self.build_default_baseline_panel()
             if self._default_baseline_panel_cache:
                 return self._default_baseline_panel_cache
-        big_money = self.battle_system.strategy_loader.get_strategy("Big Money")
+        big_money = self.battle_system.strategy_loader.get_strategy("Big Money Late Points")
         if not big_money:
-            raise ValueError("Big Money strategy not found")
+            raise ValueError("Big Money Late Points strategy not found")
         return [big_money]
 
     @staticmethod
@@ -1107,6 +1108,21 @@ class GeneticTrainer:
 
     def _crossover(self, parent1: BaseStrategy, parent2: BaseStrategy) -> BaseStrategy:
         """Create a new strategy by combining two parent strategies"""
+        # Constructor-driven policies have a different search space. Their
+        # lists describe the deck for discovery and cannot be spliced as code.
+        if parent1.parameter_limits or parent2.parameter_limits:
+            if (parameter_seed(parent1) is parameter_seed(parent2)
+                    and getattr(parent1, "board", None) == getattr(parent2, "board", None)):
+                params = parent1.strategy_parameters()
+                other = parent2.strategy_parameters()
+                for key in parent1.parameter_limits:
+                    if random.random() < 0.5:
+                        params[key] = other[key]
+                return parameter_seed(parent1)(**deepcopy(params))
+            return deepcopy(parent1)
+        # Don't transfer opaque conditions away from their defining seed.
+        if has_seed_conditions(parent2):
+            return deepcopy(parent1)
         if self.structured_genome:
             from dominion.simulation.strategic_genome import (
                 crossover_strategic_strategies,
@@ -1188,6 +1204,8 @@ class GeneticTrainer:
         reorder, cap nudges, curated re-gating, pick add/drop — applied by
         :func:`dominion.simulation.structured_genome.mutate_menu`. The legacy
         free-form condition rewrites remain behind ``structured_genome=False``."""
+        if strategy.parameter_limits:
+            return mutate_parameters(strategy, self.mutation_rate, random)
         if self.structured_genome:
             from dominion.simulation.structured_genome import mutate_menu
             mutate_menu(strategy, self._kingdom_info, self.mutation_rate)
@@ -1415,6 +1433,8 @@ class GeneticTrainer:
 
     def _normalize(self, strategy: BaseStrategy) -> BaseStrategy:
         """Normalize all priority lists to remove unreachable rules."""
+        if strategy.parameter_limits:
+            return strategy
         if self.structured_genome:
             from dominion.simulation.structured_genome import normalize_menu
             normalize_menu(strategy, self._kingdom_info)
@@ -1478,8 +1498,9 @@ class GeneticTrainer:
 
             if pruning_active:
                 from dominion.strategy.rule_pruning import prune_unfired_rules
-                prune_unfired_rules(parent1, min_rules=self.prune_min_rules)
-                prune_unfired_rules(parent2, min_rules=self.prune_min_rules)
+                for parent in (parent1, parent2):
+                    if not parent.parameter_limits:
+                        prune_unfired_rules(parent, min_rules=self.prune_min_rules)
                 if self.structured_genome:
                     from dominion.simulation.strategic_genome import (
                         synchronize_strategic_genome,
