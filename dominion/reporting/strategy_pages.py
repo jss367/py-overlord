@@ -62,11 +62,11 @@ CURATED_STRATEGY_GUIDES = (
     CuratedStrategyGuide(
         filename="discovering-draw-engines.html",
         display_name="Finding the Sentry and Artisan Engine from the Board Alone",
-        description="How blind search tests combinations of draw, trashing, extra Actions and free gains, with three searches and a second kingdom.",
+        description="How blind search builds a draw deck, then tests buying two Provinces or gaining one with an upgrade before buying another.",
         kingdom_cards=("Laboratory", "Sentry", "Artisan", "Throne Room", "Candlestick Maker",
                        "Butcher", "Smithy", "Hunting Party", "Bazaar"),
         source_label="Equal game budgets, reversed starting seats and separate matches against the hand-built decks",
-        strategy_slugs=("sentry-artisan",),
+        strategy_slugs=("sentry-artisan", "sentry-artisan-butcher"),
     ),
     CuratedStrategyGuide(
         filename="adaptive-refinement.html",
@@ -739,6 +739,10 @@ def _humanize_condition_node(node: ast.AST) -> str:
         raise ValueError("Condition is not a call")
 
     name = _call_name(node)
+    if name == "not_" and len(node.args) == 1:
+        arg = node.args[0]
+        if isinstance(arg, ast.Call) and _call_name(arg) == "uncontested_piles":
+            return f"Some copies missing from {_card_list_phrase(_literal_args(arg)[0])} are outside your deck"
     if name in {"and_", "or_"}:
         joiner = " and " if name == "and_" else " or "
         phrases = []
@@ -758,6 +762,8 @@ def _humanize_condition_node(node: ast.AST) -> str:
         return _count_phrase("Provinces remaining", str(args[0]), int(args[1]))
     if name == "colonies_left":
         return _count_phrase("Colonies remaining", str(args[0]), int(args[1]))
+    if name == "can_buy_copies":
+        return f"You have the Buys and money including Coffers for {args[1]} copies of {args[0]} in the Supply"
     if name == "multi_buy_greening":
         card, copies, turn = args
         return (
@@ -2532,6 +2538,17 @@ def _search_tactics(strategy) -> str:
         tips.append(
             "With Actions left, keep draw in hand after playing Artisan. Otherwise "
             "put an Action that provides draw and Actions on top for next turn if possible."
+        )
+    if policies.get("butcher", {}).get("preserve_purchases"):
+        tips.append(
+            "With Butcher, add two Coffers, then compare each possible Province upgrade with "
+            "buying Provinces normally. Subtract the Coffers spent and any trashed Treasure income. "
+            "Only upgrade if projected points increase. Prefer the most points, then the most money left."
+        )
+    if policies.get("remodel", {}).get("preserve_purchases"):
+        tips.append(
+            "With Remodel, check whether upgrading a card to Province adds points after counting "
+            "the purchases you can still afford. Otherwise use the normal Remodel priorities."
         )
     if policies.get("squire", {}).get("support_actions"):
         tips.append(

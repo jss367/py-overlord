@@ -120,7 +120,10 @@ def test_automatic_money_fallback_uses_rivals_and_previous_ranking_is_replayable
 
 @pytest.mark.parametrize(
     "methods",
-    [benchmark.EVALUATORS, benchmark.GENERATORS, benchmark.REFINEMENT, benchmark.DRAW],
+    [
+        benchmark.EVALUATORS, benchmark.GENERATORS, benchmark.REFINEMENT,
+        benchmark.DRAW, benchmark.SCORING,
+    ],
 )
 def test_comparison_requires_identical_opening_rounds_and_tests_direct_match(
     tmp_path, monkeypatch, methods
@@ -174,7 +177,8 @@ def test_comparison_requires_identical_opening_rounds_and_tests_direct_match(
             compare()
         path.write_text(original)
         record = json.loads(original)
-    record["stages"][2 if methods == benchmark.REFINEMENT else 0]["first_seed"] += 1
+    stage = 2 if methods in (benchmark.REFINEMENT, benchmark.SCORING) else 0
+    record["stages"][stage]["first_seed"] += 1
     path.write_text(json.dumps(record))
     with pytest.raises(ValueError, match="Different opening rounds"):
         compare()

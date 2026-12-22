@@ -4,6 +4,8 @@ import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from copy import deepcopy
+from pathlib import Path
+from runpy import run_path
 from statistics import fmean
 import json
 import random
@@ -328,14 +330,52 @@ def compare(pool, opponent, seed, pairs, players):
     return dict(first_seed=seed, pairs=pairs, players=rows)
 
 
+def replay_search(pool, directory):
+    """Audit both saved recommendations after an equal-budget blind search."""
+    benchmark = json.loads((directory / "summary.json").read_text())
+    (row,) = benchmark["results"]
+    if row["board"] != Path(BOARD).stem or "scoring_vs_draw" not in row:
+        raise ValueError(
+            "Expected --compare-scoring results for the Butcher and Sentry board"
+        )
+    players = {
+        key: run_path(str(directory / key / row["board"] / "strategy.py"))[
+            "create_recommendation"
+        ]()
+        for key in ("draw", "scoring")
+    }
+    seed, pairs = row["first_seed"], benchmark["expert_pairs"]
+    early = compare(pool, create_sentry_artisan(), seed, pairs, players)
+    late = compare(pool, create_sentry_artisan_butcher(), seed, pairs, players)
+    for method in players:
+        original = row[method + "_vs_expert"]
+        replayed = early["players"][method]
+        if any(replayed[k] != v for k, v in original.items()):
+            raise ValueError(f"Could not reproduce {method} in {directory}")
+        row[method + "_vs_expert"] = replayed
+        row[method + "_vs_upgrades"] = late["players"][method]
+    return row
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument(
+        "--blind-results",
+        type=Path,
+        nargs="+",
+        help="Replay local --compare-scoring output directories for this board",
+    )
     args = parser.parse_args()
     report = {}
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        for panel, opponent, seed, pairs, players in panels():
-            report[panel] = compare(pool, opponent, seed, pairs, players)
+        if args.blind_results:
+            report["results"] = [
+                replay_search(pool, path) for path in args.blind_results
+            ]
+        else:
+            for panel, opponent, seed, pairs, players in panels():
+                report[panel] = compare(pool, opponent, seed, pairs, players)
     print(json.dumps(report, indent=2, sort_keys=True))
 
 

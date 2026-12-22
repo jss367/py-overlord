@@ -7,6 +7,8 @@ import json
 POLICY_DOMAINS = {
     'sentry': {'follow_trash_priority': (False, True)},
     'artisan': {'keep_playable_draw': (False, True)},
+    'butcher': {'preserve_purchases': (False, True)},
+    'remodel': {'preserve_purchases': (False, True)},
     'squire': {'support_actions': (False, True)},
     'watchtower': {'keep_copper_below_income': (0, 3, 5), 'topdeck_min_cost': (3, 4, 5),
                   'terminal_limit': (2, 4, 6), 'topdeck_hand_limit': (3, 5, 8)},
@@ -19,6 +21,7 @@ POLICY_DOMAINS = {
     'gain_order': {'first': ('sleigh', 'sheepdog', 'cargo_ship')},
 }
 FAMILY_CARDS = {'sentry': {'Sentry'}, 'artisan': {'Artisan'},
+                'butcher': {'Butcher'}, 'remodel': {'Remodel'},
                 'squire': {'Squire'}, 'watchtower': {'Watchtower'}, 'clerk': {'Clerk'},
                 'investment': {'Investment'}, 'bounty_hunter': {'Bounty Hunter'},
                 'gain_order': {'Sleigh', 'Sheepdog', 'Cargo Ship'}}
