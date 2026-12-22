@@ -98,6 +98,53 @@ def _money(board, card, copies, before_gold, *, support=None, duchy=4, estate=2)
     return Candidate("combination" if support else "money", label, player, card)
 
 
+def _butcher_plans(board, cards, *, refine=False):
+    """Use Gold twice, first for buying power and later as Province material."""
+    if "Butcher" not in cards:
+        return
+    draws = sorted(
+        (c for c in cards.values() if c.is_action and c.draw >= 2),
+        key=lambda c: (-c.draw, c.cost, c.name),
+    )
+    # Try a draw card that spends an Action and one that replaces it.
+    partners = [None]
+    for terminal in (True, False):
+        draw = next((c for c in draws if (c.actions == 0) == terminal), None)
+        if draw:
+            partners.append(draw)
+
+    # Vary when to sacrifice Gold and when to start gaining Duchies together.
+    timings = ((8, 4), (5, 3), (6, 5)) if refine else ((5, 4),)
+    for draw in partners:
+        for copies in (1, 2):
+            for gold_at, duchy_at in timings:
+                player = _money(board, "Butcher", copies, False).player
+                label = f"{copies} Butcher after Gold"
+                if draw:
+                    cap = 3 if draw.actions else 1
+                    player.gain_priority.insert(
+                        -1, Rule(draw.name, Rule.max_in_deck(draw.name, cap))
+                    )
+                    player.action_priority.insert(
+                        0 if draw.actions else 1, Rule(draw.name)
+                    )
+                    label += f" then {cap} {draw.name}"
+                late = Rule.provinces_left("<=", duchy_at)
+                # Use the upgrade when the hand falls short of a purchase.
+                # With $8 available, keep both the Gold and the Province buy.
+                short = Rule.projected_coins("<", 8)
+                player.trash_priority = [
+                    Rule("Gold", Rule.and_(Rule.provinces_left("<=", gold_at), short)),
+                    Rule("Silver", Rule.and_(late, Rule.projected_coins("<", 5))),
+                    Rule("Estate", Rule.and_(Rule.provinces_left(">", 2), short)),
+                ]
+                player.free_gain_priority = [
+                    Rule("Province"), Rule("Duchy", late), Rule("Silver")
+                ]
+                label += f". Upgrade Gold at {gold_at} Provinces left, Silver at {duchy_at}."
+                yield Candidate("Butcher upgrades", label, player)
+
+
 def _gain_plans(board, incumbent, *, classic):
     """Separate free gains from buys when an extra gain can score immediately."""
     if type(incumbent).choose_free_gain is not EnhancedStrategy.choose_free_gain:
@@ -158,7 +205,8 @@ def opening_candidates(
 ):
     """Probe the kingdom directly, without looking up its benchmark's card list."""
     yield Candidate("money", "Late points", money_control(board))
-    for name, card in _kingdom(board, classic=classic).items():
+    cards = _kingdom(board, classic=classic)
+    for name, card in cards.items():
         if card.is_action or card.is_treasure:
             for copies, before in ((2, False), (2, True), (1, False)):
                 yield _money(board, name, copies, before)
@@ -169,6 +217,7 @@ def opening_candidates(
     yield from _gain_plans(board, incumbent, classic=classic)
     yield from _neighbors(Candidate("seed", incumbent.name, incumbent), rng, 16)
     if not classic:
+        yield from _butcher_plans(board, cards)
         for plan in deck_plans(board):
             yield _candidate(board, plan)
 
@@ -206,6 +255,7 @@ def refinements(board, ranked, rng, *, classic=False):
     if not classic:
         # A short screen against money can miss a deck specialized in racing
         # other engines. Give each plan a second try, then vary family leaders.
+        yield from _butcher_plans(board, cards, refine=True)
         plans = [c for c in ranked if c.plan is not None]
         yield from plans
         for parent in diverse_leaders(plans, 4):
