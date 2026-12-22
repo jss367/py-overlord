@@ -119,7 +119,8 @@ def test_automatic_money_fallback_uses_rivals_and_previous_ranking_is_replayable
 
 
 @pytest.mark.parametrize(
-    "methods", [benchmark.EVALUATORS, benchmark.GENERATORS, benchmark.REFINEMENT]
+    "methods",
+    [benchmark.EVALUATORS, benchmark.GENERATORS, benchmark.REFINEMENT, benchmark.DRAW],
 )
 def test_comparison_requires_identical_opening_rounds_and_tests_direct_match(
     tmp_path, monkeypatch, methods
@@ -153,7 +154,7 @@ def test_comparison_requires_identical_opening_rounds_and_tests_direct_match(
     assert row[f"{methods[1]}_vs_{methods[0]}"]["win_share"] == pytest.approx(0.6)
     assert row["change_interval"] == [0.5, 0.5]
     path = tmp_path / methods[1] / "suzhou/result.json"
-    if methods == benchmark.GENERATORS:
+    if methods in (benchmark.GENERATORS, benchmark.DRAW):
         assert row["added_candidates"] > 0
         original = path.read_text()
         record = json.loads(original)

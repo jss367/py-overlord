@@ -1,0 +1,343 @@
+{
+  "search_games_per_run": 6000,
+  "validation_pairs": 500,
+  "expert_pairs": 500,
+  "results": [
+    {
+      "board": "butcher_sentry",
+      "expert": "Sentry Artisan",
+      "seed": 501,
+      "expanded": {
+        "label": "2 Butcher after Gold then 1 Smithy. Upgrade Gold at 5 Provinces left, Silver at 4.",
+        "family": "Butcher upgrades",
+        "recommended": "Butcher Sentry Challenger",
+        "promoted": true,
+        "money_check": {
+          "games": 1000,
+          "win_share": 0.8185,
+          "mean_margin": 8.793,
+          "ties": 1,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.7944639765081694,
+            0.8425360234918307
+          ]
+        }
+      },
+      "added_candidates": 30,
+      "draw": {
+        "label": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+        "family": "Chained draw",
+        "recommended": "Butcher Sentry Challenger",
+        "promoted": true,
+        "money_check": {
+          "games": 1000,
+          "win_share": 0.912,
+          "mean_margin": 13.138,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.8945736877489397,
+            0.9294263122510603
+          ]
+        }
+      },
+      "expanded_vs_expert": {
+        "games": 1000,
+        "win_share": 0.2935,
+        "mean_margin": -6.402,
+        "ties": 1,
+        "capped": 0,
+        "status": "worse",
+        "interval": [
+          0.26520651463544137,
+          0.3217934853645586
+        ]
+      },
+      "draw_vs_expert": {
+        "games": 1000,
+        "win_share": 0.453,
+        "mean_margin": -1.48,
+        "ties": 0,
+        "capped": 0,
+        "status": "worse",
+        "interval": [
+          0.4287065540277813,
+          0.47729344597221873
+        ]
+      },
+      "draw_vs_expanded": {
+        "games": 1000,
+        "win_share": 0.5295,
+        "mean_margin": -0.074,
+        "ties": 1,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.5003617052876979,
+          0.5586382947123021
+        ]
+      },
+      "first_seed": 5027000000,
+      "change": 0.15950000000000003,
+      "change_interval": [
+        0.1217532726992396,
+        0.1972467273007604
+      ]
+    },
+    {
+      "board": "butcher_sentry",
+      "expert": "Sentry Artisan",
+      "seed": 502,
+      "expanded": {
+        "label": "1 Butcher after Gold then 1 Smithy. Upgrade Gold at 5 Provinces left, Silver at 3.",
+        "family": "Butcher upgrades",
+        "recommended": "Butcher Sentry Challenger",
+        "promoted": true,
+        "money_check": {
+          "games": 1000,
+          "win_share": 0.8425,
+          "mean_margin": 9.291,
+          "ties": 3,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.8201507137204063,
+            0.8648492862795938
+          ]
+        }
+      },
+      "added_candidates": 30,
+      "draw": {
+        "label": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+        "family": "Chained draw",
+        "recommended": "Butcher Sentry Challenger",
+        "promoted": true,
+        "money_check": {
+          "games": 1000,
+          "win_share": 0.945,
+          "mean_margin": 17.407,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.9309618601220164,
+            0.9590381398779835
+          ]
+        }
+      },
+      "expanded_vs_expert": {
+        "games": 1000,
+        "win_share": 0.322,
+        "mean_margin": -5.54,
+        "ties": 0,
+        "capped": 0,
+        "status": "worse",
+        "interval": [
+          0.2937293195996263,
+          0.35027068040037374
+        ]
+      },
+      "draw_vs_expert": {
+        "games": 1000,
+        "win_share": 0.442,
+        "mean_margin": -1.701,
+        "ties": 0,
+        "capped": 0,
+        "status": "worse",
+        "interval": [
+          0.4179715007356823,
+          0.4660284992643177
+        ]
+      },
+      "draw_vs_expanded": {
+        "games": 1000,
+        "win_share": 0.667,
+        "mean_margin": 4.493,
+        "ties": 0,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.6378807933101572,
+          0.6961192066898428
+        ]
+      },
+      "first_seed": 5037000000,
+      "change": 0.12,
+      "change_interval": [
+        0.08388552928947146,
+        0.15611447071052853
+      ]
+    },
+    {
+      "board": "butcher_sentry",
+      "expert": "Sentry Artisan",
+      "seed": 503,
+      "expanded": {
+        "label": "1 Butcher after Gold then 1 Smithy. Upgrade Gold at 6 Provinces left, Silver at 5.",
+        "family": "Butcher upgrades",
+        "recommended": "Butcher Sentry Challenger",
+        "promoted": true,
+        "money_check": {
+          "games": 1000,
+          "win_share": 0.844,
+          "mean_margin": 9.356,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.8209528611178399,
+            0.86704713888216
+          ]
+        }
+      },
+      "added_candidates": 30,
+      "draw": {
+        "label": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+        "family": "Chained draw",
+        "recommended": "Butcher Sentry Challenger",
+        "promoted": true,
+        "money_check": {
+          "games": 1000,
+          "win_share": 0.95,
+          "mean_margin": 17.724,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.9365170041680523,
+            0.9634829958319476
+          ]
+        }
+      },
+      "expanded_vs_expert": {
+        "games": 1000,
+        "win_share": 0.303,
+        "mean_margin": -5.772,
+        "ties": 2,
+        "capped": 0,
+        "status": "worse",
+        "interval": [
+          0.2739699256672692,
+          0.3320300743327308
+        ]
+      },
+      "draw_vs_expert": {
+        "games": 1000,
+        "win_share": 0.448,
+        "mean_margin": -1.798,
+        "ties": 0,
+        "capped": 0,
+        "status": "worse",
+        "interval": [
+          0.42468057831583006,
+          0.47131942168416996
+        ]
+      },
+      "draw_vs_expanded": {
+        "games": 1000,
+        "win_share": 0.655,
+        "mean_margin": 4.146,
+        "ties": 0,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.6251120275251962,
+          0.6848879724748038
+        ]
+      },
+      "first_seed": 5047000000,
+      "change": 0.14500000000000002,
+      "change_interval": [
+        0.1087652409447174,
+        0.18123475905528258
+      ]
+    },
+    {
+      "board": "sentry_hunting_party",
+      "expert": "Sentry Hunting Party Best Found",
+      "seed": 504,
+      "expanded": {
+        "label": "Open Sentry. Build 1 Sentry, 6 Hunting Party, 1 Bazaar, 1 Vassal, 1 Candlestick Maker before Gold, up to 4 Silver. Target Province from turn 12.",
+        "family": "Draw engine",
+        "recommended": "Sentry Hunting Party Challenger",
+        "promoted": true,
+        "money_check": {
+          "games": 1000,
+          "win_share": 0.846,
+          "mean_margin": 9.626,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.8238741771926261,
+            0.8681258228073738
+          ]
+        }
+      },
+      "added_candidates": 30,
+      "draw": {
+        "label": "Chained draw. 4 Hunting Party, 2 Artisan, 1 Bazaar, 1 Candlestick Maker. Score sooner if piles run low.",
+        "family": "Chained draw",
+        "recommended": "Sentry Hunting Party Challenger",
+        "promoted": true,
+        "money_check": {
+          "games": 1000,
+          "win_share": 0.964,
+          "mean_margin": 19.121,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.952297243476923,
+            0.9757027565230769
+          ]
+        }
+      },
+      "expanded_vs_expert": {
+        "games": 1000,
+        "win_share": 0.575,
+        "mean_margin": 2.19,
+        "ties": 0,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.5484860348528124,
+          0.6015139651471875
+        ]
+      },
+      "draw_vs_expert": {
+        "games": 1000,
+        "win_share": 0.745,
+        "mean_margin": 11.945,
+        "ties": 0,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.7182536428756201,
+          0.7717463571243799
+        ]
+      },
+      "draw_vs_expanded": {
+        "games": 1000,
+        "win_share": 0.42,
+        "mean_margin": -0.213,
+        "ties": 0,
+        "capped": 0,
+        "status": "worse",
+        "interval": [
+          0.3914185387793579,
+          0.4485814612206421
+        ]
+      },
+      "first_seed": 5057000000,
+      "change": 0.17000000000000004,
+      "change_interval": [
+        0.13319595592097383,
+        0.2068040440790262
+      ]
+    }
+  ]
+}

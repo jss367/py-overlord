@@ -319,6 +319,26 @@ class PriorityRule:
         )
 
     @staticmethod
+    def uncontested_piles(cards: Iterable[str]) -> Callable[[GameState, PlayerState], bool]:
+        """Check whether we can account for all missing copies in our own deck.
+
+        This is a public signal for competition. Trashed or set-aside cards
+        can also make a pile look contested.
+        """
+        from dominion.cards.registry import get_card
+
+        names = list(cards)
+
+        def _eval(state, me):
+            return all(
+                name in state.supply
+                and state.supply[name] + me.count_in_deck(name) >= get_card(name).starting_supply(state)
+                for name in names
+            )
+
+        return PriorityRule._tag_source(_eval, f"PriorityRule.uncontested_piles({names!r})")
+
+    @staticmethod
     def deck_size(op: str, amount: int) -> Callable[[GameState, PlayerState], bool]:
         """True when the player's total deck size (all zones) satisfies the comparison."""
         cmp = PriorityRule._OP_MAP[op]

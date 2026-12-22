@@ -28,6 +28,9 @@ METHODS = ("classic", "plans")
 EVALUATORS = ("plans", "rivals")
 GENERATORS = ("rivals", "expanded")
 REFINEMENT = ("expanded", "adaptive")
+# Chained draw builds on the current search, including adaptive refinement.
+DRAW = ("adaptive", "draw")
+DRAW_CASES = (("butcher_sentry", "Sentry Artisan"), *CASES)
 
 
 def train(root, method, workers, seed, games, pairs, *, cases=CASES):
@@ -40,6 +43,7 @@ def train(root, method, workers, seed, games, pairs, *, cases=CASES):
             classic=method == "classic",
             money_shortlist=method == "plans",
             original_plans=method == "rivals",
+            chained_draw=method == "draw",
             fixed_refinement=method == "expanded",
             seed=seed + i,
             search_games=games,
@@ -55,7 +59,9 @@ def evaluate(
 ):
     """Compare saved recommendations on fresh shuffles, including any fallback."""
     # Require every round before the experimental change to be identical.
-    shared_rounds = {GENERATORS: 1, EVALUATORS: 2, REFINEMENT: 3}.get(methods, 0)
+    shared_rounds = {GENERATORS: 1, EVALUATORS: 2, REFINEMENT: 3, DRAW: 1}.get(
+        methods, 0
+    )
     earlier, later = methods
     rows = []
     for i, (board, name) in enumerate(cases):
@@ -71,9 +77,11 @@ def evaluate(
                 record["blind"]
                 and record["classic"] == (method == "classic")
                 and bool(record.get("playoff"))
-                == (method in ("rivals", "expanded", "adaptive"))
-                and record.get("expanded", False) == (method in REFINEMENT)
-                and record.get("adaptive", False) == (method == "adaptive")
+                == (method in ("rivals", "expanded", "adaptive", "draw"))
+                and record.get("expanded", False)
+                == (method in ("expanded", "adaptive", "draw"))
+                and record.get("adaptive", False) == (method in ("adaptive", "draw"))
+                and record.get("chained_draw", False) == (method == "draw")
                 and record["board"] == path
                 and record["seed"] == seed + i
                 and record["validation_pairs"] == pairs
@@ -85,7 +93,7 @@ def evaluate(
                 if stages is not None and stages != prefix:
                     raise ValueError(f"Different opening rounds for {board}")
                 stages = prefix
-            if methods == GENERATORS:
+            if methods in (GENERATORS, DRAW):
                 labels = [m["left"] for m in record["stages"][1]["matches"]]
                 if originals is not None:
                     if labels[: len(originals)] != originals:
@@ -169,6 +177,11 @@ def main():
         help="Keep rival evaluation fixed and add engine plans during refinement",
     )
     comparison.add_argument(
+        "--compare-draw",
+        action="store_true",
+        help="Compare expanded engine search with and without chaining draw and helpers",
+    )
+    comparison.add_argument(
         "--compare-refinement",
         action="store_true",
         help="Keep initial candidates and rival games fixed and compare adaptive refinement",
@@ -181,11 +194,12 @@ def main():
     parser.add_argument(
         "--board",
         action="append",
-        choices=[board for board, _ in CASES],
+        choices=[board for board, _ in DRAW_CASES],
         help="Limit to one or more benchmark boards, in suite order",
     )
     args = parser.parse_args()
-    cases = [case for case in CASES if not args.board or case[0] in args.board]
+    suite = DRAW_CASES if args.compare_draw or args.board else CASES
+    cases = [case for case in suite if not args.board or case[0] in args.board]
     if not 100 <= args.test_pairs <= 1_000_000 or args.validation_pairs < 100:
         parser.error(
             "Use at least 100 pairs for validation and 100 to 1,000,000 for testing"
@@ -196,6 +210,8 @@ def main():
         methods, directory = EVALUATORS, "evaluators"
     if args.compare_generators:
         methods, directory = GENERATORS, "generators"
+    if args.compare_draw:
+        methods, directory = DRAW, "draw"
     if args.compare_refinement:
         methods, directory = REFINEMENT, "refinement"
     root = args.output_dir or Path("reports/search") / directory

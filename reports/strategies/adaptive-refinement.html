@@ -116,8 +116,8 @@ for seed in 3401 3501; do
 done</pre>
 <p>To inspect the Market and Militia experiment alone, run</p>
 <pre>python -m dominion.search --board boards/calibration/first_game.txt \
-  --blind --search-games 3000 --validation-pairs 200 --seed 3102 --workers 8</pre>
-<p>Open <code>reports/search/first_game/blind-seed-3102/index.html</code> and expand “How the search refined the finalists” for the head-to-head trials. The folder includes <code>strategy.py</code> and the selection record. Add <code>--fixed-refinement</code> to replay the earlier search.</p>
+  --blind --no-chained-draw --search-games 3000 --validation-pairs 200 --seed 3102 --workers 8</pre>
+<p>Open <code>reports/search/first_game/blind-previous-seed-3102/index.html</code> and expand “How the search refined the finalists” for the head-to-head trials. The folder includes <code>strategy.py</code> and the selection record. Add <code>--fixed-refinement</code> to replay the earlier search.</p>
 </main>
 </body>
 </html>

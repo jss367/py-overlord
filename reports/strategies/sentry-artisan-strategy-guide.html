@@ -37,7 +37,7 @@ code { overflow-wrap: anywhere }
 </head>
 <body>
 <main>
-<nav><a href="index.html">Strategy index</a><a href="../boards/butcher-sentry.html">All ten piles</a><a href="sentry-artisan.html">Runnable player</a><a href="butcher-sentry-smithy-comparison.html">Earlier comparison</a></nav>
+<nav><a href="index.html">Strategy index</a><a href="../boards/butcher-sentry.html">All ten piles</a><a href="sentry-artisan.html">Runnable player</a><a href="discovering-draw-engines.html">Blind discovery</a><a href="butcher-sentry-smithy-comparison.html">Earlier comparison</a></nav>
 <header>
 <h1>How Sentry and Artisan beat Butcher and Smithy</h1>
 <p><strong>Open Silver and Silver on $4/$3, or Sentry and Candlestick Maker on $5/$2.</strong> Against a money deck, aim for two Sentries, three Artisans, two Throne Rooms and one Candlestick Maker. Keep gaining Laboratories even when you could buy Gold.</p>
@@ -118,7 +118,7 @@ PYTHONPATH=. python scripts/compare_sentry_artisan.py --adaptive
 PYTHONPATH=. python scripts/compare_sentry_artisan.py --observe --pairs 500</pre>
 <p>To reproduce the regular search and compare its challenger with Butcher and Smithy, run the following from the repository root. Save the Python block as <code>compare_challenger.py</code> there.</p>
 <pre>python -m dominion.search --board boards/butcher_sentry.txt --fixed-refinement \
-  --seed 61 --pairs 12 --validation-pairs 1000 --workers 6 \
+  --no-chained-draw --seed 61 --pairs 12 --validation-pairs 1000 --workers 6 \
   --output-dir reports/search/butcher_sentry/sentry-artisan-61
 python compare_challenger.py</pre>
 <pre>from runpy import run_path
