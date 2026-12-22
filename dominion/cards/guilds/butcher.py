@@ -36,7 +36,8 @@ class Butcher(Card):
         target = choose_free_gain(game_state, player, choices, self.name, trashed)
         if target is None:
             return
-        player.coin_tokens -= max(0, game_state.get_card_cost(player, target) - base)
+        spent = max(0, game_state.get_card_cost(player, target) - base)
+        player.coin_tokens -= spent
         gain_selected(
-            game_state, player, target, choices=choices, source=self.name, sacrificed=trashed
+            game_state, player, target, choices=choices, source=self.name, sacrificed=trashed, spent=spent
         )

@@ -6,7 +6,7 @@ class Patrol(Card):
         super().__init__(
             name="Patrol",
             cost=CardCost(coins=5),
-            stats=CardStats(actions=1, cards=3),
+            stats=CardStats(cards=3),
             types=[CardType.ACTION],
         )
 

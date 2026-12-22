@@ -47,6 +47,10 @@ class GeneticAI(AI):
 
         return self.strategy.choose_gain(state, state.current_player, choices)
 
+    def choose_inn_actions(self, state, player, choices):
+        hook = getattr(self.strategy, "choose_inn_actions", None)
+        return hook(state, player, choices) if hook else choices
+
     def choose_gain_effect(self, state, player, gained_card, choices):
         hook = getattr(self.strategy, "choose_gain_effect", None)
         return hook(state, player, gained_card, choices) if hook else super().choose_gain_effect(state, player, gained_card, choices)

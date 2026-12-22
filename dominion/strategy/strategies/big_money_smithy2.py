@@ -18,8 +18,7 @@ class BigMoneySmithyStrategy(EnhancedStrategy):
 
     # ------------------------------------------------------------------
     def _provinces_left(self, state) -> int:
-        pile = state.supply.get("Province")
-        return getattr(pile, "count", 0) if pile else 0
+        return state.supply.get("Province", 0)
 
     def _count(self, player, card_name: str) -> int:
         return player.count_in_deck(card_name) if hasattr(player, "count_in_deck") else 0

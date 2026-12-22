@@ -1,4 +1,5 @@
 import argparse
+import os
 import random
 import logging
 import re
@@ -125,6 +126,9 @@ class StrategyBattle:
         log_frequency: int = 10,
         workers: int = 1,
         games_per_task: int = DEFAULT_GAMES_PER_TASK,
+        archive: Path | None = None,
+        record: bool | None = None,
+        checks: str | None = None,
     ):
         # ``kingdom_cards`` allows explicitly providing the supply. If omitted
         # the supply will be dynamically determined from the strategies used in
@@ -146,6 +150,21 @@ class StrategyBattle:
         self.logger = GameLogger(log_folder=log_folder, log_frequency=log_frequency)
         self.use_shelters = use_shelters
         self.verbose = verbose
+        self.record = os.getenv("PY_OVERLORD_RECORD", "1") != "0" if record is None else record
+        self.checks = checks or os.getenv("PY_OVERLORD_CHECKS", "basic")
+        if self.checks not in ("basic", "closed", "off"):
+            raise ValueError("Expected basic, closed or off for PY_OVERLORD_CHECKS")
+        self._archive = archive
+        self._recorder = None
+        self.initial_modifiers = None
+
+    @property
+    def archive_path(self):
+        if self.record and self._archive is None:
+            from dominion.simulation.evidence import new_archive
+            self._archive = new_archive()
+            logger.info("Experiment archive: %s", self._archive)
+        return self._archive
 
     # ------------------------------------------------------------------
     # Worker-process support
@@ -163,6 +182,8 @@ class StrategyBattle:
             log_frequency=self.logger.log_frequency,
             use_shelters=self.use_shelters,
             board_config=self.board_config,
+            archive=self.archive_path,
+            checks=self.checks,
         )
 
     @property
@@ -180,6 +201,9 @@ class StrategyBattle:
         if self._pool is not None:
             self._pool.close()
             self._pool = None
+        if self._recorder:
+            self._recorder.close()
+            self._recorder = None
 
     def __enter__(self) -> StrategyBattle:
         return self
@@ -592,8 +616,10 @@ class StrategyBattle:
         rng_state = random.getstate()
         try:
             random.seed(seed)
+            self._game_seed = seed
             return self.run_game(*args, **kwargs)
         finally:
+            self._game_seed = None
             random.setstate(rng_state)
 
     def _record_result(self, results, game_num, outcome, reason, score1, score2, turns, log_path, firings):
@@ -710,6 +736,12 @@ class StrategyBattle:
         allies: Optional[list[str]] = None,
     ) -> PlayedGame:
         """Run a game and preserve natural outcomes separately from safety caps."""
+        seed = getattr(self, "_game_seed", None)
+        if self.record:
+            if self._recorder is None:
+                from dominion.simulation.evidence import Recorder
+                self._recorder = Recorder(self.archive_path)
+            start = self._recorder.capture((ai1, ai2), seed)
         restore = []
         try:
             if decision_stats_by_ai:
@@ -724,6 +756,7 @@ class StrategyBattle:
 
             # Set up game state and attach logger for structured logging
             game_state = GameState(players=[], supply={})
+            game_state._battle_managed = True
             game_state.set_logger(self.logger)
 
             # Initialize game
@@ -751,20 +784,50 @@ class StrategyBattle:
                 landmarks=landmark_objs,
                 allies=ally_objs,
                 prophecy=prophecy_obj,
+                riverboat_set_aside=(get_card(self.initial_modifiers["riverboat"])
+                    if self.initial_modifiers and self.initial_modifiers["riverboat"] else None),
                 card_cost_reduction=(
                     self.board_config.card_cost_reduction if self.board_config else 0
                 ),
                 traits=self.board_config.traits if self.board_config else None,
             )
 
-            # Run game
-            while not game_state.is_game_over():
-                game_state.play_turn()
+            if self.initial_modifiers:
+                for i, player in enumerate(game_state.players):
+                    player.projects = [get_project(n) for n in self.initial_modifiers["projects"][i]]
+                    inherited = self.initial_modifiers["inheritance"][i]
+                    if inherited:
+                        player.inheritance_used = True
+                        player.inherited_action_name = inherited
+                        player.inherited_action = game_state.take_top_supply_card(game_state.supply_pile_key(inherited))
+                        if not player.inherited_action or player.inherited_action.name != inherited:
+                            raise ValueError(f"Cannot reproduce Inheritance with {inherited}")
+                        player.inherited_action.permanent_set_aside = True
+            if self.record:
+                from dominion.simulation.evidence import dependencies
+                cards = dependencies(game_state)
+            if self.checks == "off":
+                while not game_state.is_game_over():
+                    game_state.play_turn()
+            else:
+                from dominion.game.invariants import play_checked
+                play_checked(game_state, seed=seed, closed=self.checks == "closed")
 
             # Get results
             final_turns = game_state.turn_number
             scores = {p.ai.name: p.get_victory_points() for p in game_state.players}
             outcome = GameOutcome.from_state(game_state)
+            if self.checks != "off":
+                from dominion.game.invariants import check_outcome
+                check_outcome(outcome)
+            if self.record:
+                from dataclasses import replace
+                config = self.board_config or BoardConfig(
+                    kingdom_card_names, events=events or [], projects=projects or [],
+                    ways=ways or [], landmarks=landmarks or [], allies=allies or [],
+                )
+                self._recorder.finish(start, replace(config, kingdom_cards=kingdom_card_names),
+                                      self.use_shelters, cards | dependencies(game_state), outcome)
             result = PlayedGame(outcome, tuple(p.ai for p in game_state.players), None, final_turns)
             winner_label = result.winner.name if result.winner is not None else (
                 "Truncated" if outcome.truncated else "Tie"

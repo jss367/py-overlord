@@ -14,6 +14,7 @@ class Taskmaster(Card):
         player = game_state.current_player
         self.duration_persistent = False
         player.duration.append(self)
+        player.waiting_taskmasters.append(self)
 
     def on_duration(self, game_state):
         player = game_state.current_player
@@ -28,3 +29,4 @@ class Taskmaster(Card):
 
         # Keep Taskmaster in play to potentially trigger again next turn.
         self.duration_persistent = True
+        player.waiting_taskmasters.append(self)

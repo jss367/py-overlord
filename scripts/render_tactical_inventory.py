@@ -236,6 +236,23 @@ def reviewed_decisions():
             wiring="Existing callbacks exercised through physical source plays",
             evidence=("reports/strategies/capitalism-and-inheritance-rules-and-policy-compatibility.html",),
             followups=(427,), adapter="dominion/ai/base_ai.py")
+    for name, scope, hooks in (
+        ("Patrol", "Terminal draw, reveal, Victory and Curse handling, topdeck order", ("order_cards_for_patrol",)),
+        ("Patrician", "Shuffle to reveal and live cost threshold", ()),
+        ("Emporium", "Printed bonuses, type, split pile size and VP tokens on gain", ()),
+        ("Taskmaster", "Gain-time cost, activation order and duration cleanup", ()),
+        ("Inn", "Draw, simultaneous discard and optional shuffle selection", ("choose_inn_actions",)),
+        ("Colony", "Pile size, scoring and game end for two to four players", ()),
+        ("Platinum", "Pile size, price and Treasure income", ()),
+        ("Artisan", "Discounted gain to hand and topdeck", ("choose_card_to_topdeck_from_hand",)),
+        ("Butcher", "Single replacement and Coffer accounting", ("choose_free_gain",)),
+    ):
+        test = "tests/test_butcher.py" if name == "Butcher" else "tests/test_leaderboard_rules.py"
+        add((name,), scope, hooks, (test,),
+            rules="Scoped printed rules and state transitions. See audit for exclusions.",
+            wiring="Decision exercised" if hooks else "Fixed effect",
+            evidence=("docs/simulator-audit.md",),
+            adapter="dominion/ai/genetic_ai.py" if hooks else "dominion/game/game_state.py")
     return audits
 
 

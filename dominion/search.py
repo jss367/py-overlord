@@ -323,6 +323,8 @@ def run(
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     with StrategyBattle(board_config=board, workers=workers, log_frequency=0) as battle:
+        if battle.record:
+            (output / "replay.txt").write_text(battle.archive_path.name + "\n")
         search = Search(
             battle,
             seed,
