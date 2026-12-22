@@ -158,6 +158,7 @@ def test_render_strategy_pages_writes_index_and_strategy_page(tmp_path):
         "oslo-strategic-genome-coverage.html",
         "oslo-reflective-shared-budget-benchmark.html",
         "oslo-reflective-proposals-and-final-recommendations.html",
+        "butcher-sentry-smithy-comparison.html",
         "blind-strategy-search.html",
         "challenger-search-results.html",
         "albuquerque-strategy-guide.html",
@@ -238,6 +239,7 @@ def test_render_strategy_pages_resolves_alias_names(tmp_path):
         "oslo-strategic-genome-coverage.html",
         "oslo-reflective-shared-budget-benchmark.html",
         "oslo-reflective-proposals-and-final-recommendations.html",
+        "butcher-sentry-smithy-comparison.html",
         "blind-strategy-search.html",
         "challenger-search-results.html",
         "albuquerque-strategy-guide.html",
@@ -597,6 +599,7 @@ def test_strategy_leaderboard_matches_hand_typed_filter_names_case_insensitively
 
 def test_new_strategy_pages_link_their_curated_guides():
     for slug, filename in [
+        ("double-smithy", "butcher-sentry-smithy-comparison.html"),
         ("cobbler-shepherd-growth", "cobbler-shepherd-strategy-comparison.html"),
         ("shepherd-tragic-hero-best-found", "shepherd-tragic-hero-strategy-guide.html"),
     ]:
