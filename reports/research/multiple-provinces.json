@@ -1,0 +1,1507 @@
+{
+  "guide": {
+    "first_seed": 550000000,
+    "pairs": 800,
+    "players": {
+      "artisan_maker": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 0,
+          "butcher_gains_games": 0,
+          "double_buy_turns": 40,
+          "double_buy_turns_games": 40,
+          "double_gain_turns": 40,
+          "double_gain_turns_games": 40,
+          "duchies": 6207,
+          "duchies_games": 1600,
+          "extra_buy_turns": 10871,
+          "extra_buy_turns_games": 1600,
+          "maker_gains": 1600,
+          "maker_gains_games": 1600,
+          "money_only_turns": 7,
+          "money_only_turns_games": 7,
+          "province_buys": 6332,
+          "province_buys_games": 1600,
+          "province_gains": 6332,
+          "province_gains_games": 1600,
+          "ready_turns": 42,
+          "ready_turns_games": 41,
+          "turns": 27195,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 2292,
+          "used_extra_turns_games": 1246
+        },
+        "games": 1600,
+        "interval": [
+          0.48527306991056945,
+          0.5072269300894306
+        ],
+        "mean_margin": -0.146875,
+        "status": "inconclusive",
+        "ties": 0,
+        "vs_late_butcher": {
+          "change": -0.1421875,
+          "interval": [
+            -0.16252851012009517,
+            -0.12184648987990483
+          ]
+        },
+        "vs_original": {
+          "change": -0.00375,
+          "interval": [
+            -0.014726930089430585,
+            0.007226930089430586
+          ]
+        },
+        "win_share": 0.49625
+      },
+      "earlier_maker": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 0,
+          "butcher_gains_games": 0,
+          "double_buy_turns": 39,
+          "double_buy_turns_games": 38,
+          "double_gain_turns": 39,
+          "double_gain_turns_games": 38,
+          "duchies": 6277,
+          "duchies_games": 1600,
+          "extra_buy_turns": 12268,
+          "extra_buy_turns_games": 1568,
+          "maker_gains": 1572,
+          "maker_gains_games": 1572,
+          "money_only_turns": 3,
+          "money_only_turns_games": 3,
+          "province_buys": 6331,
+          "province_buys_games": 1600,
+          "province_gains": 6331,
+          "province_gains_games": 1600,
+          "ready_turns": 41,
+          "ready_turns_games": 40,
+          "turns": 27158,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 2439,
+          "used_extra_turns_games": 1262
+        },
+        "games": 1600,
+        "interval": [
+          0.46959014273763044,
+          0.5079098572623696
+        ],
+        "mean_margin": -0.17125,
+        "status": "inconclusive",
+        "ties": 0,
+        "vs_late_butcher": {
+          "change": -0.1496875,
+          "interval": [
+            -0.17530737094157772,
+            -0.12406762905842227
+          ]
+        },
+        "vs_original": {
+          "change": -0.01125,
+          "interval": [
+            -0.030409857262369566,
+            0.007909857262369566
+          ]
+        },
+        "win_share": 0.48875
+      },
+      "early_copper_then_upgrades": {
+        "capped": 0,
+        "counts": {
+          "Artisan to Province": 1096,
+          "Artisan to Province_games": 871,
+          "Copper to Candlestick Maker": 1562,
+          "Copper to Candlestick Maker_games": 1562,
+          "Duchy to Province": 1037,
+          "Duchy to Province_games": 816,
+          "Gold to Province": 737,
+          "Gold to Province_games": 610,
+          "Silver to Province": 191,
+          "Silver to Province_games": 188,
+          "butcher_gains": 1598,
+          "butcher_gains_games": 1598,
+          "double_buy_turns": 2,
+          "double_buy_turns_games": 2,
+          "double_gain_turns": 1376,
+          "double_gain_turns_games": 1070,
+          "duchies": 3794,
+          "duchies_games": 1447,
+          "extra_buy_turns": 5923,
+          "extra_buy_turns_games": 1560,
+          "maker_gains": 1562,
+          "maker_gains_games": 1562,
+          "money_only_turns": 0,
+          "money_only_turns_games": 0,
+          "province_buys": 4256,
+          "province_buys_games": 1589,
+          "province_gains": 7317,
+          "province_gains_games": 1600,
+          "ready_turns": 2,
+          "ready_turns_games": 2,
+          "turns": 25118,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 1356,
+          "upgrade_and_buy_turns_games": 1058,
+          "used_extra_turns": 1225,
+          "used_extra_turns_games": 862
+        },
+        "games": 1600,
+        "interval": [
+          0.4825066077179734,
+          0.5249933922820267
+        ],
+        "mean_margin": 0.0075,
+        "status": "inconclusive",
+        "ties": 2,
+        "vs_late_butcher": {
+          "change": -0.1346875,
+          "interval": [
+            -0.16126446695560265,
+            -0.10811053304439733
+          ]
+        },
+        "vs_original": {
+          "change": 0.00375,
+          "interval": [
+            -0.01749339228202664,
+            0.02499339228202664
+          ]
+        },
+        "win_share": 0.50375
+      },
+      "early_copper_to_maker": {
+        "capped": 0,
+        "counts": {
+          "Copper to Candlestick Maker": 1563,
+          "Copper to Candlestick Maker_games": 1563,
+          "butcher_gains": 1598,
+          "butcher_gains_games": 1598,
+          "double_buy_turns": 319,
+          "double_buy_turns_games": 301,
+          "double_gain_turns": 319,
+          "double_gain_turns_games": 301,
+          "duchies": 4956,
+          "duchies_games": 1573,
+          "extra_buy_turns": 6433,
+          "extra_buy_turns_games": 1563,
+          "maker_gains": 1563,
+          "maker_gains_games": 1563,
+          "money_only_turns": 84,
+          "money_only_turns_games": 42,
+          "province_buys": 6202,
+          "province_buys_games": 1598,
+          "province_gains": 6202,
+          "province_gains_games": 1598,
+          "ready_turns": 340,
+          "ready_turns_games": 306,
+          "turns": 26469,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 2796,
+          "used_extra_turns_games": 1284
+        },
+        "games": 1600,
+        "interval": [
+          0.33634315368481066,
+          0.3786568463151893
+        ],
+        "mean_margin": -4.821875,
+        "status": "worse",
+        "ties": 0,
+        "vs_late_butcher": {
+          "change": -0.2809375,
+          "interval": [
+            -0.30851591002074524,
+            -0.25335908997925477
+          ]
+        },
+        "vs_original": {
+          "change": -0.1425,
+          "interval": [
+            -0.1636568463151893,
+            -0.12134315368481068
+          ]
+        },
+        "win_share": 0.3575
+      },
+      "late_butcher": {
+        "capped": 0,
+        "counts": {
+          "Artisan to Province": 566,
+          "Artisan to Province_games": 562,
+          "Duchy to Province": 1144,
+          "Duchy to Province_games": 898,
+          "Gold to Province": 642,
+          "Gold to Province_games": 584,
+          "Silver to Province": 307,
+          "Silver to Province_games": 302,
+          "butcher_gains": 1600,
+          "butcher_gains_games": 1600,
+          "double_buy_turns": 1,
+          "double_buy_turns_games": 1,
+          "double_gain_turns": 1573,
+          "double_gain_turns_games": 1224,
+          "duchies": 3730,
+          "duchies_games": 1493,
+          "extra_buy_turns": 8211,
+          "extra_buy_turns_games": 1364,
+          "maker_gains": 1369,
+          "maker_gains_games": 1369,
+          "money_only_turns": 0,
+          "money_only_turns_games": 0,
+          "province_buys": 5264,
+          "province_buys_games": 1600,
+          "province_gains": 7923,
+          "province_gains_games": 1600,
+          "ready_turns": 1,
+          "ready_turns_games": 1,
+          "turns": 24563,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 1561,
+          "upgrade_and_buy_turns_games": 1219,
+          "used_extra_turns": 1499,
+          "used_extra_turns_games": 918
+        },
+        "games": 1600,
+        "interval": [
+          0.621166983515451,
+          0.655708016484549
+        ],
+        "mean_margin": 4.1125,
+        "status": "improved",
+        "ties": 1,
+        "vs_original": {
+          "change": 0.1384375,
+          "interval": [
+            0.12116698351545092,
+            0.15570801648454907
+          ]
+        },
+        "win_share": 0.6384375
+      },
+      "late_coffers_only": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 1600,
+          "butcher_gains_games": 1600,
+          "double_buy_turns": 303,
+          "double_buy_turns_games": 292,
+          "double_gain_turns": 303,
+          "double_gain_turns_games": 292,
+          "duchies": 4511,
+          "duchies_games": 1574,
+          "extra_buy_turns": 8597,
+          "extra_buy_turns_games": 1345,
+          "maker_gains": 1346,
+          "maker_gains_games": 1346,
+          "money_only_turns": 104,
+          "money_only_turns_games": 81,
+          "province_buys": 7092,
+          "province_buys_games": 1600,
+          "province_gains": 7092,
+          "province_gains_games": 1600,
+          "ready_turns": 310,
+          "ready_turns_games": 298,
+          "turns": 26012,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 2795,
+          "used_extra_turns_games": 1185
+        },
+        "games": 1600,
+        "interval": [
+          0.5216390244001818,
+          0.5546109755998181
+        ],
+        "mean_margin": 0.703125,
+        "status": "improved",
+        "ties": 0,
+        "vs_late_butcher": {
+          "change": -0.1003125,
+          "interval": [
+            -0.12018488111420943,
+            -0.08044011888579057
+          ]
+        },
+        "vs_original": {
+          "change": 0.038125,
+          "interval": [
+            0.021639024400181818,
+            0.05461097559981818
+          ]
+        },
+        "win_share": 0.538125
+      },
+      "late_copper_then_upgrades": {
+        "capped": 0,
+        "counts": {
+          "Artisan to Province": 550,
+          "Artisan to Province_games": 548,
+          "Copper to Candlestick Maker": 256,
+          "Copper to Candlestick Maker_games": 256,
+          "Duchy to Province": 1152,
+          "Duchy to Province_games": 896,
+          "Gold to Province": 737,
+          "Gold to Province_games": 660,
+          "Silver to Province": 308,
+          "Silver to Province_games": 302,
+          "butcher_gains": 1600,
+          "butcher_gains_games": 1600,
+          "double_buy_turns": 1,
+          "double_buy_turns_games": 1,
+          "double_gain_turns": 1647,
+          "double_gain_turns_games": 1231,
+          "duchies": 3768,
+          "duchies_games": 1498,
+          "extra_buy_turns": 8889,
+          "extra_buy_turns_games": 1587,
+          "maker_gains": 1587,
+          "maker_gains_games": 1587,
+          "money_only_turns": 0,
+          "money_only_turns_games": 0,
+          "province_buys": 5132,
+          "province_buys_games": 1600,
+          "province_gains": 7879,
+          "province_gains_games": 1600,
+          "ready_turns": 1,
+          "ready_turns_games": 1,
+          "turns": 24608,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 1634,
+          "upgrade_and_buy_turns_games": 1226,
+          "used_extra_turns": 1632,
+          "used_extra_turns_games": 1026
+        },
+        "games": 1600,
+        "interval": [
+          0.6129270419225026,
+          0.6470729580774974
+        ],
+        "mean_margin": 3.893125,
+        "status": "improved",
+        "ties": 2,
+        "vs_late_butcher": {
+          "change": -0.0084375,
+          "interval": [
+            -0.0170326691486438,
+            0.00015766914864379783
+          ]
+        },
+        "vs_original": {
+          "change": 0.13,
+          "interval": [
+            0.11292704192250254,
+            0.14707295807749746
+          ]
+        },
+        "win_share": 0.63
+      },
+      "late_copper_to_maker": {
+        "capped": 0,
+        "counts": {
+          "Copper to Candlestick Maker": 256,
+          "Copper to Candlestick Maker_games": 256,
+          "butcher_gains": 1600,
+          "butcher_gains_games": 1600,
+          "double_buy_turns": 373,
+          "double_buy_turns_games": 354,
+          "double_gain_turns": 373,
+          "double_gain_turns_games": 354,
+          "duchies": 4660,
+          "duchies_games": 1577,
+          "extra_buy_turns": 9411,
+          "extra_buy_turns_games": 1583,
+          "maker_gains": 1583,
+          "maker_gains_games": 1583,
+          "money_only_turns": 46,
+          "money_only_turns_games": 38,
+          "province_buys": 7018,
+          "province_buys_games": 1600,
+          "province_gains": 7018,
+          "province_gains_games": 1600,
+          "ready_turns": 381,
+          "ready_turns_games": 361,
+          "turns": 26166,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 3243,
+          "used_extra_turns_games": 1414
+        },
+        "games": 1600,
+        "interval": [
+          0.5114198011056061,
+          0.5435801988943938
+        ],
+        "mean_margin": 0.5925,
+        "status": "improved",
+        "ties": 0,
+        "vs_late_butcher": {
+          "change": -0.1109375,
+          "interval": [
+            -0.13162060238947237,
+            -0.09025439761052763
+          ]
+        },
+        "vs_original": {
+          "change": 0.0275,
+          "interval": [
+            0.011419801105606201,
+            0.043580198894393796
+          ]
+        },
+        "win_share": 0.5275
+      },
+      "late_without_maker": {
+        "capped": 0,
+        "counts": {
+          "Artisan to Province": 730,
+          "Artisan to Province_games": 724,
+          "Duchy to Province": 1006,
+          "Duchy to Province_games": 829,
+          "Gold to Province": 599,
+          "Gold to Province_games": 555,
+          "Silver to Province": 116,
+          "Silver to Province_games": 116,
+          "butcher_gains": 1600,
+          "butcher_gains_games": 1600,
+          "double_buy_turns": 0,
+          "double_buy_turns_games": 0,
+          "double_gain_turns": 1390,
+          "double_gain_turns_games": 1186,
+          "duchies": 3786,
+          "duchies_games": 1476,
+          "extra_buy_turns": 0,
+          "extra_buy_turns_games": 0,
+          "maker_gains": 0,
+          "maker_gains_games": 0,
+          "money_only_turns": 1,
+          "money_only_turns_games": 1,
+          "province_buys": 5426,
+          "province_buys_games": 1599,
+          "province_gains": 7877,
+          "province_gains_games": 1600,
+          "ready_turns": 0,
+          "ready_turns_games": 0,
+          "turns": 24492,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 1360,
+          "upgrade_and_buy_turns_games": 1170,
+          "used_extra_turns": 0,
+          "used_extra_turns_games": 0
+        },
+        "games": 1600,
+        "interval": [
+          0.6329764619511044,
+          0.6745235380488958
+        ],
+        "mean_margin": 3.9225,
+        "status": "improved",
+        "ties": 0,
+        "vs_late_butcher": {
+          "change": 0.0153125,
+          "interval": [
+            -0.009620233580265852,
+            0.040245233580265855
+          ]
+        },
+        "vs_original": {
+          "change": 0.15375,
+          "interval": [
+            0.13297646195110427,
+            0.17452353804889573
+          ]
+        },
+        "win_share": 0.65375
+      },
+      "no_maker": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 0,
+          "butcher_gains_games": 0,
+          "double_buy_turns": 0,
+          "double_buy_turns_games": 0,
+          "double_gain_turns": 0,
+          "double_gain_turns_games": 0,
+          "duchies": 6741,
+          "duchies_games": 1600,
+          "extra_buy_turns": 0,
+          "extra_buy_turns_games": 0,
+          "maker_gains": 0,
+          "maker_gains_games": 0,
+          "money_only_turns": 11,
+          "money_only_turns_games": 11,
+          "province_buys": 5748,
+          "province_buys_games": 1600,
+          "province_gains": 5748,
+          "province_gains_games": 1600,
+          "ready_turns": 0,
+          "ready_turns_games": 0,
+          "turns": 27794,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 0,
+          "used_extra_turns_games": 0
+        },
+        "games": 1600,
+        "interval": [
+          0.35510166097025325,
+          0.3961483390297467
+        ],
+        "mean_margin": -3.73,
+        "status": "worse",
+        "ties": 0,
+        "vs_late_butcher": {
+          "change": -0.2628125,
+          "interval": [
+            -0.2901862581681392,
+            -0.2354387418318608
+          ]
+        },
+        "vs_original": {
+          "change": -0.124375,
+          "interval": [
+            -0.14489833902974672,
+            -0.10385166097025328
+          ]
+        },
+        "win_share": 0.375625
+      },
+      "original": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 0,
+          "butcher_gains_games": 0,
+          "double_buy_turns": 32,
+          "double_buy_turns_games": 32,
+          "double_gain_turns": 32,
+          "double_gain_turns_games": 32,
+          "duchies": 6320,
+          "duchies_games": 1600,
+          "extra_buy_turns": 9490,
+          "extra_buy_turns_games": 1460,
+          "maker_gains": 1475,
+          "maker_gains_games": 1475,
+          "money_only_turns": 6,
+          "money_only_turns_games": 6,
+          "province_buys": 6307,
+          "province_buys_games": 1600,
+          "province_gains": 6307,
+          "province_gains_games": 1600,
+          "ready_turns": 34,
+          "ready_turns_games": 33,
+          "turns": 27307,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 1965,
+          "used_extra_turns_games": 1112
+        },
+        "games": 1600,
+        "interval": [
+          0.5,
+          0.5
+        ],
+        "mean_margin": 0.0,
+        "status": "inconclusive",
+        "ties": 0,
+        "vs_late_butcher": {
+          "change": -0.1384375,
+          "interval": [
+            -0.15570801648454907,
+            -0.12116698351545092
+          ]
+        },
+        "win_share": 0.5
+      },
+      "save_for_16": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 0,
+          "butcher_gains_games": 0,
+          "double_buy_turns": 862,
+          "double_buy_turns_games": 681,
+          "double_gain_turns": 862,
+          "double_gain_turns_games": 681,
+          "duchies": 5401,
+          "duchies_games": 1600,
+          "extra_buy_turns": 10764,
+          "extra_buy_turns_games": 1555,
+          "maker_gains": 1562,
+          "maker_gains_games": 1562,
+          "money_only_turns": 262,
+          "money_only_turns_games": 214,
+          "province_buys": 5986,
+          "province_buys_games": 1599,
+          "province_gains": 5986,
+          "province_gains_games": 1599,
+          "ready_turns": 877,
+          "ready_turns_games": 693,
+          "turns": 26729,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 3522,
+          "used_extra_turns_games": 1422
+        },
+        "games": 1600,
+        "interval": [
+          0.3552583038819537,
+          0.39349169611804635
+        ],
+        "mean_margin": -5.28125,
+        "status": "worse",
+        "ties": 0,
+        "vs_late_butcher": {
+          "change": -0.2640625,
+          "interval": [
+            -0.2906796253031778,
+            -0.23744537469682214
+          ]
+        },
+        "vs_original": {
+          "change": -0.125625,
+          "interval": [
+            -0.14474169611804633,
+            -0.10650830388195366
+          ]
+        },
+        "win_share": 0.374375
+      },
+      "two_makers": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 0,
+          "butcher_gains_games": 0,
+          "double_buy_turns": 90,
+          "double_buy_turns_games": 82,
+          "double_gain_turns": 90,
+          "double_gain_turns_games": 82,
+          "duchies": 5942,
+          "duchies_games": 1599,
+          "extra_buy_turns": 14446,
+          "extra_buy_turns_games": 1568,
+          "maker_gains": 3123,
+          "maker_gains_games": 1572,
+          "money_only_turns": 3,
+          "money_only_turns_games": 3,
+          "province_buys": 6108,
+          "province_buys_games": 1600,
+          "province_gains": 6108,
+          "province_gains_games": 1600,
+          "ready_turns": 93,
+          "ready_turns_games": 84,
+          "turns": 27425,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 3474,
+          "used_extra_turns_games": 1378
+        },
+        "games": 1600,
+        "interval": [
+          0.41687893949817606,
+          0.455621060501824
+        ],
+        "mean_margin": -2.22,
+        "status": "worse",
+        "ties": 0,
+        "vs_late_butcher": {
+          "change": -0.2021875,
+          "interval": [
+            -0.22809646721416535,
+            -0.17627853278583464
+          ]
+        },
+        "vs_original": {
+          "change": -0.06375,
+          "interval": [
+            -0.08312106050182394,
+            -0.04437893949817606
+          ]
+        },
+        "win_share": 0.43625
+      }
+    }
+  },
+  "maker_duel": {
+    "first_seed": 554000000,
+    "pairs": 2000,
+    "players": {
+      "late_copper_instead_of_buying": {
+        "capped": 0,
+        "counts": {
+          "Artisan to Province": 1067,
+          "Artisan to Province_games": 1065,
+          "Copper to Candlestick Maker": 3693,
+          "Copper to Candlestick Maker_games": 3693,
+          "Duchy to Province": 1987,
+          "Duchy to Province_games": 1683,
+          "Gold to Province": 2244,
+          "Gold to Province_games": 2059,
+          "Silver to Province": 193,
+          "Silver to Province_games": 193,
+          "butcher_gains": 3999,
+          "butcher_gains_games": 3999,
+          "double_buy_turns": 0,
+          "double_buy_turns_games": 0,
+          "double_gain_turns": 3229,
+          "double_gain_turns_games": 2696,
+          "duchies": 9234,
+          "duchies_games": 3718,
+          "extra_buy_turns": 7291,
+          "extra_buy_turns_games": 3561,
+          "maker_gains": 3693,
+          "maker_gains_games": 3693,
+          "money_only_turns": 0,
+          "money_only_turns_games": 0,
+          "province_buys": 9472,
+          "province_buys_games": 3975,
+          "province_gains": 14963,
+          "province_gains_games": 3994,
+          "ready_turns": 0,
+          "ready_turns_games": 0,
+          "turns": 57674,
+          "turns_games": 4000,
+          "upgrade_and_buy_turns": 3200,
+          "upgrade_and_buy_turns_games": 2677,
+          "used_extra_turns": 1337,
+          "used_extra_turns_games": 1258
+        },
+        "games": 4000,
+        "interval": [
+          0.40922551114751043,
+          0.43652448885248957
+        ],
+        "mean_margin": -2.46275,
+        "status": "worse",
+        "ties": 1,
+        "win_share": 0.422875
+      },
+      "late_copper_then_upgrades": {
+        "capped": 0,
+        "counts": {
+          "Artisan to Province": 1008,
+          "Artisan to Province_games": 1004,
+          "Copper to Candlestick Maker": 610,
+          "Copper to Candlestick Maker_games": 610,
+          "Duchy to Province": 2033,
+          "Duchy to Province_games": 1746,
+          "Gold to Province": 1636,
+          "Gold to Province_games": 1522,
+          "Silver to Province": 654,
+          "Silver to Province_games": 641,
+          "butcher_gains": 3999,
+          "butcher_gains_games": 3999,
+          "double_buy_turns": 6,
+          "double_buy_turns_games": 5,
+          "double_gain_turns": 3328,
+          "double_gain_turns_games": 2736,
+          "duchies": 8288,
+          "duchies_games": 3641,
+          "extra_buy_turns": 19757,
+          "extra_buy_turns_games": 3938,
+          "maker_gains": 3946,
+          "maker_gains_games": 3946,
+          "money_only_turns": 0,
+          "money_only_turns_games": 0,
+          "province_buys": 10533,
+          "province_buys_games": 3994,
+          "province_gains": 15864,
+          "province_gains_games": 4000,
+          "ready_turns": 6,
+          "ready_turns_games": 5,
+          "turns": 56888,
+          "turns_games": 4000,
+          "upgrade_and_buy_turns": 3307,
+          "upgrade_and_buy_turns_games": 2723,
+          "used_extra_turns": 3481,
+          "used_extra_turns_games": 2343
+        },
+        "games": 4000,
+        "interval": [
+          0.48479608134712854,
+          0.49620391865287145
+        ],
+        "mean_margin": -0.27575,
+        "status": "worse",
+        "ties": 0,
+        "win_share": 0.4905
+      },
+      "late_without_maker": {
+        "capped": 0,
+        "counts": {
+          "Artisan to Province": 1386,
+          "Artisan to Province_games": 1375,
+          "Duchy to Province": 1885,
+          "Duchy to Province_games": 1620,
+          "Gold to Province": 1317,
+          "Gold to Province_games": 1253,
+          "Silver to Province": 204,
+          "Silver to Province_games": 204,
+          "butcher_gains": 3999,
+          "butcher_gains_games": 3999,
+          "double_buy_turns": 0,
+          "double_buy_turns_games": 0,
+          "double_gain_turns": 2857,
+          "double_gain_turns_games": 2595,
+          "duchies": 8314,
+          "duchies_games": 3571,
+          "extra_buy_turns": 0,
+          "extra_buy_turns_games": 0,
+          "maker_gains": 0,
+          "maker_gains_games": 0,
+          "money_only_turns": 0,
+          "money_only_turns_games": 0,
+          "province_buys": 11057,
+          "province_buys_games": 3985,
+          "province_gains": 15849,
+          "province_gains_games": 3999,
+          "ready_turns": 0,
+          "ready_turns_games": 0,
+          "turns": 56735,
+          "turns_games": 4000,
+          "upgrade_and_buy_turns": 2807,
+          "upgrade_and_buy_turns_games": 2557,
+          "used_extra_turns": 0,
+          "used_extra_turns_games": 0
+        },
+        "games": 4000,
+        "interval": [
+          0.47559676197245954,
+          0.5031532380275405
+        ],
+        "mean_margin": -0.53575,
+        "status": "inconclusive",
+        "ties": 1,
+        "win_share": 0.489375
+      }
+    }
+  },
+  "maker_money": {
+    "first_seed": 555000000,
+    "pairs": 800,
+    "players": {
+      "earlier_maker": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 0,
+          "butcher_gains_games": 0,
+          "double_buy_turns": 43,
+          "double_buy_turns_games": 43,
+          "double_gain_turns": 43,
+          "double_gain_turns_games": 43,
+          "duchies": 9456,
+          "duchies_games": 1586,
+          "extra_buy_turns": 12351,
+          "extra_buy_turns_games": 1571,
+          "maker_gains": 1576,
+          "maker_gains_games": 1576,
+          "money_only_turns": 3,
+          "money_only_turns_games": 3,
+          "province_buys": 5200,
+          "province_buys_games": 1600,
+          "province_gains": 5200,
+          "province_gains_games": 1600,
+          "ready_turns": 44,
+          "ready_turns_games": 44,
+          "turns": 26493,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 2506,
+          "used_extra_turns_games": 1367
+        },
+        "games": 1600,
+        "interval": [
+          0.6306237043387019,
+          0.6756262956612981
+        ],
+        "mean_margin": 4.53375,
+        "status": "improved",
+        "ties": 0,
+        "vs_late_butcher": {
+          "change": -0.0096875,
+          "interval": [
+            -0.03212108105197735,
+            0.012746081051977347
+          ]
+        },
+        "win_share": 0.653125
+      },
+      "early_copper_then_upgrades": {
+        "capped": 0,
+        "counts": {
+          "Artisan to Province": 2143,
+          "Artisan to Province_games": 1481,
+          "Copper to Candlestick Maker": 1573,
+          "Copper to Candlestick Maker_games": 1573,
+          "Duchy to Province": 552,
+          "Duchy to Province_games": 519,
+          "Gold to Province": 301,
+          "Gold to Province_games": 287,
+          "Silver to Province": 253,
+          "Silver to Province_games": 251,
+          "Throne Room to Province": 5,
+          "Throne Room to Province_games": 5,
+          "butcher_gains": 1598,
+          "butcher_gains_games": 1598,
+          "double_buy_turns": 0,
+          "double_buy_turns_games": 0,
+          "double_gain_turns": 1305,
+          "double_gain_turns_games": 1121,
+          "duchies": 2888,
+          "duchies_games": 1240,
+          "extra_buy_turns": 5667,
+          "extra_buy_turns_games": 1572,
+          "maker_gains": 1573,
+          "maker_gains_games": 1573,
+          "money_only_turns": 0,
+          "money_only_turns_games": 0,
+          "province_buys": 2908,
+          "province_buys_games": 1575,
+          "province_gains": 6162,
+          "province_gains_games": 1600,
+          "ready_turns": 0,
+          "ready_turns_games": 0,
+          "turns": 24005,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 1243,
+          "upgrade_and_buy_turns_games": 1077,
+          "used_extra_turns": 1811,
+          "used_extra_turns_games": 1129
+        },
+        "games": 1600,
+        "interval": [
+          0.4096977480903338,
+          0.45655225190966614
+        ],
+        "mean_margin": -1.603125,
+        "status": "worse",
+        "ties": 2,
+        "vs_late_butcher": {
+          "change": -0.2296875,
+          "interval": [
+            -0.2588396482285402,
+            -0.20053535177145979
+          ]
+        },
+        "win_share": 0.433125
+      },
+      "late_butcher": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 0,
+          "butcher_gains_games": 0,
+          "double_buy_turns": 45,
+          "double_buy_turns_games": 45,
+          "double_gain_turns": 45,
+          "double_gain_turns_games": 45,
+          "duchies": 9439,
+          "duchies_games": 1588,
+          "extra_buy_turns": 9441,
+          "extra_buy_turns_games": 1430,
+          "maker_gains": 1449,
+          "maker_gains_games": 1449,
+          "money_only_turns": 6,
+          "money_only_turns_games": 6,
+          "province_buys": 5287,
+          "province_buys_games": 1600,
+          "province_gains": 5287,
+          "province_gains_games": 1600,
+          "ready_turns": 45,
+          "ready_turns_games": 45,
+          "turns": 26393,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 2121,
+          "used_extra_turns_games": 1240
+        },
+        "games": 1600,
+        "interval": [
+          0.6396363137029644,
+          0.6859886862970357
+        ],
+        "mean_margin": 5.196875,
+        "status": "improved",
+        "ties": 1,
+        "win_share": 0.6628125
+      },
+      "late_without_maker": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 0,
+          "butcher_gains_games": 0,
+          "double_buy_turns": 0,
+          "double_buy_turns_games": 0,
+          "double_gain_turns": 0,
+          "double_gain_turns_games": 0,
+          "duchies": 9926,
+          "duchies_games": 1590,
+          "extra_buy_turns": 0,
+          "extra_buy_turns_games": 0,
+          "maker_gains": 0,
+          "maker_gains_games": 0,
+          "money_only_turns": 54,
+          "money_only_turns_games": 53,
+          "province_buys": 5004,
+          "province_buys_games": 1595,
+          "province_gains": 5004,
+          "province_gains_games": 1595,
+          "ready_turns": 0,
+          "ready_turns_games": 0,
+          "turns": 27026,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 0,
+          "used_extra_turns_games": 0
+        },
+        "games": 1600,
+        "interval": [
+          0.5736973811855415,
+          0.6200526188144586
+        ],
+        "mean_margin": 2.91,
+        "status": "improved",
+        "ties": 2,
+        "vs_late_butcher": {
+          "change": -0.0659375,
+          "interval": [
+            -0.09385939780973432,
+            -0.038015602190265674
+          ]
+        },
+        "win_share": 0.596875
+      },
+      "save_for_16": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 0,
+          "butcher_gains_games": 0,
+          "double_buy_turns": 1331,
+          "double_buy_turns_games": 1121,
+          "double_gain_turns": 1331,
+          "double_gain_turns_games": 1121,
+          "duchies": 9594,
+          "duchies_games": 1591,
+          "extra_buy_turns": 12231,
+          "extra_buy_turns_games": 1571,
+          "maker_gains": 1573,
+          "maker_gains_games": 1573,
+          "money_only_turns": 97,
+          "money_only_turns_games": 86,
+          "province_buys": 4896,
+          "province_buys_games": 1599,
+          "province_gains": 4896,
+          "province_gains_games": 1599,
+          "ready_turns": 1393,
+          "ready_turns_games": 1180,
+          "turns": 26827,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 4667,
+          "used_extra_turns_games": 1558
+        },
+        "games": 1600,
+        "interval": [
+          0.6006855893744909,
+          0.6468144106255092
+        ],
+        "mean_margin": 2.826875,
+        "status": "improved",
+        "ties": 0,
+        "vs_late_butcher": {
+          "change": -0.0390625,
+          "interval": [
+            -0.06657744931473933,
+            -0.011547550685260675
+          ]
+        },
+        "win_share": 0.62375
+      },
+      "two_makers": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 0,
+          "butcher_gains_games": 0,
+          "double_buy_turns": 46,
+          "double_buy_turns_games": 46,
+          "double_gain_turns": 46,
+          "double_gain_turns_games": 46,
+          "duchies": 9129,
+          "duchies_games": 1581,
+          "extra_buy_turns": 14161,
+          "extra_buy_turns_games": 1571,
+          "maker_gains": 3125,
+          "maker_gains_games": 1576,
+          "money_only_turns": 0,
+          "money_only_turns_games": 0,
+          "province_buys": 5081,
+          "province_buys_games": 1600,
+          "province_gains": 5081,
+          "province_gains_games": 1600,
+          "ready_turns": 47,
+          "ready_turns_games": 47,
+          "turns": 26704,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 3655,
+          "used_extra_turns_games": 1495
+        },
+        "games": 1600,
+        "interval": [
+          0.6002678345783269,
+          0.6447321654216732
+        ],
+        "mean_margin": 3.614375,
+        "status": "improved",
+        "ties": 0,
+        "vs_late_butcher": {
+          "change": -0.0403125,
+          "interval": [
+            -0.0668142281651546,
+            -0.013810771834845397
+          ]
+        },
+        "win_share": 0.6225
+      }
+    }
+  },
+  "money": {
+    "first_seed": 552000000,
+    "pairs": 800,
+    "players": {
+      "late_butcher": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 0,
+          "butcher_gains_games": 0,
+          "double_buy_turns": 53,
+          "double_buy_turns_games": 53,
+          "double_gain_turns": 53,
+          "double_gain_turns_games": 53,
+          "duchies": 9617,
+          "duchies_games": 1589,
+          "extra_buy_turns": 9261,
+          "extra_buy_turns_games": 1418,
+          "maker_gains": 1421,
+          "maker_gains_games": 1421,
+          "money_only_turns": 10,
+          "money_only_turns_games": 10,
+          "province_buys": 5381,
+          "province_buys_games": 1599,
+          "province_gains": 5381,
+          "province_gains_games": 1599,
+          "ready_turns": 55,
+          "ready_turns_games": 55,
+          "turns": 26598,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 2111,
+          "used_extra_turns_games": 1221
+        },
+        "games": 1600,
+        "interval": [
+          0.6868155672422565,
+          0.7300594327577437
+        ],
+        "mean_margin": 6.0675,
+        "status": "improved",
+        "ties": 1,
+        "vs_original": {
+          "change": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "win_share": 0.7084375
+      },
+      "original": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 0,
+          "butcher_gains_games": 0,
+          "double_buy_turns": 53,
+          "double_buy_turns_games": 53,
+          "double_gain_turns": 53,
+          "double_gain_turns_games": 53,
+          "duchies": 9617,
+          "duchies_games": 1589,
+          "extra_buy_turns": 9261,
+          "extra_buy_turns_games": 1418,
+          "maker_gains": 1421,
+          "maker_gains_games": 1421,
+          "money_only_turns": 10,
+          "money_only_turns_games": 10,
+          "province_buys": 5381,
+          "province_buys_games": 1599,
+          "province_gains": 5381,
+          "province_gains_games": 1599,
+          "ready_turns": 55,
+          "ready_turns_games": 55,
+          "turns": 26598,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 2111,
+          "used_extra_turns_games": 1221
+        },
+        "games": 1600,
+        "interval": [
+          0.6868155672422565,
+          0.7300594327577437
+        ],
+        "mean_margin": 6.0675,
+        "status": "improved",
+        "ties": 1,
+        "vs_late_butcher": {
+          "change": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "win_share": 0.7084375
+      },
+      "unconditional": {
+        "capped": 0,
+        "counts": {
+          "Artisan to Province": 338,
+          "Artisan to Province_games": 305,
+          "Duchy to Province": 78,
+          "Duchy to Province_games": 77,
+          "Gold to Province": 49,
+          "Gold to Province_games": 49,
+          "Silver to Province": 11,
+          "Silver to Province_games": 11,
+          "butcher_gains": 399,
+          "butcher_gains_games": 399,
+          "double_buy_turns": 0,
+          "double_buy_turns_games": 0,
+          "double_gain_turns": 278,
+          "double_gain_turns_games": 260,
+          "duchies": 9355,
+          "duchies_games": 1589,
+          "extra_buy_turns": 9127,
+          "extra_buy_turns_games": 1404,
+          "maker_gains": 1408,
+          "maker_gains_games": 1408,
+          "money_only_turns": 0,
+          "money_only_turns_games": 0,
+          "province_buys": 5006,
+          "province_buys_games": 1598,
+          "province_gains": 5482,
+          "province_gains_games": 1599,
+          "ready_turns": 0,
+          "ready_turns_games": 0,
+          "turns": 26217,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 275,
+          "upgrade_and_buy_turns_games": 258,
+          "used_extra_turns": 1986,
+          "used_extra_turns_games": 1183
+        },
+        "games": 1600,
+        "interval": [
+          0.6857172573422535,
+          0.7286577426577464
+        ],
+        "mean_margin": 6.235,
+        "status": "improved",
+        "ties": 1,
+        "vs_late_butcher": {
+          "change": -0.00125,
+          "interval": [
+            -0.008816957746025878,
+            0.006316957746025879
+          ]
+        },
+        "vs_original": {
+          "change": -0.00125,
+          "interval": [
+            -0.008816957746025878,
+            0.006316957746025879
+          ]
+        },
+        "win_share": 0.7071875
+      }
+    }
+  },
+  "replication": {
+    "first_seed": 551000000,
+    "pairs": 2000,
+    "players": {
+      "late_butcher": {
+        "capped": 0,
+        "counts": {
+          "Artisan to Province": 1479,
+          "Artisan to Province_games": 1465,
+          "Duchy to Province": 2672,
+          "Duchy to Province_games": 2147,
+          "Gold to Province": 1682,
+          "Gold to Province_games": 1543,
+          "Silver to Province": 691,
+          "Silver to Province_games": 668,
+          "butcher_gains": 4000,
+          "butcher_gains_games": 4000,
+          "double_buy_turns": 6,
+          "double_buy_turns_games": 6,
+          "double_gain_turns": 3829,
+          "double_gain_turns_games": 2975,
+          "duchies": 9321,
+          "duchies_games": 3725,
+          "extra_buy_turns": 21055,
+          "extra_buy_turns_games": 3458,
+          "maker_gains": 3468,
+          "maker_gains_games": 3468,
+          "money_only_turns": 0,
+          "money_only_turns_games": 0,
+          "province_buys": 13216,
+          "province_buys_games": 3999,
+          "province_gains": 19740,
+          "province_gains_games": 4000,
+          "ready_turns": 6,
+          "ready_turns_games": 6,
+          "turns": 61746,
+          "turns_games": 4000,
+          "upgrade_and_buy_turns": 3796,
+          "upgrade_and_buy_turns_games": 2960,
+          "used_extra_turns": 3857,
+          "used_extra_turns_games": 2325
+        },
+        "games": 4000,
+        "interval": [
+          0.61790108835185,
+          0.6395989116481501
+        ],
+        "mean_margin": 4.09925,
+        "status": "improved",
+        "ties": 4,
+        "win_share": 0.62875
+      }
+    }
+  },
+  "search": {
+    "first_seed": 553000000,
+    "pairs": 800,
+    "players": {
+      "late_butcher": {
+        "capped": 0,
+        "counts": {
+          "Artisan to Province": 575,
+          "Artisan to Province_games": 570,
+          "Duchy to Province": 1107,
+          "Duchy to Province_games": 873,
+          "Gold to Province": 676,
+          "Gold to Province_games": 623,
+          "Silver to Province": 285,
+          "Silver to Province_games": 274,
+          "butcher_gains": 1600,
+          "butcher_gains_games": 1600,
+          "double_buy_turns": 0,
+          "double_buy_turns_games": 0,
+          "double_gain_turns": 1557,
+          "double_gain_turns_games": 1213,
+          "duchies": 3711,
+          "duchies_games": 1487,
+          "extra_buy_turns": 8187,
+          "extra_buy_turns_games": 1350,
+          "maker_gains": 1353,
+          "maker_gains_games": 1353,
+          "money_only_turns": 1,
+          "money_only_turns_games": 1,
+          "province_buys": 5221,
+          "province_buys_games": 1600,
+          "province_gains": 7864,
+          "province_gains_games": 1600,
+          "ready_turns": 0,
+          "ready_turns_games": 0,
+          "turns": 24571,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 1545,
+          "upgrade_and_buy_turns_games": 1207,
+          "used_extra_turns": 1510,
+          "used_extra_turns_games": 936
+        },
+        "games": 1600,
+        "interval": [
+          0.6061043283967755,
+          0.6420206716032244
+        ],
+        "mean_margin": 3.6425,
+        "status": "improved",
+        "ties": 1,
+        "vs_original": {
+          "change": 0.1415625,
+          "interval": [
+            0.11942740508318254,
+            0.16369759491681746
+          ]
+        },
+        "win_share": 0.6240625
+      },
+      "original": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 0,
+          "butcher_gains_games": 0,
+          "double_buy_turns": 28,
+          "double_buy_turns_games": 28,
+          "double_gain_turns": 28,
+          "double_gain_turns_games": 28,
+          "duchies": 6177,
+          "duchies_games": 1600,
+          "extra_buy_turns": 9426,
+          "extra_buy_turns_games": 1457,
+          "maker_gains": 1466,
+          "maker_gains_games": 1466,
+          "money_only_turns": 12,
+          "money_only_turns_games": 11,
+          "province_buys": 6307,
+          "province_buys_games": 1600,
+          "province_gains": 6307,
+          "province_gains_games": 1600,
+          "ready_turns": 28,
+          "ready_turns_games": 28,
+          "turns": 27210,
+          "turns_games": 1600,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 1994,
+          "used_extra_turns_games": 1120
+        },
+        "games": 1600,
+        "interval": [
+          0.468664522938773,
+          0.496335477061227
+        ],
+        "mean_margin": -0.461875,
+        "status": "worse",
+        "ties": 0,
+        "vs_late_butcher": {
+          "change": -0.1415625,
+          "interval": [
+            -0.16369759491681746,
+            -0.11942740508318254
+          ]
+        },
+        "win_share": 0.4825
+      }
+    }
+  }
+}
