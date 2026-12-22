@@ -157,12 +157,25 @@ class GeneticAI(AI):
 
     def choose_sentry_disposition(self, state, player, card, revealed):
         hook = getattr(self.strategy, "choose_sentry_disposition", None)
-        return hook(state, player, card, revealed) if hook else None
+        if hook is not None:
+            return hook(state, player, card, revealed)
+        if policy(self.strategy, "sentry").get("follow_trash_priority"):
+            if self.strategy.choose_trash(state, player, [card]) is card:
+                return "trash"
+            return "discard" if card.is_victory and not card.is_action else "keep"
+        return None
 
     def choose_card_to_topdeck_from_hand(self, state, player, choices, reason=None):
         hook = getattr(self.strategy, "choose_card_to_topdeck_from_hand", None)
         if hook is not None:
             return hook(state, player, choices, reason=reason)
+        if reason == "artisan" and choices and policy(self.strategy, "artisan").get("keep_playable_draw"):
+            # Draw now if possible, otherwise save a starter for next turn.
+            if not player.actions:
+                actions = [c for c in choices if c.is_action]
+                if actions:
+                    return max(actions, key=lambda c: (c.stats.actions > 0, c.stats.cards, c.stats.actions))
+            return min(choices, key=lambda c: (c.is_action, c.is_treasure, c.stats.coins, c.stats.cards))
         return super().choose_card_to_topdeck_from_hand(state, player, choices, reason=reason)
 
     def choose_card_to_raze(self, state, player, choices):

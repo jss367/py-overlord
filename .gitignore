@@ -186,6 +186,7 @@ battle_logs/*
 !/reports/research/blind-strategy-search.json
 !/reports/research/rival-evaluation.json
 !/reports/research/engine-generation.json
+!/reports/research/discovering-draw-engines.json
 !/reports/research/adaptive-refinement.json
 !/reports/research/oslo-reflective-strategy-comparison.json
 !/reports/research/oslo-strategic-genome-coverage.json

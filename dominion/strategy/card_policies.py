@@ -5,6 +5,8 @@ import json
 
 # Each vocabulary is deliberately finite; None inherits, {} declares no overrides.
 POLICY_DOMAINS = {
+    'sentry': {'follow_trash_priority': (False, True)},
+    'artisan': {'keep_playable_draw': (False, True)},
     'squire': {'support_actions': (False, True)},
     'watchtower': {'keep_copper_below_income': (0, 3, 5), 'topdeck_min_cost': (3, 4, 5),
                   'terminal_limit': (2, 4, 6), 'topdeck_hand_limit': (3, 5, 8)},
@@ -16,9 +18,19 @@ POLICY_DOMAINS = {
                      'keep_good_copies': (0, 1, 2)},
     'gain_order': {'first': ('sleigh', 'sheepdog', 'cargo_ship')},
 }
-FAMILY_CARDS = {'squire': {'Squire'}, 'watchtower': {'Watchtower'}, 'clerk': {'Clerk'},
+FAMILY_CARDS = {'sentry': {'Sentry'}, 'artisan': {'Artisan'},
+                'squire': {'Squire'}, 'watchtower': {'Watchtower'}, 'clerk': {'Clerk'},
                 'investment': {'Investment'}, 'bounty_hunter': {'Bounty Hunter'},
                 'gain_order': {'Sleigh', 'Sheepdog', 'Cargo Ship'}}
+
+
+def draw_policies(cards):
+    """Connect deck priorities to individual decisions only for cards in use."""
+    settings = {
+        "sentry": {"follow_trash_priority": True},
+        "artisan": {"keep_playable_draw": True},
+    }
+    return {key: value for key, value in settings.items() if FAMILY_CARDS[key] & cards} or None
 
 
 def validate_policies(policies):

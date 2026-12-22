@@ -78,6 +78,17 @@ The example saves the recommendation in `reports/search/suzhou/blind-seed-501/`.
 `--blind` to use the new proposals against library players or a specific
 incumbent. Use `--classic` to replay the earlier generator and ranking.
 
+[See how the search found Sentry and Artisan](reports/strategies/discovering-draw-engines.html).
+Draw that replaces its Action can now be combined with independent choices
+of trashing, extra Actions, extra Buys and a gainer that can reach the draw
+pile. The default search tests up to 16 combinations at two sizes. Use
+`--no-chained-draw` to replay the preceding search. This comparison runs
+both versions before loading a benchmark opponent.
+
+```bash
+PYTHONPATH=. python scripts/benchmark_blind_search.py --compare-draw --board butcher_sentry --seed 501 --games 6000 --validation-pairs 500 --test-pairs 500 --workers 8
+```
+
 ### Compare adaptive and fixed refinement
 
 With `--search-games`, the two adaptive rounds use up to 5% and 4% of the
@@ -99,7 +110,7 @@ also includes repeat searches on three boards and a follow-up on First Game.
 ### Reproduce earlier comparisons
 
 [See what the expanded generator found](reports/strategies/engine-generation.html).
-Use `--blind --original-plans` to replay the previous generator with the
+Use `--blind --original-plans` to replay the generator before complete engines with the
 current rival evaluation. To compare generators with the same opening
 screen and game budget, run
 
@@ -233,6 +244,9 @@ Generated strategy modules and their sibling imports use the shipped package,
 preserving factory and class identity across discovery and direct imports. If an
 unrelated `generated_strategies` package was already imported, discovery raises
 an import error rather than mixing packages.
+
+For the 544-card rules audit, see the [card-by-card discrepancies](docs/card-rules-results.md)
+and [how to reproduce the checks](docs/card-rules-audit.md).
 
 For reusable card decisions, strategy override hooks, and the optimization
 backlog, see [Shared card decisions](docs/card-tactical-defaults.md), the

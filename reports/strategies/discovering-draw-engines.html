@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding the Sentry and Artisan Engine from the Board Alone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f4;color:#163832;font:16px/1.62 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:24px clamp(16px,5vw,60px) 64px}
+nav{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:.93rem}
+a{color:#03624f;text-underline-offset:.2em}
+header{margin:3rem 0 1.6rem;padding-bottom:.7rem;border-bottom:2px solid #31594c}
+h1,h2,h3{font:normal 2.1rem/1.1 Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.35rem,6vw,4.5rem);max-width:22ch;margin:.65rem 0 1.4rem}
+h2{margin:2.3rem 0 .8rem}h3{font-size:1.45rem;margin:0 0 .6rem}
+p,li{max-width:75ch}header p{font-size:1.17rem;max-width:68ch}
+.kicker,th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#3b6057;font-weight:680}
+.pair{display:grid;gap:15px;grid-template-columns:1fr 1fr}
+article{background:white;border:1px solid #d5dfd8;border-radius:8px;padding:20px}
+article p{margin:0}li+li{margin-top:.7rem}
+.note{font-size:.92rem;color:#456059}
+.scroll{overflow-x:auto}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right}
+td,th{border-bottom:1px solid #c8d9d1;padding:12px 10px}td{white-space:nowrap}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td small{display:block;color:#456059}
+td strong{color:#006653}
+pre{background:#123831;color:#f3f9ed;overflow:auto;padding:18px;border-radius:8px}
+pre,code{font:.89rem/1.55 ui-monospace,monospace}
+@media(max-width:670px){.pair{grid-template-columns:1fr}h2{font-size:1.75rem}header{margin-top:2rem}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">Strategy index</a><a href="../boards/butcher-sentry.html">The ten piles</a><a href="sentry-artisan-strategy-guide.html">Hand-built engine</a><a href="#replay">Repeat the search</a><a href="../research/discovering-draw-engines.json">Match data</a></nav>
+<header>
+<div class="kicker">Blind strategy search · Two kingdoms</div>
+<h1>Finding the Sentry and Artisan engine from the board alone</h1>
+<p>All three searches found Sentry, Artisan and Laboratory. Two added Throne Room and extra Artisans. The selected decks scored <strong>61.7%</strong> in direct games against the Butcher and Smithy decks chosen by the previous search.</p>
+</header>
+<h2>Why the combination was hard to find</h2>
+<p>The earlier search tried adding a trasher or a gainer to a draw deck. Its main engine builder looked for a card like Village that supplies two Actions. On this board those choices hid a productive interaction. Playing Throne Room on Laboratory costs one Action, draws four cards and gives back two Actions. That leaves room for a terminal Action such as Artisan.</p>
+<p>The new search starts with a card that draws at least two cards and replaces its Action. It tests four kinds of support independently. A helper can be absent even when the kingdom offers it.</p>
+<div class="pair">
+<article><h3>Gain more draw</h3><p>Check which gainers can reach the draw pile at its setup cost. Artisan can gain a $5 Laboratory. A $4 Workshop would need a discount. The first Artisan can help build the deck before it draws reliably.</p></article>
+<article><h3>Thin the deck</h3><p>Sentry can remove Estates and Copper while replacing its Action. It uses the deck’s trash priorities, which preserve late Estates and keep Copper when the remaining Treasures are worth less than $6.</p></article>
+<article><h3>Make room for terminals</h3><p>A multiplier can fill the same role as a Village. Wait for enough targets to make the first Throne Room worthwhile. Require more targets before spending a free gain on it instead of Laboratory.</p></article>
+<article><h3>Spend a small hand</h3><p>Candlestick Maker fits a $2 hand that cannot buy Silver. It provides a Coffer and an extra Buy without consuming an Action. The search also tries each build without it.</p></article>
+</div>
+<p>On this kingdom there are 15 nonempty sets of helpers. Each gets a shorter build that targets four Laboratories and a longer one that targets eight. On a larger menu, the search samples up to 16 combinations with a reproducible seed. These candidates compete with the earlier plans even if their individual cards did poorly in the opening round.</p>
+<h2>How the decks played</h2>
+<p>The larger five-card plan aims for two Sentries, up to three Artisans, two Throne Rooms and one Candlestick Maker. It buys another Artisan only when it has at least as many Laboratories as Artisans. If copies of Laboratory or Artisan go missing from the Supply beyond what the player owns, it stops buying extra Artisans and adding extra Throne Rooms. Trashing can give the same signal.</p>
+<p>Artisan puts the gained card in hand. With Actions left, put a dead card back and play the new draw card. Otherwise save a starter for the next turn. Once the Laboratory pile runs out, Artisan can gain Duchies and the player can buy Provinces even if it missed the draw target. Four Provinces left or reaching turn 16 also releases the target.</p>
+<h3 style="margin-top:1.6rem">Why the topdeck matters</h3>
+<p>In a development check, we kept the larger deck’s purchases fixed and changed only how it played two cards. Its score against the previous one-Butcher, one-Smithy deck was 47.1% with default play, 45.8% with the Sentry change alone, 62.7% with the Artisan change alone and 64.8% with both. Each version played the same 240 shuffle pairs. These games informed the design and are separate from the results below.</p>
+<h2>What won on fresh shuffles</h2>
+<p>The specialist was the <a href="sentry-artisan-strategy-guide.html">hand-built Sentry and Artisan player</a>. Across the three seeds, the previous recommendations averaged 30.6% against it and the new ones averaged 44.8%. The specialist still had an edge in all three matches. All three new decks included Candlestick Maker. The version without Throne Room was less effective against its predecessor but competitive with the other versions against the specialist.</p>
+<div class="scroll">
+<table>
+<thead><tr><th scope="col">New selection and seed</th><th scope="col">Previous vs. specialist</th><th scope="col">New vs. specialist</th><th scope="col">New vs. previous</th></tr></thead>
+<tbody>
+<tr><td><strong>One Artisan, no Throne Room</strong><small>Seed 501</small></td><td>29.35%<small>26.52%–32.18%</small></td><td>45.30%<small>42.87%–47.73%</small></td><td>52.95%<small>50.04%–55.86%</small></td></tr>
+<tr><td><strong>Two Throne Rooms</strong><small>Seed 502</small></td><td>32.20%<small>29.37%–35.03%</small></td><td>44.20%<small>41.80%–46.60%</small></td><td>66.70%<small>63.79%–69.61%</small></td></tr>
+<tr><td><strong>Two Throne Rooms</strong><small>Seed 503</small></td><td>30.30%<small>27.40%–33.20%</small></td><td>44.80%<small>42.47%–47.13%</small></td><td>65.50%<small>62.51%–68.49%</small></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Each score counts wins plus half of ties. The ranges are 95% intervals over 500 shuffle pairs with starting seats reversed. They measure shuffle variation for the saved decks. Three searches tell us little about how often a particular build will win selection on future seeds.</p>
+<h2>Does it transfer to another board?</h2>
+<p>On <a href="sentry-hunting-party-strategy-guide.html">Sentry and Hunting Party</a>, the search chose four Hunting Parties, two Artisans, a Bazaar and a Candlestick Maker. It skipped Sentry. Against the registered specialist, the new deck scored 74.5%, up from 57.5%. But it scored only <strong>42.0%</strong> (95% interval 39.1%–44.9%) against the old recommendation, which used Sentry, Hunting Party and Vassal. The search can assemble different combinations on another kingdom. This single run also shows why a higher score against one opponent does not establish a stronger deck overall.</p>
+<h2>What the test establishes</h2>
+<p>The earlier and new generators saw the same opening games and each spent 6,000 games selecting a player. The extra plans shared the existing refinement budget. The top five played one another and Big Money. Each recommendation then had to pass 1,000 independent games against Big Money. Only after selection did the benchmark load the specialist and play the three comparisons on new shuffles.</p>
+<p>We knew the hand-built strategy when designing the rules. The search has that human guidance about how cards can work together. It receives no strategy name, card combination or saved player as a hint. The comparison measures whether those rules let it rediscover this family of decks. It cannot establish the best possible strategy, and this search still skips these draw combinations in Colony games.</p>
+<h2 id="replay">Repeat the search</h2>
+<p>Run from the repository root. The first command saves the selected player, its priority lists, the playoff standings and a separate validation result. Add <code>--no-chained-draw</code> to replay the previous search.</p>
+<pre>python -m dominion.search --blind --board boards/butcher_sentry.txt \
+  --seed 502 --search-games 6000 --validation-pairs 500 --workers 12</pre>
+<p>To reproduce all four comparisons, use a separate output folder for each seed. Each folder contains both exported players and a summary of the matches.</p>
+<pre>for seed in 501 502 503
+do
+  PYTHONPATH=. python scripts/benchmark_blind_search.py --compare-draw \
+    --board butcher_sentry --seed "$seed" --games 6000 --validation-pairs 500 \
+    --test-pairs 500 --workers 12 --output-dir "reports/search/draw-$seed"
+done
+
+PYTHONPATH=. python scripts/benchmark_blind_search.py --compare-draw \
+  --board sentry_hunting_party --seed 504 --games 6000 --validation-pairs 500 \
+  --test-pairs 500 --workers 12 --output-dir reports/search/draw-504</pre>
+<details>
+<summary>Repeat the four play decisions from the exported deck</summary>
+<p>After the comparisons, save this as <code>compare_draw_decisions.py</code> in the repository root. Run <code>python compare_draw_decisions.py</code>. Scores appear in the same order as in the development check.</p>
+<pre>from copy import deepcopy
+from runpy import run_path
+from dominion.analysis.challenge_matches import play_matches
+from dominion.boards.loader import load_board
+from dominion.simulation.strategy_battle import StrategyBattle
+from scripts.compare_sentry_artisan import previous_player
+
+if __name__ == &quot;__main__&quot;:
+    board = load_board(&quot;boards/butcher_sentry.txt&quot;)
+    path = &quot;reports/search/draw-502/draw/butcher_sentry/strategy.py&quot;
+    selected = run_path(path)[&quot;create_recommendation&quot;]()
+    opponent = previous_player(board)
+    matches = []
+    for cards in ([], [&quot;sentry&quot;], [&quot;artisan&quot;], [&quot;sentry&quot;, &quot;artisan&quot;]):
+        player = deepcopy(selected)
+        settings = selected.card_decision_policies
+        player.card_decision_policies = {k: settings[k] for k in cards}
+        matches.append((player, opponent))
+    with StrategyBattle(board_config=board, workers=8, log_frequency=0) as battle:
+        for match in play_matches(battle, matches, first_seed=8724600, pairs=240):
+            print(f&quot;{match.share:.1%}&quot;)</pre>
+</details>
+</main>
+</body>
+</html>
