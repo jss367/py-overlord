@@ -11,6 +11,7 @@ from pathlib import Path
 import random
 from statistics import fmean
 
+from dominion.analysis.blind_playoff import select_with_rivals
 from dominion.analysis.challenge_matches import compare_control, play_matches, verdict
 from dominion.analysis.challengers import (
     Candidate,
@@ -58,7 +59,15 @@ class Search:
     """Keep selection games separate from one final test of the saved policy."""
 
     def __init__(
-        self, battle, seed, pairs, *, blind=False, classic=False, search_games=None
+        self,
+        battle,
+        seed,
+        pairs,
+        *,
+        blind=False,
+        classic=False,
+        money_shortlist=False,
+        search_games=None,
     ):
         if seed < 0 or not 1 <= pairs <= 10000:
             raise ValueError("Use a nonnegative seed and 1 to 10,000 screening pairs")
@@ -68,6 +77,10 @@ class Search:
         self.pairs = pairs
         self.classic = classic
         self.blind_playoff = blind and not classic
+        if money_shortlist and not self.blind_playoff:
+            raise ValueError("--money-shortlist requires --blind without --classic")
+        self.use_rivals = self.blind_playoff and not money_shortlist
+        self.playoff = None
         self.budget = None
         if search_games is not None:
             if not blind:
@@ -81,12 +94,14 @@ class Search:
             # Big Money separates good plans from weak ones but is a poor
             # judge of races between two strong engines.
             shortlist, final = (16, 10) if self.blind_playoff else (24, 14)
+            if self.use_rivals:
+                shortlist, final = 18, 8
             self.budget = {
                 stage: total * percent // 100
                 for stage, percent in (
                     ("Screen", 18),
                     ("Refine", 36),
-                    ("Shortlist", shortlist),
+                    ("Rivals" if self.use_rivals else "Shortlist", shortlist),
                     ("Final", final),
                 )
             }
@@ -143,7 +158,7 @@ class Search:
             return Candidate("reference", name, player)
         money = money_control(self.board)
         options = [
-            Candidate("reference", money.name, money),
+            Candidate("baseline", money.name, money),
             *library_players(self.board),
         ]
         if len(options) == 1:
@@ -167,9 +182,7 @@ class Search:
             if i == 0 and not result.capped and result.share < 0.5:
                 eligible.add(j)
             shares[i].append(result.share)
-            shares[j].append(
-                1 - result.share - result.capped / (2 * len(result.shares))
-            )
+            shares[j].append(result.opponent_share)
         return [fmean(row) if i in eligible else -1 for i, row in enumerate(shares)]
 
     def rank(self, name, candidates, reference, multiplier):
@@ -191,6 +204,21 @@ class Search:
             self.board, [c for c, _ in screened], self.rng, classic=self.classic
         )
         ranked = self.rank("Refine", expanded, reference, 2)
+        # Automatic lookup can also end up with only the money baseline.
+        # Keep named challenges focused on the requested player.
+        if self.use_rivals or (reference.family == "baseline" and not self.classic):
+            if len(ranked) == 1:
+                # A singleton has no rivals. Spend the remaining budget on it.
+                if self.budget is not None:
+                    self.budget["Final"] += (
+                        self.budget["Rivals"] + self.budget["Cross-play"]
+                    )
+                self.stage("Final", [(ranked[0][0], reference)], self.pairs * 8)
+                return ranked[0][0]
+            winner, self.playoff = select_with_rivals(
+                ranked, reference, self.stage, self.pairs
+            )
+            return winner
         survivors = diverse_leaders([c for c, _ in ranked], 10)
         count = 5 if self.blind_playoff else 3
         finalists = self.rank("Shortlist", survivors, reference, 6)[:count]
@@ -224,6 +252,7 @@ def run(
     workers=4,
     blind=False,
     classic=False,
+    money_shortlist=False,
     search_games=None,
 ):
     """Write a runnable challenger, full selection record and promotion decision."""
@@ -236,7 +265,13 @@ def run(
     output.mkdir(parents=True, exist_ok=True)
     with StrategyBattle(board_config=board, workers=workers, log_frequency=0) as battle:
         search = Search(
-            battle, seed, pairs, blind=blind, classic=classic, search_games=search_games
+            battle,
+            seed,
+            pairs,
+            blind=blind,
+            classic=classic,
+            money_shortlist=money_shortlist,
+            search_games=search_games,
         )
         if blind:
             money = money_control(board)
@@ -258,6 +293,8 @@ def run(
             board=str(board_path),
             blind=blind,
             classic=classic,
+            money_shortlist=money_shortlist,
+            playoff=search.playoff,
             seed=seed,
             pairs=pairs if search_games is None else None,
             search_budget=search_games,
@@ -345,6 +382,11 @@ def main():
         help="Replay the original challenger generator and ranking",
     )
     parser.add_argument(
+        "--money-shortlist",
+        action="store_true",
+        help="Replay the earlier blind ranking with only Big Money before the finals",
+    )
+    parser.add_argument(
         "--search-games",
         type=int,
         help="Fixed blind selection budget in games, overriding --pairs",
@@ -359,6 +401,7 @@ def main():
     output = args.output_dir or Path("reports/search") / args.board.stem / (
         ("blind-" if args.blind else "")
         + ("classic-" if args.classic else "")
+        + ("money-" if args.money_shortlist else "")
         + f"seed-{args.seed}"
     )
     run(
@@ -371,6 +414,7 @@ def main():
         workers=args.workers,
         blind=args.blind,
         classic=args.classic,
+        money_shortlist=args.money_shortlist,
         search_games=args.search_games,
     )
     print(f"Results in {output}")

@@ -41,11 +41,21 @@ for the winning policies, failed challenges and limits of the comparison.
 ### Discover a deck from the board alone
 
 `--blind` skips the strategy library. It uses Big Money Late Points as the
-baseline, constructs deck plans from card roles and plays the leading
-candidates against one another. A plan can specify opening buys, target
-counts, free gains, play order and when to switch to points. The search
-also tries simpler money and interaction strategies. If the winner fails
-the independent check against Big Money, the recommendation is Big Money.
+baseline and constructs deck plans from card roles. A plan can specify
+opening buys, target counts, free gains, play order and when to switch to
+points. The search also tries simpler money and interaction strategies.
+
+After the first two rounds the search keeps up to 14 contenders, reserving
+room for different builds and free-gain orders. It plays them against two
+leaders from the same search. The final five face Big Money and one another
+on new shuffles. Half of each score comes from the average over all five
+opponents and half from the average against the two hardest. The results
+page shows each matchup. If the winner fails the independent check against
+Big Money, the recommendation is Big Money.
+
+Automatic searches also use this ranking when the library tournament
+leaves Big Money as the baseline. A named challenge still prioritizes
+performance against the requested opponent.
 
 ```bash
 python -m dominion.search --board boards/suzhou.txt --blind --search-games 3000 --seed 501 --validation-pairs 200 --workers 8
@@ -57,11 +67,23 @@ The example saves the recommendation in `reports/search/suzhou/blind-seed-501/`.
 `--blind` to use the new proposals against library players or a specific
 incumbent. Use `--classic` to replay the earlier generator and ranking.
 
-[Read the ten-board blind benchmark](reports/strategies/blind-strategy-search.html)
-or repeat it with `PYTHONPATH=. python scripts/benchmark_blind_search.py --workers 8`.
+[Compare the two ways of ranking decks](reports/strategies/rival-evaluation.html).
+Use `--blind --money-shortlist` to replay the previous ranking with deck plans.
+To compare the two evaluators on identical opening rounds, run
+
+```bash
+PYTHONPATH=. python scripts/benchmark_blind_search.py --compare-evaluators --seed 1101 --workers 8
+```
+
 Both methods finish selecting and exporting players before the benchmark
-loads the named opponents. Scores include runs that kept the baseline.
-The benchmark writes its detailed results to `reports/search/blind/summary.json`.
+loads the named opponents. It tests the saved recommendations against
+the hidden players and against each other, including any baseline fallbacks.
+See `reports/search/evaluators/summary.json` for the scores and paired intervals.
+
+Omit `--compare-evaluators` and `--seed` to reproduce the
+[original ten-board blind benchmark](reports/strategies/blind-strategy-search.html)
+in `reports/search/blind/`. That comparison keeps the earlier ranking for
+the deck plans and compares them with the classic generator.
 
 ## Development
 

@@ -25,6 +25,7 @@ CASES = (
     ("oslo", "Oslo Workers Village Magnate Multi Colony Engine"),
 )
 METHODS = ("classic", "plans")
+EVALUATORS = ("plans", "rivals")
 
 
 def train(root, method, workers, seed, games, pairs, *, cases=CASES):
@@ -35,6 +36,7 @@ def train(root, method, workers, seed, games, pairs, *, cases=CASES):
             root / method / board,
             blind=True,
             classic=method == "classic",
+            money_shortlist=method == "plans",
             seed=seed + i,
             search_games=games,
             validation_pairs=pairs,
@@ -44,24 +46,38 @@ def train(root, method, workers, seed, games, pairs, *, cases=CASES):
             raise ValueError(f"Search spent {record['search_games']} of {games} games")
 
 
-def evaluate(root, workers, seed, games, pairs, test_pairs, *, cases=CASES):
+def evaluate(
+    root, workers, seed, games, pairs, test_pairs, *, cases=CASES, methods=METHODS
+):
+    """Compare saved recommendations on fresh shuffles, including any fallback."""
+    compare_evaluators = methods == EVALUATORS
+    earlier, later = methods
     rows = []
     for i, (board, name) in enumerate(cases):
         players = []
         path = f"boards/{board}.txt"
         row = dict(board=board, expert=name, seed=seed + i)
-        for method in METHODS:
+        stages = None
+        for method in methods:
             folder = root / method / board
             record = json.loads((folder / "result.json").read_text())
             if not (
                 record["blind"]
                 and record["classic"] == (method == "classic")
+                and bool(record.get("playoff")) == (method == "rivals")
                 and record["board"] == path
                 and record["seed"] == seed + i
                 and record["validation_pairs"] == pairs
                 and record["search_games"] == games
             ):
                 raise ValueError(f"Unexpected search record for {folder}")
+            if compare_evaluators:
+                # Same generator, screen, refinement and shuffles. If these
+                # differ we can no longer isolate the evaluator change.
+                prefix = record["stages"][:2]
+                if stages is not None and stages != prefix:
+                    raise ValueError(f"Different opening rounds for {board}")
+                stages = prefix
             player = runpy.run_path(str(folder / "strategy.py"))[
                 "create_recommendation"
             ]()
@@ -80,18 +96,23 @@ def evaluate(root, workers, seed, games, pairs, test_pairs, *, cases=CASES):
             expert = battle.strategy_loader.get_strategy(name)
             if expert is None:
                 raise ValueError(f"Unknown expert {name}")
-            old, new = play_matches(
+            matchups = [(p, expert) for p in players]
+            if compare_evaluators:
+                matchups.append((players[1], players[0]))
+            old, new, *direct = play_matches(
                 battle,
-                [(p, expert) for p in players],
+                matchups,
                 first_seed=first_seed,
                 pairs=test_pairs,
             )
-        if old.capped or new.capped:
+        if any(result.capped for result in (old, new, *direct)):
             raise ValueError(f"Incomplete expert comparison for {board}")
+        row[f"{earlier}_vs_expert"] = verdict(old)
+        row[f"{later}_vs_expert"] = verdict(new)
+        if compare_evaluators:
+            row["rivals_vs_plans"] = verdict(direct[0])
         row.update(
             first_seed=first_seed,
-            classic_vs_expert=verdict(old),
-            plans_vs_expert=verdict(new),
             change=new.share - old.share,
             change_interval=compare_control(old, new)["difference_interval"],
         )
@@ -108,7 +129,12 @@ def evaluate(root, workers, seed, games, pairs, test_pairs, *, cases=CASES):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=Path("reports/search/blind"))
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument(
+        "--compare-evaluators",
+        action="store_true",
+        help="Hold deck generation fixed and compare the money shortlist with early rival matches",
+    )
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--seed", type=int, default=501)
     parser.add_argument("--games", type=int, default=3000)
@@ -127,9 +153,13 @@ def main():
             "Use at least 100 pairs for validation and 100 to 1,000,000 for testing"
         )
     settings = (args.workers, args.seed, args.games, args.validation_pairs)
-    for method in METHODS:
-        train(args.output_dir, method, *settings, cases=cases)
-    evaluate(args.output_dir, *settings, args.test_pairs, cases=cases)
+    methods = EVALUATORS if args.compare_evaluators else METHODS
+    root = args.output_dir or Path("reports/search") / (
+        "evaluators" if args.compare_evaluators else "blind"
+    )
+    for method in methods:
+        train(root, method, *settings, cases=cases)
+    evaluate(root, *settings, args.test_pairs, cases=cases, methods=methods)
 
 
 if __name__ == "__main__":

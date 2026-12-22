@@ -74,9 +74,10 @@ code,pre{font:.89rem/1.65 ui-monospace,monospace}code{overflow-wrap:anywhere}pre
 <p>The new search also assembles deck plans from card roles. It varies openings, card counts, when to start scoring and what to gain for free. It reserves 600 games for a round robin among five finalists, weighting those results at 60% and performance against Big Money at 40% after screening for incomplete games and losses. The earlier search uses 240 games among three finalists and gives that round robin 20% weight. This comparison measures the combined change.</p>
 <p>Each method locks one challenger, plays 400 fresh games against Big Money and keeps the baseline if the lower end of the challenger’s 95% interval fails to clear 50% or a game hits the turn limit. The test loads the saved recommendations only after both searches finish. Each recommendation plays 1,000 games against the same named opponent as its counterpart. All games in a pair use the same random seed with starting seats reversed. Ties count half.</p>
 <p>The ten kingdoms and the expert players were chosen in advance from the repository. These are familiar boards, and their mechanics informed the card roles. The test measures how well a search can rediscover a strategy without access to those players. A win here cannot establish that a deck is optimal or predict its performance on an arbitrary new board.</p>
+<p>See <a href="rival-evaluation.html">how the later evaluator performed</a> when it introduced rival matches before selecting the finalists. The commands below preserve the ranking used in this study.</p>
 <h2 id="replay">Reproduce the tests</h2>
 <p>Run from the repository root. The first command searches Suzhou and saves the runnable player and guide. The second runs all ten boards. The loop repeats the two featured boards with fresh search and evaluation seeds.</p>
-<pre>python -m dominion.search --board boards/suzhou.txt --blind \
+<pre>python -m dominion.search --board boards/suzhou.txt --blind --money-shortlist \
   --seed 501 --search-games 3000 --validation-pairs 200 --workers 8
 
 PYTHONPATH=. python scripts/benchmark_blind_search.py --workers 8
@@ -86,7 +87,7 @@ for seed in 601 701; do
     --board suzhou --board calibration/gardens_workshop \
     --seed "$seed" --output-dir "reports/search/repeat-$seed"
 done</pre>
-<p>The first command writes <code>reports/search/suzhou/blind-seed-501/index.html</code> and <code>strategy.py</code>. Add <code>--classic</code> to try the earlier method. The benchmark saves both players, their selection logs and <code>summary.json</code> under <code>reports/search/blind/</code>. The <a href="../research/blind-strategy-search.json">recorded results</a> include both repeats and the seeds, intervals and plan descriptions for each run.</p>
+<p>The first command writes <code>reports/search/suzhou/blind-money-seed-501/index.html</code> and <code>strategy.py</code>. Replace <code>--money-shortlist</code> with <code>--classic</code> to try the earlier method. The benchmark saves both players, their selection logs and <code>summary.json</code> under <code>reports/search/blind/</code>. The <a href="../research/blind-strategy-search.json">recorded results</a> include both repeats and the seeds, intervals and plan descriptions for each run.</p>
 </main>
 </body>
 </html>
