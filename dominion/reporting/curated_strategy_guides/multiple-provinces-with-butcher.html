@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Gain Two Provinces with Butcher and Artisan</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #faf9f3; color: #193a32; font: 1rem/1.53 system-ui, sans-serif }
+main { max-width: 59rem; margin: auto; padding: 1.4rem clamp(1rem, 4vw, 2.5rem) 4rem }
+nav, footer { display: flex; flex-wrap: wrap; gap: .4rem 1.35rem; font-size: .9rem }
+a, summary { color: #07614e; text-underline-offset: .18em }
+h1, h2, h3 { font-family: Georgia, serif; line-height: 1.1; font-weight: normal; text-wrap: balance }
+h1 { font-size: clamp(2.35rem, 6vw, 3.65rem); letter-spacing: -.035em; margin: .5rem 0 .8rem }
+h2 { font-size: 1.9rem; margin: 1.7rem 0 .55rem }
+h3 { font-size: 1.35rem; margin: 1.2rem 0 .35rem }
+.eyebrow, thead { color: #50665d; font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; font-weight: bold }
+.eyebrow { margin: 1.8rem 0 .4rem }
+p { margin: .5rem 0 .85rem }
+.lead { font-size: 1.12rem; max-width: 46rem }
+strong { color: #114c3f }
+ol { padding-left: 1.45rem }
+li { padding-left: .25rem; margin-bottom: .65rem }
+li::marker { font-weight: bold; color: #07614e }
+.example { background: #f3ebd7; padding: .85rem 1rem; border-left: 3px solid #a1732d }
+.example strong { color: #694313 }
+.note { color: #425d53; font-size: .92rem }
+form { padding: 1rem; background: #e4efe8; border-radius: .55rem; margin: 1rem 0 }
+fieldset { border: none; margin: 0; padding: 0 }
+legend { padding: 0; margin-bottom: .4rem; font-weight: 650 }
+.inputs, .checks { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin: .5rem 0 .9rem }
+.inputs label { display: grid; gap: .2rem }
+input, button { font: inherit; color: #114c3f; accent-color: #155140 }
+input[type=number], button { border: 1px solid #98b2a6; padding: .38rem .6rem; border-radius: .35rem; background: white }
+input[type=number] { width: 5rem; font-weight: 600 }
+input[type=checkbox] { width: 1.1rem; height: 1.1rem; margin: 0 .2rem 0 0; vertical-align: -.2rem }
+button, summary, .checks label { cursor: pointer }
+button { font-size: .9rem }
+:focus-visible { outline: 3px solid #aa5905; outline-offset: 3px }
+output { display: block; font-weight: 650; border-top: 1px solid #b2c9bb; margin: .85rem 0 0; padding-top: .8rem; color: #104a3b }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: .92rem }
+td, th { padding: .5rem .4rem; border-bottom: 1px solid #cbd9d1; text-align: right }
+th:first-child { text-align: left; padding-left: .15rem }
+tbody th { font-weight: 500 }
+td { white-space: nowrap }
+.highlight { background: #e4efe8 }
+.scroll, pre { overflow-x: auto }
+details, footer { border-top: 1px solid #b8cdc0; padding-top: 1rem; margin-top: 1.4rem }
+summary { font-weight: 650 }
+pre { background: #173b32; color: #fafbf8; padding: 1rem; border-radius: .4rem; font-size: .85rem }
+@media (max-width: 540px) {
+  main { padding: 1rem }
+  nav { gap: .35rem .8rem }
+  table { font-size: .83rem }
+  thead { font-size: .65rem; letter-spacing: 0 }
+  td, th { padding: .4rem .18rem }
+  .inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem }
+}
+@media print {
+  body { background: white; font-size: 10pt }
+  main { padding: 0 }
+  nav, footer, form, details { display: none }
+  #results { break-before: page }
+  tr, .example { break-inside: avoid }
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Jump to a decision">
+<a href="sentry-artisan-strategy-guide.html#buys">Full buy order</a>
+<a href="#butcher">Butcher calculator</a>
+<a href="#results">Test results</a>
+<a href="../boards/butcher-sentry.html">Kingdom</a>
+</nav>
+<header>
+<p class="eyebrow">Sentry and Artisan &nbsp; / &nbsp; Two players</p>
+<h1>Two Provinces with one Buy</h1>
+<p class="lead">If both players are taking Laboratories, use Artisan to gain <strong>one Butcher</strong> once the pile runs out. Upgrade a card into a Province during the Action phase, then spend $8 to buy another.</p>
+<p class="example"><strong>Try this hand.</strong> With one Action left, play Butcher. Trash the Artisan in your hand and spend the two Coffers you just got to gain a Province. Play two Golds and a Silver for $8. Buy the second Province. You just scored 12 points.</p>
+</header>
+<h2>When to switch</h2>
+<ol>
+<li><strong>Open Silver / Silver on $4 and $3.</strong> On $5 and $2, take Sentry and Candlestick Maker. Follow the <a href="sentry-artisan-strategy-guide.html#buys">normal buy order</a>. Buy at most one Maker, when no higher priority fits. Do not spend a $5 buy on Butcher.</li>
+<li><strong>Watch Laboratory and Artisan.</strong> As soon as your opponent takes either, stop at one Artisan and one Throne Room. Keep any extras you already have. If you have both piles to yourself, stay with the <a href="sentry-artisan-strategy-guide.html#artisan">original Artisan gains</a> for the entire game.</li>
+<li><strong>With zero Laboratories in the Supply and at least two Provinces left,</strong> use your next Artisan gain for Butcher if you are sharing the piles and own no Butcher. Take it before a Duchy. Put another card back on top if possible. With an Action left you can play Butcher immediately. Resume normal Artisan gains after that.</li>
+<li><strong>Buy a Province for $8</strong> once the Laboratory pile is empty, you own seven Laboratories, or four or fewer Provinces remain. Any one condition is enough. With three or fewer left, check Duchy next. With one left, also check Estate. Recheck after every gain or buy.</li>
+</ol>
+<h2 id="butcher">What should I trash?</h2>
+<p>Play Throne Room, Sentry, Laboratory and Candlestick Maker first, in that order. When both Artisan and Butcher are in hand, play Artisan first if you have at least two Actions. On your last Action, play Butcher. Throne Room still favors drawing cards and doubles Butcher before Artisan.</p>
+<p><strong>Add two Coffers.</strong> Check cards still in hand in the order below. Skip any card if you cannot pay its fee in Coffers. A trashed Treasure also costs you the money it would have produced.</p>
+<p><strong>Artisan</strong> (2) → <strong>Sentry</strong> (3) → <strong>Laboratory</strong> (3) → <strong>Gold</strong> (2) → <strong>Throne Room</strong> (4) → <strong>Silver</strong> (5) → <strong>Duchy</strong> (3).</p>
+<p>If you can already afford a Province and at least two remain, <strong>keep $8 available after the upgrade</strong>. Skip a card that would leave less. If you started below $8 or only one Province remains, take the first affordable upgrade. If none works, keep the Coffers. Repeat the calculation for each play of Butcher.</p>
+<form id="calculator" hidden>
+<fieldset>
+<legend>Check one play of Butcher</legend>
+<div class="inputs">
+<label>Golds <input type="number" id="gold" min="0" max="30" value="2" required></label>
+<label>Silvers <input type="number" id="silver" min="0" max="40" value="1" required></label>
+<label>Coppers <input type="number" id="copper" min="0" max="60" value="0" required></label>
+<label>Coffers before play <input type="number" id="saved" min="0" value="0" required></label>
+<label>Provinces left <input type="number" id="left" min="0" max="8" value="4" required></label>
+</div>
+<strong id="hand-label">Other cards still in hand</strong>
+<div class="checks" role="group" aria-labelledby="hand-label">
+<label><input type="checkbox" id="artisan" checked>Artisan</label>
+<label><input type="checkbox" id="sentry">Sentry</label>
+<label><input type="checkbox" id="laboratory">Laboratory</label>
+<label><input type="checkbox" id="throne">Throne Room</label>
+<label><input type="checkbox" id="duchy">Duchy</label>
+</div>
+<button type="reset">Restore example</button>
+<output id="decision" aria-live="polite"></output>
+</fieldset>
+</form>
+<p class="example"><strong>Take away the Silver.</strong> With two Golds and Butcher’s two Coffers, you have exactly $8. If at least two Provinces remain, leave Artisan alone and buy one Province. With one left, you can upgrade Artisan and still spend the $6 on points.</p>
+<p class="note">A Duchy upgrade adds only three net points. Check the score before emptying the Provinces or a third pile. The simulated player checks for a losing purchase, but its Butcher rule can still end a game behind.</p>
+<section id="results">
+<h2>Which plans won?</h2>
+<p>The late Butcher player scored <strong>63.8%</strong> against the original Sentry and Artisan player. A second match on 4,000 fresh games gave <strong>62.9%</strong> (95% interval 61.8–64.0%) and an average lead of 4.1 points. It gained two or more Provinces in a turn in 2,975 games. In 2,960 it paired an upgrade with a purchase. Only six games featured two Province purchases.</p>
+<p>Each row below covers 1,600 games against the original player on the same shuffles. The last two columns count games with at least one such turn. <strong>Gained two</strong> includes purchases, Butcher gains and combinations of the two.</p>
+<div class="scroll">
+<table aria-label="Results against the original Sentry and Artisan player">
+<thead><tr><th scope="col">Plan</th><th scope="col">Win share</th><th scope="col">Bought two</th><th scope="col">Gained two</th></tr></thead>
+<tbody>
+<tr><th scope="row">Original guide</th><td>50.0%</td><td>2.0%</td><td>2.0%</td></tr>
+<tr><th scope="row">Skip Candlestick Maker</th><td>37.6%</td><td>0%</td><td>0%</td></tr>
+<tr><th scope="row">Maker before the third Silver</th><td>48.9%</td><td>2.4%</td><td>2.4%</td></tr>
+<tr><th scope="row">Up to two early Makers</th><td>43.6%</td><td>5.1%</td><td>5.1%</td></tr>
+<tr><th scope="row">Gain Maker with Artisan</th><td>49.6%</td><td>2.5%</td><td>2.5%</td></tr>
+<tr><th scope="row">Build toward $16 with Gold</th><td>37.4%</td><td>42.6%</td><td>42.6%</td></tr>
+<tr><th scope="row">Early Butcher for Copper → Maker</th><td>35.8%</td><td>18.8%</td><td>18.8%</td></tr>
+<tr><th scope="row">Early conversion, then Province upgrades</th><td>50.4%</td><td>0.1%</td><td>66.9%</td></tr>
+<tr><th scope="row">Late Butcher for Coffers only</th><td>53.8%</td><td>18.3%</td><td>18.3%</td></tr>
+<tr><th scope="row">Late Butcher for Copper → Maker</th><td>52.8%</td><td>22.1%</td><td>22.1%</td></tr>
+<tr><th scope="row">Late conversion, then Province upgrades</th><td>63.0%</td><td>0.1%</td><td>76.9%</td></tr>
+<tr class="highlight"><th scope="row"><strong>Late Butcher for Province upgrades</strong></th><td><strong>63.8%</strong></td><td>0.1%</td><td><strong>76.5%</strong></td></tr>
+<tr><th scope="row">Late upgrades, skip Maker</th><td>65.4%</td><td>0%</td><td>74.1%</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Why an extra Buy rarely solved it</h3>
+<p>The original player already had an extra Buy in 1,460 of 1,600 games. Across 27,307 turns, it reached $16 with only one Buy and two or more Provinces still available just <strong>six times</strong>. The Gold plan bought two Provinces much more often, but it delayed scoring and finished 5.3 points behind on average.</p>
+<p>The early Copper plan made a Candlestick Maker in 1,563 games. With late Butcher the opportunity came up in only 256 games because the deck usually had a Maker by then. Allowing Province upgrades instead of using late Butcher solely for Coffers improved win share by <strong>10.0 percentage points</strong> (paired 95% interval 8.0–12.0).</p>
+<h3>Should you skip Candlestick Maker?</h3>
+<p><strong>Keep the option to buy one.</strong> The version without Maker scored slightly higher against the old guide, but the paired difference was uncertain (−1.0 to +4.0 percentage points). In a fresh 4,000-game match against the late Butcher player with Maker, skipping it scored 48.9% (47.6–50.3%).</p>
+<p>In two more 4,000-game matches against that player, relying on Copper conversion for the first Maker scored <strong>42.3%</strong>. Buying Maker normally and converting Copper only if still missing one scored <strong>49.1%</strong>. Spending the two Coffers on a Maker can cost you a Province that turn.</p>
+<p>Against Butcher and Smithy on another 1,600 games per plan, skipping Maker scored 59.7% versus 66.3% with one. Moving it ahead of the third Silver scored 65.3%. The earlier two-Maker plan scored 62.3%, building for $16 scored 62.4%, and early Copper conversion followed by Province upgrades scored 43.3%.</p>
+<h3>What if the other player builds differently?</h3>
+<p>Against the <a href="sentry-artisan-strategy-guide.html#results">search variation</a> that starts scoring at six Laboratories, the late Butcher plan scored <strong>62.4%</strong> versus 48.3% for the original guide, each over 1,600 games. Against <a href="butcher-sentry-smithy-comparison.html">Butcher and Smithy</a>, both versions of the engine followed the same buy and gain rules and scored <strong>70.8%</strong> on identical shuffles. Forcing a Butcher even with all ten Laboratories scored 70.7%. There was no clear advantage to changing the uncontested plan.</p>
+</section>
+<details>
+<summary>What we tested and how to reproduce it</summary>
+<p>Development games varied Maker count and timing, buying versus gaining Butcher, the number of Laboratories remaining, Gold purchases, trash order and whether to protect an $8 purchase. We picked the late Butcher rule before the games reported here. These are hand-built comparisons on this kingdom. They do not establish an optimal strategy or show that blind search would find it.</p>
+<p>The earlier Maker plans move it ahead of Silver once two Silvers are owned. The Artisan version takes a missing Maker after two Laboratories with more than two Provinces left. The $16 plan uses the earlier Maker, favors Gold over Laboratory after one Artisan and two Laboratories, and can replace a single Province purchase with Gold while more than three Provinces remain and total Treasure value is below $16. It buys both Provinces when possible.</p>
+<p>Early Butcher replaces the next affordable non-scoring buy after the first Laboratory with more than two Provinces left. That player skips Maker purchases. The late versions gain Butcher with Artisan under the conditions above. Conversion variants spend two Coffers to turn Copper into a missing Maker before considering other upgrades. Butcher gains go to the discard pile, so the Maker gives no immediate Buy.</p>
+<p>The six comparisons cover 54,400 games in total. The simulator infers competition when the number left in either pile plus your copies falls below ten. Trashing can produce the same signal. Each seed is played in both seats. A win earns one point and a tie earns half. The 95% intervals use Student’s t distribution over the seat-pair averages or paired differences. They measure shuffle variation for fixed opponents. No game hit the turn limit.</p>
+<p>Run from the repository root to regenerate the <a href="../research/multiple-provinces.json">match results and turn counts</a>. The observer records actual purchases and gains separately, including any additional buys after the first.</p>
+<pre>PYTHONPATH=. python scripts/compare_multi_province.py --workers 12 \
+  &gt; reports/research/multiple-provinces.json</pre>
+</details>
+<footer>
+<a href="sentry-artisan-strategy-guide.html">Original guide and buy order</a>
+<a href="sentry-artisan-butcher.html">Runnable player</a>
+<a href="index.html">Strategy index</a>
+</footer>
+</main>
+<script>
+const form = document.querySelector("#calculator");
+const decision = document.querySelector("#decision");
+function calculate() {
+  const field = id => document.getElementById(id);
+  const number = id => field(id).valueAsNumber;
+  if (!form.checkValidity()) return "Enter whole numbers within the limits shown.";
+  const left = number("left");
+  if (!left) return "No Provinces remain. Keep the Coffers and check the score.";
+  const coffers = number("saved") + 2;
+  const cash = 3 * number("gold") + 2 * number("silver") + number("copper") + coffers;
+  const cards = [
+    ["Artisan", field("artisan").checked, 2, 0],
+    ["Sentry", field("sentry").checked, 3, 0],
+    ["Laboratory", field("laboratory").checked, 3, 0],
+    ["Gold", number("gold"), 2, 3],
+    ["Throne Room", field("throne").checked, 4, 0],
+    ["Silver", number("silver"), 5, 2],
+    ["Duchy", field("duchy").checked, 3, 0]
+  ];
+  for (const [name, held, fee, treasure] of cards) {
+    const after = cash - fee - treasure;
+    if (!held || fee > coffers || (left > 1 && cash >= 8 && after < 8)) continue;
+    const next = left === 1 ? "Check the score before taking the last Province."
+      : after >= 8 ? "Buy another Province if the score allows." : "You cannot buy another Province.";
+    return `Trash ${name} and spend ${fee} Coffers for a Province. You have $${after} left. ${next}`;
+  }
+  return `Skip the trash. You have $${cash} including ${coffers} Coffers. ` +
+    (cash >= 8 ? "Buy a Province if the score allows." : "Check the normal buy order.");
+}
+function update() { decision.textContent = calculate(); }
+form.addEventListener("input", update);
+form.addEventListener("reset", () => queueMicrotask(update));
+form.addEventListener("submit", event => event.preventDefault());
+form.hidden = false;
+update();
+</script>
+</body>
+</html>

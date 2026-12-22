@@ -94,13 +94,17 @@ class SentryArtisan(EnhancedStrategy):
         rest = ["Estate", "Duchy", "Province", "Copper", "Silver", "Gold"]
         return self._pick(choices, rest + draw[::-1] if player.actions else draw + rest)
 
-    def _limits(self, state, counts):
+    @staticmethod
+    def _contested(state, counts):
         # Both piles start at ten on this board. Only use our own cards and
         # public pile sizes to see whether the other player has joined in.
-        if self.adapt_to_split and any(
-            state.supply.get(name, 10) + counts[name] < 10
+        return any(
+            state.supply.get(name, 10) + counts.get(name, 0) < 10
             for name in ("Laboratory", "Artisan")
-        ):
+        )
+
+    def _limits(self, state, counts):
+        if self.adapt_to_split and self._contested(state, counts):
             return min(1, self.artisans), min(1, self.thrones)
         return self.artisans, self.thrones
 

@@ -51,6 +51,15 @@ class CuratedStrategyGuide:
 
 CURATED_STRATEGY_GUIDES = (
     CuratedStrategyGuide(
+        filename="multiple-provinces-with-butcher.html",
+        display_name="How to Gain Two Provinces with Butcher and Artisan",
+        description="When to take Candlestick Maker, when to gain Butcher and how to protect an $8 purchase while upgrading a card into a Province.",
+        kingdom_cards=("Candlestick Maker", "Vassal", "Bureaucrat", "Gardens", "Smithy",
+                       "Throne Room", "Butcher", "Laboratory", "Sentry", "Artisan"),
+        source_label="Paired games comparing extra Buys, Copper upgrades and direct Province gains",
+        strategy_slugs=("sentry-artisan", "sentry-artisan-butcher"),
+    ),
+    CuratedStrategyGuide(
         filename="discovering-draw-engines.html",
         display_name="Finding the Sentry and Artisan Engine from the Board Alone",
         description="How blind search tests combinations of draw, trashing, extra Actions and free gains, with three searches and a second kingdom.",
