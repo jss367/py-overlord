@@ -128,3 +128,67 @@ def test_gaining_province_keeps_previously_exiled_points_out_of_the_deck():
     assert player.exile[0].name == "Province"
     assert player.bought_this_turn == ["Province"]
     assert player.get_victory_points() == 13
+
+
+def test_supplies_after_upgrade_reprices_and_recovers_wayfarer():
+    state, player = hand(
+        "Displace", "Wayfarer", "Gold", "Supplies", "Estate", provinces=7
+    )
+    player.turns_taken = 8
+    player.discard = [get_card("Bounty Hunter")]
+    original = player.hand[1]
+    assert state.get_card_cost(player, original) == 6
+    state.handle_action_phase()
+    assert state.get_card_cost(player, original) == 8
+    assert player.exile == [original]
+    state.handle_treasure_phase()
+    assert state.get_card_cost(player, original) == 3
+    state.handle_buy_phase()
+    assert player.gained_cards_this_turn == ["Province", "Horse", "Wayfarer"]
+    assert original in player.discard
+    assert [c.name for c in player.discard].count("Wayfarer") == 2
+    assert player.deck[-1].name == "Horse"
+
+
+@pytest.mark.parametrize("last", ["Copper", "Silver"])
+def test_wayfarer_as_sheep_buys_province_with_six_or_seven(last):
+    state, player = hand("Wayfarer", "Gold", "Silver", last, "Estate")
+    player.deck = [get_card("Estate") for _ in range(3)]
+    finish_buys(state)
+    assert player.gained_cards_this_turn == ["Province"]
+    assert len(player.deck) == 3
+
+
+def test_displace_camel_train_for_two_duchies_keeps_stored_gold():
+    state, player = hand("Displace", "Silver", "Silver", "Copper", provinces=3)
+    state.gain_from_supply(player, "Camel Train", destination="hand")
+    finish_buys(state)
+    assert [c.name for c in player.exile] == ["Gold", "Camel Train"]
+    assert player.gained_cards_this_turn == ["Camel Train", "Duchy", "Duchy"]
+    assert player.bought_this_turn == ["Duchy"]
+
+
+@pytest.mark.parametrize(
+    "top,purchase", [("Gold", "Gold"), ("Estate", "Supplies"), ("Silver", "Supplies")]
+)
+def test_gamble_on_five_retains_buy_for_fallback(top, purchase):
+    from scripts.compare_displace_decisions import Decision
+
+    state, player = hand("Gold", "Silver", "Estate", "Estate", "Estate")
+    player.ai = Decision("Gamble Supplies")
+    player.deck = [get_card(top)]
+    state.handle_treasure_phase()
+    state.handle_buy_phase()
+    assert player.bought_this_turn == ["Gamble", purchase]
+
+
+@pytest.mark.parametrize("treasure,redraw", [("Copper", True), ("Gold", False)])
+def test_hunting_lodge_keeps_upgrade_and_redraws_weak_hand(treasure, redraw):
+    from scripts.compare_displace_decisions import Lodge
+
+    state, player = hand("Hunting Lodge", "Displace", treasure, "Estate", "Estate")
+    player.ai = GeneticAI(Lodge())
+    player.deck = [get_card("Copper") for _ in range(6)]
+    state.handle_action_phase()
+    assert len(player.deck) == (0 if redraw else 5)
+    assert player.gained_cards_this_turn == ([] if redraw else ["Province"])
