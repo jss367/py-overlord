@@ -114,15 +114,19 @@ def test_pouch_grants_buy_and_one_coin():
     assert player.buys == buys_before + 1
 
 
-def test_haunted_mirror_on_discard_gains_ghost():
-    state, player = _setup_state()
-    state.supply["Ghost"] = 6
+def test_haunted_mirror_on_trash_gains_ghost():
+    state = GameState(players=[])
+    state.initialize_game([_AI(), _AI()], [get_card("Cemetery")])
+    player = state.current_player
+    assert state.supply["Ghost"] == 6
+    assert "Ghost" in state.non_supply_pile_names
     mirror = get_card("Haunted Mirror")
     village = get_card("Village")
     player.in_play = [mirror]
     player.hand = [village]
     ghost_before = state.supply["Ghost"]
-    mirror.on_discard_from_play(state, player)
+    player.in_play.remove(mirror)
+    state.trash_card(player, mirror)
     # Action got discarded, Ghost gained
     assert state.supply["Ghost"] == ghost_before - 1
     assert any(c.name == "Village" for c in player.discard)

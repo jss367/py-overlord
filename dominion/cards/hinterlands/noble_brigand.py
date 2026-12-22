@@ -11,24 +11,16 @@ class NobleBrigand(Card):
         )
 
     def play_effect(self, game_state):
-        player = game_state.current_player
-        trashed = self._perform_attack(game_state, player)
-        self._maybe_gain_trashed(game_state, player, trashed)
+        self._attack(game_state, on_buy=False)
 
-    def on_gain(self, game_state, player):
-        super().on_gain(game_state, player)
-        trashed = self._perform_attack(game_state, player)
-        self._maybe_gain_trashed(game_state, player, trashed)
+    def on_buy(self, game_state):
+        self._attack(game_state, on_buy=True)
 
-    def _perform_attack(self, game_state, attacker):
-        trashed_cards = []
+    def _attack(self, game_state, *, on_buy):
+        attacker = game_state.current_player
+        trashed = []
 
-        from ..registry import get_card
-
-        for target in game_state.players:
-            if target is attacker:
-                continue
-
+        def raid(target):
             revealed = []
             for _ in range(2):
                 if not target.deck and target.discard:
@@ -37,36 +29,24 @@ class NobleBrigand(Card):
                     break
                 revealed.append(target.deck.pop())
 
-            treasures = [card for card in revealed if card.name in {"Silver", "Gold"}]
-            if treasures:
-                to_trash = max(treasures, key=self._treasure_value)
-                revealed.remove(to_trash)
-                game_state.trash_card(target, to_trash)
-                trashed_cards.append(to_trash)
+            saw_treasure = any(game_state.is_treasure(card) for card in revealed)
+            eligible = [c for c in revealed if c.name in {"Silver", "Gold"}]
+            if eligible:
+                chosen = max(eligible, key=lambda c: c.cost.coins)
+                revealed.remove(chosen)
+                game_state.trash_card(target, chosen)
+                trashed.append(chosen)
+            game_state.discard_cards(target, revealed)
+            if not saw_treasure:
+                game_state.gain_from_supply(target, "Copper")
+
+        for target in game_state.opponents_in_order(attacker):
+            # Reactions to playing an Attack do not fire on a purchase.
+            if on_buy:
+                raid(target)
             else:
-                if game_state.supply.get("Copper", 0) > 0:
-                    game_state.supply["Copper"] -= 1
-                    game_state.gain_card(attacker, get_card("Copper"))
-
-            for card in revealed:
-                game_state.discard_card(target, card)
-
-        return trashed_cards
-
-    def _maybe_gain_trashed(self, game_state, player, trashed_cards):
-        if not trashed_cards:
-            return
-
-        best = max(trashed_cards, key=self._treasure_value)
-        if best in game_state.trash:
-            game_state.trash.remove(best)
-        game_state.discard_card(player, best)
-        best.on_gain(game_state, player)
-
-    @staticmethod
-    def _treasure_value(card):
-        if card.name == "Gold":
-            return 2
-        if card.name == "Silver":
-            return 1
-        return 0
+                game_state.attack_player(target, raid, attacker=attacker, attack_card=self)
+        for card in trashed:
+            if card in game_state.trash:
+                game_state.trash.remove(card)
+                game_state.gain_card(attacker, card, from_supply=False)

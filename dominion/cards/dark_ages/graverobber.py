@@ -46,7 +46,7 @@ class Graverobber(Card):
         if not choice or choice not in candidates:
             choice = candidates[0]
         game_state.trash.remove(choice)
-        player.deck.append(choice)
+        game_state.gain_card(player, choice, to_deck=True, from_supply=False)
 
     def _upgrade(self, game_state, player, action_cards):
         from ..registry import get_card

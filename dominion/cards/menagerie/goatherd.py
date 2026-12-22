@@ -4,15 +4,13 @@ from ..base_card import Card, CardCost, CardStats, CardType
 
 
 class Goatherd(Card):
-    """+1 Action +$1. You may trash a card from your hand. +$1 per other player
-    to your left who has 5+ cards in hand.
-    """
+    """Draw for each card the player to your right trashed last turn."""
 
     def __init__(self):
         super().__init__(
             name="Goatherd",
             cost=CardCost(coins=3),
-            stats=CardStats(actions=1, coins=1),
+            stats=CardStats(actions=1),
             types=[CardType.ACTION],
         )
 
@@ -21,11 +19,11 @@ class Goatherd(Card):
 
         # Optional trash
         if player.hand:
-            choice = player.ai.choose_card_to_trash(game_state, player.hand + [None])
+            choice = player.ai.choose_card_to_trash(game_state, list(player.hand))
             if choice is not None and choice in player.hand:
                 player.hand.remove(choice)
                 game_state.trash_card(player, choice)
 
-        # Count opponents with 5+ cards in hand
-        count = sum(1 for p in game_state.players if p is not player and len(p.hand) >= 5)
-        player.coins += count
+        right = game_state.players[game_state.players.index(player) - 1]
+        if right.cards_trashed_last_turn:
+            game_state.draw_cards(player, right.cards_trashed_last_turn)

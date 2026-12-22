@@ -336,7 +336,8 @@ def test_virtual_target_cannot_move_itself(command, target):
     state, player, owner = setup(command, target)
     player.ai.should_trash_mining_village = lambda s, p: True
     state.play_action_indirectly(player, owner)
-    assert player.coins == (2 if target == "Encampment" else 0)
+    assert player.coins == 0
+    assert len(player.hand) == (2 if target == "Encampment" else 1)
     assert state.supply[target] == 10
     assert state.trash == []
     assert all(c.name != target for c in player.all_cards())

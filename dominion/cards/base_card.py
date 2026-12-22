@@ -53,6 +53,11 @@ class CardType(Enum):
     WIZARD = "wizard"
     RESERVE = "reserve"
     TRAVELLER = "traveller"
+    GATHERING = "gathering"
+    LOOT = "loot"
+    PRIZE = "prize"
+    REWARD = "reward"
+    SHELTER = "shelter"
 
 
 class Card:
@@ -218,6 +223,8 @@ class Card:
         if way_proxy_run:
             game_state._way_proxy_play_active = False
 
+        # Only Champions already active when this play began give a bonus.
+        champions = player.champions_in_play
         # Rising Sun: "+1 Sun" always appears first on Omens, before any
         # other text. Removing the last Sun token activates the Prophecy in
         # the middle of resolving the Omen (e.g. so Kitsune sees the new
@@ -274,7 +281,7 @@ class Card:
             game_state, "_apply_external_play_bonuses", None
         )
         if apply_external_bonuses is not None and not way_proxy_run:
-            apply_external_bonuses(player, self)
+            apply_external_bonuses(player, self, champions=champions)
 
         # Dark Ages — Urchin reacts to any Attack played while it is in
         # play, including Attacks played indirectly via Throne Room,

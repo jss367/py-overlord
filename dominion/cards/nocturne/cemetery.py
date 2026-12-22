@@ -9,13 +9,14 @@ from ..base_card import Card, CardCost, CardStats, CardType
 
 class Cemetery(Card):
     heirloom = "Haunted Mirror"
+    nocturne_piles = {"Ghost": 6}
 
     def __init__(self):
         super().__init__(
             name="Cemetery",
             cost=CardCost(coins=4),
             stats=CardStats(vp=2),
-            types=[CardType.VICTORY, CardType.FATE],
+            types=[CardType.VICTORY],
         )
 
     def on_gain(self, game_state, player):

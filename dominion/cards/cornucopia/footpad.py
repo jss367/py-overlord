@@ -2,16 +2,14 @@ from ..base_card import Card, CardCost, CardStats, CardType
 
 
 class Footpad(Card):
-    """+2 Coffers. Each other player discards down to 3 cards in hand.
-    When another player gains a Victory card, you may reveal this from
-    your hand for +1 Card."""
+    """Gain two Coffers and attack. The game-wide draw is handled by gain events."""
 
     def __init__(self):
         super().__init__(
             name="Footpad",
             cost=CardCost(coins=5),
             stats=CardStats(),
-            types=[CardType.ACTION, CardType.ATTACK, CardType.REACTION],
+            types=[CardType.ACTION, CardType.ATTACK],
         )
 
     def play_effect(self, game_state):
@@ -41,18 +39,3 @@ class Footpad(Card):
             game_state.attack_player(
                 other, attack_target, attacker=player, attack_card=self
             )
-
-    def on_opponent_gain(self, game_state, player, gainer, gained_card) -> None:
-        """Hand reaction: when an opponent gains a Victory card, reveal this
-        for +1 Card. ``player`` is the Footpad owner, ``gainer`` is the
-        other player who just gained."""
-        if not gained_card.is_victory:
-            return
-        if self not in player.hand:
-            return
-        if not player.ai.should_react_with_footpad(
-            game_state, player, gainer, gained_card
-        ):
-            return
-        # Reveal (do not move). +1 Card.
-        game_state.draw_cards(player, 1)

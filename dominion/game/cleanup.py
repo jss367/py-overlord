@@ -456,6 +456,7 @@ def _finish_turn(
         # An off-turn Reaction play bumps the reactor's per-turn count too;
         # in 3+ player games it would otherwise leak into the next turn.
         other.actions_this_turn = 0
+        other.saunas_played = 0
         if other is player:
             continue
         # An off-turn Way can gain the reactor cards (Worm's Estate, Rat's
@@ -508,6 +509,7 @@ def _finish_turn(
     player.virtual_gain_effects = []
     player.sailor_play_uses = 0
     player.corsair_trashed_this_turn = False
+    player.cards_trashed_last_turn = player.cards_trashed_this_turn
     # Rotate gain history for Smugglers.
     player.gained_cards_last_turn = list(getattr(player, "gained_cards_this_turn", []))
     player.gained_cards_this_turn = []

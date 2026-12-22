@@ -197,12 +197,13 @@ def test_jewels_returns_to_bottom_of_deck_after_duration():
     existing = [get_card("Copper"), get_card("Estate")]
 
     player.deck = existing.copy()
-    player.duration = [jewels]
-
-    jewels.on_duration(state)
+    player.in_play = [jewels]
+    jewels.on_play(state)
+    state.do_duration_phase()
 
     assert jewels not in player.duration
-    assert player.deck == existing + [jewels]
+    assert jewels not in player.in_play
+    assert player.deck == [jewels] + existing
 
 def test_prize_goat_trash_and_decline():
     # Trashing scenario - AI trashes the first available card

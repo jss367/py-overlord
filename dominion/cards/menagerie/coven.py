@@ -4,9 +4,7 @@ from ..base_card import Card, CardCost, CardStats, CardType
 
 
 class Coven(Card):
-    """+1 Action +$2. Each other player exiles a Curse from the Supply or, if
-    not, gains a Curse from the trash if any.
-    """
+    """Each opponent exiles a Curse, or discards all exiled Curses if unable."""
 
     def __init__(self):
         super().__init__(
@@ -29,13 +27,12 @@ class Coven(Card):
                     game_state.supply["Curse"] -= 1
                     target.exile.append(get_card("Curse"))
                     return
-                # Otherwise: gain a Curse from trash if any
-                trashed = next(
-                    (c for c in game_state.trash if c.name == "Curse"), None
-                )
-                if trashed:
-                    game_state.trash.remove(trashed)
-                    game_state.gain_card(target, trashed, from_supply=False)
+                for curse in list(target.exile):
+                    if curse.name == "Curse":
+                        target.exile.remove(curse)
+                        if curse in target.invested_exile:
+                            target.invested_exile.remove(curse)
+                        game_state.discard_card(target, curse)
 
             game_state.attack_player(
                 other, attack_target, attacker=player, attack_card=self

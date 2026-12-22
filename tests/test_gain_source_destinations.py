@@ -95,7 +95,7 @@ def fixture(source, mode, monkeypatch):
         card = get_card(source)
         player.in_play = [card]
         invoke = lambda: card.play_effect(state)
-        if source in ('Cobbler', 'Silver Mine', 'Pirate'):
+        if source in ('Cobbler', 'Pirate'):
             player.duration = [card]
             invoke = lambda: card.on_duration(state)
         elif source == 'Transmogrify':

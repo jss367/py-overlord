@@ -45,7 +45,6 @@ class PlayerState:
     vp_tokens: int = 0
     villagers: int = 0
     favors: int = 0
-    miser_coppers: int = 0
     native_village_mat: list[Card] = field(default_factory=list)
     island_mat: list[Card] = field(default_factory=list)
     pirate_ship_tokens: int = 0
@@ -120,6 +119,8 @@ class PlayerState:
     # Plunder cards / events / traits.
     fated_pile: str = ""
     cards_trashed_this_turn: int = 0
+    cards_trashed_last_turn: int = 0
+    saunas_played: int = 0
     mining_road_uses: int = 0
     search_triggered: bool = False
     avoid_pending: int = 0
@@ -192,8 +193,6 @@ class PlayerState:
     minus_coin_tokens: int = 0
     # Adventures Champion: persistent Action-immunity giver.
     champions_in_play: int = 0
-    # Adventures Hireling: stays in play, +1 Card per turn.
-    hirelings_in_play: int = 0
     # Adventures Mission: skip the buy phase on the extra turn.
     mission_used_this_turn: bool = False
     mission_no_buy_turn: bool = False
@@ -302,7 +301,6 @@ class PlayerState:
         self.debt = 0
         self.vp_tokens = 0
         self.villagers = 0
-        self.miser_coppers = 0
         self.native_village_mat = []
         self.island_mat = []
         self.pirate_ship_tokens = 0
@@ -369,6 +367,8 @@ class PlayerState:
         self.highwayman_blocked_this_turn = False
         self.insignia_active = False
         self.cards_trashed_this_turn = 0
+        self.cards_trashed_last_turn = 0
+        self.saunas_played = 0
         self.mining_road_uses = 0
         self.search_triggered = False
         self.avoid_pending = 0
@@ -415,7 +415,6 @@ class PlayerState:
         self.minus_card_tokens = 0
         self.minus_coin_tokens = 0
         self.champions_in_play = 0
-        self.hirelings_in_play = 0
         self.mission_used_this_turn = False
         self.mission_no_buy_turn = False
         self.voyage_extra_turn_pending = False

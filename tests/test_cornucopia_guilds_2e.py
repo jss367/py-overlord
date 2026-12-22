@@ -99,8 +99,7 @@ def test_carnival_keeps_one_of_each_distinct_name():
     # The duplicate Copper goes to discard.
     discard_names = sorted(c.name for c in player.discard)
     assert discard_names == ["Copper"], discard_names
-    # +1 Buy.
-    assert player.buys == 2
+    assert player.buys == 1
 
 
 def test_carnival_with_fewer_than_four_cards_in_deck():
@@ -118,7 +117,7 @@ def test_carnival_with_fewer_than_four_cards_in_deck():
 
     assert sum(1 for c in player.hand if c.name == "Copper") == 1
     assert player.deck == []
-    assert player.buys == 2
+    assert player.buys == 1
 
 
 def test_carnival_routes_duplicate_discards_through_engine():
@@ -804,13 +803,10 @@ def test_farrier_overpay_zero_yields_normal_five_card_hand():
 
 
 class FootpadAI(DummyAI):
-    """Always reveals Footpad; discards arbitrary cards down to 3."""
+    """Discard arbitrary cards down to three."""
 
     def choose_cards_to_discard(self, state, player, hand, count, reason=""):
         return list(hand)[:count]
-
-    def should_react_with_footpad(self, state, player, gainer, gained_card):
-        return True
 
 
 def test_footpad_grants_two_coffers_and_attacks():
@@ -838,53 +834,29 @@ def test_footpad_grants_two_coffers_and_attacks():
     assert len(p1.hand) == 3, f"Opponent should be at 3 cards, got {len(p1.hand)}"
 
 
-def test_footpad_reaction_when_other_player_gains_victory():
-    """Owner of Footpad in hand may reveal it for +1 Card when an opponent
-    gains a Victory card."""
-
-    state, players = _make_state(players_count=2)
-    state.players[0].ai = FootpadAI()
-    state.players[1].ai = FootpadAI()
-    p0, p1 = players
-    footpad = get_card("Footpad")
-    p0.hand = [footpad]
-    p0.deck = [get_card("Gold")]
-    state.supply["Estate"] = 8
-
-    # P1 (current player) gains an Estate. P0 holds Footpad.
-    state.current_player_index = 1
-    state.gain_card(p1, get_card("Estate"))
-
-    # P0 drew +1 Card via reaction.
-    assert any(c.name == "Gold" for c in p0.hand), "Footpad should have drawn +1 Card"
-    # Footpad stays in hand (it's a reveal, not a play).
-    assert footpad in p0.hand
+def test_footpad_draws_for_action_phase_gainer_even_with_empty_pile():
+    state, (owner, gainer) = _make_state(players_count=2)
+    state.supply["Footpad"] = 0
+    state.phase = "action"
+    owner.hand = [get_card("Footpad")]
+    gainer.hand = []
+    gainer.deck = [get_card("Gold")]
+    state.gain_card(gainer, get_card("Estate"))
+    assert [c.name for c in gainer.hand] == ["Gold"]
+    assert [c.name for c in owner.hand] == ["Footpad"]
 
 
-def test_footpad_reaction_default_with_no_custom_ai_hook():
-    """An AI without a custom ``should_react_with_footpad`` hook should
-    still trigger Footpad's +1 Card reaction (default behaviour)."""
-
-    state, players = _make_state(players_count=2)
-    # Default AIs from FirstChoiceAI — no should_react_with_footpad override.
-    state.players[0].ai = FirstChoiceAI()
-    state.players[1].ai = FirstChoiceAI()
-    p0, p1 = players
-    footpad = get_card("Footpad")
-    p0.hand = [footpad]
-    p0.deck = [get_card("Gold")]
-    state.supply["Estate"] = 8
-
-    state.current_player_index = 1
-    state.gain_card(p1, get_card("Estate"))
-
-    # Default behaviour: Footpad reacted, Gold drawn into hand.
-    assert any(c.name == "Gold" for c in p0.hand), (
-        "Footpad must use a sensible default reaction even without a custom AI hook"
-    )
+def test_footpad_does_not_draw_in_buy_phase():
+    state, player = _make_state()
+    state.supply["Footpad"] = 10
+    state.phase = "buy"
+    player.hand = []
+    player.deck = [get_card("Gold")]
+    state.gain_card(player, get_card("Silver"))
+    assert player.hand == []
 
 
-def test_footpad_does_not_react_to_non_victory_gain():
+def test_footpad_in_hand_does_not_grant_its_owner_a_draw():
     state, players = _make_state(players_count=2)
     state.players[0].ai = FootpadAI()
     state.players[1].ai = FootpadAI()
@@ -930,7 +902,7 @@ class FarmhandsAI(DummyAI):
         return None
 
 
-def test_farmhands_on_gain_sets_aside_action_or_treasure_up_to_4():
+def test_farmhands_on_gain_sets_aside_action_or_treasure():
     state, player = _make_state(ai=FarmhandsAI())
     state.supply["Farmhands"] = 10
 
@@ -947,15 +919,16 @@ def test_farmhands_on_gain_sets_aside_action_or_treasure_up_to_4():
     assert estate in player.hand
 
 
-def test_farmhands_does_not_set_aside_card_costing_more_than_four():
+def test_farmhands_can_set_aside_card_costing_more_than_four():
     state, player = _make_state(ai=FarmhandsAI())
-    gold = get_card("Gold")  # cost $6, ineligible
+    gold = get_card("Gold")
     player.hand = [gold]
 
     farmhands = get_card("Farmhands")
     state.gain_card(player, farmhands)
 
-    assert gold in player.hand, "Gold ($6) is too expensive to set aside"
+    assert gold not in player.hand
+    assert player.farmhands_set_aside == [gold]
 
 
 def test_farmhands_plays_set_aside_card_at_start_of_next_turn():
@@ -1069,22 +1042,17 @@ def test_farmhands_set_aside_resolves_even_without_a_played_farmhands():
     assert player.farmhands_set_aside == []
 
 
-def test_farmhands_duration_offers_play_from_hand():
+def test_farmhands_play_does_not_schedule_an_extra_play():
     state, player = _make_state(ai=FarmhandsAI())
     farmhands = get_card("Farmhands")
     player.in_play = [farmhands]
-    player.duration = [farmhands]
-    farmhands.duration_persistent = True
-    player.farmhands_set_aside = []
+    farmhands.on_play(state)
+    assert not farmhands.is_duration
+    assert farmhands not in player.duration
     silver = get_card("Silver")
     player.hand = [silver]
-    player.coins = 0
-
     state.do_duration_phase()
-
-    # Silver played from hand → +$2.
-    assert player.coins == 2
-    assert silver in player.in_play
+    assert player.hand == [silver]
 
 
 # ---------------------------------------------------------------------------

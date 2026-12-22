@@ -2,7 +2,7 @@ from ..base_card import Card, CardCost, CardStats, CardType
 
 
 class GoldMine(Card):
-    """Action-Shadow ($5): +1 Card, +1 Action, +1 Buy.
+    """Action ($5): +1 Card, +1 Action, +1 Buy.
     You may gain a Gold; if you do, take 4 Debt.
     """
 
@@ -11,7 +11,7 @@ class GoldMine(Card):
             name="Gold Mine",
             cost=CardCost(coins=5),
             stats=CardStats(cards=1, actions=1, buys=1),
-            types=[CardType.ACTION, CardType.SHADOW],
+            types=[CardType.ACTION],
         )
 
     def play_effect(self, game_state):

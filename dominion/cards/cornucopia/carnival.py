@@ -2,14 +2,14 @@ from ..base_card import Card, CardCost, CardStats, CardType
 
 
 class Carnival(Card):
-    """+1 Buy. Reveal the top 4 cards of your deck. Put one of each
+    """Reveal the top 4 cards of your deck. Put one of each
     differently named card into your hand and discard the rest."""
 
     def __init__(self):
         super().__init__(
             name="Carnival",
             cost=CardCost(coins=5),
-            stats=CardStats(buys=1),
+            stats=CardStats(),
             types=[CardType.ACTION],
         )
 

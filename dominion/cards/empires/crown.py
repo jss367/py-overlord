@@ -34,8 +34,6 @@ class Crown(Card):
                     player, choice, blocked_return_zone=player.hand
                 ):
                     break
-
-            player.actions += 1
         else:
             treasures = [card for card in player.hand if game_state.is_treasure(card)]
             if not treasures:

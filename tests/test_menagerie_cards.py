@@ -23,14 +23,15 @@ def _two_player_state(extra_kingdom=None):
     return state, state.players[0], state.players[1]
 
 
-def test_supplies_gain_horse_on_top_of_deck():
-    state, p1, _ = _two_player_state()
+def test_supplies_gains_a_horse_on_top_each_play():
+    state, p1, _ = _two_player_state([get_card("Supplies")])
     supplies = get_card("Supplies")
-    state.supply["Supplies"] = state.supply.get("Supplies", 10)
-    state.supply["Supplies"] -= 1
-    state.gain_card(p1, supplies)
-    # to_deck=True places at deck[-1], which draw_cards pops next.
-    assert any(c.name == "Horse" for c in p1.deck)
+    p1.in_play = [supplies]
+    for _ in range(2):
+        supplies.on_play(state)
+    assert state.supply["Horse"] == 28
+    assert [c.name for c in p1.deck[-2:]] == ["Horse", "Horse"]
+    assert p1.gained_cards_this_turn == ["Horse", "Horse"]
 
 
 def test_supplies_registers_horse_non_supply_pile():
@@ -41,7 +42,7 @@ def test_supplies_registers_horse_non_supply_pile():
     assert "Horse" in state.non_supply_pile_names
 
 
-def test_supplies_gains_horse_when_in_kingdom():
+def test_gaining_supplies_does_not_gain_horse():
     state = GameState(players=[])
     state.initialize_game([DummyAI(), DummyAI()], [get_card("Supplies")])
     p1 = state.players[0]
@@ -49,8 +50,8 @@ def test_supplies_gains_horse_when_in_kingdom():
     state.supply["Supplies"] -= 1
     state.gain_card(p1, get_card("Supplies"))
 
-    assert state.supply["Horse"] == 29
-    assert any(c.name == "Horse" for c in p1.deck)
+    assert state.supply["Horse"] == 30
+    assert p1.gained_cards_this_turn == ["Supplies"]
 
 
 def test_camel_train_exiles_non_victory():
@@ -73,16 +74,19 @@ def test_camel_train_exiles_gold_on_gain():
     assert any(c.name == "Gold" for c in p1.exile)
 
 
-def test_goatherd_left_count():
+def test_goatherd_draws_for_trashes_by_player_to_right_last_turn():
     state, p1, p2 = _two_player_state()
-    p1.actions = 1
-    p1.hand = [get_card("Goatherd"), get_card("Estate"), get_card("Copper")]
-    # Pad p2 hand to >= 5
-    p2.hand = [get_card("Copper")] * 5
-    state.phase = "action"
-    state.handle_action_phase()
-    # +$1 from card + $1 from p2's 5 cards
-    assert p1.coins >= 2
+    state.current_player_index = 1
+    state.trash_card(p2, get_card("Estate"))
+    state.trash_card(p2, get_card("Copper"))
+    state.handle_cleanup_phase()
+    assert state.current_player is p1
+    assert p2.cards_trashed_last_turn == 2
+    p1.hand = []
+    p1.deck = [get_card("Silver"), get_card("Gold")]
+    get_card("Goatherd").on_play(state)
+    assert [c.name for c in p1.hand] == ["Gold", "Silver"]
+    assert p1.coins == 0
 
 
 def test_stockpile_exiles_itself_when_played():
@@ -356,13 +360,17 @@ def test_livery_uses_reduced_cost_for_gain_threshold():
     assert all(card.name != "Horse" for card in p1.discard)
 
 
-def test_animal_fair_cost_reduction():
+def test_animal_fair_coin_cost_and_buys_for_empty_piles():
     state, p1, _ = _two_player_state()
     af = get_card("Animal Fair")
     p1.in_play = [get_card("Village"), get_card("Smithy")]
     cost = state.get_card_cost(p1, af)
-    # 7 - 2*2 = 3
-    assert cost == 3
+    assert cost == 7
+    state.supply["Village"] = 0
+    before = p1.buys
+    af.on_play(state)
+    assert p1.coins == 4
+    assert p1.buys == before + 1
 
 
 def test_wayfarer_cost_matches_last_gain():

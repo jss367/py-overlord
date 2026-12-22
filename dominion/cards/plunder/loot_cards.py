@@ -11,7 +11,7 @@ class Loot(Card):
             name=name,
             cost=CardCost(coins=7),
             stats=stats,
-            types=[CardType.TREASURE],
+            types=[CardType.TREASURE, CardType.LOOT],
         )
 
     def may_be_bought(self, game_state) -> bool:  # pragma: no cover - not in supply
@@ -132,9 +132,10 @@ class Jewels(Loot):
 
     def on_duration(self, game_state):
         player = game_state.current_player
-        if self in player.duration:
-            player.duration.remove(self)
-        player.deck.append(self)
+        self.duration_persistent = False
+        if self in player.in_play:
+            player.in_play.remove(self)
+            player.deck.insert(0, self)
 
 
 class Orb(Loot):

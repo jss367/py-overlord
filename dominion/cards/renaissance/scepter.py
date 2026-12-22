@@ -1,6 +1,6 @@
 """Scepter: Treasure ($5).
 
-Choose one: $2; or replay an Action you have in play this turn.
+Choose one: $2; or replay a non-Command Action you have in play this turn.
 """
 
 from ..base_card import Card, CardCost, CardStats, CardType
@@ -12,7 +12,7 @@ class Scepter(Card):
             name="Scepter",
             cost=CardCost(coins=5),
             stats=CardStats(),
-            types=[CardType.TREASURE],
+            types=[CardType.TREASURE, CardType.COMMAND],
         )
 
     def play_effect(self, game_state):
@@ -32,7 +32,7 @@ class Scepter(Card):
             for c in player.in_play
             if game_state.is_action(c)
             and c is not self
-            and c.name != "Scepter"
+            and not c.is_command
             and (not c.is_duration or id(c) in active_durations)
         ]
         if replayable:

@@ -15,17 +15,7 @@ class BustlingVillage(BottomSplitPileCard):
 
     def play_effect(self, game_state):
         player = game_state.current_player
-        revealed: list = []
-
-        for _ in range(3):
-            if not player.deck and player.discard:
-                player.shuffle_discard_into_deck()
-            if not player.deck:
-                break
-            revealed.append(player.deck.pop())
-
-        for card in revealed:
-            if game_state.is_action(card):
-                player.hand.append(card)
-            else:
-                game_state.discard_card(player, card)
+        settlers = next((c for c in player.discard if c.name == "Settlers"), None)
+        if settlers is not None:
+            player.discard.remove(settlers)
+            player.hand.append(settlers)

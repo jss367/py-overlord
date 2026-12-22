@@ -241,8 +241,9 @@ preserving factory and class identity across discovery and direct imports. If an
 unrelated `generated_strategies` package was already imported, discovery raises
 an import error rather than mixing packages.
 
-For the 544-card rules audit, see the [card-by-card discrepancies](docs/card-rules-results.md)
-and [how to reproduce the checks](docs/card-rules-audit.md).
+For the 544-card rules audit, see the [card-by-card discrepancies](docs/card-rules-results.md),
+[remaining engine work](docs/card-rules-follow-ups.md) and
+[how to reproduce the checks](docs/card-rules-audit.md).
 
 For reusable card decisions, strategy override hooks, and the optimization
 backlog, see [Shared card decisions](docs/card-tactical-defaults.md), the

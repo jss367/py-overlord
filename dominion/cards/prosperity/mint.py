@@ -11,28 +11,22 @@ class Mint(Card):
         )
 
     def play_effect(self, game_state):
-        from ..registry import get_card
-
         player = game_state.current_player
         treasures = [c for c in player.hand if game_state.is_treasure(c)]
         if not treasures:
             return
+        chosen = player.ai.choose_treasure(game_state, treasures + [None])
+        if chosen in treasures:
+            game_state.gain_from_supply(player, chosen.name)
 
-        chosen = player.ai.choose_treasure(game_state, treasures)
-        if chosen is None:
-            chosen = treasures[0]
-
-        if game_state.supply.get(chosen.name, 0) > 0:
-            game_state.supply[chosen.name] -= 1
-            gained = get_card(chosen.name)
-            game_state.gain_card(player, gained)
-
-    def on_buy(self, game_state):
-        player = game_state.current_player
+    def on_gain(self, game_state, player):
+        super().on_gain(game_state, player)
         # Use the game's Treasure check so Curses played as Treasures via
-        # Charlatan are also trashed when Mint is bought (Prosperity 2E
+        # Charlatan are also trashed when Mint is gained (Prosperity 2E
         # rulebook explicitly calls this out).
-        treasures = [c for c in list(player.in_play) if game_state.is_treasure(c)]
+        treasures = [
+            c for c in player.in_play if game_state.is_treasure(c) and not c.is_duration
+        ]
         for treasure in treasures:
             player.in_play.remove(treasure)
-            game_state.trash_card(player, treasure)
+        game_state.trash_cards_together(player, treasures)

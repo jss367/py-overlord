@@ -640,29 +640,6 @@ class AI(ABC):
             return "draw"
         return options[0] if options else "draw"
 
-    def choose_farmers_market_option(
-        self,
-        state: GameState,
-        player: PlayerState,
-        options: list[str],
-        pile_tokens: int,
-    ) -> str:
-        """Choose which Farmers' Market mode to use when played."""
-
-        if not options:
-            return "coins"
-
-        if "coins" not in options:
-            return options[0]
-
-        if pile_tokens <= 0:
-            return "coins"
-
-        if "vp" in options and pile_tokens >= 4:
-            return "vp"
-
-        return "coins"
-
     def choose_prince_target(
         self, state: GameState, player: PlayerState, choices: list[Optional[Card]]
     ) -> Optional[Card]:
@@ -2934,14 +2911,24 @@ class AI(ABC):
         """Default: react if a Curse can be given to opponents."""
         return state.supply.get("Curse", 0) > 0
 
-    def should_react_with_footpad(
+    def should_play_mapmaker(
         self,
         state: GameState,
         player: PlayerState,
         gainer: PlayerState,
         gained_card: Card,
     ) -> bool:
-        """Default: always reveal Footpad for the +1 Card."""
+        """Play Mapmaker from hand when anyone gains a Victory card."""
+        return True
+
+    def should_play_stowaway(
+        self,
+        state: GameState,
+        player: PlayerState,
+        gainer: PlayerState,
+        gained_card: Card,
+    ) -> bool:
+        """Play Stowaway for next turn’s draw when a Duration is gained."""
         return True
 
     def choose_sleigh_reaction(

@@ -7,7 +7,7 @@ class Flagship(Card):
     def __init__(self):
         super().__init__(
             name="Flagship",
-            cost=CardCost(coins=5),
+            cost=CardCost(coins=4),
             stats=CardStats(coins=2),
             types=[CardType.ACTION, CardType.DURATION, CardType.COMMAND],
         )

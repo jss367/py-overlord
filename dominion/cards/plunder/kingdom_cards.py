@@ -118,28 +118,18 @@ class Grotto(Card):
 
 
 class JewelledEgg(Card):
-    """$2 Treasure: $1. On gain or play: gain a Loot. On trash: +1 Buy +$4."""
+    """Gain Loot when this is trashed."""
 
     def __init__(self):
         super().__init__(
             name="Jewelled Egg",
             cost=CardCost(coins=2),
-            stats=CardStats(coins=1),
+            stats=CardStats(coins=1, buys=1),
             types=[CardType.TREASURE],
         )
 
-    def play_effect(self, game_state):
-        player = game_state.current_player
-        _gain_random_loot(game_state, player)
-
-    def on_gain(self, game_state, player):
-        super().on_gain(game_state, player)
-        _gain_random_loot(game_state, player)
-
     def on_trash(self, game_state, player):
-        super().on_trash(game_state, player)
-        player.buys += 1
-        player.coins += 4
+        game_state._gain_random_loot(player)
 
 
 class Search(Card):
@@ -263,82 +253,56 @@ class SecludedShrine(Card):
 
 
 class Siren(Card):
-    """$3 Action-Attack: Each other gains a Curse. On gain: gain an Action card."""
+    """Curse opponents and draw to eight next turn. On gain, trash an Action or this."""
 
     def __init__(self):
         super().__init__(
             name="Siren",
             cost=CardCost(coins=3),
             stats=CardStats(),
-            types=[CardType.ACTION, CardType.ATTACK],
+            types=[CardType.ACTION, CardType.ATTACK, CardType.DURATION],
         )
 
     def play_effect(self, game_state):
         player = game_state.current_player
-        for other in game_state.players:
-            if other is player:
-                continue
+        player.duration.append(self)
+        for other in game_state.opponents_in_order(player):
+            game_state.attack_player(other, game_state.give_curse_to_player,
+                                     attacker=player, attack_card=self)
 
-            def attack(target):
-                game_state.give_curse_to_player(target)
-
-            game_state.attack_player(other, attack)
+    def on_duration(self, game_state):
+        player = game_state.current_player
+        if len(player.hand) < 8:
+            game_state.draw_cards(player, 8 - len(player.hand))
 
     def on_gain(self, game_state, player):
         super().on_gain(game_state, player)
-        from ..registry import get_card
-
-        candidates = []
-        for name, count in game_state.supply.items():
-            if count <= 0:
-                continue
-            try:
-                card = get_card(name)
-            except ValueError:
-                continue
-            if game_state.is_action(card) and not card.is_victory:
-                candidates.append(card)
-        if not candidates:
-            return
-        candidates.sort(key=lambda c: (c.cost.coins, c.name), reverse=True)
-        pick = candidates[0]
-        if game_state.supply.get(pick.name, 0) > 0:
-            game_state.supply[pick.name] -= 1
-            game_state.gain_card(player, pick)
+        actions = [c for c in player.hand if game_state.is_action(c)]
+        choice = player.ai.choose_card_to_trash(game_state, actions) if actions else None
+        if choice in actions:
+            player.hand.remove(choice)
+            game_state.trash_card(player, choice)
+        elif game_state.gain_is_movable(player, self):
+            game_state.gain_destination(self).remove(self)
+            game_state.trash_card(player, self)
 
 
 class Stowaway(Card):
-    """$3 Treasure-Duration-Reaction: $1 +1 Card now and next turn.
-    React to opponent gaining Victory by setting aside; play next turn."""
+    """May be played from hand when anyone gains a Duration. Draw two next turn."""
 
     def __init__(self):
         super().__init__(
             name="Stowaway",
             cost=CardCost(coins=3),
-            stats=CardStats(coins=1, cards=1),
-            types=[CardType.TREASURE, CardType.DURATION, CardType.REACTION],
+            stats=CardStats(),
+            types=[CardType.ACTION, CardType.DURATION, CardType.REACTION],
         )
-        self.duration_persistent = True
 
     def play_effect(self, game_state):
-        player = game_state.current_player
-        if self not in player.duration or getattr(self, "permanent_set_aside", False):
-            player.duration.append(self)
+        game_state.current_player.duration.append(self)
 
     def on_duration(self, game_state):
-        player = game_state.current_player
-        game_state.draw_cards(player, 1)
-        self.duration_persistent = False
-
-    def on_opponent_gain(self, game_state, owner, gainer, gained_card):
-        if not gained_card.is_victory:
-            return
-        if self not in owner.hand:
-            return
-        owner.hand.remove(self)
-        owner.duration.append(self)
-        self.duration_persistent = True
-
+        game_state.draw_cards(game_state.current_player, 2)
 
 # ---------------------------------------------------------------------------
 # $4 cards
@@ -346,14 +310,14 @@ class Stowaway(Card):
 
 
 class Abundance(Card):
-    """$4 Action-Duration: Start of next turn, gain a Loot."""
+    """Treasure-Duration. The next Action gain trigger is still outstanding."""
 
     def __init__(self):
         super().__init__(
             name="Abundance",
             cost=CardCost(coins=4),
             stats=CardStats(),
-            types=[CardType.ACTION, CardType.DURATION],
+            types=[CardType.TREASURE, CardType.DURATION],
         )
         self.duration_persistent = True
 
@@ -419,7 +383,7 @@ class CabinBoy(Card):
 
 
 class Crucible(Card):
-    """$4 Treasure: +$1 per card trashed this turn. On play: trash a card."""
+    """$4 Treasure: Trash a card for its coin cost."""
 
     def __init__(self):
         super().__init__(
@@ -431,12 +395,14 @@ class Crucible(Card):
 
     def play_effect(self, game_state):
         player = game_state.current_player
-        if player.hand:
-            choice = player.ai.choose_card_to_trash(game_state, player.hand + [None])
-            if choice and choice in player.hand:
-                player.hand.remove(choice)
-                game_state.trash_card(player, choice)
-        player.coins += getattr(player, "cards_trashed_this_turn", 0)
+        if not player.hand:
+            return
+        card = player.ai.choose_card_to_trash(game_state, list(player.hand))
+        if card not in player.hand:
+            card = player.hand[0]
+        player.hand.remove(card)
+        game_state.trash_card(player, card)
+        player.coins += game_state.get_card_cost(player, card)
 
 
 class FortuneHunter(Card):
@@ -509,13 +475,13 @@ class Gondola(Card):
 
 
 class LandingParty(Card):
-    """$4 Action-Duration: +1 Buy +1 Card. Next gained Treasure: top-deck both."""
+    """$4 Action-Duration: +2 Cards and +2 Actions."""
 
     def __init__(self):
         super().__init__(
             name="Landing Party",
             cost=CardCost(coins=4),
-            stats=CardStats(cards=1, buys=1),
+            stats=CardStats(cards=2, actions=2),
             types=[CardType.ACTION, CardType.DURATION],
         )
         self.duration_persistent = True
@@ -541,7 +507,7 @@ class Mapmaker(Card):
             name="Mapmaker",
             cost=CardCost(coins=4),
             stats=CardStats(),
-            types=[CardType.ACTION],
+            types=[CardType.ACTION, CardType.REACTION],
         )
 
     def play_effect(self, game_state):
@@ -560,12 +526,11 @@ class Mapmaker(Card):
         )
         for card in looked_sorted[:2]:
             player.hand.append(card)
-        for card in looked_sorted[2:]:
-            player.discard.append(card)
+        game_state.discard_cards(player, looked_sorted[2:])
 
 
 class Maroon(Card):
-    """$4 Action: Trash a card from your hand. +1 Card per type that card has."""
+    """$4 Action: Trash a card from your hand. +2 Cards per type that card has."""
 
     def __init__(self):
         super().__init__(
@@ -582,15 +547,15 @@ class Maroon(Card):
         choice = player.ai.choose_card_to_trash(game_state, list(player.hand))
         if not choice or choice not in player.hand:
             choice = player.hand[0]
-        types_count = len(choice.types)
+        types_count = game_state.live_type_count(choice)
         player.hand.remove(choice)
         game_state.trash_card(player, choice)
         if types_count:
-            game_state.draw_cards(player, types_count)
+            game_state.draw_cards(player, 2 * types_count)
 
 
 class Rope(Card):
-    """$4 Treasure-Duration: +1 Buy. +$1 now and next turn. On gain: may trash."""
+    """Draw a card and optionally trash one at the next start."""
 
     def __init__(self):
         super().__init__(
@@ -608,14 +573,11 @@ class Rope(Card):
 
     def on_duration(self, game_state):
         player = game_state.current_player
-        player.coins += 1
         self.duration_persistent = False
-
-    def on_gain(self, game_state, player):
-        super().on_gain(game_state, player)
+        game_state.draw_cards(player, 1)
         if not player.hand:
             return
-        choice = player.ai.choose_card_to_trash(game_state, player.hand + [None])
+        choice = player.ai.choose_card_to_trash(game_state, list(player.hand))
         if choice and choice in player.hand:
             player.hand.remove(choice)
             game_state.trash_card(player, choice)
@@ -645,29 +607,32 @@ class SwampShacks(Card):
 
 
 class Tools(Card):
-    """$4 Treasure: +$1 +1 Buy. Take any card you've gained this turn (to hand)."""
+    """Gain a copy of a card any player has in play."""
 
     def __init__(self):
         super().__init__(
             name="Tools",
             cost=CardCost(coins=4),
-            stats=CardStats(coins=1, buys=1),
+            stats=CardStats(),
             types=[CardType.TREASURE],
         )
 
     def play_effect(self, game_state):
-        player = game_state.current_player
-        gained_names = list(getattr(player, "gained_cards_this_turn", []))
-        if not gained_names:
-            return
-        candidates = [c for c in player.discard if c.name in gained_names]
-        if not candidates:
-            return
-        candidates.sort(key=lambda c: (c.cost.coins, c.name), reverse=True)
-        pick = candidates[0]
-        player.discard.remove(pick)
-        player.hand.append(pick)
+        from ..gain_decisions import choose_free_gain, gain_selected
+        from ..registry import get_card
 
+        player = game_state.current_player
+        names = {card.name for owner in game_state.players for card in owner.in_play}
+        choices = []
+        for name in sorted(names):
+            pile = game_state.supply_pile_key(name)
+            if (name in game_state.non_supply_pile_names or pile in game_state.non_supply_pile_names
+                    or game_state._is_ferryman_reserved_pile_name(name)
+                    or game_state.top_supply_card(pile) != name):
+                continue
+            choices.append(get_card(name))
+        choice = choose_free_gain(game_state, player, choices, self.name)
+        gain_selected(game_state, player, choice, choices=choices, source=self.name)
 
 # ---------------------------------------------------------------------------
 # $5 cards
@@ -723,14 +688,13 @@ class BuriedTreasure(Card):
 
 
 class Cutthroat(Card):
-    """$5 Action-Attack-Duration: +1 Card. 5+ → discard down to 3.
-    Start of next turn, gain a Loot."""
+    """Discard down to three. The Loot trigger still needs gain-event tracking."""
 
     def __init__(self):
         super().__init__(
             name="Cutthroat",
             cost=CardCost(coins=5),
-            stats=CardStats(cards=1),
+            stats=CardStats(),
             types=[CardType.ACTION, CardType.DURATION, CardType.ATTACK],
         )
         self.duration_persistent = True
@@ -758,7 +722,7 @@ class Cutthroat(Card):
 
 
 class Enlarge(Card):
-    """$5 Treasure-Duration: Now and start of next turn, trash a card and gain
+    """$5 Action-Duration: Now and start of next turn, trash a card and gain
     one costing up to $2 more."""
 
     def __init__(self):
@@ -766,7 +730,7 @@ class Enlarge(Card):
             name="Enlarge",
             cost=CardCost(coins=5),
             stats=CardStats(),
-            types=[CardType.TREASURE, CardType.DURATION],
+            types=[CardType.ACTION, CardType.DURATION],
         )
         self.duration_persistent = True
 
@@ -956,32 +920,28 @@ class Quartermaster(Card):
 
 
 class SilverMine(Card):
-    """$5 Action-Duration: Start of next turn, gain a Silver to your hand."""
+    """Gain a cheaper Treasure directly to hand."""
 
     def __init__(self):
         super().__init__(
             name="Silver Mine",
             cost=CardCost(coins=5),
             stats=CardStats(),
-            types=[CardType.ACTION, CardType.DURATION],
+            types=[CardType.TREASURE],
         )
-        self.duration_persistent = True
 
     def play_effect(self, game_state):
-        player = game_state.current_player
-        if self not in player.duration or getattr(self, "permanent_set_aside", False):
-            player.duration.append(self)
-
-    def on_duration(self, game_state):
-        from ..registry import get_card
+        from dominion.ai.gain_context import FreeGainContext
+        from ..gain_decisions import choose_free_gain, gain_menu, gain_selected
 
         player = game_state.current_player
-        if game_state.supply.get("Silver", 0) > 0:
-            game_state.supply["Silver"] -= 1
-            silver = get_card("Silver")
-            game_state.gain_card(player, silver, to_hand=True)
-        self.duration_persistent = False
-
+        limit = game_state.get_card_cost(player, self) - 1
+        choices = [c for c in gain_menu(game_state, player, CardCost(coins=limit))
+                   if game_state.is_treasure(c)]
+        context = FreeGainContext.build(game_state, player, self.name, "hand")
+        choice = choose_free_gain(game_state, player, choices, self.name, context=context)
+        gain_selected(game_state, player, choice, choices=choices, source=self.name,
+                      destination="hand", context=context)
 
 # ---------------------------------------------------------------------------
 # $6+ cards
@@ -1005,13 +965,13 @@ class SackOfLoot(Card):
 
 
 class KingsCache(Card):
-    """$7 Treasure: $3. On play: may play a Treasure 3 times."""
+    """$7 Treasure. On play: may play a Treasure 3 times."""
 
     def __init__(self):
         super().__init__(
             name="King's Cache",
             cost=CardCost(coins=7),
-            stats=CardStats(coins=3),
+            stats=CardStats(),
             types=[CardType.TREASURE],
         )
 

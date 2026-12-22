@@ -8,7 +8,7 @@ class Doctor(Card):
         super().__init__(
             name="Doctor",
             cost=CardCost(coins=3),
-            stats=CardStats(actions=1),
+            stats=CardStats(),
             types=[CardType.ACTION],
         )
 
@@ -27,15 +27,17 @@ class Doctor(Card):
         if not revealed:
             return
 
-        to_discard: list = []
+        kept = []
         for card in revealed:
             if card.name == name:
                 game_state.trash_card(player, card)
             else:
-                to_discard.append(card)
-
-        for card in to_discard:
-            game_state.discard_card(player, card)
+                kept.append(card)
+        if kept:
+            ordered = player.ai.order_cards_for_topdeck(game_state, player, list(kept))
+            if not ordered or len(ordered) != len(kept) or set(ordered) != set(kept):
+                ordered = kept
+            player.deck.extend(reversed(ordered))
 
     def _choose_junk_name(self, player) -> str:
         if player.count_in_deck("Curse"):

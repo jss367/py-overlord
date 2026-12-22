@@ -7,7 +7,7 @@ class Coronet(Card):
             name="Coronet",
             cost=CardCost(coins=0),
             stats=CardStats(),
-            types=[CardType.TREASURE],
+            types=[CardType.ACTION, CardType.TREASURE, CardType.REWARD],
         )
 
     def may_be_bought(self, game_state) -> bool:
@@ -15,33 +15,20 @@ class Coronet(Card):
 
     def play_effect(self, game_state):
         player = game_state.current_player
-        playable = [
-            c
-            for c in player.hand
-            if (game_state.is_action(c) and not c.is_duration)
-            or (game_state.is_treasure(c) and not c.is_duration)
-        ]
-        if not playable:
-            return
-        choice = None
-        actions = [c for c in playable if game_state.is_action(c)]
-        treasures = [c for c in playable if game_state.is_treasure(c)]
-        if actions:
-            choice = player.ai.choose_action(game_state, actions + [None])
-        if not choice and treasures:
-            choice = player.ai.choose_treasure(game_state, treasures + [None])
-        if choice and choice in player.hand:
-            if not game_state.move_card_from_hand_to_play(player, choice):
-                return
+        actions = [c for c in player.hand if game_state.is_action(c) and CardType.REWARD not in c.types]
+        action = player.ai.choose_action(game_state, actions + [None]) if actions else None
+        if action in actions and game_state.move_card_from_hand_to_play(player, action):
             for _ in range(2):
-                if game_state.is_action(choice):
-                    if not game_state.play_action_indirectly(
-                        player, choice, blocked_return_zone=player.hand
-                    ):
-                        break
-                else:
-                    choice.on_play(game_state)
-                    game_state.fire_ally_play_hooks(player, choice)
+                if not game_state.play_action_indirectly(player, action, blocked_return_zone=player.hand):
+                    break
+
+        # Draws from the Action are available for the second choice.
+        treasures = [c for c in player.hand if game_state.is_treasure(c) and CardType.REWARD not in c.types]
+        treasure = player.ai.choose_treasure(game_state, treasures + [None]) if treasures else None
+        if treasure in treasures and game_state.move_card_from_hand_to_play(player, treasure):
+            for _ in range(2):
+                treasure.on_play(game_state)
+                game_state.fire_ally_play_hooks(player, treasure)
 
 
 class Demesne(Card):
@@ -49,8 +36,8 @@ class Demesne(Card):
         super().__init__(
             name="Demesne",
             cost=CardCost(coins=0),
-            stats=CardStats(actions=2),
-            types=[CardType.ACTION],
+            stats=CardStats(actions=2, buys=2),
+            types=[CardType.ACTION, CardType.REWARD, CardType.VICTORY],
         )
 
     def may_be_bought(self, game_state) -> bool:
@@ -64,18 +51,26 @@ class Demesne(Card):
             game_state.supply["Gold"] -= 1
             game_state.gain_card(player, get_card("Gold"))
 
+    def get_victory_points(self, player):
+        return player.count_in_deck("Gold")
+
 
 class Housecarl(Card):
     def __init__(self):
         super().__init__(
             name="Housecarl",
             cost=CardCost(coins=0),
-            stats=CardStats(actions=1, cards=3),
-            types=[CardType.ACTION],
+            stats=CardStats(),
+            types=[CardType.ACTION, CardType.REWARD],
         )
 
     def may_be_bought(self, game_state) -> bool:
         return False
+
+    def play_effect(self, game_state):
+        player = game_state.current_player
+        names = {c.name for c in player.in_play if game_state.is_action(c)}
+        game_state.draw_cards(player, len(names))
 
 
 class HugeTurnip(Card):
@@ -83,12 +78,17 @@ class HugeTurnip(Card):
         super().__init__(
             name="Huge Turnip",
             cost=CardCost(coins=0),
-            stats=CardStats(coins=2, buys=1),
-            types=[CardType.TREASURE],
+            stats=CardStats(),
+            types=[CardType.TREASURE, CardType.REWARD],
         )
 
     def may_be_bought(self, game_state) -> bool:
         return False
+
+    def play_effect(self, game_state):
+        player = game_state.current_player
+        player.coin_tokens += 2
+        player.coins += player.coin_tokens
 
 
 class Renown(Card):
@@ -97,7 +97,7 @@ class Renown(Card):
             name="Renown",
             cost=CardCost(coins=0),
             stats=CardStats(buys=1),
-            types=[CardType.ACTION],
+            types=[CardType.ACTION, CardType.REWARD],
         )
 
     def may_be_bought(self, game_state) -> bool:
@@ -119,7 +119,7 @@ class Courser(Card):
             name="Courser",
             cost=CardCost(coins=0),
             stats=CardStats(),
-            types=[CardType.ACTION],
+            types=[CardType.ACTION, CardType.REWARD],
         )
 
     def may_be_bought(self, game_state) -> bool:

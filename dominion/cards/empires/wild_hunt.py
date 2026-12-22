@@ -7,7 +7,7 @@ class WildHunt(Card):
             name="Wild Hunt",
             cost=CardCost(coins=5),
             stats=CardStats(),
-            types=[CardType.ACTION],
+            types=[CardType.ACTION, CardType.GATHERING],
         )
 
     def play_effect(self, game_state):
