@@ -850,6 +850,7 @@ class GameState:
         self._direct_game = None
         if (not getattr(self, "_battle_managed", False)
                 and len(ais) == 2 and any(hasattr(ai, "strategy") for ai in ais)
+                and all(getattr(ai, "replayable", True) for ai in ais)
                 and os.getenv("PY_OVERLORD_RECORD", "1") != "0"):
             from dominion.simulation.evidence import DirectGame
             self._direct_game = DirectGame(

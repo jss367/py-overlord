@@ -30,6 +30,8 @@ class RLAI(AI):
     """
 
     decision_hooks_are_pure = False
+    # Live queue decisions cannot be reproduced from a policy snapshot.
+    replayable = False
 
     def __init__(self, name: str = "RLAI"):
         self._name = name

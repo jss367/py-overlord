@@ -22,13 +22,6 @@ def cleanup_turn(state: GameState) -> None:
     player = state.current_player
     return_encampments(state)
     _resolve_cleanup_triggers(state, player)
-    # An unqualified Taskmaster (and its multiplier) leaves play now, not
-    # next turn. Later plays of a shared source are the unqualified suffix.
-    for owner in state.players:
-        for card in owner.waiting_taskmasters:
-            if card in owner.duration:
-                owner.duration.remove(card)
-        owner.waiting_taskmasters.clear()
     tireless_set_aside, journey_extra_turn = _discard_cards(state, player)
     off_turn_tireless = _discard_off_turn_duplicates(state)
     outpost_extra_turn = _draw_next_hand(state, player, tireless_set_aside, off_turn_tireless=off_turn_tireless)
@@ -283,7 +276,35 @@ def _discard_cards(state: GameState, player: PlayerState) -> tuple[list[Card], b
 
     tireless_set_aside: list[Card] = []
 
-    for card in in_play_cards:
+    def discard_order():
+        # Hand discards have resolved. Friendly discards and Traveller
+        # exchanges in play can still qualify pending Taskmasters. Otherwise
+        # release them now to preserve discard order for seeded shuffles.
+        pending = bool(player.waiting_taskmasters)
+        defer = pending and any(
+            state.pile_trait(card.name) == "Friendly" or card.is_traveller
+            for card in in_play_cards
+        )
+        if defer:
+            yield from in_play_cards
+        for owner in state.players:
+            for card in owner.waiting_taskmasters:
+                if card in owner.duration:
+                    owner.duration.remove(card)
+            owner.waiting_taskmasters.clear()
+        if pending:
+            # A qualified play of the same card, another multiplier target,
+            # or Journey can still keep a physical card in play.
+            retained = state._cards_retained_in_play(player)
+            retained.update(player.journey_retained_actions)
+            released = durations_to_keep - retained
+            durations_to_keep.difference_update(released)
+            if defer:
+                yield from (card for card in in_play_cards if card in released)
+                return
+        yield from in_play_cards
+
+    for card in discard_order():
         # Hand discards and earlier discard hooks may add pending Durations.
         durations_to_keep.update(state._cards_retained_in_play(player))
         if card in durations_to_keep:

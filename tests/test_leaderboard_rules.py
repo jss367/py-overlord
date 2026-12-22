@@ -152,8 +152,34 @@ def test_taskmaster_qualifies_on_a_five_cost_treasure_gained_with_thief():
     assert relic in p.discard
     state.handle_cleanup_phase()
     assert p.duration == [taskmaster]
+    assert state.current_player is target
+    state.handle_start_phase()
+    state.handle_cleanup_phase()
+    assert state.current_player is p
     state.handle_start_phase()
     assert (p.actions, p.coins) == (2, 1)
+
+
+@pytest.mark.parametrize("zone", ["hand", "in_play"])
+def test_taskmaster_waits_for_friendly_cleanup_gains(zone):
+    state, p = make_state(names=("Province", "Copper", "Market"))
+    state.pile_traits["Market"] = "Friendly"
+    card, throne = get_card("Taskmaster"), get_card("Throne Room")
+    throne.duration_targets = [card]
+    p.in_play = [throne, card]
+    card.on_play(state)
+    card.on_play(state)
+    getattr(p, zone).append(get_card("Market"))
+
+    state.handle_cleanup_phase()
+    assert state.supply["Market"] == 9
+    assert p.duration == [card, card]
+    assert p.in_play == [throne, card]
+    state.handle_start_phase()
+    assert (p.actions, p.coins) == (3, 2)
+    state.handle_cleanup_phase()
+    assert not p.duration and not p.in_play
+    assert not throne.duration_targets
 
 
 def test_patrol_and_torturer_full_resolutions():

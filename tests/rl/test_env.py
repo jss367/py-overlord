@@ -31,6 +31,19 @@ class TestDominionEnv:
         assert isinstance(info, dict)
         env.close()
 
+    def test_live_decisions_are_excluded_from_replay_capture(self, monkeypatch, tmp_path):
+        from dominion.simulation import evidence
+        monkeypatch.setenv("PY_OVERLORD_RECORD", "1")
+        monkeypatch.setattr(evidence, "archive_dir", lambda: tmp_path)
+        env = DominionEnv(kingdom_cards=PHASE1_KINGDOM)
+        try:
+            _, info = env.reset(seed=42)
+            assert info["action_mask"].any()
+            assert env.game_state._direct_game is None
+            assert not list(tmp_path.iterdir())
+        finally:
+            env.close()
+
     def test_reset_returns_valid_mask(self):
         env = DominionEnv(kingdom_cards=PHASE1_KINGDOM)
         obs, info = env.reset(seed=42)
