@@ -51,6 +51,14 @@ class CuratedStrategyGuide:
 
 CURATED_STRATEGY_GUIDES = (
     CuratedStrategyGuide(
+        filename="adaptive-refinement.html",
+        display_name="Can Small Changes Improve a Winning Dominion Deck?",
+        description="How promising decks earn more experiments, which variations reached the finals and what they scored against hidden specialists.",
+        kingdom_cards=("Market", "Militia", "Old Witch", "Margrave", "Workers' Village", "Magnate",
+                       "Workshop", "Gardens", "Groundskeeper", "Ironworks"),
+        source_label="Two search methods with identical opening rounds on ten kingdoms and repeated trials on three",
+    ),
+    CuratedStrategyGuide(
         filename="engine-generation.html",
         display_name="Building Dominion Engines from the Cards on the Board",
         description="How the search balances draw and Actions, chains attacks and plans big scoring turns, with results from ten kingdoms.",
@@ -2427,6 +2435,48 @@ def _playoff_details(playoff) -> str:
     )
 
 
+def _refinement_details(record) -> str:
+    """Show the actual variations and distinguish selection from validation."""
+    report = record.get("refinement")
+    if not report:
+        return ""
+    rows = []
+    for stage in record["stages"]:
+        if stage["stage"] not in ("Explore", "Develop"):
+            continue
+        for match in stage["matches"]:
+            if stage["stage"] == "Explore":
+                step = "Initial change"
+            elif match["left"] in report["descendants"]:
+                step = "Further change"
+            else:
+                step = "Retest"
+            note = " · Reached turn limit" if match["capped"] else ""
+            rows.append(
+                f'<tr><td>{step}</td><td>{escape(match["left"])}</td>'
+                f'<td>{escape(match["right"])}</td><td>{match["games"]}</td>'
+                f'<td>{match["win_share"]:.1%}{note}</td></tr>'
+            )
+    leader = ""
+    if report["descendants"]:
+        leader = f'<p>Further changes started from this version. <strong>{escape(report["leader"])}</strong></p>'
+    result = "The original finalists kept their places. No variation advanced."
+    if report["advanced"]:
+        outcome = ("won the final round" if record["challenger"] == report["advanced"]
+                   else "reached the final round")
+        result = f'This variation {outcome}. <strong>{escape(report["advanced"])}</strong>'
+    return (
+        '<details class="technical-details"><summary>How the search refined the finalists</summary>'
+        f'<p>{result}</p>{leader}'
+        '<p>Each variation played against the original deck with starting seats reversed. '
+        'Retests and further changes used fresh shuffles. These games selected an extra '
+        'finalist and are separate from validation.</p>'
+        '<div style="overflow-x:auto"><table><thead><tr><th>Step</th><th>Variation</th>'
+        '<th>Original deck</th><th>Games</th><th>Score</th></tr></thead><tbody>'
+        + "".join(rows) + '</tbody></table></div></details>'
+    )
+
+
 def _search_tactics(strategy) -> str:
     """Explain decisions that the recommended player's priority tables omit."""
     tips = []
@@ -2497,6 +2547,7 @@ def render_search_page(strategy, board, record) -> str:
   Ties count half. Games stopped at the turn limit count zero for both players.</p>
   {comparison}
   <p>{record["search_games"]:,} games went into selection. The rules below describe the recommended player.</p>
+  {_refinement_details(record)}
   {_playoff_details(record["playoff"]) if record.get("playoff") else ""}
   {_typed_value_list(board.kingdom_cards, "Kingdom Cards")}
   {_search_tactics(strategy)}

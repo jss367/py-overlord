@@ -1,0 +1,3732 @@
+{
+  "primary": {
+    "search_games_per_run": 3000,
+    "validation_pairs": 200,
+    "expert_pairs": 500,
+    "results": [
+      {
+        "board": "suzhou",
+        "expert": "Suzhou Groundskeeper Engine",
+        "seed": 3101,
+        "expanded": {
+          "label": "Open Ironworks. Build 2 Groundskeeper, 3 Ironworks, 2 Crossroads before Gold, up to 2 Silver. Target Province from turn 9. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+          "family": "Gain scoring",
+          "recommended": "Suzhou Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.7175,
+            "mean_margin": 5.4825,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.6740881947233127,
+              0.7609118052766873
+            ]
+          }
+        },
+        "adaptive": {
+          "label": "Open Ironworks. Build 2 Groundskeeper, 3 Ironworks, 2 Crossroads before Gold, up to 2 Silver. Target Province from turn 9. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+          "family": "Gain scoring",
+          "recommended": "Suzhou Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.7175,
+            "mean_margin": 5.4825,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.6740881947233127,
+              0.7609118052766873
+            ]
+          }
+        },
+        "refinement": {
+          "parents": [
+            "Open Ironworks. Build 2 Groundskeeper, 3 Ironworks, 2 Crossroads before Gold, up to 2 Silver. Target Province from turn 9. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+            "Open Ironworks. Build 6 Groundskeeper, 4 Ironworks, 6 Crossroads, 4 Laboratory, 2 Market, 3 Bridge, 3 Village before Gold, up to 1 Silver. Target Province from turn 14. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate."
+          ],
+          "descendants": [
+            "Open Ironworks. Build 2 Groundskeeper, 2 Ironworks, 2 Crossroads before Gold, up to 3 Silver. Target Province from turn 7. Free gains in order: Province, Mill, Great Hall, Nobles, Duchy, Estate.",
+            "Open Ironworks. Build 2 Groundskeeper, 4 Ironworks, 2 Crossroads before Gold, up to 1 Silver. Target Province from turn 11. Free gains in order: Province, Mill, Great Hall, Nobles, Duchy, Estate."
+          ],
+          "advanced": null,
+          "leader": "Open Ironworks. Build 2 Groundskeeper, 3 Ironworks, 2 Crossroads before Gold, up to 2 Silver. Target Province from turn 9. Free gains in order: Province, Mill, Great Hall, Nobles, Duchy, Estate."
+        },
+        "trials": [
+          {
+            "stage": "Explore",
+            "first_seed": 31025000000,
+            "matches": [
+              {
+                "left": "Open Ironworks. Build 1 Groundskeeper, 2 Ironworks, 1 Crossroads before Gold, up to 3 Silver. Target Province from turn 7. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+                "right": "Open Ironworks. Build 2 Groundskeeper, 3 Ironworks, 2 Crossroads before Gold, up to 2 Silver. Target Province from turn 9. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+                "games": 20,
+                "win_share": 0.45,
+                "mean_margin": 0.0,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Open Ironworks. Build 2 Groundskeeper, 3 Ironworks, 2 Crossroads before Gold, up to 1 Silver. Target Province from turn 11. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+                "right": "Open Ironworks. Build 2 Groundskeeper, 3 Ironworks, 2 Crossroads before Gold, up to 2 Silver. Target Province from turn 9. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+                "games": 20,
+                "win_share": 0.5,
+                "mean_margin": -0.2,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Open Ironworks. Build 2 Groundskeeper, 3 Ironworks, 2 Crossroads before Gold, up to 2 Silver. Target Province from turn 9. Free gains in order: Province, Mill, Great Hall, Nobles, Duchy, Estate.",
+                "right": "Open Ironworks. Build 2 Groundskeeper, 3 Ironworks, 2 Crossroads before Gold, up to 2 Silver. Target Province from turn 9. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+                "games": 20,
+                "win_share": 0.6,
+                "mean_margin": 1.0,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Open Ironworks. Build 2 Groundskeeper, 3 Ironworks, 2 Crossroads after Gold, up to 2 Silver. Target Province from turn 9. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+                "right": "Open Ironworks. Build 2 Groundskeeper, 3 Ironworks, 2 Crossroads before Gold, up to 2 Silver. Target Province from turn 9. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+                "games": 18,
+                "win_share": 0.4444444444444444,
+                "mean_margin": -1.0,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Open Ironworks. Build 2 Groundskeeper, 3 Ironworks, 2 Crossroads before Gold, up to 2 Silver. Target Province from turn 7. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+                "right": "Open Ironworks. Build 2 Groundskeeper, 3 Ironworks, 2 Crossroads before Gold, up to 2 Silver. Target Province from turn 9. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+                "games": 18,
+                "win_share": 0.5,
+                "mean_margin": 0.05555555555555555,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Open Ironworks. Build 5 Groundskeeper, 4 Ironworks, 5 Crossroads, 4 Laboratory, 1 Market, 2 Bridge, 2 Village before Gold, up to 2 Silver. Target Province from turn 12. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+                "right": "Open Ironworks. Build 6 Groundskeeper, 4 Ironworks, 6 Crossroads, 4 Laboratory, 2 Market, 3 Bridge, 3 Village before Gold, up to 1 Silver. Target Province from turn 14. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+                "games": 18,
+                "win_share": 0.4444444444444444,
+                "mean_margin": -0.3333333333333333,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Open Ironworks. Build 7 Groundskeeper, 5 Ironworks, 6 Crossroads, 5 Laboratory, 2 Market, 3 Bridge, 3 Village before Gold, up to 1 Silver. Target Province from turn 16. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+                "right": "Open Ironworks. Build 6 Groundskeeper, 4 Ironworks, 6 Crossroads, 4 Laboratory, 2 Market, 3 Bridge, 3 Village before Gold, up to 1 Silver. Target Province from turn 14. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+                "games": 18,
+                "win_share": 0.4444444444444444,
+                "mean_margin": 0.1111111111111111,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Open Ironworks. Build 6 Groundskeeper, 4 Ironworks, 6 Crossroads, 4 Laboratory, 2 Market, 3 Bridge, 3 Village before Gold, up to 1 Silver. Target Province from turn 14. Free gains in order: Province, Mill, Great Hall, Nobles, Duchy, Estate.",
+                "right": "Open Ironworks. Build 6 Groundskeeper, 4 Ironworks, 6 Crossroads, 4 Laboratory, 2 Market, 3 Bridge, 3 Village before Gold, up to 1 Silver. Target Province from turn 14. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+                "games": 18,
+                "win_share": 0.19444444444444445,
+                "mean_margin": -3.9444444444444446,
+                "ties": 1,
+                "capped": 0
+              }
+            ]
+          },
+          {
+            "stage": "Develop",
+            "first_seed": 31026000000,
+            "matches": [
+              {
+                "left": "Open Ironworks. Build 2 Groundskeeper, 3 Ironworks, 2 Crossroads before Gold, up to 2 Silver. Target Province from turn 9. Free gains in order: Province, Mill, Great Hall, Nobles, Duchy, Estate.",
+                "right": "Open Ironworks. Build 2 Groundskeeper, 3 Ironworks, 2 Crossroads before Gold, up to 2 Silver. Target Province from turn 9. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+                "games": 40,
+                "win_share": 0.4375,
+                "mean_margin": -1.15,
+                "ties": 1,
+                "capped": 0
+              },
+              {
+                "left": "Open Ironworks. Build 2 Groundskeeper, 2 Ironworks, 2 Crossroads before Gold, up to 3 Silver. Target Province from turn 7. Free gains in order: Province, Mill, Great Hall, Nobles, Duchy, Estate.",
+                "right": "Open Ironworks. Build 2 Groundskeeper, 3 Ironworks, 2 Crossroads before Gold, up to 2 Silver. Target Province from turn 9. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+                "games": 40,
+                "win_share": 0.5,
+                "mean_margin": -0.8,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Open Ironworks. Build 2 Groundskeeper, 4 Ironworks, 2 Crossroads before Gold, up to 1 Silver. Target Province from turn 11. Free gains in order: Province, Mill, Great Hall, Nobles, Duchy, Estate.",
+                "right": "Open Ironworks. Build 2 Groundskeeper, 3 Ironworks, 2 Crossroads before Gold, up to 2 Silver. Target Province from turn 9. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+                "games": 40,
+                "win_share": 0.325,
+                "mean_margin": -2.725,
+                "ties": 2,
+                "capped": 0
+              }
+            ]
+          }
+        ],
+        "expanded_vs_expert": {
+          "games": 1000,
+          "win_share": 0.6475,
+          "mean_margin": 4.146,
+          "ties": 11,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.6187810033878666,
+            0.6762189966121334
+          ]
+        },
+        "adaptive_vs_expert": {
+          "games": 1000,
+          "win_share": 0.6475,
+          "mean_margin": 4.146,
+          "ties": 11,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.6187810033878666,
+            0.6762189966121334
+          ]
+        },
+        "adaptive_vs_expanded": {
+          "games": 1000,
+          "win_share": 0.5,
+          "mean_margin": 0.0,
+          "ties": 20,
+          "capped": 0,
+          "status": "inconclusive",
+          "interval": [
+            0.5,
+            0.5
+          ]
+        },
+        "first_seed": 31027000000,
+        "change": 0.0,
+        "change_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "board": "calibration/first_game",
+        "expert": "First Game Militia Market",
+        "seed": 3102,
+        "expanded": {
+          "label": "Build 4 Market, 4 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+          "family": "Attack with extra buys",
+          "recommended": "First Game Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.855,
+            "mean_margin": 11.3275,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.8210527360789536,
+              0.8889472639210464
+            ]
+          }
+        },
+        "adaptive": {
+          "label": "Build 5 Market, 4 Militia after Gold, up to 8 Silver. Target Province from turn 5.",
+          "family": "Attack with extra buys",
+          "recommended": "First Game Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.85,
+            "mean_margin": 11.34,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.8157590009813649,
+              0.8842409990186351
+            ]
+          }
+        },
+        "refinement": {
+          "parents": [
+            "Build 4 Market, 4 Militia after Gold, up to 9 Silver. Target Province from turn 3."
+          ],
+          "descendants": [
+            "Build 5 Market, 4 Militia after Gold, up to 7 Silver. Target Province from turn 7.",
+            "Open Militia. Build 5 Market, 4 Militia after Gold, up to 8 Silver. Target Province from turn 5."
+          ],
+          "advanced": "Build 5 Market, 4 Militia after Gold, up to 8 Silver. Target Province from turn 5.",
+          "leader": "Build 5 Market, 4 Militia after Gold, up to 8 Silver. Target Province from turn 5.",
+          "parent": "Build 4 Market, 4 Militia after Gold, up to 9 Silver. Target Province from turn 3."
+        },
+        "trials": [
+          {
+            "stage": "Explore",
+            "first_seed": 31035000000,
+            "matches": [
+              {
+                "left": "Build 3 Market, 4 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+                "right": "Build 4 Market, 4 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+                "games": 26,
+                "win_share": 0.5,
+                "mean_margin": -0.07692307692307693,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Build 5 Market, 4 Militia after Gold, up to 8 Silver. Target Province from turn 5.",
+                "right": "Build 4 Market, 4 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+                "games": 26,
+                "win_share": 0.5769230769230769,
+                "mean_margin": 0.9615384615384616,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Open Militia. Build 4 Market, 4 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+                "right": "Build 4 Market, 4 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+                "games": 26,
+                "win_share": 0.5384615384615384,
+                "mean_margin": 1.0769230769230769,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Build 4 Market, 4 Militia before Gold, up to 9 Silver. Target Province from turn 3.",
+                "right": "Build 4 Market, 4 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+                "games": 24,
+                "win_share": 0.20833333333333334,
+                "mean_margin": -9.791666666666666,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Build 4 Market, 4 Militia after Gold, up to 9 Silver. Target Province from turn 1.",
+                "right": "Build 4 Market, 4 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+                "games": 24,
+                "win_share": 0.5,
+                "mean_margin": 0.0,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Build 4 Market, 4 Militia after Gold, up to 9 Silver. Target Province from turn 5.",
+                "right": "Build 4 Market, 4 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+                "games": 24,
+                "win_share": 0.5,
+                "mean_margin": 0.0,
+                "ties": 0,
+                "capped": 0
+              }
+            ]
+          },
+          {
+            "stage": "Develop",
+            "first_seed": 31036000000,
+            "matches": [
+              {
+                "left": "Build 5 Market, 4 Militia after Gold, up to 8 Silver. Target Province from turn 5.",
+                "right": "Build 4 Market, 4 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+                "games": 30,
+                "win_share": 0.5666666666666667,
+                "mean_margin": 1.7666666666666666,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Open Militia. Build 4 Market, 4 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+                "right": "Build 4 Market, 4 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+                "games": 30,
+                "win_share": 0.5,
+                "mean_margin": 0.5333333333333333,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Build 5 Market, 4 Militia after Gold, up to 7 Silver. Target Province from turn 7.",
+                "right": "Build 4 Market, 4 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+                "games": 30,
+                "win_share": 0.5666666666666667,
+                "mean_margin": 1.6,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Open Militia. Build 5 Market, 4 Militia after Gold, up to 8 Silver. Target Province from turn 5.",
+                "right": "Build 4 Market, 4 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+                "games": 30,
+                "win_share": 0.5333333333333333,
+                "mean_margin": 1.5,
+                "ties": 0,
+                "capped": 0
+              }
+            ]
+          }
+        ],
+        "expanded_vs_expert": {
+          "games": 1000,
+          "win_share": 0.488,
+          "mean_margin": -0.168,
+          "ties": 0,
+          "capped": 0,
+          "status": "inconclusive",
+          "interval": [
+            0.4640973880717817,
+            0.5119026119282183
+          ]
+        },
+        "adaptive_vs_expert": {
+          "games": 1000,
+          "win_share": 0.51,
+          "mean_margin": 0.382,
+          "ties": 0,
+          "capped": 0,
+          "status": "inconclusive",
+          "interval": [
+            0.48592904184065194,
+            0.534070958159348
+          ]
+        },
+        "adaptive_vs_expanded": {
+          "games": 1000,
+          "win_share": 0.519,
+          "mean_margin": 0.451,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.5047800865351703,
+            0.5332199134648298
+          ]
+        },
+        "first_seed": 31037000000,
+        "change": 0.02200000000000002,
+        "change_interval": [
+          0.005898046801350334,
+          0.03810195319864966
+        ]
+      },
+      {
+        "board": "calibration/gardens_workshop",
+        "expert": "Workshop First Gardens",
+        "seed": 3103,
+        "expanded": {
+          "label": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 10 Workshop, Estate.",
+          "family": "Pile rush",
+          "recommended": "Gardens Workshop Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.685,
+            "mean_margin": 4.195,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.6369252227806332,
+              0.7330747772193669
+            ]
+          }
+        },
+        "adaptive": {
+          "label": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 10 Workshop, Estate.",
+          "family": "Pile rush",
+          "recommended": "Gardens Workshop Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.685,
+            "mean_margin": 4.195,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.6369252227806332,
+              0.7330747772193669
+            ]
+          }
+        },
+        "refinement": {
+          "parents": [
+            "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 10 Workshop, Estate.",
+            "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, Estate."
+          ],
+          "descendants": [
+            "Open Workshop. Build 9 Workshop, then rush Gardens. Free gains in order: Gardens, 1 Workshop, Estate.",
+            "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: 1 Workshop, Gardens, Estate."
+          ],
+          "advanced": null,
+          "leader": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 1 Workshop, Estate."
+        },
+        "trials": [
+          {
+            "stage": "Explore",
+            "first_seed": 31045000000,
+            "matches": [
+              {
+                "left": "Open Workshop. Build 11 Workshop, then rush Gardens. Free gains in order: Gardens, 10 Workshop, Estate.",
+                "right": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 10 Workshop, Estate.",
+                "games": 38,
+                "win_share": 0.5,
+                "mean_margin": 0.0,
+                "ties": 4,
+                "capped": 0
+              },
+              {
+                "left": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 1 Workshop, Estate.",
+                "right": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 10 Workshop, Estate.",
+                "games": 38,
+                "win_share": 0.5263157894736842,
+                "mean_margin": 0.2631578947368421,
+                "ties": 4,
+                "capped": 0
+              },
+              {
+                "left": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 3 Workshop, Estate.",
+                "right": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 10 Workshop, Estate.",
+                "games": 38,
+                "win_share": 0.5263157894736842,
+                "mean_margin": 0.2631578947368421,
+                "ties": 4,
+                "capped": 0
+              },
+              {
+                "left": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 6 Workshop, Estate.",
+                "right": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 10 Workshop, Estate.",
+                "games": 36,
+                "win_share": 0.5,
+                "mean_margin": 0.0,
+                "ties": 4,
+                "capped": 0
+              }
+            ]
+          },
+          {
+            "stage": "Develop",
+            "first_seed": 31046000000,
+            "matches": [
+              {
+                "left": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 1 Workshop, Estate.",
+                "right": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 10 Workshop, Estate.",
+                "games": 30,
+                "win_share": 0.5,
+                "mean_margin": 0.06666666666666667,
+                "ties": 2,
+                "capped": 0
+              },
+              {
+                "left": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 3 Workshop, Estate.",
+                "right": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 10 Workshop, Estate.",
+                "games": 30,
+                "win_share": 0.5,
+                "mean_margin": 0.06666666666666667,
+                "ties": 2,
+                "capped": 0
+              },
+              {
+                "left": "Open Workshop. Build 9 Workshop, then rush Gardens. Free gains in order: Gardens, 1 Workshop, Estate.",
+                "right": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 10 Workshop, Estate.",
+                "games": 30,
+                "win_share": 0.5,
+                "mean_margin": 0.06666666666666667,
+                "ties": 2,
+                "capped": 0
+              },
+              {
+                "left": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: 1 Workshop, Gardens, Estate.",
+                "right": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 10 Workshop, Estate.",
+                "games": 30,
+                "win_share": 0.5,
+                "mean_margin": 0.06666666666666667,
+                "ties": 2,
+                "capped": 0
+              }
+            ]
+          }
+        ],
+        "expanded_vs_expert": {
+          "games": 1000,
+          "win_share": 0.9125,
+          "mean_margin": 3.624,
+          "ties": 37,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.8968357177087921,
+            0.9281642822912078
+          ]
+        },
+        "adaptive_vs_expert": {
+          "games": 1000,
+          "win_share": 0.9125,
+          "mean_margin": 3.624,
+          "ties": 37,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.8968357177087921,
+            0.9281642822912078
+          ]
+        },
+        "adaptive_vs_expanded": {
+          "games": 1000,
+          "win_share": 0.5,
+          "mean_margin": 0.0,
+          "ties": 98,
+          "capped": 0,
+          "status": "inconclusive",
+          "interval": [
+            0.5,
+            0.5
+          ]
+        },
+        "first_seed": 31047000000,
+        "change": 0.0,
+        "change_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "board": "calibration/chapel_witch",
+        "expert": "Chapel Witch Classic",
+        "seed": 3104,
+        "expanded": {
+          "label": "2 Witch before Gold, Duchy 4, Estate 2",
+          "family": "money",
+          "recommended": "Chapel Witch Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.955,
+            "mean_margin": 17.1175,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.9349975700924298,
+              0.9750024299075701
+            ]
+          }
+        },
+        "adaptive": {
+          "label": "2 Witch before Gold, Duchy 4, Estate 2",
+          "family": "money",
+          "recommended": "Chapel Witch Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.955,
+            "mean_margin": 17.1175,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.9349975700924298,
+              0.9750024299075701
+            ]
+          }
+        },
+        "refinement": {
+          "parents": [
+            "2 Witch before Gold, Duchy 4, Estate 2"
+          ],
+          "descendants": [
+            "2 Witch before Gold, Duchy 4, Estate 2. Add up to 1 Moat. Add up to 1 Chapel.",
+            "2 Witch before Gold, Duchy 4, Estate 2. Add up to 1 Moat. Add up to 1 Mine."
+          ],
+          "advanced": null,
+          "leader": "2 Witch before Gold, Duchy 4, Estate 2. Add up to 1 Moat."
+        },
+        "trials": [
+          {
+            "stage": "Explore",
+            "first_seed": 31055000000,
+            "matches": [
+              {
+                "left": "2 Witch before Gold, Duchy 4, Estate 2. Add up to 1 Chapel.",
+                "right": "2 Witch before Gold, Duchy 4, Estate 2",
+                "games": 20,
+                "win_share": 0.15,
+                "mean_margin": -8.1,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Witch before Gold, Duchy 4, Estate 2. Add up to 1 Mine.",
+                "right": "2 Witch before Gold, Duchy 4, Estate 2",
+                "games": 20,
+                "win_share": 0.1,
+                "mean_margin": -11.25,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Witch before Gold, Duchy 4, Estate 2. Add up to 1 Bureaucrat.",
+                "right": "2 Witch before Gold, Duchy 4, Estate 2",
+                "games": 20,
+                "win_share": 0.45,
+                "mean_margin": -2.7,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Witch before Gold, Duchy 4, Estate 2. Add up to 2 Cellar.",
+                "right": "2 Witch before Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.2777777777777778,
+                "mean_margin": -15.88888888888889,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Witch before Gold, Duchy 4, Estate 2. Add up to 1 Moat.",
+                "right": "2 Witch before Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.5555555555555556,
+                "mean_margin": 0.8888888888888888,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Witch before Gold, Duchy 4, Estate 2. Add up to 1 Adventurer.",
+                "right": "2 Witch before Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.1111111111111111,
+                "mean_margin": -6.388888888888889,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Witch before Gold, Duchy 4, Estate 2. Add up to 1 Chancellor.",
+                "right": "2 Witch before Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.2222222222222222,
+                "mean_margin": -5.333333333333333,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Witch before Gold, Duchy 4, Estate 2. Add up to 1 Woodcutter.",
+                "right": "2 Witch before Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.3333333333333333,
+                "mean_margin": -5.388888888888889,
+                "ties": 0,
+                "capped": 0
+              }
+            ]
+          },
+          {
+            "stage": "Develop",
+            "first_seed": 31056000000,
+            "matches": [
+              {
+                "left": "2 Witch before Gold, Duchy 4, Estate 2. Add up to 1 Moat.",
+                "right": "2 Witch before Gold, Duchy 4, Estate 2",
+                "games": 40,
+                "win_share": 0.4,
+                "mean_margin": -2.45,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Witch before Gold, Duchy 4, Estate 2. Add up to 1 Moat. Add up to 1 Chapel.",
+                "right": "2 Witch before Gold, Duchy 4, Estate 2",
+                "games": 40,
+                "win_share": 0.275,
+                "mean_margin": -7.7,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Witch before Gold, Duchy 4, Estate 2. Add up to 1 Moat. Add up to 1 Mine.",
+                "right": "2 Witch before Gold, Duchy 4, Estate 2",
+                "games": 40,
+                "win_share": 0.2,
+                "mean_margin": -10.825,
+                "ties": 0,
+                "capped": 0
+              }
+            ]
+          }
+        ],
+        "expanded_vs_expert": {
+          "games": 1000,
+          "win_share": 0.701,
+          "mean_margin": 6.682,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.6727590244000049,
+            0.729240975599995
+          ]
+        },
+        "adaptive_vs_expert": {
+          "games": 1000,
+          "win_share": 0.701,
+          "mean_margin": 6.682,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.6727590244000049,
+            0.729240975599995
+          ]
+        },
+        "adaptive_vs_expanded": {
+          "games": 1000,
+          "win_share": 0.5,
+          "mean_margin": 0.0,
+          "ties": 0,
+          "capped": 0,
+          "status": "inconclusive",
+          "interval": [
+            0.5,
+            0.5
+          ]
+        },
+        "first_seed": 31057000000,
+        "change": 0.0,
+        "change_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "board": "minion_courtier",
+        "expert": "Minion Courtier Best Found",
+        "seed": 3105,
+        "expanded": {
+          "label": "2 Baron after Gold, Duchy 4, Estate 2",
+          "family": "money",
+          "recommended": "Minion Courtier Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.6175,
+            "mean_margin": 3.605,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.5690872655239306,
+              0.6659127344760695
+            ]
+          }
+        },
+        "adaptive": {
+          "label": "2 Baron after Gold, Duchy 4, Estate 2",
+          "family": "money",
+          "recommended": "Minion Courtier Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.6175,
+            "mean_margin": 3.605,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.5690872655239306,
+              0.6659127344760695
+            ]
+          }
+        },
+        "refinement": {
+          "parents": [
+            "2 Courtier + 2 Minion after Gold, Duchy 4, Estate 2",
+            "2 Baron after Gold, Duchy 4, Estate 2"
+          ],
+          "descendants": [
+            "2 Courtier + 2 Minion after Gold, Duchy 4, Estate 2. Add up to 1 Diplomat. Add up to 1 Replace.",
+            "2 Courtier + 2 Minion after Gold, Duchy 4, Estate 2. Add up to 1 Diplomat. Add up to 2 Native Village."
+          ],
+          "advanced": null,
+          "leader": "2 Courtier + 2 Minion after Gold, Duchy 4, Estate 2. Add up to 1 Diplomat."
+        },
+        "trials": [
+          {
+            "stage": "Explore",
+            "first_seed": 31065000000,
+            "matches": [
+              {
+                "left": "2 Courtier + 2 Minion after Gold, Duchy 4, Estate 2. Add up to 1 Replace.",
+                "right": "2 Courtier + 2 Minion after Gold, Duchy 4, Estate 2",
+                "games": 20,
+                "win_share": 0.05,
+                "mean_margin": -14.2,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Courtier + 2 Minion after Gold, Duchy 4, Estate 2. Add up to 2 Native Village.",
+                "right": "2 Courtier + 2 Minion after Gold, Duchy 4, Estate 2",
+                "games": 20,
+                "win_share": 0.05,
+                "mean_margin": -15.1,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Courtier + 2 Minion after Gold, Duchy 4, Estate 2. Add up to 2 Shanty Town.",
+                "right": "2 Courtier + 2 Minion after Gold, Duchy 4, Estate 2",
+                "games": 20,
+                "win_share": 0.2,
+                "mean_margin": -6.45,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Courtier + 2 Minion after Gold, Duchy 4, Estate 2. Add up to 2 Secret Passage.",
+                "right": "2 Courtier + 2 Minion after Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.0,
+                "mean_margin": -12.444444444444445,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Courtier + 2 Minion after Gold, Duchy 4, Estate 2. Add up to 1 Diplomat.",
+                "right": "2 Courtier + 2 Minion after Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.6666666666666666,
+                "mean_margin": 3.5555555555555554,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Baron after Gold, Duchy 4, Estate 2. Add up to 2 Minion.",
+                "right": "2 Baron after Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.3888888888888889,
+                "mean_margin": -1.7222222222222223,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Baron after Gold, Duchy 4, Estate 2. Add up to 1 Replace.",
+                "right": "2 Baron after Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.2777777777777778,
+                "mean_margin": -9.833333333333334,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Baron after Gold, Duchy 4, Estate 2. Add up to 2 Native Village.",
+                "right": "2 Baron after Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.05555555555555555,
+                "mean_margin": -15.666666666666666,
+                "ties": 0,
+                "capped": 0
+              }
+            ]
+          },
+          {
+            "stage": "Develop",
+            "first_seed": 31066000000,
+            "matches": [
+              {
+                "left": "2 Courtier + 2 Minion after Gold, Duchy 4, Estate 2. Add up to 1 Diplomat.",
+                "right": "2 Courtier + 2 Minion after Gold, Duchy 4, Estate 2",
+                "games": 40,
+                "win_share": 0.45,
+                "mean_margin": -0.625,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Courtier + 2 Minion after Gold, Duchy 4, Estate 2. Add up to 1 Diplomat. Add up to 1 Replace.",
+                "right": "2 Courtier + 2 Minion after Gold, Duchy 4, Estate 2",
+                "games": 40,
+                "win_share": 0.125,
+                "mean_margin": -11.575,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Courtier + 2 Minion after Gold, Duchy 4, Estate 2. Add up to 1 Diplomat. Add up to 2 Native Village.",
+                "right": "2 Courtier + 2 Minion after Gold, Duchy 4, Estate 2",
+                "games": 40,
+                "win_share": 0.1,
+                "mean_margin": -12.6,
+                "ties": 0,
+                "capped": 0
+              }
+            ]
+          }
+        ],
+        "expanded_vs_expert": {
+          "games": 1000,
+          "win_share": 0.603,
+          "mean_margin": 3.546,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.5775252368549103,
+            0.6284747631450897
+          ]
+        },
+        "adaptive_vs_expert": {
+          "games": 1000,
+          "win_share": 0.603,
+          "mean_margin": 3.546,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.5775252368549103,
+            0.6284747631450897
+          ]
+        },
+        "adaptive_vs_expanded": {
+          "games": 1000,
+          "win_share": 0.5,
+          "mean_margin": 0.0,
+          "ties": 0,
+          "capped": 0,
+          "status": "inconclusive",
+          "interval": [
+            0.5,
+            0.5
+          ]
+        },
+        "first_seed": 31067000000,
+        "change": 0.0,
+        "change_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "board": "stables_highway",
+        "expert": "Stables Highway Best Found",
+        "seed": 3106,
+        "expanded": {
+          "label": "2 Margrave + 2 Stables after Gold, Duchy 4, Estate 2",
+          "family": "combination",
+          "recommended": "Stables Highway Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.8325,
+            "mean_margin": 9.3175,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.7953326744331213,
+              0.8696673255668788
+            ]
+          }
+        },
+        "adaptive": {
+          "label": "2 Margrave + 2 Stables after Gold, Duchy 4, Estate 2",
+          "family": "combination",
+          "recommended": "Stables Highway Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.8325,
+            "mean_margin": 9.3175,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.7953326744331213,
+              0.8696673255668788
+            ]
+          }
+        },
+        "refinement": {
+          "parents": [
+            "2 Margrave after Gold, Duchy 3, Estate 2",
+            "2 Margrave + 2 Stables after Gold, Duchy 4, Estate 2"
+          ],
+          "descendants": [
+            "2 Margrave after Gold, Duchy 3, Estate 2. Add up to 1 Witch's Hut. Add up to 2 Inn.",
+            "2 Margrave after Gold, Duchy 3, Estate 2. Add up to 1 Witch's Hut. Add up to 2 Stables."
+          ],
+          "advanced": null,
+          "leader": "2 Margrave after Gold, Duchy 3, Estate 2. Add up to 1 Witch's Hut."
+        },
+        "trials": [
+          {
+            "stage": "Explore",
+            "first_seed": 31075000000,
+            "matches": [
+              {
+                "left": "2 Margrave after Gold, Duchy 3, Estate 2. Add up to 1 Witch's Hut.",
+                "right": "2 Margrave after Gold, Duchy 3, Estate 2",
+                "games": 20,
+                "win_share": 0.6,
+                "mean_margin": 0.85,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Margrave after Gold, Duchy 3, Estate 2. Add up to 2 Inn.",
+                "right": "2 Margrave after Gold, Duchy 3, Estate 2",
+                "games": 20,
+                "win_share": 0.15,
+                "mean_margin": -10.5,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Margrave after Gold, Duchy 3, Estate 2. Add up to 2 Stables.",
+                "right": "2 Margrave after Gold, Duchy 3, Estate 2",
+                "games": 20,
+                "win_share": 0.35,
+                "mean_margin": -5.75,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Margrave after Gold, Duchy 3, Estate 2. Add up to 2 Cartographer.",
+                "right": "2 Margrave after Gold, Duchy 3, Estate 2",
+                "games": 18,
+                "win_share": 0.05555555555555555,
+                "mean_margin": -11.777777777777779,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Margrave after Gold, Duchy 3, Estate 2. Add up to 2 Highway.",
+                "right": "2 Margrave after Gold, Duchy 3, Estate 2",
+                "games": 18,
+                "win_share": 0.2777777777777778,
+                "mean_margin": -6.666666666666667,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Margrave + 2 Stables after Gold, Duchy 4, Estate 2. Add up to 1 Witch's Hut.",
+                "right": "2 Margrave + 2 Stables after Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.4444444444444444,
+                "mean_margin": -3.1666666666666665,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Margrave + 2 Stables after Gold, Duchy 4, Estate 2. Add up to 2 Inn.",
+                "right": "2 Margrave + 2 Stables after Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.2777777777777778,
+                "mean_margin": -11.666666666666666,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Margrave + 2 Stables after Gold, Duchy 4, Estate 2. Add up to 2 Cartographer.",
+                "right": "2 Margrave + 2 Stables after Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.2222222222222222,
+                "mean_margin": -9.333333333333334,
+                "ties": 0,
+                "capped": 0
+              }
+            ]
+          },
+          {
+            "stage": "Develop",
+            "first_seed": 31076000000,
+            "matches": [
+              {
+                "left": "2 Margrave after Gold, Duchy 3, Estate 2. Add up to 1 Witch's Hut.",
+                "right": "2 Margrave after Gold, Duchy 3, Estate 2",
+                "games": 40,
+                "win_share": 0.45,
+                "mean_margin": -1.325,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Margrave after Gold, Duchy 3, Estate 2. Add up to 1 Witch's Hut. Add up to 2 Inn.",
+                "right": "2 Margrave after Gold, Duchy 3, Estate 2",
+                "games": 40,
+                "win_share": 0.075,
+                "mean_margin": -14.825,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Margrave after Gold, Duchy 3, Estate 2. Add up to 1 Witch's Hut. Add up to 2 Stables.",
+                "right": "2 Margrave after Gold, Duchy 3, Estate 2",
+                "games": 40,
+                "win_share": 0.3,
+                "mean_margin": -5.75,
+                "ties": 0,
+                "capped": 0
+              }
+            ]
+          }
+        ],
+        "expanded_vs_expert": {
+          "games": 1000,
+          "win_share": 0.518,
+          "mean_margin": 0.787,
+          "ties": 0,
+          "capped": 0,
+          "status": "inconclusive",
+          "interval": [
+            0.48887216065506267,
+            0.5471278393449374
+          ]
+        },
+        "adaptive_vs_expert": {
+          "games": 1000,
+          "win_share": 0.518,
+          "mean_margin": 0.787,
+          "ties": 0,
+          "capped": 0,
+          "status": "inconclusive",
+          "interval": [
+            0.48887216065506267,
+            0.5471278393449374
+          ]
+        },
+        "adaptive_vs_expanded": {
+          "games": 1000,
+          "win_share": 0.5,
+          "mean_margin": 0.0,
+          "ties": 0,
+          "capped": 0,
+          "status": "inconclusive",
+          "interval": [
+            0.5,
+            0.5
+          ]
+        },
+        "first_seed": 31077000000,
+        "change": 0.0,
+        "change_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "board": "groundskeeper_margrave",
+        "expert": "Margrave Library Monument Engine",
+        "seed": 3107,
+        "expanded": {
+          "label": "Balanced actions. Build 3 Border Village, 3 Margrave, 2 Library, 4 Monument, 5 Fishing Village.",
+          "family": "Balanced actions",
+          "recommended": "Groundskeeper Margrave Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.745,
+            "mean_margin": 12.82,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.7054680783093822,
+              0.7845319216906178
+            ]
+          }
+        },
+        "adaptive": {
+          "label": "Balanced actions. Build 3 Border Village, 3 Margrave, 2 Library, 4 Monument, 5 Fishing Village.",
+          "family": "Balanced actions",
+          "recommended": "Groundskeeper Margrave Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.745,
+            "mean_margin": 12.82,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.7054680783093822,
+              0.7845319216906178
+            ]
+          }
+        },
+        "refinement": {
+          "parents": [
+            "Balanced actions. Build 3 Border Village, 3 Margrave, 2 Library, 4 Monument, 5 Fishing Village.",
+            "Open Junk Dealer. Build 1 Junk Dealer, 3 Fishing Village, 3 Margrave, 2 Monument before Gold, up to 2 Silver. Target Province from turn 12."
+          ],
+          "descendants": [
+            "Open Junk Dealer. Build 1 Junk Dealer, 3 Fishing Village, 4 Margrave, 2 Monument before Gold, up to 2 Silver. Target Province from turn 12.",
+            "Open Junk Dealer. Build 1 Junk Dealer, 4 Fishing Village, 5 Margrave, 2 Monument before Gold, up to 1 Silver. Target Province from turn 16."
+          ],
+          "advanced": "Balanced actions. Build 3 Border Village, 3 Margrave, 2 Library, 4 Monument, 5 Fishing Village. Take up to 4 Silver and buy Duchy at 3 Provinces left.",
+          "leader": "Open Junk Dealer. Build 1 Junk Dealer, 4 Fishing Village, 4 Margrave, 2 Monument before Gold, up to 1 Silver. Target Province from turn 14.",
+          "parent": "Balanced actions. Build 3 Border Village, 3 Margrave, 2 Library, 4 Monument, 5 Fishing Village."
+        },
+        "trials": [
+          {
+            "stage": "Explore",
+            "first_seed": 31085000000,
+            "matches": [
+              {
+                "left": "Balanced actions. Build 3 Border Village, 2 Margrave, 2 Library, 4 Monument, 4 Fishing Village. Take up to 2 Silver and buy Duchy at 4 Provinces left.",
+                "right": "Balanced actions. Build 3 Border Village, 3 Margrave, 2 Library, 4 Monument, 5 Fishing Village.",
+                "games": 20,
+                "win_share": 0.4,
+                "mean_margin": -2.95,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Balanced actions. Build 3 Border Village, 4 Margrave, 2 Library, 4 Monument, 6 Fishing Village. Take up to 2 Silver and buy Duchy at 4 Provinces left.",
+                "right": "Balanced actions. Build 3 Border Village, 3 Margrave, 2 Library, 4 Monument, 5 Fishing Village.",
+                "games": 20,
+                "win_share": 0.35,
+                "mean_margin": -4.75,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Balanced actions. Build 3 Margrave, 3 Border Village, 2 Library, 4 Monument, 5 Fishing Village. Take up to 2 Silver and buy Duchy at 4 Provinces left.",
+                "right": "Balanced actions. Build 3 Border Village, 3 Margrave, 2 Library, 4 Monument, 5 Fishing Village.",
+                "games": 20,
+                "win_share": 0.45,
+                "mean_margin": -3.55,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Balanced actions. Build 3 Border Village, 3 Margrave, 2 Library, 4 Monument, 5 Fishing Village. Take up to 4 Silver and buy Duchy at 3 Provinces left.",
+                "right": "Balanced actions. Build 3 Border Village, 3 Margrave, 2 Library, 4 Monument, 5 Fishing Village.",
+                "games": 18,
+                "win_share": 0.6111111111111112,
+                "mean_margin": 2.4444444444444446,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Balanced actions. Build 3 Border Village, 3 Margrave, 2 Library, 4 Monument, 5 Fishing Village. Take up to 1 Silver and buy Duchy at 5 Provinces left.",
+                "right": "Balanced actions. Build 3 Border Village, 3 Margrave, 2 Library, 4 Monument, 5 Fishing Village.",
+                "games": 18,
+                "win_share": 0.4444444444444444,
+                "mean_margin": -1.2777777777777777,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Open Junk Dealer. Build 1 Junk Dealer, 2 Fishing Village, 3 Margrave, 1 Monument before Gold, up to 3 Silver. Target Province from turn 10.",
+                "right": "Open Junk Dealer. Build 1 Junk Dealer, 3 Fishing Village, 3 Margrave, 2 Monument before Gold, up to 2 Silver. Target Province from turn 12.",
+                "games": 18,
+                "win_share": 0.4444444444444444,
+                "mean_margin": -2.5555555555555554,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Open Junk Dealer. Build 1 Junk Dealer, 4 Fishing Village, 4 Margrave, 2 Monument before Gold, up to 1 Silver. Target Province from turn 14.",
+                "right": "Open Junk Dealer. Build 1 Junk Dealer, 3 Fishing Village, 3 Margrave, 2 Monument before Gold, up to 2 Silver. Target Province from turn 12.",
+                "games": 18,
+                "win_share": 0.7222222222222222,
+                "mean_margin": 4.111111111111111,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Open Fishing Village. Build 1 Junk Dealer, 3 Fishing Village, 3 Margrave, 2 Monument before Gold, up to 2 Silver. Target Province from turn 12.",
+                "right": "Open Junk Dealer. Build 1 Junk Dealer, 3 Fishing Village, 3 Margrave, 2 Monument before Gold, up to 2 Silver. Target Province from turn 12.",
+                "games": 18,
+                "win_share": 0.4444444444444444,
+                "mean_margin": -1.5,
+                "ties": 0,
+                "capped": 0
+              }
+            ]
+          },
+          {
+            "stage": "Develop",
+            "first_seed": 31086000000,
+            "matches": [
+              {
+                "left": "Open Junk Dealer. Build 1 Junk Dealer, 4 Fishing Village, 4 Margrave, 2 Monument before Gold, up to 1 Silver. Target Province from turn 14.",
+                "right": "Open Junk Dealer. Build 1 Junk Dealer, 3 Fishing Village, 3 Margrave, 2 Monument before Gold, up to 2 Silver. Target Province from turn 12.",
+                "games": 30,
+                "win_share": 0.43333333333333335,
+                "mean_margin": -1.8,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Balanced actions. Build 3 Border Village, 3 Margrave, 2 Library, 4 Monument, 5 Fishing Village. Take up to 4 Silver and buy Duchy at 3 Provinces left.",
+                "right": "Balanced actions. Build 3 Border Village, 3 Margrave, 2 Library, 4 Monument, 5 Fishing Village.",
+                "games": 30,
+                "win_share": 0.5333333333333333,
+                "mean_margin": 1.2333333333333334,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Open Junk Dealer. Build 1 Junk Dealer, 3 Fishing Village, 4 Margrave, 2 Monument before Gold, up to 2 Silver. Target Province from turn 12.",
+                "right": "Open Junk Dealer. Build 1 Junk Dealer, 3 Fishing Village, 3 Margrave, 2 Monument before Gold, up to 2 Silver. Target Province from turn 12.",
+                "games": 30,
+                "win_share": 0.36666666666666664,
+                "mean_margin": -4.8,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Open Junk Dealer. Build 1 Junk Dealer, 4 Fishing Village, 5 Margrave, 2 Monument before Gold, up to 1 Silver. Target Province from turn 16.",
+                "right": "Open Junk Dealer. Build 1 Junk Dealer, 3 Fishing Village, 3 Margrave, 2 Monument before Gold, up to 2 Silver. Target Province from turn 12.",
+                "games": 30,
+                "win_share": 0.26666666666666666,
+                "mean_margin": -9.266666666666667,
+                "ties": 0,
+                "capped": 0
+              }
+            ]
+          }
+        ],
+        "expanded_vs_expert": {
+          "games": 1000,
+          "win_share": 0.42,
+          "mean_margin": -0.272,
+          "ties": 0,
+          "capped": 0,
+          "status": "worse",
+          "interval": [
+            0.3910153952975993,
+            0.44898460470240065
+          ]
+        },
+        "adaptive_vs_expert": {
+          "games": 1000,
+          "win_share": 0.42,
+          "mean_margin": -0.272,
+          "ties": 0,
+          "capped": 0,
+          "status": "worse",
+          "interval": [
+            0.3910153952975993,
+            0.44898460470240065
+          ]
+        },
+        "adaptive_vs_expanded": {
+          "games": 1000,
+          "win_share": 0.5,
+          "mean_margin": 0.0,
+          "ties": 0,
+          "capped": 0,
+          "status": "inconclusive",
+          "interval": [
+            0.5,
+            0.5
+          ]
+        },
+        "first_seed": 31087000000,
+        "change": 0.0,
+        "change_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "board": "old_witch_rabble",
+        "expert": "Old Witch Rabble Best Found",
+        "seed": 3108,
+        "expanded": {
+          "label": "Chained attacks. Open with 1 Silk Merchant. Build 1 Recruiter, 3 Old Witch, 2 Spices, 2 Silk Merchant, 5 Squire.",
+          "family": "Chained attacks",
+          "recommended": "Old Witch Rabble Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.925,
+            "mean_margin": 14.2425,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.8981566436653127,
+              0.9518433563346874
+            ]
+          }
+        },
+        "adaptive": {
+          "label": "2 Old Witch + 2 Spices after Gold, Duchy 4, Estate 2",
+          "family": "combination",
+          "recommended": "Old Witch Rabble Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.90875,
+            "mean_margin": 15.1775,
+            "ties": 1,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.8818662952118093,
+              0.9356337047881906
+            ]
+          }
+        },
+        "refinement": {
+          "parents": [
+            "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2",
+            "2 Old Witch + 2 Silk Merchant after Gold, Duchy 4, Estate 2"
+          ],
+          "descendants": [
+            "2 Old Witch + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 1 Soothsayer. Add up to 1 Rabble.",
+            "2 Old Witch + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 1 Soothsayer. Add up to 2 Warehouse."
+          ],
+          "advanced": "2 Old Witch + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 1 Soothsayer.",
+          "leader": "2 Old Witch + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 1 Soothsayer.",
+          "parent": "2 Old Witch + 2 Silk Merchant after Gold, Duchy 4, Estate 2"
+        },
+        "trials": [
+          {
+            "stage": "Explore",
+            "first_seed": 31095000000,
+            "matches": [
+              {
+                "left": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 1 Old Witch.",
+                "right": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2",
+                "games": 20,
+                "win_share": 0.55,
+                "mean_margin": 0.8,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 1 Rabble.",
+                "right": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2",
+                "games": 20,
+                "win_share": 0.2,
+                "mean_margin": -8.2,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 2 Warehouse.",
+                "right": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2",
+                "games": 20,
+                "win_share": 0.2,
+                "mean_margin": -9.6,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 2 Caravan.",
+                "right": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.2222222222222222,
+                "mean_margin": -8.222222222222221,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 1 Recruiter.",
+                "right": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.6666666666666666,
+                "mean_margin": 3.388888888888889,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Old Witch + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 1 Rabble.",
+                "right": "2 Old Witch + 2 Silk Merchant after Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.05555555555555555,
+                "mean_margin": -9.666666666666666,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Old Witch + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 1 Soothsayer.",
+                "right": "2 Old Witch + 2 Silk Merchant after Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.7222222222222222,
+                "mean_margin": 3.4444444444444446,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Old Witch + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 2 Warehouse.",
+                "right": "2 Old Witch + 2 Silk Merchant after Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.3888888888888889,
+                "mean_margin": -4.5,
+                "ties": 0,
+                "capped": 0
+              }
+            ]
+          },
+          {
+            "stage": "Develop",
+            "first_seed": 31096000000,
+            "matches": [
+              {
+                "left": "2 Old Witch + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 1 Soothsayer.",
+                "right": "2 Old Witch + 2 Silk Merchant after Gold, Duchy 4, Estate 2",
+                "games": 30,
+                "win_share": 0.6333333333333333,
+                "mean_margin": 2.966666666666667,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 1 Recruiter.",
+                "right": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2",
+                "games": 30,
+                "win_share": 0.5666666666666667,
+                "mean_margin": 3.3333333333333335,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Old Witch + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 1 Soothsayer. Add up to 1 Rabble.",
+                "right": "2 Old Witch + 2 Silk Merchant after Gold, Duchy 4, Estate 2",
+                "games": 30,
+                "win_share": 0.4666666666666667,
+                "mean_margin": -0.9666666666666667,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "2 Old Witch + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 1 Soothsayer. Add up to 2 Warehouse.",
+                "right": "2 Old Witch + 2 Silk Merchant after Gold, Duchy 4, Estate 2",
+                "games": 30,
+                "win_share": 0.5666666666666667,
+                "mean_margin": 1.7,
+                "ties": 0,
+                "capped": 0
+              }
+            ]
+          }
+        ],
+        "expanded_vs_expert": {
+          "games": 1000,
+          "win_share": 0.316,
+          "mean_margin": -4.601,
+          "ties": 0,
+          "capped": 0,
+          "status": "worse",
+          "interval": [
+            0.28748031551539416,
+            0.34451968448460585
+          ]
+        },
+        "adaptive_vs_expert": {
+          "games": 1000,
+          "win_share": 0.393,
+          "mean_margin": -1.771,
+          "ties": 0,
+          "capped": 0,
+          "status": "worse",
+          "interval": [
+            0.3626527744154844,
+            0.42334722558451565
+          ]
+        },
+        "adaptive_vs_expanded": {
+          "games": 1000,
+          "win_share": 0.539,
+          "mean_margin": 0.843,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.5082818537717052,
+            0.5697181462282949
+          ]
+        },
+        "first_seed": 31097000000,
+        "change": 0.07700000000000001,
+        "change_interval": [
+          0.03890786489461141,
+          0.11509213510538858
+        ]
+      },
+      {
+        "board": "sentry_hunting_party",
+        "expert": "Sentry Hunting Party Best Found",
+        "seed": 3109,
+        "expanded": {
+          "label": "Open Sentry. Build 1 Sentry, 3 Hunting Party, 2 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 3 Silver. Target Province from turn 10.",
+          "family": "Draw engine",
+          "recommended": "Sentry Hunting Party Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.8025,
+            "mean_margin": 9.6925,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.7618065378139048,
+              0.8431934621860951
+            ]
+          }
+        },
+        "adaptive": {
+          "label": "Open Sentry. Build 1 Sentry, 3 Hunting Party, 2 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 3 Silver. Target Province from turn 10.",
+          "family": "Draw engine",
+          "recommended": "Sentry Hunting Party Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.8025,
+            "mean_margin": 9.6925,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.7618065378139048,
+              0.8431934621860951
+            ]
+          }
+        },
+        "refinement": {
+          "parents": [
+            "Open Sentry. Build 1 Sentry, 3 Hunting Party, 2 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 3 Silver. Target Province from turn 10.",
+            "Build 3 Hunting Party, 2 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 3 Silver. Target Province from turn 10."
+          ],
+          "descendants": [
+            "Build 2 Hunting Party, 1 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 5 Silver. Target Province from turn 6.",
+            "Build 4 Hunting Party, 1 Bazaar, 3 Vassal, 2 Candlestick Maker before Gold, up to 3 Silver. Target Province from turn 10."
+          ],
+          "advanced": null,
+          "leader": "Build 3 Hunting Party, 1 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 4 Silver. Target Province from turn 8."
+        },
+        "trials": [
+          {
+            "stage": "Explore",
+            "first_seed": 31105000000,
+            "matches": [
+              {
+                "left": "Open Sentry. Build 1 Sentry, 3 Hunting Party, 1 Bazaar, 1 Vassal, 1 Candlestick Maker before Gold, up to 4 Silver. Target Province from turn 8.",
+                "right": "Open Sentry. Build 1 Sentry, 3 Hunting Party, 2 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 3 Silver. Target Province from turn 10.",
+                "games": 20,
+                "win_share": 0.45,
+                "mean_margin": 0.75,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Open Sentry. Build 1 Sentry, 3 Hunting Party, 3 Bazaar, 3 Vassal, 3 Candlestick Maker before Gold, up to 2 Silver. Target Province from turn 12.",
+                "right": "Open Sentry. Build 1 Sentry, 3 Hunting Party, 2 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 3 Silver. Target Province from turn 10.",
+                "games": 20,
+                "win_share": 0.45,
+                "mean_margin": -2.7,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Open Sentry. Build 1 Sentry, 3 Hunting Party, 2 Bazaar, 2 Vassal, 2 Candlestick Maker after Gold, up to 3 Silver. Target Province from turn 10.",
+                "right": "Open Sentry. Build 1 Sentry, 3 Hunting Party, 2 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 3 Silver. Target Province from turn 10.",
+                "games": 20,
+                "win_share": 0.4,
+                "mean_margin": -4.85,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Open Sentry. Build 1 Sentry, 3 Hunting Party, 2 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 3 Silver. Target Province from turn 8.",
+                "right": "Open Sentry. Build 1 Sentry, 3 Hunting Party, 2 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 3 Silver. Target Province from turn 10.",
+                "games": 18,
+                "win_share": 0.3888888888888889,
+                "mean_margin": -0.05555555555555555,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Open Sentry. Build 1 Sentry, 3 Hunting Party, 2 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 3 Silver. Target Province from turn 12.",
+                "right": "Open Sentry. Build 1 Sentry, 3 Hunting Party, 2 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 3 Silver. Target Province from turn 10.",
+                "games": 18,
+                "win_share": 0.2222222222222222,
+                "mean_margin": -6.611111111111111,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Build 3 Hunting Party, 1 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 4 Silver. Target Province from turn 8.",
+                "right": "Build 3 Hunting Party, 2 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 3 Silver. Target Province from turn 10.",
+                "games": 18,
+                "win_share": 0.6666666666666666,
+                "mean_margin": 4.111111111111111,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Build 4 Hunting Party, 3 Bazaar, 2 Vassal, 3 Candlestick Maker before Gold, up to 2 Silver. Target Province from turn 12.",
+                "right": "Build 3 Hunting Party, 2 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 3 Silver. Target Province from turn 10.",
+                "games": 18,
+                "win_share": 0.3333333333333333,
+                "mean_margin": -4.666666666666667,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Build 3 Hunting Party, 2 Bazaar, 2 Vassal, 2 Candlestick Maker after Gold, up to 3 Silver. Target Province from turn 10.",
+                "right": "Build 3 Hunting Party, 2 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 3 Silver. Target Province from turn 10.",
+                "games": 18,
+                "win_share": 0.4444444444444444,
+                "mean_margin": -1.3888888888888888,
+                "ties": 0,
+                "capped": 0
+              }
+            ]
+          },
+          {
+            "stage": "Develop",
+            "first_seed": 31106000000,
+            "matches": [
+              {
+                "left": "Build 3 Hunting Party, 1 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 4 Silver. Target Province from turn 8.",
+                "right": "Build 3 Hunting Party, 2 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 3 Silver. Target Province from turn 10.",
+                "games": 40,
+                "win_share": 0.45,
+                "mean_margin": -1.0,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Build 2 Hunting Party, 1 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 5 Silver. Target Province from turn 6.",
+                "right": "Build 3 Hunting Party, 2 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 3 Silver. Target Province from turn 10.",
+                "games": 40,
+                "win_share": 0.475,
+                "mean_margin": -0.05,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Build 4 Hunting Party, 1 Bazaar, 3 Vassal, 2 Candlestick Maker before Gold, up to 3 Silver. Target Province from turn 10.",
+                "right": "Build 3 Hunting Party, 2 Bazaar, 2 Vassal, 2 Candlestick Maker before Gold, up to 3 Silver. Target Province from turn 10.",
+                "games": 40,
+                "win_share": 0.425,
+                "mean_margin": -2.35,
+                "ties": 0,
+                "capped": 0
+              }
+            ]
+          }
+        ],
+        "expanded_vs_expert": {
+          "games": 1000,
+          "win_share": 0.616,
+          "mean_margin": 5.503,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.5867571257440942,
+            0.6452428742559058
+          ]
+        },
+        "adaptive_vs_expert": {
+          "games": 1000,
+          "win_share": 0.616,
+          "mean_margin": 5.503,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.5867571257440942,
+            0.6452428742559058
+          ]
+        },
+        "adaptive_vs_expanded": {
+          "games": 1000,
+          "win_share": 0.5,
+          "mean_margin": 0.0,
+          "ties": 0,
+          "capped": 0,
+          "status": "inconclusive",
+          "interval": [
+            0.5,
+            0.5
+          ]
+        },
+        "first_seed": 31107000000,
+        "change": 0.0,
+        "change_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "board": "oslo",
+        "expert": "Oslo Workers Village Magnate Multi Colony Engine",
+        "seed": 3110,
+        "expanded": {
+          "label": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 4 Colonies in one turn.",
+          "family": "Treasure engine",
+          "recommended": "Oslo Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.975,
+            "mean_margin": 52.45,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.9597669239187627,
+              0.9902330760812372
+            ]
+          }
+        },
+        "adaptive": {
+          "label": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 4 Colonies in one turn.",
+          "family": "Treasure engine",
+          "recommended": "Oslo Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.975,
+            "mean_margin": 52.45,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.9597669239187627,
+              0.9902330760812372
+            ]
+          }
+        },
+        "refinement": {
+          "parents": [
+            "Treasure engine. Open with 2 Anvil. Build 8 Magnate, 8 Workers' Village, 3 Bank, 2 King's Court, 2 Grand Market. Aim for 4 Colonies in one turn.",
+            "1 Magnate before Gold, Duchy 4, Estate 2"
+          ],
+          "descendants": [],
+          "advanced": null
+        },
+        "trials": [
+          {
+            "stage": "Explore",
+            "first_seed": 31115000000,
+            "matches": [
+              {
+                "left": "Treasure engine. Open with 2 Anvil. Build 7 Magnate, 7 Workers' Village, 3 Bank, 2 King's Court, 2 Grand Market. Aim for 4 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                "right": "Treasure engine. Open with 2 Anvil. Build 8 Magnate, 8 Workers' Village, 3 Bank, 2 King's Court, 2 Grand Market. Aim for 4 Colonies in one turn.",
+                "games": 20,
+                "win_share": 0.5,
+                "mean_margin": 0.0,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Treasure engine. Open with 2 Anvil. Build 9 Magnate, 9 Workers' Village, 3 Bank, 2 King's Court, 2 Grand Market. Aim for 4 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                "right": "Treasure engine. Open with 2 Anvil. Build 8 Magnate, 8 Workers' Village, 3 Bank, 2 King's Court, 2 Grand Market. Aim for 4 Colonies in one turn.",
+                "games": 20,
+                "win_share": 0.5,
+                "mean_margin": 0.0,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Treasure engine. Open with 2 Anvil. Build 8 Magnate, 8 Workers' Village, 3 Bank, 2 King's Court, 2 Grand Market. Aim for 3 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                "right": "Treasure engine. Open with 2 Anvil. Build 8 Magnate, 8 Workers' Village, 3 Bank, 2 King's Court, 2 Grand Market. Aim for 4 Colonies in one turn.",
+                "games": 20,
+                "win_share": 0.4,
+                "mean_margin": -5.5,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Treasure engine. Open with 2 Anvil. Build 8 Magnate, 8 Workers' Village, 3 Bank, 2 King's Court, 2 Grand Market. Aim for 2 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                "right": "Treasure engine. Open with 2 Anvil. Build 8 Magnate, 8 Workers' Village, 3 Bank, 2 King's Court, 2 Grand Market. Aim for 4 Colonies in one turn.",
+                "games": 18,
+                "win_share": 0.3888888888888889,
+                "mean_margin": -9.555555555555555,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "Treasure engine. Open with 2 Anvil. Build 8 Magnate, 8 Workers' Village, 3 Bank, 2 King's Court, 2 Grand Market. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                "right": "Treasure engine. Open with 2 Anvil. Build 8 Magnate, 8 Workers' Village, 3 Bank, 2 King's Court, 2 Grand Market. Aim for 4 Colonies in one turn.",
+                "games": 18,
+                "win_share": 0.2222222222222222,
+                "mean_margin": -12.88888888888889,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "1 Magnate before Gold, Duchy 4, Estate 2. Add up to 1 Expand.",
+                "right": "1 Magnate before Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.4444444444444444,
+                "mean_margin": -3.5555555555555554,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "1 Magnate before Gold, Duchy 4, Estate 2. Add up to 2 Workers' Village.",
+                "right": "1 Magnate before Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.2222222222222222,
+                "mean_margin": -8.88888888888889,
+                "ties": 0,
+                "capped": 0
+              },
+              {
+                "left": "1 Magnate before Gold, Duchy 4, Estate 2. Add up to 2 Grand Market.",
+                "right": "1 Magnate before Gold, Duchy 4, Estate 2",
+                "games": 18,
+                "win_share": 0.5,
+                "mean_margin": 0.4444444444444444,
+                "ties": 0,
+                "capped": 0
+              }
+            ]
+          }
+        ],
+        "expanded_vs_expert": {
+          "games": 1000,
+          "win_share": 0.77,
+          "mean_margin": 39.906,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.7435993351050451,
+            0.796400664894955
+          ]
+        },
+        "adaptive_vs_expert": {
+          "games": 1000,
+          "win_share": 0.77,
+          "mean_margin": 39.906,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.7435993351050451,
+            0.796400664894955
+          ]
+        },
+        "adaptive_vs_expanded": {
+          "games": 1000,
+          "win_share": 0.5,
+          "mean_margin": 0.0,
+          "ties": 0,
+          "capped": 0,
+          "status": "inconclusive",
+          "interval": [
+            0.5,
+            0.5
+          ]
+        },
+        "first_seed": 31117000000,
+        "change": 0.0,
+        "change_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "repeats": [
+    {
+      "search_games_per_run": 3000,
+      "validation_pairs": 200,
+      "expert_pairs": 500,
+      "results": [
+        {
+          "board": "groundskeeper_margrave",
+          "expert": "Margrave Library Monument Engine",
+          "seed": 3201,
+          "expanded": {
+            "label": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.",
+            "family": "Balanced actions",
+            "recommended": "Groundskeeper Margrave Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.895,
+              "mean_margin": 21.2625,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.8632846886188877,
+                0.9267153113811123
+              ]
+            }
+          },
+          "adaptive": {
+            "label": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.",
+            "family": "Balanced actions",
+            "recommended": "Groundskeeper Margrave Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.895,
+              "mean_margin": 21.2625,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.8632846886188877,
+                0.9267153113811123
+              ]
+            }
+          },
+          "refinement": {
+            "parents": [
+              "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.",
+              "Build 3 Fishing Village, 3 Margrave, 2 Monument before Gold, up to 3 Silver. Target Province from turn 10."
+            ],
+            "descendants": [
+              "Balanced actions. Build 3 Border Village, 2 Margrave, 4 Monument, 4 Fishing Village. Take up to 4 Silver and buy Duchy at 3 Provinces left.",
+              "Balanced actions. Build 3 Border Village, 4 Margrave, 4 Monument, 6 Fishing Village. Take up to 4 Silver and buy Duchy at 3 Provinces left."
+            ],
+            "advanced": "Build 3 Fishing Village, 3 Margrave, 2 Monument after Gold, up to 3 Silver. Target Province from turn 10.",
+            "leader": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village. Take up to 4 Silver and buy Duchy at 3 Provinces left.",
+            "parent": "Build 3 Fishing Village, 3 Margrave, 2 Monument before Gold, up to 3 Silver. Target Province from turn 10."
+          },
+          "trials": [
+            {
+              "stage": "Explore",
+              "first_seed": 32025000000,
+              "matches": [
+                {
+                  "left": "Balanced actions. Build 3 Border Village, 2 Margrave, 4 Monument, 4 Fishing Village. Take up to 2 Silver and buy Duchy at 4 Provinces left.",
+                  "right": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.",
+                  "games": 20,
+                  "win_share": 0.5,
+                  "mean_margin": -1.35,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Balanced actions. Build 3 Border Village, 4 Margrave, 4 Monument, 6 Fishing Village. Take up to 2 Silver and buy Duchy at 4 Provinces left.",
+                  "right": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.",
+                  "games": 20,
+                  "win_share": 0.5,
+                  "mean_margin": 0.0,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Balanced actions. Build 3 Margrave, 3 Border Village, 4 Monument, 5 Fishing Village. Take up to 2 Silver and buy Duchy at 4 Provinces left.",
+                  "right": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.",
+                  "games": 20,
+                  "win_share": 0.45,
+                  "mean_margin": -2.55,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village. Take up to 4 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.",
+                  "games": 18,
+                  "win_share": 0.6111111111111112,
+                  "mean_margin": 1.9444444444444444,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village. Take up to 1 Silver and buy Duchy at 5 Provinces left.",
+                  "right": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.",
+                  "games": 18,
+                  "win_share": 0.4444444444444444,
+                  "mean_margin": -1.2777777777777777,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Build 2 Fishing Village, 3 Margrave, 1 Monument before Gold, up to 4 Silver. Target Province from turn 8.",
+                  "right": "Build 3 Fishing Village, 3 Margrave, 2 Monument before Gold, up to 3 Silver. Target Province from turn 10.",
+                  "games": 18,
+                  "win_share": 0.4444444444444444,
+                  "mean_margin": -5.166666666666667,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Build 4 Fishing Village, 4 Margrave, 2 Monument before Gold, up to 2 Silver. Target Province from turn 12.",
+                  "right": "Build 3 Fishing Village, 3 Margrave, 2 Monument before Gold, up to 3 Silver. Target Province from turn 10.",
+                  "games": 18,
+                  "win_share": 0.5,
+                  "mean_margin": 0.3333333333333333,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Build 3 Fishing Village, 3 Margrave, 2 Monument after Gold, up to 3 Silver. Target Province from turn 10.",
+                  "right": "Build 3 Fishing Village, 3 Margrave, 2 Monument before Gold, up to 3 Silver. Target Province from turn 10.",
+                  "games": 18,
+                  "win_share": 0.5555555555555556,
+                  "mean_margin": 2.0555555555555554,
+                  "ties": 0,
+                  "capped": 0
+                }
+              ]
+            },
+            {
+              "stage": "Develop",
+              "first_seed": 32026000000,
+              "matches": [
+                {
+                  "left": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village. Take up to 4 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.",
+                  "games": 30,
+                  "win_share": 0.5333333333333333,
+                  "mean_margin": 0.5666666666666667,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Build 3 Fishing Village, 3 Margrave, 2 Monument after Gold, up to 3 Silver. Target Province from turn 10.",
+                  "right": "Build 3 Fishing Village, 3 Margrave, 2 Monument before Gold, up to 3 Silver. Target Province from turn 10.",
+                  "games": 30,
+                  "win_share": 0.5666666666666667,
+                  "mean_margin": 2.7666666666666666,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Balanced actions. Build 3 Border Village, 2 Margrave, 4 Monument, 4 Fishing Village. Take up to 4 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.",
+                  "games": 30,
+                  "win_share": 0.4666666666666667,
+                  "mean_margin": -1.9,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Balanced actions. Build 3 Border Village, 4 Margrave, 4 Monument, 6 Fishing Village. Take up to 4 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.",
+                  "games": 30,
+                  "win_share": 0.5333333333333333,
+                  "mean_margin": 1.1333333333333333,
+                  "ties": 0,
+                  "capped": 0
+                }
+              ]
+            }
+          ],
+          "expanded_vs_expert": {
+            "games": 1000,
+            "win_share": 0.436,
+            "mean_margin": 1.694,
+            "ties": 0,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.4051656017109813,
+              0.4668343982890187
+            ]
+          },
+          "adaptive_vs_expert": {
+            "games": 1000,
+            "win_share": 0.436,
+            "mean_margin": 1.694,
+            "ties": 0,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.4051656017109813,
+              0.4668343982890187
+            ]
+          },
+          "adaptive_vs_expanded": {
+            "games": 1000,
+            "win_share": 0.5,
+            "mean_margin": 0.0,
+            "ties": 0,
+            "capped": 0,
+            "status": "inconclusive",
+            "interval": [
+              0.5,
+              0.5
+            ]
+          },
+          "first_seed": 32027000000,
+          "change": 0.0,
+          "change_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "board": "old_witch_rabble",
+          "expert": "Old Witch Rabble Best Found",
+          "seed": 3202,
+          "expanded": {
+            "label": "2 Old Witch before Gold, Duchy 4, Estate 3",
+            "family": "money",
+            "recommended": "Old Witch Rabble Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.95125,
+              "mean_margin": 16.0225,
+              "ties": 1,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.9306645719106676,
+                0.9718354280893324
+              ]
+            }
+          },
+          "adaptive": {
+            "label": "2 Old Witch before Gold, Duchy 4, Estate 2",
+            "family": "money",
+            "recommended": "Old Witch Rabble Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.9525,
+              "mean_margin": 16.335,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.9320059921322563,
+                0.9729940078677437
+              ]
+            }
+          },
+          "refinement": {
+            "parents": [
+              "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2",
+              "2 Old Witch before Gold, Duchy 4, Estate 3"
+            ],
+            "descendants": [
+              "2 Old Witch before Gold, Duchy 4, Estate 3. Add up to 1 Soothsayer. Add up to 1 Rabble.",
+              "2 Old Witch before Gold, Duchy 4, Estate 3. Add up to 1 Soothsayer. Add up to 2 Warehouse."
+            ],
+            "advanced": "2 Old Witch before Gold, Duchy 4, Estate 3. Add up to 1 Soothsayer.",
+            "leader": "2 Old Witch before Gold, Duchy 4, Estate 3. Add up to 1 Soothsayer.",
+            "parent": "2 Old Witch before Gold, Duchy 4, Estate 3"
+          },
+          "trials": [
+            {
+              "stage": "Explore",
+              "first_seed": 32035000000,
+              "matches": [
+                {
+                  "left": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 1 Old Witch.",
+                  "right": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2",
+                  "games": 20,
+                  "win_share": 0.5,
+                  "mean_margin": -0.7,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 1 Rabble.",
+                  "right": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2",
+                  "games": 20,
+                  "win_share": 0.3,
+                  "mean_margin": -6.5,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 2 Warehouse.",
+                  "right": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2",
+                  "games": 20,
+                  "win_share": 0.6,
+                  "mean_margin": 1.45,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 2 Caravan.",
+                  "right": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2",
+                  "games": 18,
+                  "win_share": 0.5555555555555556,
+                  "mean_margin": -1.8888888888888888,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 1 Recruiter.",
+                  "right": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2",
+                  "games": 18,
+                  "win_share": 0.3888888888888889,
+                  "mean_margin": -1.6111111111111112,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Old Witch before Gold, Duchy 4, Estate 3. Add up to 1 Rabble.",
+                  "right": "2 Old Witch before Gold, Duchy 4, Estate 3",
+                  "games": 18,
+                  "win_share": 0.2222222222222222,
+                  "mean_margin": -7.944444444444445,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Old Witch before Gold, Duchy 4, Estate 3. Add up to 1 Soothsayer.",
+                  "right": "2 Old Witch before Gold, Duchy 4, Estate 3",
+                  "games": 18,
+                  "win_share": 0.6111111111111112,
+                  "mean_margin": 2.0555555555555554,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Old Witch before Gold, Duchy 4, Estate 3. Add up to 2 Warehouse.",
+                  "right": "2 Old Witch before Gold, Duchy 4, Estate 3",
+                  "games": 18,
+                  "win_share": 0.2777777777777778,
+                  "mean_margin": -6.222222222222222,
+                  "ties": 0,
+                  "capped": 0
+                }
+              ]
+            },
+            {
+              "stage": "Develop",
+              "first_seed": 32036000000,
+              "matches": [
+                {
+                  "left": "2 Old Witch before Gold, Duchy 4, Estate 3. Add up to 1 Soothsayer.",
+                  "right": "2 Old Witch before Gold, Duchy 4, Estate 3",
+                  "games": 30,
+                  "win_share": 0.5666666666666667,
+                  "mean_margin": 0.5666666666666667,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2. Add up to 2 Warehouse.",
+                  "right": "2 Soothsayer + 2 Silk Merchant after Gold, Duchy 4, Estate 2",
+                  "games": 30,
+                  "win_share": 0.4666666666666667,
+                  "mean_margin": -2.8,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Old Witch before Gold, Duchy 4, Estate 3. Add up to 1 Soothsayer. Add up to 1 Rabble.",
+                  "right": "2 Old Witch before Gold, Duchy 4, Estate 3",
+                  "games": 30,
+                  "win_share": 0.5,
+                  "mean_margin": -0.13333333333333333,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Old Witch before Gold, Duchy 4, Estate 3. Add up to 1 Soothsayer. Add up to 2 Warehouse.",
+                  "right": "2 Old Witch before Gold, Duchy 4, Estate 3",
+                  "games": 30,
+                  "win_share": 0.5333333333333333,
+                  "mean_margin": -1.4,
+                  "ties": 0,
+                  "capped": 0
+                }
+              ]
+            }
+          ],
+          "expanded_vs_expert": {
+            "games": 1000,
+            "win_share": 0.32,
+            "mean_margin": -3.929,
+            "ties": 0,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.2914185387793579,
+              0.3485814612206421
+            ]
+          },
+          "adaptive_vs_expert": {
+            "games": 1000,
+            "win_share": 0.316,
+            "mean_margin": -4.029,
+            "ties": 0,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.28748031551539416,
+              0.34451968448460585
+            ]
+          },
+          "adaptive_vs_expanded": {
+            "games": 1000,
+            "win_share": 0.478,
+            "mean_margin": -0.288,
+            "ties": 0,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.4657129429754792,
+              0.49028705702452074
+            ]
+          },
+          "first_seed": 32037000000,
+          "change": -0.0040000000000000036,
+          "change_interval": [
+            -0.015119754640725363,
+            0.007119754640725362
+          ]
+        },
+        {
+          "board": "oslo",
+          "expert": "Oslo Workers Village Magnate Multi Colony Engine",
+          "seed": 3203,
+          "expanded": {
+            "label": "Treasure engine. Open with 2 Anvil. Build 8 Magnate, 8 Workers' Village, 3 Bank, 2 King's Court, 2 Grand Market. Aim for 4 Colonies in one turn.",
+            "family": "Treasure engine",
+            "recommended": "Oslo Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.955,
+              "mean_margin": 45.3375,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.9349975700924298,
+                0.9750024299075701
+              ]
+            }
+          },
+          "adaptive": {
+            "label": "Treasure engine. Open with 2 Anvil. Build 8 Magnate, 8 Workers' Village, 3 Bank, 2 King's Court, 2 Grand Market. Aim for 4 Colonies in one turn.",
+            "family": "Treasure engine",
+            "recommended": "Oslo Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.955,
+              "mean_margin": 45.3375,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.9349975700924298,
+                0.9750024299075701
+              ]
+            }
+          },
+          "refinement": {
+            "parents": [
+              "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 2 Colonies in one turn."
+            ],
+            "descendants": [
+              "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 6 Magnate, 6 Workers' Village. Aim for 4 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+              "Treasure engine. Open with 2 Anvil. Build 7 Magnate, 3 Bank, 2 King's Court, 2 Grand Market, 7 Workers' Village. Aim for 4 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left."
+            ],
+            "advanced": null,
+            "leader": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 4 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left."
+          },
+          "trials": [
+            {
+              "stage": "Explore",
+              "first_seed": 32045000000,
+              "matches": [
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 6 Magnate, 6 Workers' Village. Aim for 2 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 2 Colonies in one turn.",
+                  "games": 20,
+                  "win_share": 0.5,
+                  "mean_margin": 0.0,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 2 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 2 Colonies in one turn.",
+                  "games": 20,
+                  "win_share": 0.5,
+                  "mean_margin": 0.0,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 7 Magnate, 3 Bank, 2 King's Court, 2 Grand Market, 7 Workers' Village. Aim for 2 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 2 Colonies in one turn.",
+                  "games": 20,
+                  "win_share": 0.4,
+                  "mean_margin": -5.2,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 3 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 2 Colonies in one turn.",
+                  "games": 18,
+                  "win_share": 0.6111111111111112,
+                  "mean_margin": 7.777777777777778,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 4 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 2 Colonies in one turn.",
+                  "games": 18,
+                  "win_share": 0.6111111111111112,
+                  "mean_margin": 8.555555555555555,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 2 Colonies in one turn.",
+                  "games": 18,
+                  "win_share": 0.2777777777777778,
+                  "mean_margin": -19.27777777777778,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 2 Colonies in one turn. Take up to 4 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 2 Colonies in one turn.",
+                  "games": 18,
+                  "win_share": 0.5555555555555556,
+                  "mean_margin": 7.222222222222222,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 2 Colonies in one turn. Take up to 1 Silver and buy Duchy at 5 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 2 Colonies in one turn.",
+                  "games": 18,
+                  "win_share": 0.5555555555555556,
+                  "mean_margin": -1.7222222222222223,
+                  "ties": 0,
+                  "capped": 0
+                }
+              ]
+            },
+            {
+              "stage": "Develop",
+              "first_seed": 32046000000,
+              "matches": [
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 4 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 2 Colonies in one turn.",
+                  "games": 30,
+                  "win_share": 0.5,
+                  "mean_margin": 3.966666666666667,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 3 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 2 Colonies in one turn.",
+                  "games": 30,
+                  "win_share": 0.5,
+                  "mean_margin": 5.566666666666666,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 6 Magnate, 6 Workers' Village. Aim for 4 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 2 Colonies in one turn.",
+                  "games": 30,
+                  "win_share": 0.4666666666666667,
+                  "mean_margin": -4.166666666666667,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 7 Magnate, 3 Bank, 2 King's Court, 2 Grand Market, 7 Workers' Village. Aim for 4 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 2 Colonies in one turn.",
+                  "games": 30,
+                  "win_share": 0.3,
+                  "mean_margin": -8.833333333333334,
+                  "ties": 0,
+                  "capped": 0
+                }
+              ]
+            }
+          ],
+          "expanded_vs_expert": {
+            "games": 1000,
+            "win_share": 0.747,
+            "mean_margin": 37.981,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.7199636729262443,
+              0.7740363270737557
+            ]
+          },
+          "adaptive_vs_expert": {
+            "games": 1000,
+            "win_share": 0.747,
+            "mean_margin": 37.981,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.7199636729262443,
+              0.7740363270737557
+            ]
+          },
+          "adaptive_vs_expanded": {
+            "games": 1000,
+            "win_share": 0.5,
+            "mean_margin": 0.0,
+            "ties": 0,
+            "capped": 0,
+            "status": "inconclusive",
+            "interval": [
+              0.5,
+              0.5
+            ]
+          },
+          "first_seed": 32047000000,
+          "change": 0.0,
+          "change_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "search_games_per_run": 3000,
+      "validation_pairs": 200,
+      "expert_pairs": 500,
+      "results": [
+        {
+          "board": "groundskeeper_margrave",
+          "expert": "Margrave Library Monument Engine",
+          "seed": 3301,
+          "expanded": {
+            "label": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.",
+            "family": "Balanced actions",
+            "recommended": "Groundskeeper Margrave Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.9025,
+              "mean_margin": 20.73,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.8739394522437214,
+                0.9310605477562786
+              ]
+            }
+          },
+          "adaptive": {
+            "label": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.",
+            "family": "Balanced actions",
+            "recommended": "Groundskeeper Margrave Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.9025,
+              "mean_margin": 20.73,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.8739394522437214,
+                0.9310605477562786
+              ]
+            }
+          },
+          "refinement": {
+            "parents": [
+              "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.",
+              "Build 3 Fishing Village, 2 Margrave, 2 Monument before Gold, up to 4 Silver. Target Province from turn 8."
+            ],
+            "descendants": [
+              "Build 2 Fishing Village, 2 Margrave, 1 Monument after Gold, up to 5 Silver. Target Province from turn 6.",
+              "Build 4 Fishing Village, 2 Margrave, 2 Monument after Gold, up to 3 Silver. Target Province from turn 10."
+            ],
+            "advanced": "Build 3 Fishing Village, 2 Margrave, 2 Monument after Gold, up to 4 Silver. Target Province from turn 8.",
+            "leader": "Build 3 Fishing Village, 2 Margrave, 2 Monument after Gold, up to 4 Silver. Target Province from turn 8.",
+            "parent": "Build 3 Fishing Village, 2 Margrave, 2 Monument before Gold, up to 4 Silver. Target Province from turn 8."
+          },
+          "trials": [
+            {
+              "stage": "Explore",
+              "first_seed": 33025000000,
+              "matches": [
+                {
+                  "left": "Balanced actions. Build 3 Border Village, 2 Margrave, 4 Monument, 4 Fishing Village. Take up to 2 Silver and buy Duchy at 4 Provinces left.",
+                  "right": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.",
+                  "games": 20,
+                  "win_share": 0.45,
+                  "mean_margin": -1.6,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Balanced actions. Build 3 Border Village, 4 Margrave, 4 Monument, 6 Fishing Village. Take up to 2 Silver and buy Duchy at 4 Provinces left.",
+                  "right": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.",
+                  "games": 20,
+                  "win_share": 0.55,
+                  "mean_margin": 3.5,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Balanced actions. Build 3 Margrave, 3 Border Village, 4 Monument, 5 Fishing Village. Take up to 2 Silver and buy Duchy at 4 Provinces left.",
+                  "right": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.",
+                  "games": 20,
+                  "win_share": 0.5,
+                  "mean_margin": -1.6,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village. Take up to 4 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.",
+                  "games": 18,
+                  "win_share": 0.4444444444444444,
+                  "mean_margin": -2.3333333333333335,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village. Take up to 1 Silver and buy Duchy at 5 Provinces left.",
+                  "right": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.",
+                  "games": 18,
+                  "win_share": 0.4444444444444444,
+                  "mean_margin": -2.3333333333333335,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Build 2 Fishing Village, 2 Margrave, 2 Monument before Gold, up to 5 Silver. Target Province from turn 6.",
+                  "right": "Build 3 Fishing Village, 2 Margrave, 2 Monument before Gold, up to 4 Silver. Target Province from turn 8.",
+                  "games": 18,
+                  "win_share": 0.3333333333333333,
+                  "mean_margin": -4.833333333333333,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Open Margrave. Build 3 Fishing Village, 2 Margrave, 2 Monument before Gold, up to 4 Silver. Target Province from turn 8.",
+                  "right": "Build 3 Fishing Village, 2 Margrave, 2 Monument before Gold, up to 4 Silver. Target Province from turn 8.",
+                  "games": 18,
+                  "win_share": 0.3888888888888889,
+                  "mean_margin": -1.9444444444444444,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Build 3 Fishing Village, 2 Margrave, 2 Monument after Gold, up to 4 Silver. Target Province from turn 8.",
+                  "right": "Build 3 Fishing Village, 2 Margrave, 2 Monument before Gold, up to 4 Silver. Target Province from turn 8.",
+                  "games": 18,
+                  "win_share": 0.6666666666666666,
+                  "mean_margin": 3.611111111111111,
+                  "ties": 0,
+                  "capped": 0
+                }
+              ]
+            },
+            {
+              "stage": "Develop",
+              "first_seed": 33026000000,
+              "matches": [
+                {
+                  "left": "Build 3 Fishing Village, 2 Margrave, 2 Monument after Gold, up to 4 Silver. Target Province from turn 8.",
+                  "right": "Build 3 Fishing Village, 2 Margrave, 2 Monument before Gold, up to 4 Silver. Target Province from turn 8.",
+                  "games": 30,
+                  "win_share": 0.6333333333333333,
+                  "mean_margin": 2.8666666666666667,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Balanced actions. Build 3 Border Village, 4 Margrave, 4 Monument, 6 Fishing Village. Take up to 2 Silver and buy Duchy at 4 Provinces left.",
+                  "right": "Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.",
+                  "games": 30,
+                  "win_share": 0.6,
+                  "mean_margin": 0.9333333333333333,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Build 2 Fishing Village, 2 Margrave, 1 Monument after Gold, up to 5 Silver. Target Province from turn 6.",
+                  "right": "Build 3 Fishing Village, 2 Margrave, 2 Monument before Gold, up to 4 Silver. Target Province from turn 8.",
+                  "games": 30,
+                  "win_share": 0.36666666666666664,
+                  "mean_margin": -3.1666666666666665,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Build 4 Fishing Village, 2 Margrave, 2 Monument after Gold, up to 3 Silver. Target Province from turn 10.",
+                  "right": "Build 3 Fishing Village, 2 Margrave, 2 Monument before Gold, up to 4 Silver. Target Province from turn 8.",
+                  "games": 30,
+                  "win_share": 0.5,
+                  "mean_margin": -1.4666666666666666,
+                  "ties": 0,
+                  "capped": 0
+                }
+              ]
+            }
+          ],
+          "expanded_vs_expert": {
+            "games": 1000,
+            "win_share": 0.468,
+            "mean_margin": 2.458,
+            "ties": 0,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.4380472616974018,
+              0.49795273830259823
+            ]
+          },
+          "adaptive_vs_expert": {
+            "games": 1000,
+            "win_share": 0.468,
+            "mean_margin": 2.458,
+            "ties": 0,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.4380472616974018,
+              0.49795273830259823
+            ]
+          },
+          "adaptive_vs_expanded": {
+            "games": 1000,
+            "win_share": 0.5,
+            "mean_margin": 0.0,
+            "ties": 0,
+            "capped": 0,
+            "status": "inconclusive",
+            "interval": [
+              0.5,
+              0.5
+            ]
+          },
+          "first_seed": 33027000000,
+          "change": 0.0,
+          "change_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "board": "old_witch_rabble",
+          "expert": "Old Witch Rabble Best Found",
+          "seed": 3302,
+          "expanded": {
+            "label": "2 Old Witch + 2 Spices after Gold, Duchy 4, Estate 2",
+            "family": "combination",
+            "recommended": "Old Witch Rabble Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.9275,
+              "mean_margin": 16.0975,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.9028902124348757,
+                0.9521097875651243
+              ]
+            }
+          },
+          "adaptive": {
+            "label": "2 Old Witch + 2 Spices after Gold, Duchy 4, Estate 2",
+            "family": "combination",
+            "recommended": "Old Witch Rabble Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.9275,
+              "mean_margin": 16.0975,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.9028902124348757,
+                0.9521097875651243
+              ]
+            }
+          },
+          "refinement": {
+            "parents": [
+              "2 Old Witch before Gold, Duchy 3, Estate 2",
+              "2 Old Witch + 2 Spices after Gold, Duchy 4, Estate 2"
+            ],
+            "descendants": [
+              "2 Old Witch before Gold, Duchy 3, Estate 2. Add up to 1 Soothsayer. Add up to 1 Rabble.",
+              "2 Old Witch before Gold, Duchy 3, Estate 2. Add up to 1 Soothsayer. Add up to 2 Warehouse."
+            ],
+            "advanced": null,
+            "leader": "2 Old Witch before Gold, Duchy 3, Estate 2. Add up to 1 Soothsayer."
+          },
+          "trials": [
+            {
+              "stage": "Explore",
+              "first_seed": 33035000000,
+              "matches": [
+                {
+                  "left": "2 Old Witch before Gold, Duchy 3, Estate 2. Add up to 1 Rabble.",
+                  "right": "2 Old Witch before Gold, Duchy 3, Estate 2",
+                  "games": 20,
+                  "win_share": 0.35,
+                  "mean_margin": -3.5,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Old Witch before Gold, Duchy 3, Estate 2. Add up to 1 Soothsayer.",
+                  "right": "2 Old Witch before Gold, Duchy 3, Estate 2",
+                  "games": 20,
+                  "win_share": 0.6,
+                  "mean_margin": 2.55,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Old Witch before Gold, Duchy 3, Estate 2. Add up to 2 Warehouse.",
+                  "right": "2 Old Witch before Gold, Duchy 3, Estate 2",
+                  "games": 20,
+                  "win_share": 0.25,
+                  "mean_margin": -10.05,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Old Witch before Gold, Duchy 3, Estate 2. Add up to 2 Caravan.",
+                  "right": "2 Old Witch before Gold, Duchy 3, Estate 2",
+                  "games": 18,
+                  "win_share": 0.16666666666666666,
+                  "mean_margin": -12.61111111111111,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Old Witch before Gold, Duchy 3, Estate 2. Add up to 1 Silk Merchant.",
+                  "right": "2 Old Witch before Gold, Duchy 3, Estate 2",
+                  "games": 18,
+                  "win_share": 0.5,
+                  "mean_margin": -0.6111111111111112,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Old Witch + 2 Spices after Gold, Duchy 4, Estate 2. Add up to 1 Rabble.",
+                  "right": "2 Old Witch + 2 Spices after Gold, Duchy 4, Estate 2",
+                  "games": 18,
+                  "win_share": 0.3333333333333333,
+                  "mean_margin": -2.1666666666666665,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Old Witch + 2 Spices after Gold, Duchy 4, Estate 2. Add up to 1 Soothsayer.",
+                  "right": "2 Old Witch + 2 Spices after Gold, Duchy 4, Estate 2",
+                  "games": 18,
+                  "win_share": 0.5,
+                  "mean_margin": 1.3333333333333333,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Old Witch + 2 Spices after Gold, Duchy 4, Estate 2. Add up to 2 Warehouse.",
+                  "right": "2 Old Witch + 2 Spices after Gold, Duchy 4, Estate 2",
+                  "games": 18,
+                  "win_share": 0.2222222222222222,
+                  "mean_margin": -8.777777777777779,
+                  "ties": 0,
+                  "capped": 0
+                }
+              ]
+            },
+            {
+              "stage": "Develop",
+              "first_seed": 33036000000,
+              "matches": [
+                {
+                  "left": "2 Old Witch before Gold, Duchy 3, Estate 2. Add up to 1 Soothsayer.",
+                  "right": "2 Old Witch before Gold, Duchy 3, Estate 2",
+                  "games": 40,
+                  "win_share": 0.45,
+                  "mean_margin": -0.425,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Old Witch before Gold, Duchy 3, Estate 2. Add up to 1 Soothsayer. Add up to 1 Rabble.",
+                  "right": "2 Old Witch before Gold, Duchy 3, Estate 2",
+                  "games": 40,
+                  "win_share": 0.4,
+                  "mean_margin": -3.625,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Old Witch before Gold, Duchy 3, Estate 2. Add up to 1 Soothsayer. Add up to 2 Warehouse.",
+                  "right": "2 Old Witch before Gold, Duchy 3, Estate 2",
+                  "games": 40,
+                  "win_share": 0.325,
+                  "mean_margin": -5.425,
+                  "ties": 0,
+                  "capped": 0
+                }
+              ]
+            }
+          ],
+          "expanded_vs_expert": {
+            "games": 1000,
+            "win_share": 0.357,
+            "mean_margin": -2.553,
+            "ties": 0,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.32862893763990003,
+              0.38537106236009994
+            ]
+          },
+          "adaptive_vs_expert": {
+            "games": 1000,
+            "win_share": 0.357,
+            "mean_margin": -2.553,
+            "ties": 0,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.32862893763990003,
+              0.38537106236009994
+            ]
+          },
+          "adaptive_vs_expanded": {
+            "games": 1000,
+            "win_share": 0.5,
+            "mean_margin": 0.0,
+            "ties": 0,
+            "capped": 0,
+            "status": "inconclusive",
+            "interval": [
+              0.5,
+              0.5
+            ]
+          },
+          "first_seed": 33037000000,
+          "change": 0.0,
+          "change_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "board": "oslo",
+          "expert": "Oslo Workers Village Magnate Multi Colony Engine",
+          "seed": 3303,
+          "expanded": {
+            "label": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 4 Colonies in one turn.",
+            "family": "Treasure engine",
+            "recommended": "Oslo Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.97,
+              "mean_margin": 53.2925,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.953401059875955,
+                0.9865989401240449
+              ]
+            }
+          },
+          "adaptive": {
+            "label": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 4 Colonies in one turn.",
+            "family": "Treasure engine",
+            "recommended": "Oslo Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.97,
+              "mean_margin": 53.2925,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.953401059875955,
+                0.9865989401240449
+              ]
+            }
+          },
+          "refinement": {
+            "parents": [
+              "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 4 Colonies in one turn."
+            ],
+            "descendants": [
+              "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 3 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+              "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 9 Magnate, 9 Workers' Village. Aim for 3 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left."
+            ],
+            "advanced": null,
+            "leader": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 3 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left."
+          },
+          "trials": [
+            {
+              "stage": "Explore",
+              "first_seed": 33045000000,
+              "matches": [
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 4 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 4 Colonies in one turn.",
+                  "games": 20,
+                  "win_share": 0.5,
+                  "mean_margin": 0.0,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 9 Magnate, 9 Workers' Village. Aim for 4 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 4 Colonies in one turn.",
+                  "games": 20,
+                  "win_share": 0.5,
+                  "mean_margin": 0.0,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 8 Magnate, 3 Bank, 2 King's Court, 2 Grand Market, 8 Workers' Village. Aim for 4 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 4 Colonies in one turn.",
+                  "games": 20,
+                  "win_share": 0.5,
+                  "mean_margin": 2.85,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 3 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 4 Colonies in one turn.",
+                  "games": 18,
+                  "win_share": 0.5555555555555556,
+                  "mean_margin": 10.88888888888889,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 2 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 4 Colonies in one turn.",
+                  "games": 18,
+                  "win_share": 0.5,
+                  "mean_margin": 5.611111111111111,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 4 Colonies in one turn.",
+                  "games": 18,
+                  "win_share": 0.3888888888888889,
+                  "mean_margin": -5.222222222222222,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 4 Colonies in one turn. Take up to 4 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 4 Colonies in one turn.",
+                  "games": 18,
+                  "win_share": 0.3888888888888889,
+                  "mean_margin": -10.666666666666666,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 4 Colonies in one turn. Take up to 1 Silver and buy Duchy at 5 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 4 Colonies in one turn.",
+                  "games": 18,
+                  "win_share": 0.5,
+                  "mean_margin": 0.7777777777777778,
+                  "ties": 0,
+                  "capped": 0
+                }
+              ]
+            },
+            {
+              "stage": "Develop",
+              "first_seed": 33046000000,
+              "matches": [
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 3 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 4 Colonies in one turn.",
+                  "games": 40,
+                  "win_share": 0.45,
+                  "mean_margin": 3.2,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 7 Magnate, 7 Workers' Village. Aim for 3 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 4 Colonies in one turn.",
+                  "games": 40,
+                  "win_share": 0.45,
+                  "mean_margin": 3.2,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 9 Magnate, 9 Workers' Village. Aim for 3 Colonies in one turn. Take up to 2 Silver and buy Duchy at 3 Provinces left.",
+                  "right": "Treasure engine. Open with 2 Anvil. Build 3 Bank, 2 King's Court, 2 Grand Market, 8 Magnate, 8 Workers' Village. Aim for 4 Colonies in one turn.",
+                  "games": 40,
+                  "win_share": 0.45,
+                  "mean_margin": 3.2,
+                  "ties": 0,
+                  "capped": 0
+                }
+              ]
+            }
+          ],
+          "expanded_vs_expert": {
+            "games": 1000,
+            "win_share": 0.755,
+            "mean_margin": 40.233,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.7294367204484262,
+              0.7805632795515738
+            ]
+          },
+          "adaptive_vs_expert": {
+            "games": 1000,
+            "win_share": 0.755,
+            "mean_margin": 40.233,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.7294367204484262,
+              0.7805632795515738
+            ]
+          },
+          "adaptive_vs_expanded": {
+            "games": 1000,
+            "win_share": 0.5,
+            "mean_margin": 0.0,
+            "ties": 0,
+            "capped": 0,
+            "status": "inconclusive",
+            "interval": [
+              0.5,
+              0.5
+            ]
+          },
+          "first_seed": 33047000000,
+          "change": 0.0,
+          "change_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "followups": [
+    {
+      "search_games_per_run": 3000,
+      "validation_pairs": 200,
+      "expert_pairs": 500,
+      "results": [
+        {
+          "board": "calibration/first_game",
+          "expert": "First Game Militia Market",
+          "seed": 3401,
+          "expanded": {
+            "label": "Open Militia. Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+            "family": "Attack with extra buys",
+            "recommended": "First Game Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.825,
+              "mean_margin": 10.335,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.7902281011199382,
+                0.8597718988800617
+              ]
+            }
+          },
+          "adaptive": {
+            "label": "Open Militia. Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+            "family": "Attack with extra buys",
+            "recommended": "First Game Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.825,
+              "mean_margin": 10.335,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.7902281011199382,
+                0.8597718988800617
+              ]
+            }
+          },
+          "refinement": {
+            "parents": [
+              "Open Militia. Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+              "2 Militia + 2 Market after Gold, Duchy 4, Estate 2"
+            ],
+            "descendants": [],
+            "advanced": null
+          },
+          "trials": [
+            {
+              "stage": "Explore",
+              "first_seed": 34025000000,
+              "matches": [
+                {
+                  "left": "Open Militia. Build 2 Market, 1 Militia after Gold, up to 11 Silver. Target Province from turn 1.",
+                  "right": "Open Militia. Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+                  "games": 20,
+                  "win_share": 0.45,
+                  "mean_margin": -0.85,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Open Militia. Build 2 Market, 2 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+                  "right": "Open Militia. Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+                  "games": 20,
+                  "win_share": 0.5,
+                  "mean_margin": 0.0,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Open Militia. Build 2 Market, 2 Militia before Gold, up to 10 Silver. Target Province from turn 1.",
+                  "right": "Open Militia. Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+                  "games": 20,
+                  "win_share": 0.35,
+                  "mean_margin": -2.55,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Open Militia. Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 3.",
+                  "right": "Open Militia. Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+                  "games": 18,
+                  "win_share": 0.5,
+                  "mean_margin": 0.0,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Militia + 2 Market after Gold, Duchy 4, Estate 2. Add up to 1 Remodel.",
+                  "right": "2 Militia + 2 Market after Gold, Duchy 4, Estate 2",
+                  "games": 18,
+                  "win_share": 0.2222222222222222,
+                  "mean_margin": -13.055555555555555,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Militia + 2 Market after Gold, Duchy 4, Estate 2. Add up to 1 Mine.",
+                  "right": "2 Militia + 2 Market after Gold, Duchy 4, Estate 2",
+                  "games": 18,
+                  "win_share": 0.2777777777777778,
+                  "mean_margin": -6.333333333333333,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Militia + 2 Market after Gold, Duchy 4, Estate 2. Add up to 2 Village.",
+                  "right": "2 Militia + 2 Market after Gold, Duchy 4, Estate 2",
+                  "games": 18,
+                  "win_share": 0.1111111111111111,
+                  "mean_margin": -11.055555555555555,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Militia + 2 Market after Gold, Duchy 4, Estate 2. Add up to 2 Merchant.",
+                  "right": "2 Militia + 2 Market after Gold, Duchy 4, Estate 2",
+                  "games": 18,
+                  "win_share": 0.2777777777777778,
+                  "mean_margin": -6.333333333333333,
+                  "ties": 0,
+                  "capped": 0
+                }
+              ]
+            }
+          ],
+          "expanded_vs_expert": {
+            "games": 1000,
+            "win_share": 0.5,
+            "mean_margin": -0.39,
+            "ties": 0,
+            "capped": 0,
+            "status": "inconclusive",
+            "interval": [
+              0.47246624098649526,
+              0.5275337590135047
+            ]
+          },
+          "adaptive_vs_expert": {
+            "games": 1000,
+            "win_share": 0.5,
+            "mean_margin": -0.39,
+            "ties": 0,
+            "capped": 0,
+            "status": "inconclusive",
+            "interval": [
+              0.47246624098649526,
+              0.5275337590135047
+            ]
+          },
+          "adaptive_vs_expanded": {
+            "games": 1000,
+            "win_share": 0.5,
+            "mean_margin": 0.0,
+            "ties": 0,
+            "capped": 0,
+            "status": "inconclusive",
+            "interval": [
+              0.5,
+              0.5
+            ]
+          },
+          "first_seed": 34027000000,
+          "change": 0.0,
+          "change_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "search_games_per_run": 3000,
+      "validation_pairs": 200,
+      "expert_pairs": 500,
+      "results": [
+        {
+          "board": "calibration/first_game",
+          "expert": "First Game Militia Market",
+          "seed": 3501,
+          "expanded": {
+            "label": "2 Militia + 2 Market after Gold, Duchy 4, Estate 2",
+            "family": "combination",
+            "recommended": "First Game Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.84,
+              "mean_margin": 10.4525,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.8066552907282909,
+                0.873344709271709
+              ]
+            }
+          },
+          "adaptive": {
+            "label": "Build 4 Market, 2 Militia after Gold, up to 8 Silver. Target Province from turn 5.",
+            "family": "Attack with extra buys",
+            "recommended": "First Game Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.8375,
+              "mean_margin": 10.5925,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.8005567944280376,
+                0.8744432055719624
+              ]
+            }
+          },
+          "refinement": {
+            "parents": [
+              "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+              "2 Smithy + 2 Market after Gold, Duchy 4, Estate 2"
+            ],
+            "descendants": [
+              "Build 3 Market, 1 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+              "Build 4 Market, 2 Militia after Gold, up to 8 Silver. Target Province from turn 5."
+            ],
+            "advanced": "Build 4 Market, 2 Militia after Gold, up to 8 Silver. Target Province from turn 5.",
+            "leader": "Build 3 Market, 2 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+            "parent": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1."
+          },
+          "trials": [
+            {
+              "stage": "Explore",
+              "first_seed": 35025000000,
+              "matches": [
+                {
+                  "left": "Build 3 Market, 2 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+                  "right": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+                  "games": 20,
+                  "win_share": 0.6,
+                  "mean_margin": 2.05,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Build 2 Market, 2 Militia before Gold, up to 10 Silver. Target Province from turn 1.",
+                  "right": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+                  "games": 20,
+                  "win_share": 0.45,
+                  "mean_margin": -2.75,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 3.",
+                  "right": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+                  "games": 20,
+                  "win_share": 0.5,
+                  "mean_margin": 0.0,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Smithy + 2 Market after Gold, Duchy 4, Estate 2. Add up to 1 Remodel.",
+                  "right": "2 Smithy + 2 Market after Gold, Duchy 4, Estate 2",
+                  "games": 18,
+                  "win_share": 0.16666666666666666,
+                  "mean_margin": -8.166666666666666,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Smithy + 2 Market after Gold, Duchy 4, Estate 2. Add up to 1 Mine.",
+                  "right": "2 Smithy + 2 Market after Gold, Duchy 4, Estate 2",
+                  "games": 18,
+                  "win_share": 0.3333333333333333,
+                  "mean_margin": -6.888888888888889,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Smithy + 2 Market after Gold, Duchy 4, Estate 2. Add up to 1 Militia.",
+                  "right": "2 Smithy + 2 Market after Gold, Duchy 4, Estate 2",
+                  "games": 18,
+                  "win_share": 0.3888888888888889,
+                  "mean_margin": -4.388888888888889,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Smithy + 2 Market after Gold, Duchy 4, Estate 2. Add up to 2 Village.",
+                  "right": "2 Smithy + 2 Market after Gold, Duchy 4, Estate 2",
+                  "games": 18,
+                  "win_share": 0.05555555555555555,
+                  "mean_margin": -8.61111111111111,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "2 Smithy + 2 Market after Gold, Duchy 4, Estate 2. Add up to 2 Merchant.",
+                  "right": "2 Smithy + 2 Market after Gold, Duchy 4, Estate 2",
+                  "games": 18,
+                  "win_share": 0.16666666666666666,
+                  "mean_margin": -9.444444444444445,
+                  "ties": 0,
+                  "capped": 0
+                }
+              ]
+            },
+            {
+              "stage": "Develop",
+              "first_seed": 35026000000,
+              "matches": [
+                {
+                  "left": "Build 3 Market, 2 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+                  "right": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+                  "games": 40,
+                  "win_share": 0.525,
+                  "mean_margin": 0.275,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Build 3 Market, 1 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+                  "right": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+                  "games": 40,
+                  "win_share": 0.525,
+                  "mean_margin": 1.6,
+                  "ties": 0,
+                  "capped": 0
+                },
+                {
+                  "left": "Build 4 Market, 2 Militia after Gold, up to 8 Silver. Target Province from turn 5.",
+                  "right": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+                  "games": 40,
+                  "win_share": 0.55,
+                  "mean_margin": 1.2,
+                  "ties": 0,
+                  "capped": 0
+                }
+              ]
+            }
+          ],
+          "expanded_vs_expert": {
+            "games": 1000,
+            "win_share": 0.42,
+            "mean_margin": -1.951,
+            "ties": 0,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.3914185387793579,
+              0.4485814612206421
+            ]
+          },
+          "adaptive_vs_expert": {
+            "games": 1000,
+            "win_share": 0.514,
+            "mean_margin": 0.323,
+            "ties": 0,
+            "capped": 0,
+            "status": "inconclusive",
+            "interval": [
+              0.48808672295130145,
+              0.5399132770486986
+            ]
+          },
+          "adaptive_vs_expanded": {
+            "games": 1000,
+            "win_share": 0.567,
+            "mean_margin": 1.758,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.5400324305848763,
+              0.5939675694151236
+            ]
+          },
+          "first_seed": 35027000000,
+          "change": 0.09400000000000003,
+          "change_interval": [
+            0.05991719080376666,
+            0.12808280919623333
+          ]
+        }
+      ]
+    }
+  ]
+}

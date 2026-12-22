@@ -50,11 +50,19 @@ with the original plans and simpler money strategies for the same budget.
 
 After the first two rounds the search keeps up to 14 contenders, reserving
 room for different builds and free-gain orders. It plays them against two
-leaders from the same search. The final five face Big Money and one another
-on new shuffles. Half of each score comes from the average over all five
-opponents and half from the average against the two hardest. The results
-page shows each matchup. If the winner fails the independent check against
-Big Money, the recommendation is Big Money.
+leaders from the same search. Five decks advance to the finals.
+
+Adaptive refinement uses the results against those rivals to choose up to
+two different approaches. It tries up to eight changes head-to-head against
+their original decks. Up to two winners get a retest. The stronger one can
+also spawn two more variations. One version that beats the original on fresh
+shuffles can join the finals. All five original decks keep their seats.
+
+The finalists face Big Money and one another on new shuffles. Half of each
+score comes from the average over all opponents and half from the average
+against the two hardest. The results page shows the changes tried, their
+parent decks and each final matchup. If the winner fails the independent
+check against Big Money, the recommendation is Big Money.
 
 Automatic searches also use this ranking when the library tournament
 leaves Big Money as the baseline. A named challenge still prioritizes
@@ -69,6 +77,26 @@ The example saves the recommendation in `reports/search/suzhou/blind-seed-501/`.
 `--pairs`. The example adds 400 validation games to that budget. Omit
 `--blind` to use the new proposals against library players or a specific
 incumbent. Use `--classic` to replay the earlier generator and ranking.
+
+### Compare adaptive and fixed refinement
+
+With `--search-games`, the two adaptive rounds use up to 5% and 4% of the
+budget, drawn from the finals. Skipped rounds cost nothing. With `--pairs`,
+each new matchup uses that many seat pairs and adds to the total game count.
+Use `--fixed-refinement` to replay the prior search.
+
+```bash
+PYTHONPATH=. python scripts/benchmark_blind_search.py --compare-refinement --seed 3101 --workers 8
+```
+
+The comparison checks that both searches produced identical opening,
+refinement and rival matches. It tests the saved recommendations on fresh
+shuffles against hidden opponents and directly against each other. See
+`reports/search/refinement/summary.json` for the scores and the variations
+tested. The [ten-board study](reports/strategies/adaptive-refinement.html)
+also includes repeat searches on three boards and a follow-up on First Game.
+
+### Reproduce earlier comparisons
 
 [See what the expanded generator found](reports/strategies/engine-generation.html).
 Use `--blind --original-plans` to replay the previous generator with the
