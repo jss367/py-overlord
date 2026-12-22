@@ -61,6 +61,8 @@ def test_inn_selects_only_real_actions_from_discard(pick):
         inn = state.gain_from_supply(p, "Inn")
     assert p.discard == ([second, treasure, inn] if pick else [first, second, treasure, inn])
     assert (first in p.deck) == pick
+    # The gained Inn never left the discard, so gain reactions can still move it.
+    assert state.gain_is_movable(p, inn)
 
 
 @pytest.mark.parametrize("live_price,expected", [(4, False), (5, True)])

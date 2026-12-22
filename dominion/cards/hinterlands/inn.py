@@ -31,9 +31,13 @@ class Inn(Card):
             {"revealed_cards": [c.name for c in chosen]},
         ))
         # Shuffle only the selected Actions and the existing deck. Keep the
-        # remaining discard accessible after the usual shuffle triggers.
-        remaining = [c for c in player.discard if c not in chosen]
+        # remaining discard accessible after the usual shuffle triggers. Reuse
+        # the original discard list so recorded gain destinations (e.g. the
+        # gained Inn itself) stay valid for later gain reactions.
+        original = player.discard
+        remaining = [c for c in original if c not in chosen]
         player.discard = player.deck + chosen
         player.deck = []
         player.shuffle_discard_into_deck()
-        player.discard[:0] = remaining
+        original[:] = remaining + player.discard
+        player.discard = original
