@@ -27,10 +27,19 @@ class Sentry(Card):
             return
 
         kept: list = []
+        choose = getattr(player.ai, "choose_sentry_disposition", None)
         for card in revealed:
-            if self._should_trash(card):
+            decision = choose(game_state, player, card, tuple(revealed)) if choose else None
+            if decision not in ("trash", "discard", "keep"):
+                if self._should_trash(card):
+                    decision = "trash"
+                elif self._should_discard(card):
+                    decision = "discard"
+                else:
+                    decision = "keep"
+            if decision == "trash":
                 game_state.trash_card(player, card)
-            elif self._should_discard(card):
+            elif decision == "discard":
                 game_state.discard_card(player, card)
             else:
                 kept.append(card)

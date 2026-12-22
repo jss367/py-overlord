@@ -52,6 +52,8 @@ def fixture(source, mode, monkeypatch):
     def pick(choices):
         return next((c for c in choices if getattr(c, 'name', None) == target), None)
     player.ai.choose_buy = lambda s, choices: pick(choices)
+    if source == "Artisan":
+        player.ai.choose_free_gain = lambda s, p, choices, context: pick(choices)
     player.ai.choose_mine_gain = lambda s, p, choices: pick(choices)
     player.ai.choose_mine_treasure = lambda s, p, choices: choices[0]
     player.ai.choose_card_to_gain_to_hand = lambda s, p, choices, limit: pick(choices)

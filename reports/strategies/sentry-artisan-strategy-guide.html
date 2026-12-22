@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Sentry and Artisan Beat Butcher and Smithy</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #fbfaf5; color: #1d342e; font: 1rem/1.6 system-ui, sans-serif }
+main { max-width: 54rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 2.5rem) 4rem }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.3rem; font-size: .9rem }
+a, summary { color: #126350; text-underline-offset: .18em }
+header { margin: 2.5rem 0 2rem; border-bottom: 2px solid #28584c }
+h1, h2 { font: normal 2rem/1.12 Georgia, serif; text-wrap: balance; margin: 2.2rem 0 1rem }
+h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); letter-spacing: -.035em }
+header p { font-size: 1.17rem }
+ol { padding-left: 1.4rem }
+li { margin: .6rem 0; padding-left: .35rem }
+li::marker, strong { color: #124f41; font-weight: 700 }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .95rem }
+th, td { text-align: right; padding: .75rem .4rem; border-bottom: 1px solid #c7d6cf }
+tr > :first-child { text-align: left; padding-left: 0 }
+tr > :last-child { padding-right: 0 }
+thead, .note { color: #465f55; font-size: .9rem }
+td { white-space: nowrap }
+.split { padding: 1rem 1.2rem; border-left: 4px solid #267564; background: #e6f1e9 }
+summary { cursor: pointer; font-weight: 650 }
+details { border-top: 1px solid #c7d6cf; padding: 1rem 0 }
+pre { overflow-x: auto; background: #173b32; color: #fafbf8; padding: 1rem; border-radius: .4rem; font-size: .85rem }
+code { overflow-wrap: anywhere }
+@media (max-width: 520px) {
+  table, thead { font-size: .8rem }
+  th, td { padding: .65rem .2rem }
+  td:last-child { white-space: normal }
+}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">Strategy index</a><a href="../boards/butcher-sentry.html">All ten piles</a><a href="sentry-artisan.html">Runnable player</a><a href="butcher-sentry-smithy-comparison.html">Earlier comparison</a></nav>
+<header>
+<h1>How Sentry and Artisan beat Butcher and Smithy</h1>
+<p><strong>Open Silver and Silver on $4/$3, or Sentry and Candlestick Maker on $5/$2.</strong> Against a money deck, aim for two Sentries, three Artisans, two Throne Rooms and one Candlestick Maker. Keep gaining Laboratories even when you could buy Gold.</p>
+<p>This engine scored <strong>68.4%</strong> against the earlier Butcher and Smithy player over 8,000 games. It won 5,472, tied five and lost 2,523. The average margin was 5.66 points.</p>
+</header>
+<p class="split"><strong>Watch the Laboratory and Artisan piles.</strong> If the other player takes either card, stop adding Artisans and Throne Rooms once you have one of each. Keep the copies you already have. Continue buying Sentries and racing for Laboratories. This adjustment scored 72.3% against an opponent still aiming for the full engine.</p>
+<h2>Build the deck</h2>
+<p>Use these priorities when the opponent leaves the engine to you. Buy the first card you can afford in the order below. Check the scoring rules first once Provinces start disappearing.</p>
+<ol>
+<li><strong>Buy your first Artisan at $6 or more.</strong> On $5, buy Sentry. Once you have Artisan, prioritize a second Sentry even on $6. Stop buying Sentries after turn ten.</li>
+<li><strong>Add a second Artisan once you have one Laboratory</strong> and a third once you have two. The extra copies let you gain more than one card per turn.</li>
+<li><strong>Prefer Laboratory to Gold</strong> unless your entire deck has less than $8 in Treasures. In that case, take Gold if you can. Once the Laboratory pile is empty, take Gold on $6 or more.</li>
+<li><strong>On $4, buy Throne Room when it has support.</strong> Count Sentries and Laboratories, plus one if you have any Artisans. Buy your first Throne Room at two and your second at four.</li>
+<li><strong>On smaller hands, take up to three Silvers.</strong> From turn five, only add Silver if your deck has less than $9 in Treasures. Take your first Candlestick Maker if none of the above applies and you have $2 or more. Otherwise pass.</li>
+</ol>
+<h2>Play the Actions</h2>
+<p>Start with Throne Room. Double Laboratory when possible, then Sentry, Candlestick Maker or Artisan in that order. With a second Throne Room and at least two other Actions including draw, double Throne Room first. Outside these choices, play Sentry, Laboratory and Candlestick Maker before Artisan.</p>
+<p><strong>Sentry</strong> trashes Coppers if at least $6 in Treasures remain outside the two revealed cards. Trash Estates until four Provinces remain, then discard them to keep their points. Discard Duchies and Provinces.</p>
+<p><strong>Artisan</strong> finishes your two Sentries. Gain your first Throne Room once you have four Sentries and Laboratories combined, and your second at six. Otherwise gain Laboratory. Count copies you already bought toward those limits.</p>
+<p>If you have another Action, put back a Victory card or a weak Treasure and play the new Laboratory. When out of Actions, put back a Laboratory or Sentry for next turn. For example, doubling a Laboratory draws four cards and leaves two Actions if you started with one. Play Artisan, gain Laboratory, put an Estate on top, then play Laboratory to keep drawing.</p>
+<h2>When to score</h2>
+<p><strong>Buy Province at seven Laboratories, four Provinces remaining or an empty Laboratory pile, whichever comes first.</strong> Buy Duchy at three Provinces left and Estate at one. If your opponent is also collecting Laboratories, you might never get seven. The empty-pile rule keeps you from waiting. The simulator skips purchases that would end the game without a lead.</p>
+<p>Artisan keeps building for longer. Gain Duchy when you own nine Laboratories or only one Province remains. If the Laboratory pile runs out, finish the Sentries and Throne Rooms you still need, then gain Duchy. Take Silver when the other gains are unavailable. With a Candlestick Maker in play, check for another scoring buy.</p>
+
+<h2>When both players want Laboratories</h2>
+<p>With a shared pile of ten Laboratories, the extra Artisans can run out of useful draw cards to gain. Two players can also split the Laboratories five each, so start buying Provinces once the pile empties even if you own fewer than seven.</p>
+<p>In direct matches, the fixed three-Artisan, two-Throne Room plan scored only 29.90% against a player capped at one Artisan. It scored 51.85% against a player targeting a third Throne Room and 56.80% against one skipping Candlestick Maker. Each matchup used 2,000 games.</p>
+<p>After those games, we tested the adjustment above on fresh shuffles. The player counts its own Artisans and Laboratories and checks the public piles, each of which starts with ten. Once the opponent takes one of either card, the player stops at one Artisan and one Throne Room for both buys and gains.</p>
+<table>
+<thead><tr><th scope="col">Opponent facing the adjusted player</th><th scope="col">Adjusted player’s share</th><th scope="col">95% interval</th></tr></thead>
+<tbody>
+<tr><th scope="row">Three Artisans, two Throne Rooms</th><td>72.30%</td><td>70.68–73.92%</td></tr>
+<tr><th scope="row">One Artisan, two Throne Rooms</th><td>54.15%</td><td>52.50–55.80%</td></tr>
+<tr><th scope="row">One Artisan, one Throne Room</th><td>49.90%</td><td>49.76–50.04%</td></tr>
+<tr><th scope="row">One of each with earlier points</th><td>50.60%</td><td>49.38–51.82%</td></tr>
+</tbody>
+</table>
+<p class="note">Each row used 2,000 games. The last player starts buying Province at six Laboratories or five Provinces, takes Estate at two Provinces, and can gain Throne Room one draw card earlier. The near-even results against both lean builds suggest they are reasonable choices when the other player is already building this engine.</p>
+<h2>What made the difference?</h2>
+<p>Against Butcher and Smithy, adding two Throne Rooms to a one-Artisan deck lowered its win share from 53.58% to 44.25%. With three Artisans, doubling a Laboratory creates the extra Actions to play several Artisans in one turn. The deck can empty the Duchy pile while still buying Provinces.</p>
+<p>Each row played <strong>2,000 games against the same Butcher and Smithy player</strong> on identical starting seeds, once from each seat. The third column measures the change in percentage points from the full engine. The last column is the 95% confidence interval for that change.</p>
+<table>
+<thead><tr><th scope="col">Engine variant</th><th scope="col">Win share</th><th scope="col">Change</th><th scope="col">95% interval</th></tr></thead>
+<tbody>
+<tr><th scope="row">Full engine</th><td>68.55%</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">No Sentry</th><td>33.88%</td><td>−34.68</td><td>−37.31 to −32.04</td></tr>
+<tr><th scope="row">No Throne Room</th><td>26.88%</td><td>−41.68</td><td>−44.07 to −39.28</td></tr>
+<tr><th scope="row">One Throne Room</th><td>57.10%</td><td>−11.45</td><td>−13.68 to −9.22</td></tr>
+<tr><th scope="row">Three Throne Rooms</th><td>68.08%</td><td>−0.48</td><td>−2.37 to 1.42</td></tr>
+<tr><th scope="row">No Candlestick Maker</th><td>61.88%</td><td>−6.68</td><td>−9.07 to −4.28</td></tr>
+<tr><th scope="row">One Artisan</th><td>44.25%</td><td>−24.30</td><td>−26.74 to −21.86</td></tr>
+<tr><th scope="row">One Artisan, no Throne Room</th><td>53.58%</td><td>−14.98</td><td>−17.29 to −12.66</td></tr>
+<tr><th scope="row">Two Artisans</th><td>63.78%</td><td>−4.78</td><td>−6.95 to −2.60</td></tr>
+<tr><th scope="row">Gain Duchy at five Provinces</th><td>49.95%</td><td>−18.60</td><td>−20.75 to −16.45</td></tr>
+<tr><th scope="row">One Smithy in place of the Artisans</th><td>2.65%</td><td>−65.90</td><td>−68.00 to −63.80</td></tr>
+<tr><th scope="row">Smithy with earlier scoring</th><td>28.55%</td><td>−40.00</td><td>−42.72 to −37.28</td></tr>
+</tbody>
+</table>
+<p>The third Throne Room offered no clear edge against this opponent. One Candlestick Maker helped by 6.68 percentage points. The two Smithy rows illustrate what happens when this engine loses its free gains. The first still waits for seven Laboratories or four remaining Provinces. The second starts scoring after one Laboratory or at six Provinces, buys more Treasure and limits itself to one Throne Room. Neither result puts a ceiling on other ways to play Smithy.</p>
+<h2>How often did Throne Room have a partner?</h2>
+<p>In a separate 1,000 games, the player had no other type of Action in hand on <strong>90 of 563</strong> Throne Room plays (16.0%) before owning two Laboratories. From two Laboratories onward that fell to <strong>308 of 9,005</strong> plays (3.4%). These counts cover Throne Rooms played directly in the Action phase. They exclude nested plays and do not count a second Throne Room alone as a useful partner.</p>
+<p>Including nested choices, Laboratory was doubled 6,878 times and Artisan 1,044 times. Artisan gained an average of 7.45 Laboratories, 1.07 Throne Rooms, 0.44 Sentries, 5.55 Duchies and 1.47 Silvers per game. This is why switching Artisan to points too early can be expensive.</p>
+
+<h2>What the regular search recommended</h2>
+<p>Once the search could start from the adjusted player, it picked a variation that aims for two Artisans against money. It starts buying Provinces at six Laboratories, gains Duchies at eight Laboratories, buys Duchies at four Provinces remaining, keeps Estates at five and waits for five draw cards before gaining the first Throne Room. Both versions reduce their targets to one Artisan and one Throne Room when the opponent competes.</p>
+<p>The variation scored <strong>51.65%</strong> against the adjusted player in 2,000 games (95% interval 50.40–52.90%). Against Butcher and Smithy it scored <strong>65.09%</strong> in 4,000 games (63.65–66.53%), compared with 68.99% for the three-Artisan plan on those shuffles. Several settings changed together. Against Butcher and Smithy, the evidence favors the three-Artisan plan. The exact scoring thresholds are less certain when both players build.</p>
+<details>
+<summary>Evidence and reproduction commands</summary>
+<p>The earlier search treated Sentry and Throne Room as alternative partners for Laboratory. It missed their interaction with multiple Artisans. We explored combinations on this board, using a simplified simulator to suggest candidates, then tested them in the repository’s full simulator. All results on this page come from the full simulator.</p>
+<p>The final development screen varied one to four Artisans, zero to three Throne Rooms and three scoring schedules, for 48 candidates and 9,216 games. We chose a two-Throne Room plan among the leaders before testing it against the saved Butcher and Smithy policy. The player with three Throne Rooms had the highest short-screen score. Their later results against the same money deck were close.</p>
+<p>The first 4,000 games scored 68.99% (95% interval 67.59–70.38%). Another 4,000 scored 67.88% (66.46–69.29%). Both used new seeds. We added the empty-pile and opponent adjustments for contested games. Neither changes play against Butcher and Smithy, which buys no Artisans or Laboratories.</p>
+<p>Each shuffle was played twice, reversing seats. A win scores one and a tie scores half. Intervals use Student’s t distribution over seat-pair averages or paired changes on shared seeds. They measure shuffle variation for the tested players. They do not account for selecting the best of many variants. No validation game reached the turn limit.</p>
+<p>From the repository root, run these commands in order to reproduce the development screen, the two main matches and variants, fixed plans sharing piles, the adjusted player against four rivals, and the 1,000-game count of Actions and gains.</p>
+<pre>PYTHONPATH=. python scripts/compare_sentry_artisan.py --screen
+PYTHONPATH=. python scripts/compare_sentry_artisan.py
+PYTHONPATH=. python scripts/compare_sentry_artisan.py --contested
+PYTHONPATH=. python scripts/compare_sentry_artisan.py --adaptive
+PYTHONPATH=. python scripts/compare_sentry_artisan.py --observe --pairs 500</pre>
+<p>To reproduce the regular search and compare its challenger with Butcher and Smithy, run the following from the repository root. Save the Python block as <code>compare_challenger.py</code> there.</p>
+<pre>python -m dominion.search --board boards/butcher_sentry.txt \
+  --seed 61 --pairs 12 --validation-pairs 1000 --workers 6 \
+  --output-dir reports/search/butcher_sentry/sentry-artisan-61
+python compare_challenger.py</pre>
+<pre>from runpy import run_path
+from dominion.analysis.challenge_matches import play_matches, verdict
+from dominion.boards.loader import load_board
+from dominion.simulation.strategy_battle import StrategyBattle
+from scripts.compare_sentry_artisan import previous_player
+
+if __name__ == "__main__":
+    board = load_board("boards/butcher_sentry.txt")
+    path = "reports/search/butcher_sentry/sentry-artisan-61/challenger.py"
+    challenger = run_path(path)["create_challenger"]()
+    with StrategyBattle(board_config=board, workers=6, log_frequency=0) as battle:
+        match, = play_matches(battle, [(challenger, previous_player(board))],
+                              first_seed=121000000, pairs=2000)
+        print(verdict(match))</pre>
+<p>The runnable player is <a href="sentry-artisan.html">Sentry Artisan</a>. It uses the opponent adjustment by default. The guide to the <a href="butcher-sentry-smithy-comparison.html">earlier Butcher and Smithy deck</a> preserves the original searches and decision rules.</p>
+</details>
+</main>
+</body>
+</html>

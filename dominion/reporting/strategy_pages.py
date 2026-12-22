@@ -59,6 +59,15 @@ CURATED_STRATEGY_GUIDES = (
         source_label="Fresh paired games against hidden players and the previous recommendations",
     ),
     CuratedStrategyGuide(
+        filename="sentry-artisan-strategy-guide.html",
+        display_name="How Sentry and Artisan Beat Butcher and Smithy",
+        description="When to add Throne Room, how many Artisans to buy and how to turn Laboratory draw into multiple scoring gains.",
+        kingdom_cards=("Candlestick Maker", "Vassal", "Bureaucrat", "Gardens", "Smithy",
+                       "Throne Room", "Butcher", "Laboratory", "Sentry", "Artisan"),
+        source_label="Two independent 4,000-game comparisons and controlled changes to the engine",
+        strategy_slugs=("sentry-artisan",),
+    ),
+    CuratedStrategyGuide(
         filename="butcher-sentry-smithy-comparison.html",
         display_name="How Butcher and Smithy Beat Single Smithy",
         description="When to take Butcher, when to keep the Coffers and how two different draw cards performed against the original Smithy deck.",

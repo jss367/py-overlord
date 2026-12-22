@@ -213,6 +213,7 @@ def test_catalog_pages_link_compatible_boards_and_strategies_both_ways(tmp_path)
         "strategies/oslo-reflective-shared-budget-benchmark.html",
         "strategies/oslo-reflective-proposals-and-final-recommendations.html",
         "strategies/rival-evaluation.html",
+        "strategies/sentry-artisan-strategy-guide.html",
         "strategies/butcher-sentry-smithy-comparison.html",
         "strategies/blind-strategy-search.html",
         "strategies/challenger-search-results.html",

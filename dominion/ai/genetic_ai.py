@@ -150,6 +150,10 @@ class GeneticAI(AI):
             return hook(state, player)
         return super().choose_minion_mode(state, player)
 
+    def choose_sentry_disposition(self, state, player, card, revealed):
+        hook = getattr(self.strategy, "choose_sentry_disposition", None)
+        return hook(state, player, card, revealed) if hook else None
+
     def choose_card_to_topdeck_from_hand(self, state, player, choices, reason=None):
         hook = getattr(self.strategy, "choose_card_to_topdeck_from_hand", None)
         if hook is not None:
