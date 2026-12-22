@@ -1,0 +1,192 @@
+"""Feedback, budget and export checks for local deck refinement."""
+
+import random
+import runpy
+
+import pytest
+
+from dominion import search
+from dominion.analysis import adaptive_refinement as adaptive
+from dominion.analysis.challenge_matches import Match
+from dominion.analysis.challengers import Candidate, refinements
+from dominion.boards.loader import BoardConfig, load_board
+from dominion.cards.registry import get_card
+from dominion.simulation.adversarial_league import genome_signature
+from dominion.strategy.enhanced_strategy import EnhancedStrategy, PriorityRule
+from tests.test_shared_card_tactics import make_state
+
+
+def _candidate(n):
+    player = EnhancedStrategy()
+    player.gain_priority = [
+        PriorityRule("Silver", PriorityRule.max_in_deck("Silver", n))
+    ]
+    return Candidate("test", str(n), player)
+
+
+def _match(share, capped=0):
+    return Match((share,) * 10, 0, 0, capped)
+
+
+def test_followups_track_the_winning_branch_and_skip_previous_rules(monkeypatch):
+    parents = [_candidate(1), _candidate(2)]
+    edits = []
+
+    def propose(board, parent, rng):
+        edits.append(parent.label)
+        yield _candidate(0)  # Previously tried outside the finalists.
+        yield _candidate(1)  # A parent.
+        for i in range(8):
+            yield _candidate(int(parent.label) * 10 + i)
+
+    monkeypatch.setattr(adaptive, "variants", propose)
+
+    def play(name, matches, pairs):
+        if name == "Explore":
+            assert [c.label for c, _ in matches] == [
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "20",
+                "21",
+                "22",
+            ]
+            return [
+                _match(1, 1),
+                _match(0.6),
+                *[_match(0.45)] * 4,
+                _match(0.8),
+                _match(0.5),
+            ]
+        assert name == "Develop"
+        assert [(c.label, p.label) for c, p in matches] == [
+            ("21", "2"),
+            ("11", "1"),
+            ("210", "2"),
+            ("211", "2"),
+        ]
+        return [_match(0.45), _match(0.50), _match(0.75), _match(0.90, 1)]
+
+    best, report = adaptive.refine_finalists(
+        BoardConfig([]), parents, [*parents, _candidate(0)], play, 3, random.Random(1)
+    )
+    assert edits == ["1", "2", "21"]
+    assert best.label == report["advanced"] == "210"
+    assert report["parent"] == "2"
+    assert report["descendants"] == ["210", "211"]
+
+
+@pytest.mark.parametrize("first", [0.5, 0.75])
+def test_no_seat_without_a_complete_followup_win(monkeypatch, first):
+    parent = _candidate(1)
+    monkeypatch.setattr(adaptive, "variants", lambda *args: iter([_candidate(2)]))
+    stages = []
+
+    def play(name, matches, pairs):
+        stages.append(name)
+        return [_match(first if name == "Explore" else 0.5)]
+
+    winner, report = adaptive.refine_finalists(None, [parent], [parent], play, 1, None)
+    assert winner is None and report["advanced"] is None
+    assert stages == (["Explore"] if first == 0.5 else ["Explore", "Develop"])
+    assert adaptive.refine_finalists(
+        None, [parent], [parent, _candidate(2)], None, 1, None
+    ) == (None, None)
+
+
+def test_engine_edits_keep_gains_and_tactics_in_sync_on_export(tmp_path):
+    board = load_board("boards/oslo.txt")
+    parent = next(
+        c for c in refinements(board, [], random.Random(1)) if "4 Colonies" in c.label
+    )
+    signature = genome_signature(parent.player)
+    children = list(adaptive.variants(board, parent, random.Random(1)))
+    denser = next(
+        c for c in children if ("Magnate", 9) in c.player.balanced_gain_targets
+    )
+    goals = dict(denser.player.balanced_gain_targets)
+    assert goals == {"Magnate": 9, "Workers' Village": 9}
+    assert all(
+        t.copies == goals[t.card]
+        for t in denser.engine.build_targets
+        if t.card in goals
+    )
+    assert denser.player.protected_multipliers == ["King's Court"]
+    earlier = next(c for c in children if "3 Colonies" in c.label)
+    saved = search.save_strategy_as_python(
+        earlier.player, tmp_path / "tuned.py", clean_for_publication=False
+    )
+    assert genome_signature(saved) == genome_signature(earlier.player)
+    state, me = make_state(saved, board.kingdom_cards)
+    state.setup_card_cost_reduction = 1
+    me.coins, me.buys = 30, 3
+    colony = get_card("Colony")
+    assert saved.choose_gain(state, me, [colony]) is colony
+    assert parent.player.choose_gain(state, me, [colony]) is None
+    assert genome_signature(parent.player) == signature
+    assert parent.engine.greening.colony_min_copies == 4
+
+
+@pytest.mark.parametrize("games", [1000, 3002])
+def test_adaptive_seat_keeps_original_field_budget_and_independent_validation(
+    tmp_path, monkeypatch, games
+):
+    seed = 123
+    base = search.run_seed_base(seed)
+    child = None
+
+    def play(battle, matchups, *, first_seed, pairs):
+        nonlocal child
+        slot = (first_seed - base) // 1_000_000
+        if slot == 5 and child is None:
+            child = genome_signature(matchups[0][0])
+
+        def share(a, b):
+            if genome_signature(a) == child:
+                return 0.9
+            if genome_signature(b) == child:
+                return 0.1
+            return 0.5
+
+        return [Match((share(a, b),) * pairs, 0, 0, 0) for a, b in matchups]
+
+    monkeypatch.setattr(search, "play_matches", play)
+    config = dict(blind=True, seed=seed, search_games=games, validation_pairs=100)
+    board = "boards/suzhou.txt"
+    fixed = search.run(board, tmp_path / "old", fixed_refinement=True, **config)
+    record = search.run(board, tmp_path / "new", **config)
+    assert fixed["refinement"] is None and not fixed["adaptive"]
+    assert fixed["stages"][:3] == record["stages"][:3]
+    for run in (fixed, record):
+        assert run["search_games"] == games
+        assert sum(m["games"] for s in run["stages"] for m in s["matches"]) == games
+    stages = {s["stage"]: s for s in record["stages"]}
+    assert list(stages) == [
+        "Screen",
+        "Refine",
+        "Rivals",
+        "Explore",
+        "Develop",
+        "Final",
+        "Cross-play",
+    ]
+    assert {s["first_seed"] for s in stages.values()} == {
+        base + i * 1_000_000 for i in range(7)
+    }
+    assert record["validation_seed"] == base + 9_000_000
+    assert len(stages["Cross-play"]["matches"]) == 15
+    finalists = [m["left"] for m in stages["Final"]["matches"]]
+    assert finalists[:-1] == [m["left"] for m in fixed["stages"][-2]["matches"]]
+    assert (
+        record["promoted"]
+        and record["challenger"] == finalists[-1] == record["refinement"]["advanced"]
+    )
+    saved = runpy.run_path(str(tmp_path / "new/strategy.py"))["create_recommendation"]()
+    assert genome_signature(saved) == child
+    page = (tmp_path / "new/index.html").read_text()
+    assert "How the search refined the finalists" in page
+    assert "This variation won the final round" in page
+    assert "Retest" in page
+    assert "How the search refined" not in (tmp_path / "old/index.html").read_text()

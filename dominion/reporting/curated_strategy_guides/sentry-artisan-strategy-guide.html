@@ -117,7 +117,7 @@ PYTHONPATH=. python scripts/compare_sentry_artisan.py --contested
 PYTHONPATH=. python scripts/compare_sentry_artisan.py --adaptive
 PYTHONPATH=. python scripts/compare_sentry_artisan.py --observe --pairs 500</pre>
 <p>To reproduce the regular search and compare its challenger with Butcher and Smithy, run the following from the repository root. Save the Python block as <code>compare_challenger.py</code> there.</p>
-<pre>python -m dominion.search --board boards/butcher_sentry.txt \
+<pre>python -m dominion.search --board boards/butcher_sentry.txt --fixed-refinement \
   --no-chained-draw --seed 61 --pairs 12 --validation-pairs 1000 --workers 6 \
   --output-dir reports/search/butcher_sentry/sentry-artisan-61
 python compare_challenger.py</pre>

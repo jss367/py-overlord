@@ -11,6 +11,7 @@ from pathlib import Path
 import random
 from statistics import fmean
 
+from dominion.analysis.adaptive_refinement import refine_finalists
 from dominion.analysis.blind_playoff import select_with_rivals
 from dominion.analysis.challenge_matches import compare_control, play_matches, verdict
 from dominion.analysis.challengers import (
@@ -28,6 +29,11 @@ from dominion.reporting.strategy_pages import render_search_page
 from dominion.runner import save_strategy_as_python
 from dominion.simulation.adversarial_league import genome_signature
 from dominion.simulation.strategy_battle import StrategyBattle
+
+
+# Reserve separate seed ranges and a percentage of the selection pairs.
+# Automatic library tournaments can occupy one additional range.
+_ADAPTIVE_ROUNDS = {"Explore": (5, 5), "Develop": (6, 4)}
 
 
 def library_players(board):
@@ -69,6 +75,7 @@ class Search:
         money_shortlist=False,
         original_plans=False,
         chained_draw=True,
+        fixed_refinement=False,
         search_games=None,
     ):
         if seed < 0 or not 1 <= pairs <= 10000:
@@ -84,6 +91,8 @@ class Search:
         self.use_rivals = self.blind_playoff and not money_shortlist
         self.expanded = not (classic or money_shortlist or original_plans)
         self.chained_draw = self.expanded and chained_draw
+        self.adaptive = self.expanded and not fixed_refinement
+        self.refinement = None
         self.playoff = None
         self.budget = None
         if search_games is not None:
@@ -116,7 +125,22 @@ class Search:
         self.base = run_seed_base(seed)
 
     def stage(self, name, matches, pairs):
-        first_seed = self.base + len(self.history) * 1_000_000
+        # Keep the original rounds on their replay seeds. The two new rounds
+        # get separate ranges before the benchmark, control and validation.
+        if name in _ADAPTIVE_ROUNDS:
+            slot, percent = _ADAPTIVE_ROUNDS[name]
+            if not self.blind_playoff:
+                slot += 1
+            if self.budget is not None:
+                # Transfer pairs only for rounds we actually play. Skipped
+                # rounds leave the entire remaining budget to the finalists.
+                cost = sum(self.budget.values()) * percent // 100
+                self.budget[name] = cost
+                self.budget["Final"] -= cost // 3
+                self.budget["Cross-play"] -= cost - cost // 3
+        else:
+            slot = sum(item["stage"] not in _ADAPTIVE_ROUNDS for item in self.history)
+        first_seed = self.base + slot * 1_000_000
         extra = 0
         if self.budget is not None:
             pairs, extra = divmod(self.budget[name], len(matches))
@@ -213,6 +237,14 @@ class Search:
             chained_draw=self.chained_draw,
         )
         ranked = self.rank("Refine", expanded, reference, 2)
+
+        def adapt(parents):
+            previous = [reference, *(c for c, _ in screened), *(c for c, _ in ranked)]
+            extra, self.refinement = refine_finalists(
+                self.board, parents, previous, self.stage, self.pairs, self.rng
+            )
+            return extra
+
         # Automatic lookup can also end up with only the money baseline.
         # Keep named challenges focused on the requested player.
         if self.use_rivals or (reference.family == "baseline" and not self.classic):
@@ -225,13 +257,24 @@ class Search:
                 self.stage("Final", [(ranked[0][0], reference)], self.pairs * 8)
                 return ranked[0][0]
             winner, self.playoff = select_with_rivals(
-                ranked, reference, self.stage, self.pairs
+                ranked,
+                reference,
+                self.stage,
+                self.pairs,
+                adapt=adapt if self.adaptive else None,
             )
             return winner
         survivors = diverse_leaders([c for c, _ in ranked], 10)
         count = 5 if self.blind_playoff else 3
         finalists = self.rank("Shortlist", survivors, reference, 6)[:count]
-        final = self.rank("Final", [c for c, _ in finalists], reference, 12)
+        field = [c for c, _ in finalists]
+        if self.adaptive:
+            parents = diverse_leaders(
+                [c for c, score in finalists if not score.capped], 2
+            )
+            if (extra := adapt(parents)) is not None:
+                field.append(extra)
+        final = self.rank("Final", field, reference, 12)
         if len(final) == 1:
             return final[0][0]
         # Keep the incumbent as the main objective for a direct challenge.
@@ -264,6 +307,7 @@ def run(
     money_shortlist=False,
     original_plans=False,
     chained_draw=True,
+    fixed_refinement=False,
     search_games=None,
 ):
     """Write a runnable challenger, full selection record and promotion decision."""
@@ -284,6 +328,7 @@ def run(
             money_shortlist=money_shortlist,
             original_plans=original_plans,
             chained_draw=chained_draw,
+            fixed_refinement=fixed_refinement,
             search_games=search_games,
         )
         if blind:
@@ -309,6 +354,8 @@ def run(
             money_shortlist=money_shortlist,
             expanded=search.expanded,
             chained_draw=search.chained_draw,
+            adaptive=search.adaptive,
+            refinement=search.refinement,
             playoff=search.playoff,
             seed=seed,
             pairs=pairs if search_games is None else None,
@@ -408,6 +455,12 @@ def main():
         help="Use the earlier deck generator while keeping rival evaluation",
     )
     replay.add_argument(
+        "--fixed-refinement",
+        action="store_true",
+        help="Replay the expanded generator without adapting to the finalists",
+    )
+    # Can be combined with --fixed-refinement to replay earlier expanded searches.
+    parser.add_argument(
         "--no-chained-draw",
         action="store_false",
         dest="chained_draw",
@@ -431,6 +484,7 @@ def main():
         + ("money-" if args.money_shortlist else "")
         + ("original-" if args.original_plans else "")
         + ("" if args.chained_draw else "previous-")
+        + ("fixed-" if args.fixed_refinement else "")
         + f"seed-{args.seed}"
     )
     run(
@@ -446,6 +500,7 @@ def main():
         money_shortlist=args.money_shortlist,
         original_plans=args.original_plans,
         chained_draw=args.chained_draw,
+        fixed_refinement=args.fixed_refinement,
         search_games=args.search_games,
     )
     print(f"Results in {output}")

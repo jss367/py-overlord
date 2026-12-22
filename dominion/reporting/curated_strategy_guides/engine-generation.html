@@ -105,9 +105,9 @@ for seed in 2201 2301; do
     --output-dir "reports/search/generation-$seed"
 done</pre>
 <p>To try just the new generator on Oslo, run</p>
-<pre>python -m dominion.search --board boards/oslo.txt --blind \
-  --seed 2110 --search-games 3000 --validation-pairs 200 --workers 8</pre>
-<p>Open <code>reports/search/oslo/blind-seed-2110/index.html</code> to see how the finalists ranked. The folder also contains <code>strategy.py</code> with the runnable recommendation. Add <code>--original-plans</code> to replay the previous generator. The <a href="../research/engine-generation.json">saved match data</a> include all 16 comparisons, candidate counts, validation results and intervals.</p>
+<pre>python -m dominion.search --board boards/oslo.txt --blind --fixed-refinement \
+  --no-chained-draw --seed 2110 --search-games 3000 --validation-pairs 200 --workers 8</pre>
+<p>Open <code>reports/search/oslo/blind-previous-fixed-seed-2110/index.html</code> to see how the finalists ranked. The folder also contains <code>strategy.py</code> with the runnable recommendation. Replace <code>--fixed-refinement</code> with <code>--original-plans</code> to replay the previous generator. The <a href="../research/engine-generation.json">saved match data</a> include all 16 comparisons, candidate counts, validation results and intervals.</p>
 </main>
 </body>
 </html>

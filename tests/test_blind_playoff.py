@@ -118,7 +118,10 @@ def test_automatic_money_fallback_uses_rivals_and_previous_ranking_is_replayable
             search.run(board, tmp_path, money_shortlist=True, **kwargs)
 
 
-@pytest.mark.parametrize("methods", [benchmark.EVALUATORS, benchmark.GENERATORS, benchmark.DRAW])
+@pytest.mark.parametrize(
+    "methods",
+    [benchmark.EVALUATORS, benchmark.GENERATORS, benchmark.REFINEMENT, benchmark.DRAW],
+)
 def test_comparison_requires_identical_opening_rounds_and_tests_direct_match(
     tmp_path, monkeypatch, methods
 ):
@@ -161,7 +164,45 @@ def test_comparison_requires_identical_opening_rounds_and_tests_direct_match(
             compare()
         path.write_text(original)
     record = json.loads(path.read_text())
-    record["stages"][0]["first_seed"] += 1
+    if methods == benchmark.REFINEMENT:
+        assert row["trials"][0]["stage"] == "Explore"
+        assert row["refinement"]["advanced"] is None
+        original = path.read_text()
+        record["stages"][-2]["matches"].pop()
+        path.write_text(json.dumps(record))
+        with pytest.raises(ValueError, match="Different original finalists"):
+            compare()
+        path.write_text(original)
+        record = json.loads(original)
+    record["stages"][2 if methods == benchmark.REFINEMENT else 0]["first_seed"] += 1
     path.write_text(json.dumps(record))
     with pytest.raises(ValueError, match="Different opening rounds"):
         compare()
+
+
+def test_parents_follow_rival_results_and_keep_distinct_approaches():
+    # After the money screen A and B lead the same family. D and E turn
+    # out to be the strongest against the rivals, with the same approach.
+    decks = [candidate(label) for label in "ABCDE"]
+    for c, focus in zip(
+        decks, ("money", "money", "other", "engine", "engine"), strict=True
+    ):
+        c.focal = focus
+    ranked = [(c, match(0.85 - 0.01 * i)) for i, c in enumerate(decks)]
+    seen = []
+
+    def play(name, matches, pairs):
+        if name == "Rivals":
+            return [match(0.1 if b.label in ("D", "E") else 0.5) for a, b in matches]
+        return [match(0.5) for _ in matches]
+
+    def adapt(parents):
+        seen.extend(p.label for p in parents)
+        return candidate("extra")
+
+    original, report = select_with_rivals(
+        ranked, candidate("control"), play, 1, adapt=adapt
+    )
+    assert seen[0] == "D" and "E" not in seen
+    assert len(report["standings"]) == 6
+    assert original is decks[0]

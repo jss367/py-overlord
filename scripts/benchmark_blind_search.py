@@ -27,7 +27,9 @@ CASES = (
 METHODS = ("classic", "plans")
 EVALUATORS = ("plans", "rivals")
 GENERATORS = ("rivals", "expanded")
-DRAW = ("expanded", "draw")
+REFINEMENT = ("expanded", "adaptive")
+# Chained draw builds on the current search, including adaptive refinement.
+DRAW = ("adaptive", "draw")
 DRAW_CASES = (("butcher_sentry", "Sentry Artisan"), *CASES)
 
 
@@ -42,6 +44,7 @@ def train(root, method, workers, seed, games, pairs, *, cases=CASES):
             money_shortlist=method == "plans",
             original_plans=method == "rivals",
             chained_draw=method == "draw",
+            fixed_refinement=method == "expanded",
             seed=seed + i,
             search_games=games,
             validation_pairs=pairs,
@@ -55,7 +58,10 @@ def evaluate(
     root, workers, seed, games, pairs, test_pairs, *, cases=CASES, methods=METHODS
 ):
     """Compare saved recommendations on fresh shuffles, including any fallback."""
-    direct_match = methods in (EVALUATORS, GENERATORS, DRAW)
+    # Require every round before the experimental change to be identical.
+    shared_rounds = {GENERATORS: 1, EVALUATORS: 2, REFINEMENT: 3, DRAW: 1}.get(
+        methods, 0
+    )
     earlier, later = methods
     rows = []
     for i, (board, name) in enumerate(cases):
@@ -70,8 +76,11 @@ def evaluate(
             if not (
                 record["blind"]
                 and record["classic"] == (method == "classic")
-                and bool(record.get("playoff")) == (method in {"rivals", "expanded", "draw"})
-                and record.get("expanded", False) == (method in {"expanded", "draw"})
+                and bool(record.get("playoff"))
+                == (method in ("rivals", "expanded", "adaptive", "draw"))
+                and record.get("expanded", False)
+                == (method in ("expanded", "adaptive", "draw"))
+                and record.get("adaptive", False) == (method in ("adaptive", "draw"))
                 and record.get("chained_draw", False) == (method == "draw")
                 and record["board"] == path
                 and record["seed"] == seed + i
@@ -79,10 +88,8 @@ def evaluate(
                 and record["search_games"] == games
             ):
                 raise ValueError(f"Unexpected search record for {folder}")
-            if direct_match:
-                # Both comparisons share the screen. Only generator changes
-                # may add refinements and redistribute their fixed game budget.
-                prefix = record["stages"][: 2 if methods == EVALUATORS else 1]
+            if shared_rounds:
+                prefix = record["stages"][:shared_rounds]
                 if stages is not None and stages != prefix:
                     raise ValueError(f"Different opening rounds for {board}")
                 stages = prefix
@@ -92,6 +99,14 @@ def evaluate(
                     if labels[: len(originals)] != originals:
                         raise ValueError(f"Missing original refinements for {board}")
                     row["added_candidates"] = len(labels) - len(originals)
+                originals = labels
+            if methods == REFINEMENT:
+                final = next(s for s in record["stages"] if s["stage"] == "Final")
+                labels = [m["left"] for m in final["matches"]]
+                if originals is not None:
+                    extra = (record.get("refinement") or {}).get("advanced")
+                    if labels != originals + ([extra] if extra else []):
+                        raise ValueError(f"Different original finalists for {board}")
                 originals = labels
             player = runpy.run_path(str(folder / "strategy.py"))[
                 "create_recommendation"
@@ -104,6 +119,11 @@ def evaluate(
                 promoted=record["promoted"],
                 money_check=record["validation"],
             )
+            if method == "adaptive":
+                row["refinement"] = record["refinement"]
+                row["trials"] = [
+                    s for s in record["stages"] if s["stage"] in ("Explore", "Develop")
+                ]
         first_seed = run_seed_base(seed + i) + 7_000_000
         with StrategyBattle(
             board_config=load_board(path), workers=workers, log_frequency=0
@@ -112,7 +132,7 @@ def evaluate(
             if expert is None:
                 raise ValueError(f"Unknown expert {name}")
             matchups = [(p, expert) for p in players]
-            if direct_match:
+            if shared_rounds:
                 matchups.append((players[1], players[0]))
             old, new, *direct = play_matches(
                 battle,
@@ -124,7 +144,7 @@ def evaluate(
             raise ValueError(f"Incomplete expert comparison for {board}")
         row[f"{earlier}_vs_expert"] = verdict(old)
         row[f"{later}_vs_expert"] = verdict(new)
-        if direct_match:
+        if shared_rounds:
             row[f"{later}_vs_{earlier}"] = verdict(direct[0])
         row.update(
             first_seed=first_seed,
@@ -161,6 +181,11 @@ def main():
         action="store_true",
         help="Compare expanded engine search with and without chaining draw and helpers",
     )
+    comparison.add_argument(
+        "--compare-refinement",
+        action="store_true",
+        help="Keep initial candidates and rival games fixed and compare adaptive refinement",
+    )
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--seed", type=int, default=501)
     parser.add_argument("--games", type=int, default=3000)
@@ -187,6 +212,8 @@ def main():
         methods, directory = GENERATORS, "generators"
     if args.compare_draw:
         methods, directory = DRAW, "draw"
+    if args.compare_refinement:
+        methods, directory = REFINEMENT, "refinement"
     root = args.output_dir or Path("reports/search") / directory
     for method in methods:
         train(root, method, *settings, cases=cases)
