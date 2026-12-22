@@ -335,6 +335,7 @@ def test_catalog_refuses_to_overwrite_unrecognized_tournament_results(tmp_path):
         ("hyderabad-strategy-guide.html", "Hyderabad Strategy Search Guide"),
         ("lisbon-strategy-guide.html", "Lisbon Strategy Search Guide"),
         ("oslo-strategy-guide.html", "Discounted Oslo Strategy Search Guide"),
+        ("sentry-artisan-strategy-guide.html", "Sentry and Artisan | What to Buy and When"),
         ("discovering-draw-engines.html", "Finding the Sentry and Artisan Engine from the Board Alone"),
         ("adaptive-refinement.html", "Can Small Changes Improve a Winning Dominion Deck?"),
         ("engine-generation.html", "Building Dominion Engines from the Cards on the Board"),

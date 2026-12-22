@@ -1,6 +1,6 @@
 # How to reproduce the 544-card rules audit
 
-The [card-by-card results](card-rules-results.md) show the expected and observed values, implementation and rule source for every discrepancy. See [remaining engine work](card-rules-follow-ups.md) for the six unresolved examples and interactions outside the checks.
+All 544 cards match the reviewed examples. The [current report](card-rules-results.md) groups results by expansion. See [interaction tests and remaining engine work](card-rules-follow-ups.md) for the scope of the fixes and other known risks.
 
 The initial audit on [0a6d89d6](https://github.com/jss367/py-overlord/commit/0a6d89d6d3f0ac4973315446b765991b9ef92deb) found **107 distinct cards** with differences. Of these, 68 differed in behavior and 39 differed only in price or type. The other 437 matched the selected examples. One example can expose an error. A match leaves other choices and interactions open.
 
@@ -23,7 +23,7 @@ python -m scripts.audit_card_rules --leaderboard reports/strategies/leaderboard.
 ```
 
 - The default and selected-card commands exit 1 for any discrepancy, including a known one. Each reported pair is ordered as expected, then observed.
-- `--check` and the regression tests compare the complete set of differences with the published report. Both new failures and fixes require review. Injecting an extra Buy into a matching and a failing card tests that a second error stays visible.
+- `--check` compares the generated report with the published one. The regression tests also require every example to pass, even if someone regenerates the report. A test injects an extra Buy into Smithy and a deliberately mismatched Charm example to check that both new and additional errors stay visible.
 - After a verified fix, run `python -m scripts.audit_card_rules --write-report` and inspect the diff. That command only writes the report. Keep the [expected examples](../scripts/data/card-rules/examples.json) stable unless the rule or fixture itself needs correction. Add [references](../scripts/data/card-rules/references.json) and [explanations](../scripts/data/card-rules/notes.json) when documenting a new discrepancy.
 - `--leaderboard` reads the saved card lists and prints the matching strategy names grouped by behavior and price or type. It leaves the standings intact.
 
@@ -50,7 +50,7 @@ The [runner](../scripts/audit_card_rules.py) exercises the production card and e
 - **Gain and trash.** For each of the 543 individual cards, two fresh states dispatch a gain and a trash. The player has Copper, Silver and Gold in play during the Action phase. The runner invokes the event directly, even for cards normally acquired through special procedures. This isolates triggers and destinations, bypassing purchase eligibility and pile removal. Gains exclude the triggering card itself. The trash count excludes the initial trash. Named setup exceptions include a Gladiator for Fortune, three tokens on Temple, and an Action in hand plus a Ghost pile for Haunted Mirror.
 - **Timing.** All 65 printed Duration cards run through one isolated next-turn duration phase with a fresh five-card hand. This skips intervening turns and cleanup. It cannot fully check persistent effects or reactions. Separate cases cover an empty Curse pile for Coven and a Silver gain with Footpad in the Supply.
 - **Scoring.** Each card is scored in a 20-card collection containing six Silvers, six Villages, three Duchies, an Estate, a Province, two Castles and the tested card. Demesne adds two Golds in hand. Distant Lands is on the Tavern mat. The runner checks the tested card's contribution, including unexpected points on non-Victory cards.
-- **Measurements.** A missing numeric effect means zero. Missing gains mean none. Default destinations are discard on gain and trash on trash. Hand and resource fields are changes. Deck size, pile tokens, remaining Horses and ownership counts are absolute when checked. Loot and Ruins gains are grouped by family. The examples do not inspect every deck order, optional choice, overpay, defensive reaction, supply configuration or interaction. The fixture explicitly trashes Estate and Copper with Temple and discards zero cards on gaining Marchland. The default AI supplies choices where the fixture has no override.
+- **Measurements.** A missing numeric effect means zero. Missing gains mean none. Default destinations are discard on gain and trash on trash. Hand and resource fields are changes. Deck size, pile tokens, remaining Horses and ownership counts are absolute when checked. Loot and Ruins gains are grouped by family. The examples do not inspect every deck order, optional choice, overpay, defensive reaction, supply configuration or interaction. The fixture explicitly trashes Estate and Copper with Temple, discards zero cards on gaining Marchland and sets aside zero cards with Cage to check that an earlier gain stays in discard. [Separate tests](../tests/test_duration_triggers.py) exercise storing and returning cards with Cage. The default AI supplies choices where the fixture has no override.
 
 ## Rules and editions
 

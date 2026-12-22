@@ -289,7 +289,7 @@ def test_cleanup_for_publication_keeps_horse_action_rule_with_livery():
 
 
 def test_cleanup_for_publication_keeps_actions_with_loot_gainers():
-    for loot_gainer in ("Jewelled Egg", "Search", "Abundance", "Sack of Loot"):
+    for loot_gainer in ("Jewelled Egg", "Search", "Cutthroat", "Sack of Loot"):
         strategy = EnhancedStrategy()
         strategy.gain_priority = [
             PriorityRule(loot_gainer),

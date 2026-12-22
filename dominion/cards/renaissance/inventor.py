@@ -34,7 +34,7 @@ class Inventor(Card):
         if choices:
             chosen = player.ai.choose_buy(game_state, choices)
             gain = chosen if chosen in choices else max(choices, key=lambda c: (c.cost.coins, c.name))
-            gained = game_state.take_top_supply_card(game_state.supply_pile_key(gain.name))
+            gained = game_state.take_top_supply_card(game_state.supply_pile_key(gain.name), for_gain=True)
             if gained is not None:
                 game_state.gain_card(player, gained)
 

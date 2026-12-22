@@ -424,6 +424,12 @@ def _draw_next_hand(
         player.hand.extend(player.hound_set_aside)
         player.hound_set_aside = []
 
+    # A Victory gain on someone else's turn releases that owner's cards too.
+    for owner in state.players:
+        if owner.cage_returns:
+            owner.hand.extend(owner.cage_returns)
+            owner.cage_returns.clear()
+
     # Empires Donate: resolved AFTER cleanup's normal discard-and-draw so
     # the Donate-drawn hand survives into the next turn instead of being
     # immediately discarded. Per the Empires rules, Donate fires "between
@@ -467,6 +473,7 @@ def _finish_turn(
         # in 3+ player games it would otherwise leak into the next turn.
         other.actions_this_turn = 0
         other.saunas_played = 0
+        other.pending_charms.clear()
         if other is player:
             continue
         # An off-turn Way can gain the reactor cards (Worm's Estate, Rat's

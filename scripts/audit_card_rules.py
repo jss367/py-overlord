@@ -47,6 +47,10 @@ class AuditPlayer(AI):
     def choose_treasures_to_set_aside_for_crypt(self, state, player, treasures):
         return treasures
 
+    def choose_cards_to_set_aside_for_cage(self, state, player, hand):
+        # Decline storage to isolate the erroneous removal from discard.
+        return []
+
     def choose_charm_option(self, state, player, options):
         # Expose an illegal immediate gain if offered, otherwise take money.
         return "gain" if "gain" in options else "coins"
@@ -488,9 +492,11 @@ def render(rows, findings):
         "[reviewed expectations](../scripts/data/card-rules/examples.json). "
         "See the [fixtures, sources and limitations](card-rules-audit.md).",
         "",
-        f"Of {counts['total']} cards, **{counts['flagged']} differ** on at least one check. "
-        f"The remaining {counts['total'] - counts['flagged']} match the specific examples tested. "
-        "One card can differ in multiple columns. A shared missing type can affect many cards.",
+        (f"Of {counts['total']} cards, **{counts['flagged']} differ** on at least one check. "
+         "One card can differ in multiple columns."
+         if counts["flagged"] else
+         f"All **{counts['total']} cards** match the selected checks. "
+         "The examples cover specific game states and choices."),
         "",
         "| Expansion | Tested | Price | Types | Behavior | Distinct cards flagged |",
         "| --- | ---: | ---: | ---: | ---: | ---: |",
@@ -501,18 +507,19 @@ def render(rows, findings):
         lines.append(
             f"| {expansion} | {c['total']} | {c['cost']} | {c['types']} | {c['effect']} | {c['flagged']} |"
         )
-    lines += [
-        "",
-        "## Discrepancies",
-        "",
-        "Each arrow runs from the expected value to the simulator result. "
-        "Hand, money, Actions, Buys and opponent hand are changes. "
-        "Gains are recorded in resolution order. Next refers to the isolated start of the next turn. "
-        "An on-gain or on-trash field is measured in a separate run. [See fixture definitions](card-rules-audit.md#reading-the-examples).",
-        "",
-        "| Card and implementation | Expansion | Expected → observed | Interpretation | Rules |",
-        "| --- | --- | --- | --- | --- |",
-    ]
+    if counts["flagged"]:
+        lines += [
+            "",
+            "## Discrepancies",
+            "",
+            "Each arrow runs from the expected value to the simulator result. "
+            "Hand, money, Actions, Buys and opponent hand are changes. "
+            "Gains are recorded in resolution order. Next refers to the isolated start of the next turn. "
+            "An on-gain or on-trash field is measured in a separate run. [See fixture definitions](card-rules-audit.md#reading-the-examples).",
+            "",
+            "| Card and implementation | Expansion | Expected → observed | Interpretation | Rules |",
+            "| --- | --- | --- | --- | --- |",
+        ]
     for row in rows:
         name = row["card"]
         diff = findings[name]

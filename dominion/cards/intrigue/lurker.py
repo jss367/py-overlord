@@ -37,6 +37,7 @@ class Lurker(Card):
                 if pile in game_state.pile_order:
                     game_state.pile_order[pile].pop()
                 game_state.trash_card(player, choice)
+                game_state.notify_supply_removal(pile)
             else:
                 # The first mode may have just added the desired card to the trash.
                 gainable = [c for c in game_state.trash if game_state.is_action(c)]

@@ -253,8 +253,15 @@ class GameState:
             return None
         return self.pile_traits.get(self.supply_pile_key(name))
 
-    def take_top_supply_card(self, pile):
-        """Remove and return the exposed card of a physical pile, without gaining."""
+    def notify_supply_removal(self, name):
+        """Resolve pile depletion for removals that do not cause a gain."""
+        if self.supply.get(name) == 0 and self.players:
+            from .duration_triggers import resolve_removal
+
+            resolve_removal(self, name)
+
+    def take_top_supply_card(self, pile, *, for_gain=False):
+        """Remove the exposed card. Gains resolve depletion in their gain menu."""
         name = self.top_supply_card(pile)
         if name is None:
             return None
@@ -265,6 +272,8 @@ class GameState:
         self.supply[count_key] -= 1
         if count_key in self.pile_order:
             self.pile_order[count_key].pop()
+        if not for_gain:
+            self.notify_supply_removal(count_key)
         return card
 
     def rotatable_supply_piles(self):
@@ -1671,7 +1680,6 @@ class GameState:
         player.banned_buys = []
         player.topdeck_gains = False
         player.way_of_seal_active = False
-        player.charm_next_buy_copies = 0
         player.cannot_buy_actions = False
         player.envious_effect_active = False
         player.insignia_active = False
@@ -1915,7 +1923,6 @@ class GameState:
             )
         )
 
-        self.current_player.search_triggered = False
         # Plunder Launch event: reset the once-per-turn lockout.
         self.current_player.launch_used = False
         # Plunder Journey event: reset the once-per-turn lockout.
@@ -2167,6 +2174,12 @@ class GameState:
         if snapshot is None:
             snapshot = (list(player.duration), list(player.multiplied_durations))
         self._start_duration_snapshot = None
+        # Event-based Durations stay queued until their trigger. They must
+        # remain visible to gains during other start-of-turn instructions.
+        snapshot = tuple(
+            [c for c in zone if not getattr(c, "waits_for_event", False)]
+            for zone in snapshot
+        )
         previous_sources = player._resolving_duration_sources
         player._resolving_duration_sources = list(snapshot[0] + snapshot[1])
         try:
@@ -3014,15 +3027,6 @@ class GameState:
         if card.cost.debt:
             player.debt += card.cost.debt
 
-        if getattr(player, "charm_next_buy_copies", 0):
-            copies_to_gain = min(
-                player.charm_next_buy_copies, self.supply.get(card.name, 0)
-            )
-            for _ in range(copies_to_gain):
-                self.supply[card.name] -= 1
-                self.gain_card(player, get_card(card.name))
-            player.charm_next_buy_copies = 0
-
     def handle_night_phase(self):
         """Play Night cards from hand after Buy, before Cleanup.
 
@@ -3688,7 +3692,7 @@ class GameState:
             return
         self._friendly_processing = True
         try:
-            gained = self.take_top_supply_card(self.supply_pile_key(card.name))
+            gained = self.take_top_supply_card(self.supply_pile_key(card.name), for_gain=True)
             if gained is not None:
                 self.gain_card(player, gained)
         finally:
@@ -3901,7 +3905,7 @@ class GameState:
             return None
         if self.top_supply_card(pile) != card_name:
             return None
-        card = self.take_top_supply_card(pile)
+        card = self.take_top_supply_card(pile, for_gain=True)
         if card is None:
             return None
         return self.gain_card(
@@ -3959,6 +3963,11 @@ class GameState:
         # return another member of the same physical pile.
         if from_supply and card.name in self.supply:
             self.top_supply_card(card.name)
+        searches = ()
+        if from_supply and (self.supply.get(card.name) == 0 or card.is_knight or card.is_ruins):
+            from .duration_triggers import claim_searches
+
+            searches = claim_searches(self, self._resolve_changeling_pile_name(card))
         actual_card = card
         # A source's explicit destination overrides a card's printed default.
         if to_zone is not None:
@@ -4047,7 +4056,7 @@ class GameState:
             self, player, actual_card, in_play=in_play_at_gain,
             cargo_ships=cargo_ship_at_gain, owner_cards=owner_gain_cards,
             allies_effects=allies_gain_effects, gained_cost=gained_cost,
-            had_exiled_copy=had_exiled_copy,
+            had_exiled_copy=had_exiled_copy, searches=searches,
         )
 
     def _record_gain_cost(self, player: PlayerState, gained_cost) -> None:
@@ -4126,6 +4135,7 @@ class GameState:
         self.supply["Changeling"] -= 1
         changeling = get_card("Changeling")
         player.discard.append(changeling)
+        self.notify_supply_removal("Changeling")
         self.log_callback(
             ("action", player.ai.name, f"exchanges {gained_card} for Changeling", {})
         )
@@ -4219,7 +4229,7 @@ class GameState:
         if gained_card.name == "Province":
             fawning_pile = self.trait_piles.get("Fawning")
             if fawning_pile:
-                card = self.take_top_supply_card(fawning_pile)
+                card = self.take_top_supply_card(fawning_pile, for_gain=True)
                 if card is not None:
                     self.gain_card(player, card)
 
@@ -4246,7 +4256,7 @@ class GameState:
             or self.top_supply_card(pile) != gained_card.name
         ):
             return
-        copy = self.take_top_supply_card(pile)
+        copy = self.take_top_supply_card(pile, for_gain=True)
         if copy is not None:
             self.gain_card(player, copy)
 

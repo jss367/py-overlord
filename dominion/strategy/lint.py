@@ -23,7 +23,7 @@ _HAS_CARDS_ZERO_RE = re.compile(r"^PriorityRule\.has_cards\(.+,\s*0\)$")
 _BUILTIN_OFF_MENU_ACTION_GAINS = frozenset({"Trail"})
 _EXPLICIT_OFF_MENU_ACTION_GAINERS = frozenset(
     {
-        "Abundance",
+        "Cutthroat",
         "Death Cart",
         "Forge",
         "Jewelled Egg",

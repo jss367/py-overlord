@@ -19,8 +19,9 @@ class TreasureMap(Card):
 
         player = game_state.current_player
 
-        # Trash this Treasure Map (it was moved to in_play during on_play).
-        if self in player.in_play:
+        # A replay or a Map set aside by Prince cannot trash itself.
+        trashed_self = self in player.in_play
+        if trashed_self:
             player.in_play.remove(self)
             game_state.trash_card(player, self)
 
@@ -31,6 +32,8 @@ class TreasureMap(Card):
 
         player.hand.remove(other)
         game_state.trash_card(player, other)
+        if not trashed_self:
+            return
 
         # Gain 4 Golds onto the top of the deck.
         for _ in range(4):

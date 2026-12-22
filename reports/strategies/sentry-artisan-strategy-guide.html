@@ -3,70 +3,209 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How Sentry and Artisan Beat Butcher and Smithy</title>
+<title>Sentry and Artisan | What to Buy and When</title>
 <style>
 * { box-sizing: border-box }
-body { margin: 0; background: #fbfaf5; color: #1d342e; font: 1rem/1.6 system-ui, sans-serif }
-main { max-width: 54rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 2.5rem) 4rem }
-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.3rem; font-size: .9rem }
-a, summary { color: #126350; text-underline-offset: .18em }
-header { margin: 2.5rem 0 2rem; border-bottom: 2px solid #28584c }
-h1, h2 { font: normal 2rem/1.12 Georgia, serif; text-wrap: balance; margin: 2.2rem 0 1rem }
-h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); letter-spacing: -.035em }
-header p { font-size: 1.17rem }
-ol { padding-left: 1.4rem }
-li { margin: .6rem 0; padding-left: .35rem }
-li::marker, strong { color: #124f41; font-weight: 700 }
-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .95rem }
-th, td { text-align: right; padding: .75rem .4rem; border-bottom: 1px solid #c7d6cf }
-tr > :first-child { text-align: left; padding-left: 0 }
-tr > :last-child { padding-right: 0 }
-thead, .note { color: #465f55; font-size: .9rem }
-td { white-space: nowrap }
-.split { padding: 1rem 1.2rem; border-left: 4px solid #267564; background: #e6f1e9 }
+html { scroll-padding-top: 1rem }
+body { margin: 0; background: #f9f8f2; color: #193a32; font: 1rem/1.5 system-ui, sans-serif }
+main { max-width: 61rem; margin: auto; padding: 1.3rem clamp(1rem, 4vw, 2.5rem) 4rem }
+nav, footer { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; font-size: .88rem }
+a, summary { color: #07614e; text-underline-offset: .18em }
+header { margin: 1.5rem 0 1rem }
+h1, h2, h3 { font-family: Georgia, serif; line-height: 1.12; font-weight: normal; text-wrap: balance }
+h1 { font-size: clamp(2.15rem, 5.5vw, 3.4rem); letter-spacing: -.035em; margin: .5rem 0 1rem }
+h2 { font-size: 1.9rem; margin: 1.7rem 0 .5rem }
+h3 { font-size: 1.38rem; margin: 1.3rem 0 .4rem }
+p { margin: .5rem 0 .85rem }
+strong { color: #114c3f }
+.openers { display: flex; flex-wrap: wrap; gap: .4rem 2.2rem; border-block: 1px solid #b8cdc0; padding: .7rem 0 }
+.openers span { display: inline-block }
+.openers b, .money { color: #75450b; font-weight: 700; font-variant-numeric: tabular-nums }
+.openers b { margin-right: .45rem }
+.note, .gloss { color: #425d53; font-size: .92rem }
+.tools { background: #e6f0e9; padding: .85rem 1rem; border-radius: .5rem; margin-bottom: .7rem }
+.tools label { display: flex; gap: .5rem; align-items: start; cursor: pointer; font-weight: 650 }
+.tools input { accent-color: #125e4b; width: 1.1rem; height: 1.1rem; margin: .2rem 0; flex-shrink: 0 }
+.tools p { margin: .15rem 0 0 1.6rem; font-size: .91rem }
+.money-filter { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin-bottom: .75rem }
+.money-filter span { font-size: .93rem; margin-right: .15rem; font-weight: 650 }
+button { padding: .35rem .72rem; background: #fff; border: 1px solid #9eb9ae; border-radius: .35rem; font: 600 .9rem/1.4 system-ui, sans-serif; color: #155140; cursor: pointer }
+button[aria-pressed="true"] { background: #155140; border-color: #155140; color: #fff }
+button:hover { border-color: #0d463b; box-shadow: 0 0 0 1px #0d463b }
+:focus-visible { outline: 3px solid #aa5905; outline-offset: 3px }
+[hidden] { display: none !important }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .94rem }
+th, td { text-align: left; padding: .53rem .4rem; border-bottom: 1px solid #cbd9d1; vertical-align: top }
+th:first-child, td:first-child { padding-left: 0 }
+th:last-child, td:last-child { padding-right: 0 }
+thead { color: #475e54; font-size: .76rem; letter-spacing: .06em; text-transform: uppercase }
+.rules { counter-reset: priority }
+.rules tbody tr { counter-increment: priority }
+.rules tbody th { color: #104a3b; font-weight: 680; width: 12rem }
+.rules .money { width: 3.5rem }
+.rules tbody th::before { content: counter(priority); display: inline-block; min-width: 1.45rem; font: 500 .78rem/1.5 system-ui, sans-serif; color: #587267; font-variant-numeric: tabular-nums }
+.rules tbody tr:hover { background: #ecf1e8 }
+#buys .score { background: #eef2e4 }
+.example { padding: .85rem 1rem; margin: 1rem 0; background: #f2ebd8; border-left: 3px solid #a1732d }
+.example p { margin: 0 }
+.example p+p { margin-top: .55rem }
+.example strong { color: #694313 }
+.cards { margin: .45rem 0 1rem; padding-left: 1.25rem }
+.cards li { margin: .35rem 0 }
+details { border-top: 1px solid #b8cdc0; padding: 1rem 0; margin-top: 1.4rem }
 summary { cursor: pointer; font-weight: 650 }
-details { border-top: 1px solid #c7d6cf; padding: 1rem 0 }
+#results h2 { font-size: 1.45rem }
+#results th, #results td { text-align: right }
+#results th:first-child { text-align: left }
+#results td { white-space: nowrap }
+.scroll { overflow-x: auto }
 pre { overflow-x: auto; background: #173b32; color: #fafbf8; padding: 1rem; border-radius: .4rem; font-size: .85rem }
 code { overflow-wrap: anywhere }
-@media (max-width: 520px) {
-  table, thead { font-size: .8rem }
-  th, td { padding: .65rem .2rem }
-  td:last-child { white-space: normal }
+footer { border-top: 1px solid #b8cdc0; padding-top: 1.2rem }
+@media (max-width: 640px) {
+  main { padding-top: 1rem }
+  nav { gap: .25rem .8rem }
+  header { margin-top: 1rem }
+  .openers { font-size: .92rem }
+  .tools { padding: .75rem }
+  .money-filter span { width: 100% }
+  button { padding: .45rem .5rem }
+  .rules, .rules tbody { display: block }
+  .rules thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  .rules tbody tr { display: grid; grid-template-columns: 1fr auto; padding: .55rem .15rem; border-bottom: 1px solid #cbd9d1 }
+  .rules tbody th, .rules td, .rules .money { width: auto; border: 0; padding: 0 }
+  .rules td:last-child { grid-column: 1 / -1; margin: .15rem 0 0 1.45rem }
+}
+@media print {
+  @page { margin: 12mm }
+  body { background: white; font-size: 10pt }
+  nav, footer, #results, .tools, #filter-status { display: none }
+  main { padding: 0 }
+  header, h1, h2 { margin: .6rem 0 }
+  h1 { font-size: 22pt }
+  h2 { font-size: 16pt }
+  .rules, .note, .gloss { font-size: 9.5pt }
+  .rules th, .rules td { padding-block: .28rem }
+  .shared-rule[hidden], #six-example[hidden] { display: block !important }
+  #short-example { display: none }
+  .rules tr[hidden] { display: table-row !important }
+  tr, .example { break-inside: avoid }
+  #artisan { break-before: page }
 }
 </style>
 </head>
 <body>
 <main>
-<nav><a href="index.html">Strategy index</a><a href="../boards/butcher-sentry.html">All ten piles</a><a href="sentry-artisan.html">Runnable player</a><a href="discovering-draw-engines.html">Blind discovery</a><a href="butcher-sentry-smithy-comparison.html">Earlier comparison</a></nav>
+<nav aria-label="Jump to a decision">
+<a href="index.html">Strategy index</a><a href="#buys">Buys</a><a href="#artisan">Artisan gains</a><a href="#actions">Action order</a><a href="#results">Test results</a>
+</nav>
 <header>
-<h1>How Sentry and Artisan beat Butcher and Smithy</h1>
-<p><strong>Open Silver and Silver on $4/$3, or Sentry and Candlestick Maker on $5/$2.</strong> Against a money deck, aim for two Sentries, three Artisans, two Throne Rooms and one Candlestick Maker. Keep gaining Laboratories even when you could buy Gold.</p>
-<p>This engine scored <strong>68.4%</strong> against the earlier Butcher and Smithy player over 8,000 games. It won 5,472, tied five and lost 2,523. The average margin was 5.66 points.</p>
+<h1>Sentry and Artisan</h1>
+<div class="openers" aria-label="Opening buys">
+<span><b>$4 / $3</b> Buy Silver both turns.</span>
+<span><b>$5 / $2</b> Buy Sentry on $5 and Candlestick Maker on $2.</span>
+</div>
 </header>
-<p class="split"><strong>Watch the Laboratory and Artisan piles.</strong> If the other player takes either card, stop adding Artisans and Throne Rooms once you have one of each. Keep the copies you already have. Continue buying Sentries and racing for Laboratories. This adjustment scored 72.3% against an opponent still aiming for the full engine.</p>
-<h2>Build the deck</h2>
-<p>Use these priorities when the opponent leaves the engine to you. Buy the first card you can afford in the order below. Check the scoring rules first once Provinces start disappearing.</p>
-<ol>
-<li><strong>Buy your first Artisan at $6 or more.</strong> On $5, buy Sentry. Once you have Artisan, prioritize a second Sentry even on $6. Stop buying Sentries after turn ten.</li>
-<li><strong>Add a second Artisan once you have one Laboratory</strong> and a third once you have two. The extra copies let you gain more than one card per turn.</li>
-<li><strong>Prefer Laboratory to Gold</strong> unless your entire deck has less than $8 in Treasures. In that case, take Gold if you can. Once the Laboratory pile is empty, take Gold on $6 or more.</li>
-<li><strong>On $4, buy Throne Room when it has support.</strong> Count Sentries and Laboratories, plus one if you have any Artisans. Buy your first Throne Room at two and your second at four.</li>
-<li><strong>On smaller hands, take up to three Silvers.</strong> From turn five, only add Silver if your deck has less than $9 in Treasures. Take your first Candlestick Maker if none of the above applies and you have $2 or more. Otherwise pass.</li>
-</ol>
-<h2>Play the Actions</h2>
-<p>Start with Throne Room. Double Laboratory when possible, then Sentry, Candlestick Maker or Artisan in that order. With a second Throne Room and at least two other Actions including draw, double Throne Room first. Outside these choices, play Sentry, Laboratory and Candlestick Maker before Artisan.</p>
-<p><strong>Sentry</strong> trashes Coppers if at least $6 in Treasures remain outside the two revealed cards. Trash Estates until four Provinces remain, then discard them to keep their points. Discard Duchies and Provinces.</p>
-<p><strong>Artisan</strong> finishes your two Sentries. Gain your first Throne Room once you have four Sentries and Laboratories combined, and your second at six. Otherwise gain Laboratory. Count copies you already bought toward those limits.</p>
-<p>If you have another Action, put back a Victory card or a weak Treasure and play the new Laboratory. When out of Actions, put back a Laboratory or Sentry for next turn. For example, doubling a Laboratory draws four cards and leaves two Actions if you started with one. Play Artisan, gain Laboratory, put an Estate on top, then play Laboratory to keep drawing.</p>
-<h2>When to score</h2>
-<p><strong>Buy Province at seven Laboratories, four Provinces remaining or an empty Laboratory pile, whichever comes first.</strong> Buy Duchy at three Provinces left and Estate at one. If your opponent is also collecting Laboratories, you might never get seven. The empty-pile rule keeps you from waiting. The simulator skips purchases that would end the game without a lead.</p>
-<p>Artisan keeps building for longer. Gain Duchy when you own nine Laboratories or only one Province remains. If the Laboratory pile runs out, finish the Sentries and Throne Rooms you still need, then gain Duchy. Take Silver when the other gains are unavailable. With a Candlestick Maker in play, check for another scoring buy.</p>
-
+<section id="buys">
+<h2>What should I buy?</h2>
+<p><strong>Buy the first affordable card that matches your deck and the Supply.</strong> Read down the list. Skip empty piles. After each buy, update your counts and start again if you have another Buy.</p>
+<p class="gloss">Count all copies you own, wherever they are. <strong>Treasure value</strong> means $1 per Copper, $2 per Silver and $3 per Gold across your whole deck. Include Coffers in spending money only.</p>
+<div class="tools" hidden>
+<div class="money-filter" role="group" aria-label="Show affordable buys">
+<span>Money to spend</span>
+<button type="button" data-money="all" aria-pressed="true">All</button>
+<button type="button" data-money="2" aria-pressed="false">$2</button>
+<button type="button" data-money="3" aria-pressed="false">$3</button>
+<button type="button" data-money="4" aria-pressed="false">$4</button>
+<button type="button" data-money="5" aria-pressed="false">$5</button>
+<button type="button" data-money="6" aria-pressed="false">$6–7</button>
+<button type="button" data-money="8" aria-pressed="false">$8+</button>
+</div>
+<label><input type="checkbox" id="shared"> My opponent has taken a Laboratory or an Artisan.</label>
+<p id="filter-status" role="status"></p>
+</div>
+<p class="shared-rule"><strong>If your opponent takes a Laboratory or an Artisan,</strong> stop at one Artisan and one Throne Room. Keep any extras you already own. Apply this limit to buys and Artisan gains.</p>
+<table class="rules" aria-label="Buy priorities in order">
+<thead><tr><th scope="col">Buy</th><th scope="col">Cost</th><th scope="col">When to buy it</th></tr></thead>
+<tbody>
+<tr class="score"><th scope="row">Province</th><td class="money">$8</td><td>You own <strong>7+ Laboratories</strong>, the Laboratory pile is empty, or <strong>4 or fewer Provinces</strong> remain. Any one is enough.</td></tr>
+<tr class="score"><th scope="row">Duchy</th><td class="money">$5</td><td>There are <strong>3 or fewer Provinces</strong> left.</td></tr>
+<tr class="score"><th scope="row">Estate</th><td class="money">$2</td><td>Only <strong>1 Province</strong> remains.</td></tr>
+<tr><th scope="row">First Artisan</th><td class="money">$6</td><td>You own no Artisan. Take it even if you still need Sentries.</td></tr>
+<tr><th scope="row">Sentry</th><td class="money">$5</td><td>You own <strong>0 or 1 Sentry</strong> and it’s your <strong>10th turn or earlier</strong>.</td></tr>
+<tr class="extra"><th scope="row">Second Artisan</th><td class="money">$6</td><td>You own <strong>1 Artisan</strong> and at least <strong>1 Laboratory</strong>.</td></tr>
+<tr class="extra"><th scope="row">Third Artisan</th><td class="money">$6</td><td>You own <strong>2 Artisans</strong> and at least <strong>2 Laboratories</strong>. Stop at three Artisans.</td></tr>
+<tr><th scope="row">Gold</th><td class="money">$6</td><td>Your total Treasure value is <strong>below $8</strong>.</td></tr>
+<tr><th scope="row">Laboratory</th><td class="money">$5</td><td>Take one whenever you reach this row, even if you could afford Gold.</td></tr>
+<tr><th scope="row">Gold</th><td class="money">$6</td><td>No Laboratory is available for a safe buy.</td></tr>
+<tr><th scope="row">First Throne Room</th><td class="money">$4</td><td>You own no Throne Room and have <strong>2+ targets</strong>. Count your Sentries and Laboratories. Add <strong>1 total</strong> if you own any Artisans.</td></tr>
+<tr class="extra"><th scope="row">Second Throne Room</th><td class="money">$4</td><td>You own <strong>1 Throne Room</strong> and have <strong>4+ targets</strong> by the same count.</td></tr>
+<tr><th scope="row">Silver</th><td class="money">$3</td><td>You own <strong>0–2 Silvers</strong>. From turn 5 on, also require Treasure value <strong>below $9</strong>.</td></tr>
+<tr><th scope="row">Candlestick Maker</th><td class="money">$2</td><td>You own none. Stop at one.</td></tr>
+</tbody>
+</table>
+<p class="note"><strong>Otherwise, pass.</strong> With less than $2, pass immediately. Skip any purchase that would empty the Provinces or a third pile unless you’ll be ahead on points afterward.</p>
+<div class="example" id="short-example" hidden></div>
+<div class="example" id="six-example">
+<strong>Three $6 decisions</strong>
+<p>Suppose you own two Sentries, one Artisan and one Laboratory. Your Treasures are worth $9. Five Provinces remain and your opponent has left the engine to you.</p>
+<ul class="cards">
+<li>Buy your <strong>second Artisan</strong> now.</li>
+<li>Next time you have $6, if you still have just one Laboratory, buy <strong>Laboratory</strong>.</li>
+<li>With two Artisans and two Laboratories, buy your <strong>third Artisan</strong>. With three Artisans, buy Laboratory on $6 if your Treasures are worth $8 or more. Otherwise buy Gold.</li>
+</ul>
+</div>
+</section>
+<section id="artisan">
+<h2>What should Artisan gain?</h2>
+<p class="note">If your opponent has taken a Laboratory or Artisan, stop at one Throne Room here too.</p>
+<p><strong>Take the first available match into your hand.</strong> Spend no money. If Throne Room plays Artisan twice, finish the first gain and put a card back before checking the list again.</p>
+<table class="rules" aria-label="Artisan gains in order">
+<thead><tr><th scope="col">Gain</th><th scope="col">When to gain it</th></tr></thead>
+<tbody>
+<tr><th scope="row">Duchy</th><td>You own <strong>9+ Laboratories</strong> or only <strong>1 Province</strong> remains.</td></tr>
+<tr><th scope="row">Sentry</th><td>You own <strong>fewer than 2</strong>. Artisan can still gain Sentry after turn 10.</td></tr>
+<tr><th scope="row">First Throne Room</th><td>You own no Throne Room and have <strong>4+ Laboratories and Sentries combined</strong>. Leave Artisans out of this count.</td></tr>
+<tr class="extra"><th scope="row">Second Throne Room</th><td>You own one Throne Room and have <strong>6+ Laboratories and Sentries combined</strong>.</td></tr>
+<tr><th scope="row">Laboratory</th><td>At least one is available. Keep gaining them even after you start buying Provinces.</td></tr>
+<tr><th scope="row">Duchy</th><td>Laboratories have run out.</td></tr>
+<tr><th scope="row">Silver</th><td>No earlier gain is available. The three-Silver limit applies only to purchases.</td></tr>
+</tbody>
+</table>
+<h3>Which card goes back on top?</h3>
+<p>After gaining, put back the first card in your hand on the applicable list.</p>
+<ul class="cards">
+<li><strong>At least one Action left</strong> — Estate → Duchy → Province → Copper → Silver → Gold → Artisan → Candlestick Maker → Throne Room → Sentry → Laboratory.</li>
+<li><strong>No Actions left</strong> — Laboratory → Sentry → Throne Room → Candlestick Maker → Artisan → Estate → Duchy → Province → Copper → Silver → Gold.</li>
+</ul>
+<div class="example"><strong>Same deck, different choice</strong>
+<p>With two Sentries, one Laboratory, one Artisan and no Throne Room, buy <strong>Throne Room</strong> on $4. When you play Artisan, gain <strong>Laboratory</strong>. You have four targets for a purchase but only three draw cards for a free gain.</p></div>
+</section>
+<section id="actions">
+<h2>Which Action should I play?</h2>
+<p>Choose the first card you have in this order. Check again after every draw.</p>
+<p><strong>Throne Room → Sentry → Laboratory → Candlestick Maker → Artisan</strong></p>
+<h3>What should Throne Room double?</h3>
+<p>Double another Throne Room if you also have at least two other Actions in hand besides Throne Rooms and one is a Laboratory or Sentry. Otherwise double the first available card in this order.</p>
+<p><strong>Laboratory → Sentry → Candlestick Maker → Artisan</strong></p>
+<p>For example, doubling Laboratory draws four cards and leaves two Actions if you started with one. Play Artisan, gain Laboratory, put an Estate on top, then play Laboratory to keep drawing.</p>
+<h3>What should Sentry trash?</h3>
+<ul class="cards">
+<li><strong>Copper</strong> — Exclude both revealed cards. If your other Treasures total at least $6, trash the Copper. Otherwise keep it.</li>
+<li><strong>Estate</strong> — Trash with 5+ Provinces left. With 4 or fewer, discard it.</li>
+<li><strong>Duchy, Province or Gardens</strong> — Discard.</li>
+<li><strong>Everything else</strong> — Keep it.</li>
+</ul>
+<p><a href="#buys">Return to the buy list</a></p>
+</section>
+<details id="results">
+<summary>Test results, alternatives and reproduction commands</summary>
+<p>This engine scored <strong>68.4%</strong> against the earlier Butcher and Smithy player over 8,000 games. It won 5,472, tied five and lost 2,523. The average margin was 5.66 points.</p>
 <h2>When both players want Laboratories</h2>
 <p>With a shared pile of ten Laboratories, the extra Artisans can run out of useful draw cards to gain. Two players can also split the Laboratories five each, so start buying Provinces once the pile empties even if you own fewer than seven.</p>
 <p>In direct matches, the fixed three-Artisan, two-Throne Room plan scored only 29.90% against a player capped at one Artisan. It scored 51.85% against a player targeting a third Throne Room and 56.80% against one skipping Candlestick Maker. Each matchup used 2,000 games.</p>
 <p>After those games, we tested the adjustment above on fresh shuffles. The player counts its own Artisans and Laboratories and checks the public piles, each of which starts with ten. Once the opponent takes one of either card, the player stops at one Artisan and one Throne Room for both buys and gains.</p>
-<table>
+<div class="scroll"><table>
 <thead><tr><th scope="col">Opponent facing the adjusted player</th><th scope="col">Adjusted player’s share</th><th scope="col">95% interval</th></tr></thead>
 <tbody>
 <tr><th scope="row">Three Artisans, two Throne Rooms</th><td>72.30%</td><td>70.68–73.92%</td></tr>
@@ -74,12 +213,12 @@ code { overflow-wrap: anywhere }
 <tr><th scope="row">One Artisan, one Throne Room</th><td>49.90%</td><td>49.76–50.04%</td></tr>
 <tr><th scope="row">One of each with earlier points</th><td>50.60%</td><td>49.38–51.82%</td></tr>
 </tbody>
-</table>
+</table></div>
 <p class="note">Each row used 2,000 games. The last player starts buying Province at six Laboratories or five Provinces, takes Estate at two Provinces, and can gain Throne Room one draw card earlier. The near-even results against both lean builds suggest they are reasonable choices when the other player is already building this engine.</p>
 <h2>What made the difference?</h2>
 <p>Against Butcher and Smithy, adding two Throne Rooms to a one-Artisan deck lowered its win share from 53.58% to 44.25%. With three Artisans, doubling a Laboratory creates the extra Actions to play several Artisans in one turn. The deck can empty the Duchy pile while still buying Provinces.</p>
 <p>Each row played <strong>2,000 games against the same Butcher and Smithy player</strong> on identical starting seeds, once from each seat. The third column measures the change in percentage points from the full engine. The last column is the 95% confidence interval for that change.</p>
-<table>
+<div class="scroll"><table>
 <thead><tr><th scope="col">Engine variant</th><th scope="col">Win share</th><th scope="col">Change</th><th scope="col">95% interval</th></tr></thead>
 <tbody>
 <tr><th scope="row">Full engine</th><td>68.55%</td><td>—</td><td>—</td></tr>
@@ -95,7 +234,7 @@ code { overflow-wrap: anywhere }
 <tr><th scope="row">One Smithy in place of the Artisans</th><td>2.65%</td><td>−65.90</td><td>−68.00 to −63.80</td></tr>
 <tr><th scope="row">Smithy with earlier scoring</th><td>28.55%</td><td>−40.00</td><td>−42.72 to −37.28</td></tr>
 </tbody>
-</table>
+</table></div>
 <p>The third Throne Room offered no clear edge against this opponent. One Candlestick Maker helped by 6.68 percentage points. The two Smithy rows illustrate what happens when this engine loses its free gains. The first still waits for seven Laboratories or four remaining Provinces. The second starts scoring after one Laboratory or at six Provinces, buys more Treasure and limits itself to one Throne Room. Neither result puts a ceiling on other ways to play Smithy.</p>
 <h2>How often did Throne Room have a partner?</h2>
 <p>In a separate 1,000 games, the player had no other type of Action in hand on <strong>90 of 563</strong> Throne Room plays (16.0%) before owning two Laboratories. From two Laboratories onward that fell to <strong>308 of 9,005</strong> plays (3.4%). These counts cover Throne Rooms played directly in the Action phase. They exclude nested plays and do not count a second Throne Room alone as a useful partner.</p>
@@ -137,6 +276,61 @@ if __name__ == "__main__":
         print(verdict(match))</pre>
 <p>The runnable player is <a href="sentry-artisan.html">Sentry Artisan</a>. It uses the opponent adjustment by default. The guide to the <a href="butcher-sentry-smithy-comparison.html">earlier Butcher and Smithy deck</a> preserves the original searches and decision rules.</p>
 </details>
+</details>
+<footer>
+<a href="../boards/butcher-sentry.html">All ten piles</a>
+<a href="sentry-artisan.html">Runnable player</a>
+<a href="discovering-draw-engines.html">Blind discovery</a>
+<a href="butcher-sentry-smithy-comparison.html">Earlier comparison</a>
+</footer>
 </main>
+<script>
+const filters = document.querySelectorAll("[data-money]");
+const shared = document.querySelector("#shared");
+const rows = document.querySelectorAll(".rules tbody tr");
+const examples = {
+  2: "On $2, take your first Candlestick Maker. If you have one, pass. With one Province left, buy Estate first.",
+  3: "On turn 6 with $3, two Silvers and $9 in Treasures, skip Silver. Buy your first Candlestick Maker or pass if you already own one. Check Estate first if only one Province remains.",
+  4: "With $4, two Sentries, two Laboratories and one Throne Room, buy your second Throne Room if the piles are uncontested and more than one Province remains.",
+  5: "On turn 11 with $5, one Sentry and five Provinces left, buy Laboratory. You can still gain your second Sentry with Artisan.",
+  8: "With $8, six Laboratories and five Provinces left, keep building if Laboratories remain. If you gain your seventh Laboratory before buying, take Province.",
+};
+
+function filterPriorities(selected) {
+  const budget = selected.dataset.money;
+  for (const button of filters) {
+    button.setAttribute("aria-pressed", button === selected ? "true" : "false");
+  }
+  for (const row of rows) {
+    const price = row.querySelector(".money");
+    const tooExpensive = price && budget !== "all" && Number(price.textContent.slice(1)) > Number(budget);
+    row.hidden = tooExpensive || (shared.checked && row.classList.contains("extra"));
+  }
+  const example = document.querySelector("#short-example");
+  const contested = shared.checked && ["all", "4", "6"].includes(budget);
+  const text = contested
+    ? (budget === "4"
+      ? "With $4, one Throne Room, two Sentries, two Laboratories and five Provinces left, skip the second Throne Room. Check Silver next."
+      : "With $6, two Sentries, one Artisan, one Laboratory, $9 in Treasures and five Provinces left, buy Laboratory. Skip the second Artisan because your opponent is competing.")
+    : examples[budget];
+  example.hidden = !text;
+  example.textContent = text || "";
+  document.querySelector("#six-example").hidden = Boolean(text);
+  document.querySelector("#filter-status").textContent = shared.checked
+    ? "Both lists now stop at one Artisan and one Throne Room. Keep any extras you already own."
+    : "If they take either card, check the box to stop at one Artisan and one Throne Room.";
+}
+
+for (const button of filters) {
+  button.addEventListener("click", () => filterPriorities(button));
+}
+shared.addEventListener("change", () => filterPriorities(document.querySelector("[data-money][aria-pressed=true]")));
+filterPriorities(filters[0]);
+document.querySelector(".tools").hidden = false;
+document.querySelector(".shared-rule").hidden = true;
+const results = document.querySelector("#results");
+document.querySelector('a[href="#results"]').addEventListener("click", () => { results.open = true; });
+if (location.hash === "#results") results.open = true;
+</script>
 </body>
 </html>

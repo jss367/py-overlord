@@ -45,7 +45,7 @@ class Duplicate(Card):
             game_state._off_turn_called_duplicates = pending
         copy = None
         if pile not in game_state.non_supply_pile_names and game_state.top_supply_card(pile) == gained_card.name:
-            copy = game_state.take_top_supply_card(pile)
+            copy = game_state.take_top_supply_card(pile, for_gain=True)
         if copy is not None:
             game_state.gain_card(player, copy)
         return True

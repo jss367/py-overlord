@@ -85,8 +85,8 @@ CURATED_STRATEGY_GUIDES = (
     ),
     CuratedStrategyGuide(
         filename="sentry-artisan-strategy-guide.html",
-        display_name="How Sentry and Artisan Beat Butcher and Smithy",
-        description="When to add Throne Room, how many Artisans to buy and how to turn Laboratory draw into multiple scoring gains.",
+        display_name="Sentry and Artisan | What to Buy and When",
+        description="Choose a buy by money and deck counts. Check what to gain with Artisan and adjust both lists when the other player competes for Laboratories or Artisans.",
         kingdom_cards=("Candlestick Maker", "Vassal", "Bureaucrat", "Gardens", "Smithy",
                        "Throne Room", "Butcher", "Laboratory", "Sentry", "Artisan"),
         source_label="Two independent 4,000-game comparisons and controlled changes to the engine",
