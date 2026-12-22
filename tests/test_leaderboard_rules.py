@@ -8,11 +8,23 @@ import pytest
 
 from dominion.cards.base_card import CardCost, CardStats
 from dominion.cards.registry import get_card
-from dominion.game.invariants import CardConservation
+from dominion.game.invariants import CardConservation, check_resources
 from dominion.game.player_state import PlayerState
 from dominion.strategy.strategy_loader import StrategyLoader
 from tests.test_shared_card_tactics import make_state
 from tests.utils import DummyAI
+
+
+def test_resource_check_allows_a_minus_coin_token_at_start_of_turn():
+    state, player = make_state()
+    player.coins = 0
+    player.take_minus_coin_token()
+    state.handle_start_phase()
+    assert player.coins == -1
+    check_resources(state)
+    player.coins = -2
+    with pytest.raises(AssertionError, match="negative coins"):
+        check_resources(state)
 
 
 @pytest.mark.parametrize("name,price,types,stats", [

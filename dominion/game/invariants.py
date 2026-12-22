@@ -136,7 +136,10 @@ def check_resources(state):
     for seat, player in enumerate(state.players):
         for field in ("actions", "buys", "coins", "coin_tokens", "potions", "debt", "villagers", "favors"):
             value = getattr(player, field)
-            if value < 0:
+            # A -$1 token (capped at one) is applied at start of turn to the
+            # zeroed coins, so -1 is a valid state until income offsets it.
+            floor = -1 if field == "coins" else 0
+            if value < floor:
                 raise AssertionError(f"negative {field} for seat {seat}: {value}")
 
 
