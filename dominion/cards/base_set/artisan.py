@@ -18,21 +18,22 @@ class Artisan(Card):
         )
 
     def play_effect(self, game_state):
+        from dominion.ai.gain_context import FreeGainContext
+        from ..gain_decisions import choose_free_gain, gain_menu, gain_selected
+
         player = game_state.current_player
 
         # 1) Gain a card costing up to $5 to hand.
-        from ..gain_decisions import gain_menu, gain_selected
-
         options = gain_menu(game_state, player, CardCost(5))
         if options:
-            chosen = player.ai.choose_buy(game_state, options + [None])
-            if chosen is None or chosen not in options:
-                chosen = max(options, key=lambda c: (c.cost.coins, game_state.is_action(c), c.name))
+            context = FreeGainContext.build(game_state, player, self.name, destination="hand")
+            chosen = choose_free_gain(game_state, player, options, self.name, context=context)
+            gain_selected(
+                game_state, player, chosen, choices=options, source=self.name,
+                destination="hand", context=context,
+            )
 
-            gain_selected(game_state, player, chosen, choices=options,
-                          source=self.name, destination="hand")
-
-        # 2) Put a card from hand onto your deck.
+        # 2) Put a card from hand onto your deck, even if no card was gained.
         if not player.hand:
             return
 

@@ -75,9 +75,11 @@ def gain_selected(state, player, card, *, choices=None, source=None, sacrificed=
         if gain_observer is not None:
             gain_observer(gained)
     kwargs = {"gain_observer": observe} if commit is not None or gain_observer is not None else {}
-    # Quartermaster moves the card to its mat after ordinary gain reactions.
-    placement = "discard" if destination == "quartermaster" else destination
-    actual = state.gain_from_supply(player, card.name, destination=placement, **kwargs)
+    # Quartermaster moves the card to its mat after ordinary gain reactions;
+    # any destination other than hand/deck gains to the discard pile.
+    if destination in ("hand", "deck"):
+        kwargs["destination"] = destination
+    actual = state.gain_from_supply(player, card.name, **kwargs)
     if actual is not None and commit is not None:
         commit(gained_identity[0] if gained_identity else actual)
     return actual
