@@ -32,6 +32,7 @@ class Bureaucrat(Card):
         def attack_target(target):
             victories = [card for card in target.hand if card.is_victory]
             if not victories:
+                game_state.reveal_cards(target, target.hand)
                 # Reveal a hand with no Victory cards.
                 game_state.log_callback(
                     (

@@ -30,6 +30,7 @@ class Inn(Card):
             "action", player.ai.name, "reveals Actions for Inn",
             {"revealed_cards": [c.name for c in chosen]},
         ))
+        game_state.reveal_cards(player, chosen)
         # Shuffle only the selected Actions and the existing deck. Keep the
         # remaining discard accessible after the usual shuffle triggers. Reuse
         # the original discard list so recorded gain destinations (e.g. the

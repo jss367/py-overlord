@@ -29,7 +29,7 @@ class SeaChart(Card):
 
         # In this codebase ``deck[-1]`` is the top of the deck (drawn first
         # via ``deck.pop()``); ``deck[0]`` is the bottom.
-        top = player.deck[-1]
+        top = game_state.reveal_card(player, player.deck[-1])
 
         # "Reveal the top card of your deck" — log the reveal.
         game_state.log_callback(

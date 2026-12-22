@@ -18,27 +18,25 @@ class Gatekeeper(Card):
             stats=CardStats(),
             types=[CardType.ACTION, CardType.DURATION, CardType.ATTACK],
         )
-        self.duration_persistent = True
+        self._marks = []
 
     def play_effect(self, game_state):
         player = game_state.current_player
         player.duration.append(self)
 
-        # Attack: mark opponents as under gatekeeper attack
-        for other in game_state.players:
-            if other is not player:
-                if not hasattr(other, "gatekeeper_attacks"):
-                    other.gatekeeper_attacks = 0
-                other.gatekeeper_attacks += 1
+        # Each play may hit a different set of opponents, even on a replay.
+        affected = []
+        self._marks.append(affected)
+
+        def mark(target):
+            target.gatekeeper_attacks += 1
+            affected.append(target)
+
+        for target in game_state.opponents_in_order(player):
+            game_state.attack_player(target, mark, attacker=player, attack_card=self)
 
     def on_duration(self, game_state):
-        player = game_state.current_player
-        player.coins += 3
-
-        # Remove attack effect from opponents
-        for other in game_state.players:
-            if other is not player:
-                if hasattr(other, "gatekeeper_attacks"):
-                    other.gatekeeper_attacks = max(0, other.gatekeeper_attacks - 1)
-
-        self.duration_persistent = False
+        game_state.current_player.coins += 3
+        if self._marks:
+            for target in self._marks.pop(0):
+                target.gatekeeper_attacks -= 1

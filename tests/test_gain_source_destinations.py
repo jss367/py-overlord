@@ -18,7 +18,7 @@ CASES += [(name, mode) for name in ('Mining Road', 'Treasure Map', 'Jack of All 
 CASES += [(name, mode) for name in ('Sea Hag', 'Sickness', 'Pickaxe', 'Joust') for mode in ('none', 'trash', 'topdeck')]
 
 
-def fixture(source, mode, monkeypatch):
+def fixture(source, mode):
     state, player, _ = setup(['Watchtower'])
     player.hand += [get_card('Copper') for _ in range(4)]
     player.deck = [get_card('Estate') for _ in range(10)]
@@ -31,7 +31,7 @@ def fixture(source, mode, monkeypatch):
         target = 'Curse'
     elif source == 'Pickaxe':
         target = 'Hammer'
-        monkeypatch.setattr('dominion.cards.plunder.pickaxe.random.choice', lambda choices: target)
+        state.loot_pile = [get_card(target)]
     elif source == 'Joust':
         target = 'Courser'
         state.supply[target] = 5
@@ -116,8 +116,8 @@ def fixture(source, mode, monkeypatch):
 
 
 @pytest.mark.parametrize('source,mode', CASES)
-def test_source_destination_precedes_reactions_and_never_redirects_exchange(source, mode, monkeypatch):
-    state, player, card, target, initial, observed, phase_calls, invoke = fixture(source, mode, monkeypatch)
+def test_source_destination_precedes_reactions_and_never_redirects_exchange(source, mode):
+    state, player, card, target, initial, observed, phase_calls, invoke = fixture(source, mode)
     invoke()
     count = 4 if source == 'Treasure Map' else 1
     assert len(observed) == count
@@ -145,8 +145,8 @@ def test_source_destination_precedes_reactions_and_never_redirects_exchange(sour
         assert phase_calls == ['action'] and state.phase == 'buy'
 
 
-def test_sculptor_does_not_count_exchanged_silver_as_the_gain(monkeypatch):
-    state, player, _, _, _, _, _, invoke = fixture('Sculptor', 'none', monkeypatch)
+def test_sculptor_does_not_count_exchanged_silver_as_the_gain():
+    state, player, _, _, _, _, _, invoke = fixture('Sculptor', 'none')
     player.hand.append(get_card('Trader'))
     player.ai.should_reveal_trader = lambda *args, **kw: True
     player.ai.choose_buy = lambda s, choices: next(c for c in choices if c is not None and c.name == 'Village')

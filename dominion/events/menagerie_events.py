@@ -304,7 +304,7 @@ class Pursue(Event):
                 player.shuffle_discard_into_deck()
             if not player.deck:
                 break
-            revealed.append(player.deck.pop())
+            revealed.append(game_state.reveal_card(player, player.deck.pop()))
         for card in revealed:
             if card.name == named:
                 game_state.discard_card(player, card)

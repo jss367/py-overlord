@@ -504,7 +504,7 @@ def test_rotated_reckless_treasure_plays_twice():
 @pytest.mark.parametrize(
     "trait,loot", [("Cursed", "Doubloons"), ("Cursed", "Hammer"), ("Rich", None), ("Hasty", None)]
 )
-def test_rotated_pile_gain_traits(trait, loot, monkeypatch):
+def test_rotated_pile_gain_traits(trait, loot):
     from dominion.traits import apply_trait
 
     s, p, _ = state()
@@ -513,7 +513,7 @@ def test_rotated_pile_gain_traits(trait, loot, monkeypatch):
     s.rotate_supply_pile("Town Crier")
     gained = s.take_top_supply_card("Town Crier")
     if loot is not None:
-        monkeypatch.setattr("random.choice", lambda choices: loot)
+        s.loot_pile = [get_card(loot)]
     s.gain_card(p, gained)
     assert gained.name == "Blacksmith"
     if trait == "Cursed":

@@ -15,6 +15,7 @@ class WitchsHut(Card):
         from ._discard import discard_from_hand
 
         discards = discard_from_hand(game_state, player, 2, "witchs_hut")
+        game_state.reveal_cards(player, discards)
         actions_discarded = len(discards) == 2 and all(game_state.is_action(card) for card in discards)
 
         for other in game_state.players:

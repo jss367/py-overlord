@@ -20,6 +20,11 @@ class Patrician(TopSplitPileCard):
         if player.deck:
             top = player.deck[-1]
             game_state.log_callback(("action", player.ai.name, f"reveals {top.name}", {}))
+            game_state.reveal_card(player, top)
             # This is a reveal and put-into-hand, not a second +Card.
-            if game_state.get_card_cost(game_state.turn_player, top) >= 5:
+            if (
+                player.deck
+                and player.deck[-1] is top
+                and game_state.get_card_cost(game_state.turn_player, top) >= 5
+            ):
                 player.hand.append(player.deck.pop())

@@ -15,6 +15,7 @@ class Adventurer(Card):
     def play_effect(self, game_state):
         player = game_state.current_player
 
+        revealed = []
         treasures_found = 0
         while treasures_found < 2:
             if not player.deck and player.discard:
@@ -23,9 +24,11 @@ class Adventurer(Card):
             if not player.deck:
                 break
 
-            card = player.deck.pop()
+            card = game_state.reveal_card(player, player.deck.pop())
             if game_state.is_treasure(card):
                 player.hand.append(card)
                 treasures_found += 1
             else:
-                game_state.discard_card(player, card)
+                revealed.append(card)
+        # Keep revealed cards out of the reshuffle until the search ends.
+        game_state.discard_cards(player, revealed)

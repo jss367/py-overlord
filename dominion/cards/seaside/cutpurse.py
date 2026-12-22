@@ -23,6 +23,7 @@ class Cutpurse(Card):
                     target.hand.remove(card)
                     game_state.discard_card(target, card)
                     return
+            game_state.reveal_cards(target, target.hand)
 
         for other in game_state.players:
             if other is player:

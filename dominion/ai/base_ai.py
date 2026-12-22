@@ -98,6 +98,24 @@ class AI(ABC):
         # policy. GeneticAI applies its strategy tradeoff in its own hook.
         return treasure, target
 
+    def choose_peril_action(self, state, player, actions):
+        hook = getattr(getattr(self, "strategy", None), "choose_peril_action", None)
+        return hook(state, player, actions) if hook else min(actions, key=lambda c: (c.cost.coins, c.name))
+
+    def should_reveal_for_encampment(self, state, player):
+        hook = getattr(getattr(self, "strategy", None), "should_reveal_for_encampment", None)
+        return hook(state, player) if hook else True
+
+    def should_discard_beggar(self, state, player, attacker, attack_card):
+        hook = getattr(getattr(self, "strategy", None), "should_discard_beggar", None)
+        return hook(state, player, attacker, attack_card) if hook else state.supply.get("Silver", 0) > 0
+
+    def should_topdeck_with_tracker(self, state, player, gained_card):
+        hook = getattr(getattr(self, "strategy", None), "should_topdeck_with_tracker", None)
+        if hook:
+            return hook(state, player, gained_card)
+        return state.is_action(gained_card) or (state.is_treasure(gained_card) and gained_card.name != "Copper")
+
     def choose_charm_option(self, state: GameState, player: PlayerState, options: list[str]) -> str:
         """Select which of Charm's modes to use when played."""
 
@@ -593,17 +611,28 @@ class AI(ABC):
 
         return selected
 
+    def choose_animal_fair_payment(self, state, player, actions, can_pay_coins):
+        """Choose an Action in hand to trash, or None to pay money."""
+        hook = getattr(getattr(self, "strategy", None), "choose_animal_fair_payment", None)
+        if hook:
+            return hook(state, player, actions, can_pay_coins)
+        if can_pay_coins:
+            return None
+        return min(actions, key=lambda card: (card.is_victory, state.get_card_cost(player, card)))
+
+    def choose_black_market_treasure(self, state, player, choices, revealed):
+        hook = getattr(getattr(self, "strategy", None), "choose_black_market_treasure", None)
+        return hook(state, player, choices, revealed) if hook else self.choose_treasure(state, choices)
+
     def choose_black_market_purchase(
         self, state: GameState, player: PlayerState, choices: list[Card]
     ) -> Optional[Card]:
         """Select a card to buy from the Black Market reveal, if any."""
 
-        affordable = [
-            card
-            for card in choices
-            if card.cost.potions <= player.potions
-            and card.cost.coins <= player.coins + player.coin_tokens
-        ]
+        hook = getattr(getattr(self, "strategy", None), "choose_black_market_purchase", None)
+        if hook:
+            return hook(state, player, choices)
+        affordable = [card for card in choices if state.can_buy_from_black_market(player, card)]
         if not affordable:
             return None
         return max(affordable, key=lambda card: (card.cost.coins, card.name))

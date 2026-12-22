@@ -5,24 +5,7 @@ Each class implements one Plunder card. Loots / pre-existing cards
 Highwayman, Pickaxe, Trickster) live elsewhere in this package.
 """
 
-import random
-
 from ..base_card import Card, CardCost, CardStats, CardType
-
-
-def _gain_random_loot(game_state, player):
-    """Gain a random face-up Loot for this player. Returns the gained card."""
-    from ..registry import get_card
-    from .loot_cards import LOOT_CARD_NAMES
-
-    loot_name = random.choice(LOOT_CARD_NAMES)
-    loot = get_card(loot_name)
-    return game_state.gain_card(player, loot)
-
-
-# ---------------------------------------------------------------------------
-# $2 cards
-# ---------------------------------------------------------------------------
 
 
 class Cage(Card):
@@ -124,7 +107,7 @@ class JewelledEgg(Card):
         )
 
     def on_trash(self, game_state, player):
-        game_state._gain_random_loot(player)
+        game_state.gain_loot(player)
 
 
 class Search(Card):
@@ -467,19 +450,11 @@ class LandingParty(Card):
             stats=CardStats(cards=2, actions=2),
             types=[CardType.ACTION, CardType.DURATION],
         )
-        self.duration_persistent = True
+
+    waits_for_event = True
 
     def play_effect(self, game_state):
-        player = game_state.current_player
-        if self not in player.duration or getattr(self, "permanent_set_aside", False):
-            player.duration.append(self)
-        game_state.landing_party_pending.setdefault(id(player), []).append(self)
-
-    def on_duration(self, game_state):
-        player = game_state.current_player
-        pending = game_state.landing_party_pending.get(id(player), [])
-        if self not in pending:
-            self.duration_persistent = False
+        game_state.current_player.duration.append(self)
 
 
 class Mapmaker(Card):
@@ -948,7 +923,7 @@ class SackOfLoot(Card):
 
     def play_effect(self, game_state):
         player = game_state.current_player
-        _gain_random_loot(game_state, player)
+        game_state.gain_loot(player)
 
 
 class KingsCache(Card):
@@ -972,8 +947,7 @@ class KingsCache(Card):
         if not game_state.move_card_from_hand_to_play(player, choice):
             return
         for _ in range(3):
-            choice.on_play(game_state)
-            game_state.fire_ally_play_hooks(player, choice)
+            game_state.play_treasure_indirectly(player, choice)
 
         from ..allies._rules import retain_multiplier
 

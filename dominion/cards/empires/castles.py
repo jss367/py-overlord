@@ -240,6 +240,7 @@ class GrandCastle(_CastleBase):
     def on_gain(self, game_state, player):
         super().on_gain(game_state, player)
 
+        game_state.reveal_cards(player, player.hand)
         count = sum(1 for c in player.hand if c.is_victory)
         count += sum(1 for c in player.in_play if c.is_victory)
         player.vp_tokens += count

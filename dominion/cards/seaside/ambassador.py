@@ -30,6 +30,7 @@ class Ambassador(Card):
                 key=lambda c: (game_state.is_action(c), game_state.is_treasure(c), c.cost.coins, c.name),
             )
 
+        game_state.reveal_card(player, choice)
         pile = game_state.supply_pile_key(choice.name)
         if pile not in game_state.supply or pile in game_state.non_supply_pile_names:
             return

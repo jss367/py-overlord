@@ -70,6 +70,10 @@ class PlayerState:
     trickster_uses_remaining: int = 0
     trickster_set_aside: list[Card] = field(default_factory=list)
     pending_gain_set_aside: list[Card] = field(default_factory=list)
+    played_card_this_turn: bool = False
+    tracker_plays: int = 0
+    gatekeeper_attacks: int = 0
+    encampments: list[Card] = field(default_factory=list)
     pending_charms: list[Card] = field(default_factory=list)
     walled_villages_played: int = 0
     fortune_doubled_this_turn: bool = False
@@ -333,6 +337,10 @@ class PlayerState:
         self.trickster_uses_remaining = 0
         self.trickster_set_aside = []
         self.pending_gain_set_aside = []
+        self.played_card_this_turn = False
+        self.tracker_plays = 0
+        self.gatekeeper_attacks = 0
+        self.encampments = []
         self.pending_charms = []
         self.walled_villages_played = 0
         self.fortune_doubled_this_turn = False
@@ -506,6 +514,8 @@ class PlayerState:
             for card in self.discard:
                 pile = game_state.supply_pile_key(card.name) if game_state else card.name
                 if pile == self.fated_pile:
+                    if game_state:
+                        game_state.reveal_card(self, card)
                     fated_top.append(card)
                 else:
                     others_kept.append(card)
@@ -623,6 +633,7 @@ class PlayerState:
             self.island_mat,
             self.trickster_set_aside,
             self.pending_gain_set_aside,
+            self.encampments,
             self.caged_cards,
             self.cage_returns,
             self.delayed_cards,

@@ -16,7 +16,7 @@ class Piazza(Project):
         if not player.deck:
             return
 
-        top = player.deck.pop()
+        top = game_state.reveal_card(player, player.deck.pop())
 
         if game_state.is_action(top):
             player.in_play.append(top)

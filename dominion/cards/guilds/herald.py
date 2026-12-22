@@ -20,7 +20,7 @@ class Herald(Card):
         if not player.deck:
             return
 
-        card = player.deck.pop()
+        card = game_state.reveal_card(player, player.deck.pop())
         if game_state.is_action(card):
             player.in_play.append(card)
             card.on_play(game_state)

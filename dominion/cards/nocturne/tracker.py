@@ -1,6 +1,6 @@
 """Tracker — $2 Action.
 
-+$1. Receive a Boon. (Heirloom: Pouch.)
++$1. Optionally topdeck gains this turn. Receive a Boon. (Heirloom: Pouch.)
 """
 
 from ..base_card import Card, CardCost, CardStats, CardType
@@ -20,4 +20,5 @@ class Tracker(Card):
 
     def play_effect(self, game_state):
         player = game_state.current_player
+        player.tracker_plays += 1
         game_state.receive_boon(player)

@@ -35,6 +35,7 @@ class Pillage(Card):
         def attack_target(target):
             if len(target.hand) < 5:
                 return
+            game_state.reveal_cards(target, target.hand)
             game_state.log_callback(
                 (
                     "action",

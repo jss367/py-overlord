@@ -107,7 +107,7 @@ class GainEvent:
                 self.add(owner, 'trader', trader, source=card, priority=25,
                          eligible=lambda c=card: c in player.hand and self.movable()
                          and state.supply.get('Silver', 0) > 0
-                         and state._resolve_changeling_pile_name(gained) is not None,
+                         and state.can_return_to_pile(gained),
                          dynamic=True)
             elif owner is player and card.name == 'Sleigh':
                 def sleigh(c=card):
@@ -246,6 +246,13 @@ def resolve_gain_effects(state, player, gained, *, in_play, cargo_ships, owner_c
                 eligible=event.movable if prophecy.name in {'Rapid Expansion', 'Progress'} else lambda: True)
     add('trade_route', lambda: state._handle_trade_route_token(gained), priority=22,
         eligible=lambda: bool(state.trade_route_tokens_on_piles.get(state.supply_pile_key(gained.name))))
+    if player.tracker_plays:
+        def tracker():
+            if player.ai.should_topdeck_with_tracker(state, player, gained):
+                event.move(player.deck)
+
+        for _ in range(player.tracker_plays):
+            add('tracker', tracker, priority=31, eligible=event.movable)
     if any(c.name == 'Royal Seal' for c in in_play):
         add('royal_seal', lambda: state._handle_royal_seal_reaction(player, gained, active_at_gain=True), priority=31, eligible=event.movable)
     for project in list(player.projects):
@@ -330,24 +337,6 @@ def resolve_gain_effects(state, player, gained, *, in_play, cargo_ships, owner_c
             for _ in range(pending):
                 state.gain_from_supply(player, gained.name)
         add('mirror', mirror, priority=71)
-    if state.is_treasure(gained) and state.landing_party_pending.get(id(player)):
-        pending_landings = list(state.landing_party_pending[id(player)])
-        state.landing_party_pending[id(player)] = []
-        for landing in pending_landings:
-            def land(c=landing):
-                # The source and the gain move independently. A virtual or
-                # trashed source cannot reappear as a physical owned card.
-                legacy_duration_zone = c in player.duration and c not in state.trash and not any(c in z for z in (player.hand,player.deck,player.discard)) and not getattr(c,'returned_to_supply',False)
-                if (c in player.in_play or legacy_duration_zone) and not getattr(c, 'virtual_supply_play', False) and not getattr(c, 'permanent_set_aside', False):
-                    if c in player.in_play:
-                        player.in_play.remove(c)
-                    player.deck.append(c)
-                if c not in state.landing_party_pending.get(id(player), []):
-                    while c in player.duration:
-                        player.duration.remove(c)
-                    c.duration_persistent = False
-                event.move(player.deck)
-            add('landing_party', land, source=landing, priority=72)
     if player is state.turn_player and state.is_treasure(gained) and player.mining_road_uses:
         add('mining_road', lambda: state._handle_mining_road_gain(player, gained), priority=73,
             eligible=lambda: player.mining_road_uses > 0 and event.movable())
@@ -392,7 +381,7 @@ def resolve_gain_effects(state, player, gained, *, in_play, cargo_ships, owner_c
         event.result = state._maybe_exchange_for_changeling(player, gained, cost_at_gain=gained_cost.coins)
     def changeling_eligible():
         return (gained.name != 'Changeling' and state.supply.get('Changeling', 0) > 0
-                and event.movable() and state._resolve_changeling_pile_name(gained) is not None)
+                and event.movable() and state.can_return_to_pile(gained))
     if 'Changeling' in state.supply and gained_cost.coins >= 3:
         add('changeling', changeling, priority=99, eligible=changeling_eligible)
     return event.resolve()

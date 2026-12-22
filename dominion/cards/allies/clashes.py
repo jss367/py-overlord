@@ -56,6 +56,7 @@ class Archer(_Clashes):
                 max(target.hand, key=lambda c: (c.cost.coins, c.name)),
             )
             revealed = [c for c in target.hand if c is not safe]
+            game_state.reveal_cards(target, revealed)
             chosen = decide(
                 game_state,
                 p,

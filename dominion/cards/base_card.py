@@ -223,6 +223,15 @@ class Card:
         if way_proxy_run:
             game_state._way_proxy_play_active = False
 
+        # Direct plays (including Night and some start-of-turn effects) may
+        # bypass the Action and Treasure helpers. A nested play cannot claim
+        # an outer play's Landing Party.
+        landings = ()
+        if not way_proxy_run and not getattr(player, "played_card_this_turn", False):
+            begin = getattr(game_state, "_begin_card_play", None)
+            if begin is not None:
+                landings = begin(player, self)
+
         # Only Champions already active when this play began give a bonus.
         champions = player.champions_in_play
         # Rising Sun: "+1 Sun" always appears first on Omens, before any
@@ -301,6 +310,9 @@ class Card:
                     react(game_state, player, self)
                 except AttributeError:
                     pass
+
+        if landings:
+            game_state._finish_landing_parties(player, landings)
 
     def play_effect(self, game_state):
         """Additional effects when card is played. Override in subclasses."""

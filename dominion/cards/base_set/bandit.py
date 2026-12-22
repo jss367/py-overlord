@@ -35,7 +35,7 @@ class Bandit(Card):
                     target.shuffle_discard_into_deck()
                 if not target.deck:
                     break
-                revealed.append(target.deck.pop())
+                revealed.append(game_state.reveal_card(target, target.deck.pop()))
 
             if not revealed:
                 return

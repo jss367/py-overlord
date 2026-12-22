@@ -28,7 +28,7 @@ class Tribute(Card):
                 left.shuffle_discard_into_deck()
             if not left.deck:
                 break
-            revealed.append(left.deck.pop())
+            revealed.append(game_state.reveal_card(left, left.deck.pop()))
 
         # Apply effects per differently-named card revealed.
         seen_names: set[str] = set()

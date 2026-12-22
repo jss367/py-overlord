@@ -19,6 +19,7 @@ class Crossroads(Card):
         from dominion.ways.chameleon import chameleon_plus_cards
 
         player = game_state.current_player
+        game_state.reveal_cards(player, player.hand)
 
         # Crossroads is already in play, so it never reveals itself; the
         # count is of the hand as it stands when the card resolves.

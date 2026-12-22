@@ -20,6 +20,7 @@ class Envoy(Card):
             drawn = player.draw_cards(1)
             if not drawn:
                 break
+            game_state.reveal_cards(player, drawn)
             drawn_cards.extend(drawn)
 
         if not drawn_cards:

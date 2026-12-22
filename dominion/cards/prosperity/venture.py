@@ -16,7 +16,7 @@ class Venture(Card):
         while player.deck or player.discard:
             if not player.deck:
                 player.shuffle_discard_into_deck()
-            card = player.deck.pop()
+            card = game_state.reveal_card(player, player.deck.pop())
             if game_state.is_treasure(card):
                 player.in_play.append(card)
                 card.on_play(game_state)

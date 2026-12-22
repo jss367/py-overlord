@@ -20,6 +20,7 @@ if TYPE_CHECKING:
 def cleanup_turn(state: GameState) -> None:
     """Resolve cleanup for the active player, then select the next turn."""
     player = state.current_player
+    return_encampments(state)
     _resolve_cleanup_triggers(state, player)
     # An unqualified Taskmaster (and its multiplier) leaves play now, not
     # next turn. Later plays of a shared source are the unqualified suffix.
@@ -37,6 +38,13 @@ def cleanup_turn(state: GameState) -> None:
         owner.deck.append(card)
     _finish_turn(state, player, outpost_extra_turn)
     _advance_player(state, player, outpost_extra_turn, journey_extra_turn)
+
+
+def return_encampments(state: GameState) -> None:
+    for owner in state.players:
+        for card in owner.encampments:
+            state._restore_to_supply_pile(card)
+        owner.encampments.clear()
 
 
 def _discard_off_turn_duplicates(state: GameState) -> list[tuple[PlayerState, Card]]:
@@ -226,7 +234,7 @@ def _discard_cards(state: GameState, player: PlayerState) -> tuple[list[Card], b
         if (
             state.is_treasure(card)
             and getattr(player, "panic_active", False)
-            and card.name in state.supply
+            and state.can_return_to_pile(card)
         ):
             return False
         if (
@@ -307,7 +315,7 @@ def _discard_cards(state: GameState, player: PlayerState) -> tuple[list[Card], b
         elif (
             state.is_treasure(card)
             and getattr(player, "panic_active", False)
-            and card.name in state.supply
+            and state.can_return_to_pile(card)
         ):
             # Rising Sun Panic: discarded Treasures return to their pile
             # (essentially a one-shot Treasure under Panic).
@@ -474,6 +482,8 @@ def _finish_turn(
         other.actions_this_turn = 0
         other.saunas_played = 0
         other.pending_charms.clear()
+        other.played_card_this_turn = False
+        other.tracker_plays = 0
         if other is player:
             continue
         # An off-turn Way can gain the reactor cards (Worm's Estate, Rat's

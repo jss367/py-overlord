@@ -31,7 +31,7 @@ class Cardinal(Card):
                         target.shuffle_discard_into_deck()
                     if not target.deck:
                         break
-                    revealed.append(target.deck.pop())
+                    revealed.append(game_state.reveal_card(target, target.deck.pop()))
 
                 # The target Exiles exactly one card costing $3-$6 (their
                 # choice) to their own Exile mat and discards the rest.

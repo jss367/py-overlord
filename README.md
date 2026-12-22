@@ -246,7 +246,7 @@ unrelated `generated_strategies` package was already imported, discovery raises
 an import error rather than mixing packages.
 
 For the 544-card rules audit, see the [audit results by expansion](docs/card-rules-results.md),
-[interaction tests and remaining engine work](docs/card-rules-follow-ups.md) and
+[card fixes and interaction tests](docs/card-rules-follow-ups.md) and
 [how to reproduce the checks](docs/card-rules-audit.md).
 
 For reusable card decisions, strategy override hooks, and the optimization

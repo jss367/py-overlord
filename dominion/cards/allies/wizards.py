@@ -89,7 +89,7 @@ class Sorcerer(WizardsSplitCard):
 
             def attack(target):
                 named = self._name_card(game_state, target)
-                revealed = self._peek_top_after_shuffle(target)
+                revealed = game_state.reveal_card(target, self._peek_top_after_shuffle(target))
                 if revealed is None or revealed.name == named:
                     return
                 if game_state.supply.get("Curse", 0) <= 0:

@@ -17,6 +17,7 @@ class ShantyTown(Card):
 
     def play_effect(self, game_state):
         player = game_state.current_player
+        game_state.reveal_cards(player, player.hand)
         # "Reveal your hand": no game effect besides allowing the bonus.
         # If no Action cards in hand (after Shanty Town has left), +2 Cards.
         if not any(game_state.is_action(card) for card in player.hand):

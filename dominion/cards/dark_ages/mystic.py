@@ -26,7 +26,7 @@ class Mystic(Card):
         if not player.deck:
             return
 
-        top = player.deck[-1]
+        top = game_state.reveal_card(player, player.deck[-1])
         if top.name == named:
             player.deck.pop()
             player.hand.append(top)

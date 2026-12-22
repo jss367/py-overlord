@@ -5,7 +5,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from typing import Literal, Optional
 
-from dominion.cards.base_card import Card
+from dominion.cards.base_card import Card, CardType
 from dominion.ai import tactical_defaults
 from dominion.cards.printed_coin_instructions import ACTIONS_WITH_PRINTED_COINS
 from dominion.cards.registry import get_all_card_names, get_card
@@ -39,6 +39,7 @@ class GameState:
     players: list[PlayerState]
     supply: dict[str, int] = field(default_factory=dict)
     ordered_supply_piles: dict[tuple, list[str]] = field(default_factory=dict)
+    loot_pile: list[Card] | None = field(default=None, init=False)
     black_market_deck: list[str] = field(default_factory=list)
     trash: list[Card] = field(default_factory=list)
     events: list = field(default_factory=list)
@@ -94,7 +95,6 @@ class GameState:
     hasty_set_aside: dict = field(default_factory=dict)  # PlayerState id -> list[Card]
     patient_mat: dict = field(default_factory=dict)  # PlayerState id -> list[Card]
     # Plunder card / event state hooks
-    landing_party_pending: dict = field(default_factory=dict)
     enlarge_pending: dict = field(default_factory=dict)
     rush_pending: dict = field(default_factory=dict)
     mirror_pending: dict = field(default_factory=dict)
@@ -178,7 +178,7 @@ class GameState:
         # These ownership maps use object IDs rather than player indices.
         # Rebind their keys to the copied players for scoring and simulation.
         player_ids = {id(old): id(clone) for old, clone in zip(self.players, new.players)}
-        for name in ("hasty_set_aside", "patient_mat", "mirror_pending", "landing_party_pending"):
+        for name in ("hasty_set_aside", "patient_mat", "mirror_pending"):
             new.__dict__[name] = {
                 player_ids.get(key, key): cards
                 for key, cards in new.__dict__[name].items()
@@ -594,6 +594,7 @@ class GameState:
                 )
             )
             return False
+        landings = self._begin_card_play(player, card)
         replay_owners = self._claim_noncommand_replays(player, card) if shared_play_hooks else []
         harbor_pending = getattr(player, "harbor_village_pending", 0)
         player.harbor_village_pending = 0
@@ -650,6 +651,7 @@ class GameState:
         training_pile = getattr(player, "training_pile", None)
         if training_pile and self.supply_pile_key(card.name) == self.supply_pile_key(training_pile):
             player.coins += 1
+        self._finish_landing_parties(player, landings)
         self.fire_prophecy_action_hooks(player, card)
         if shared_play_hooks:
             self.fire_ally_play_hooks(player, card)
@@ -889,6 +891,11 @@ class GameState:
                 self.original_kingdom_pile_names.update(c.pile_order)
         self.setup_supply(kingdom_cards)
         self.events = events or []
+        if self.loot_pile is None and (
+            any(event.name in {"Foray", "Invasion", "Peril", "Looting", "Prosper"} for event in self.events)
+            or "Cursed" in (traits or {}).values() or "Cursed" in (traits or {})
+        ):
+            self._setup_loot()
         self.projects = projects or []
         self.ways = ways or []
         self.allies = allies or []
@@ -1120,6 +1127,7 @@ class GameState:
         # Shaman flags.
         self._charlatan_seen = False
         self._shaman_seen = False
+        self.loot_pile = None
         self.ordered_supply_piles = {}
         self.non_supply_pile_names = set()
         self.ferryman_card_name = ""
@@ -1218,6 +1226,9 @@ class GameState:
             self._setup_ferryman_pile(kingdom_cards)
 
         self._setup_dark_ages_piles(kingdom_cards)
+        loot_sources = {"Wealthy Village", "Pickaxe", "Sack of Loot", "Search", "Jewelled Egg", "Cutthroat"}
+        if loot_sources.intersection(self.supply) or loot_sources.intersection(self.black_market_deck):
+            self._setup_loot()
         # Footpad's rule survives removal of the pile or the only Black Market copy.
         self.footpad_in_game = "Footpad" in self.supply or "Footpad" in self.black_market_deck
 
@@ -1546,7 +1557,7 @@ class GameState:
                 continue
             if card.name in {"Copper", "Silver", "Gold", "Estate", "Duchy", "Province", "Curse", "Platinum", "Colony"}:
                 continue
-            if card.name in {"Horse", "Spoils", "Ruins"}:
+            if CardType.LOOT in card.types or card.name in {"Horse", "Spoils", "Ruins"}:
                 continue
             deck.append(card.name)
         random.shuffle(deck)
@@ -2353,6 +2364,7 @@ class GameState:
                 "remaining_actions": player.actions - 1,
                 "hand": [c.name for c in player.hand if c != choice],
             }
+            landings = self._begin_card_play(player, choice)
             action_desc = f"plays {choice}"
             replay_owners = self._claim_noncommand_replays(player, choice)
             replay_before = Counter(player.duration + player.multiplied_durations)
@@ -2390,6 +2402,7 @@ class GameState:
                 )
                 if training_pile and self.supply_pile_key(choice.name) == self.supply_pile_key(training_pile):
                     player.coins += 1
+                self._finish_landing_parties(player, landings)
                 # Allies that react to plays still fire when an Action is
                 # played using a Way: the card itself was played, just with
                 # different text. Match the non-Way branch's behaviour.
@@ -2485,6 +2498,9 @@ class GameState:
                     if training_pile and self.supply_pile_key(choice.name) == self.supply_pile_key(training_pile):
                         player.coins += 1
 
+                    if landings:
+                        self._finish_landing_parties(player, landings)
+                        landings = ()
                     # NOTE: Adventures pile-token bonuses (+1 Card / +1 Action
                     # / +1 Buy / +$1) and Champion's "+1 Action per Action
                     # play" are now applied inside ``Card.on_play`` so they
@@ -2743,6 +2759,7 @@ class GameState:
                 self.logger.current_metrics.cards_played.get(choice.name, 0) + 1
             )
 
+        landings = self._begin_card_play(player, choice)
         replay_owners = self._claim_noncommand_replays(player, choice)
         self._maybe_kiln_gain(player, choice)
         coins_before = player.coins
@@ -2764,6 +2781,7 @@ class GameState:
                 self._fire_urchin_reaction(player, choice)
 
         play_instructions(suppressed=blocked)
+        self._finish_landing_parties(player, landings)
         # Resolve this play's Ally hook before a replay can change Favors.
         self.fire_ally_play_hooks(player, choice)
         # Plunder Reckless trait: Treasures from Reckless pile play twice.
@@ -2953,7 +2971,7 @@ class GameState:
                 self.logger.current_metrics.cards_bought.get(card.name, 0) + 1
             )
 
-        cost = self.get_card_cost(player, card)
+        cost = self._purchase_coin_cost(player, card)
         coins_spent = min(player.coins, cost)
         tokens_spent = max(0, cost - coins_spent)
         remaining_coins = player.coins - coins_spent
@@ -3189,6 +3207,41 @@ class GameState:
 
         return max(0, cost)
 
+    def _can_pay_for_card(self, player, card, available_coins):
+        if card.cost.potions > player.potions:
+            return False
+        return self.get_card_cost(player, card) <= available_coins or (
+            card.name == "Animal Fair" and any(self.is_action(c) for c in player.hand)
+        )
+
+    def can_buy_from_black_market(self, player, card):
+        return (
+            not player.debt and not player.mission_no_buy_turn
+            and card.name not in player.banned_buys
+            and not (player.cannot_buy_actions and self.is_action(card))
+            and card.may_be_bought(self)
+            and self._can_pay_for_card(player, card, player.coins + player.coin_tokens)
+        )
+
+    def _purchase_coin_cost(self, player, card):
+        """Commit any alternate payment. Printed costs and free gains stay unchanged."""
+        cost = self.get_card_cost(player, card)
+        if card.name != "Animal Fair":
+            return cost
+        can_pay = player.coins + player.coin_tokens >= cost
+        actions = [c for c in player.hand if self.is_action(c)]
+        if actions:
+            chosen = player.ai.choose_animal_fair_payment(self, player, list(actions), can_pay)
+            if chosen not in actions and not can_pay:
+                chosen = actions[0]
+            if chosen in actions:
+                player.hand.remove(chosen)
+                self.trash_card(player, chosen)
+                return 0
+        if not can_pay:
+            raise ValueError("Animal Fair requires payment or an Action in hand")
+        return cost
+
     def _get_affordable_cards(self, player, *, available_coins=None):
         """Legal buys at current or read-only projected spendable currency.
 
@@ -3225,10 +3278,8 @@ class GameState:
                 else:
                     card = get_card(card_name)
                     pile_buyable = card.may_be_bought(self)
-                cost = self.get_card_cost(player, card)
                 if (
-                    cost <= available_coins
-                    and card.cost.potions <= player.potions
+                    self._can_pay_for_card(player, card, available_coins)
                     and pile_buyable
                     and card_name not in player.banned_buys
                     and (not player.cannot_buy_actions or not self.is_action(card))
@@ -3297,7 +3348,7 @@ class GameState:
 
     def _complete_purchase(self, player, card):
         """Helper to complete a card purchase."""
-        cost = self.get_card_cost(player, card)
+        cost = self._purchase_coin_cost(player, card)
         coins_spent = min(player.coins, cost)
         tokens_spent = max(0, cost - coins_spent)
         player.buys -= 1
@@ -3501,6 +3552,8 @@ class GameState:
                 else get_card(card.name)
             )
             clone._commit_buy(clone_player, clone_card)
+            from .cleanup import return_encampments
+            return_encampments(clone)
 
             if not clone._normal_game_end_reached():
                 return False
@@ -3656,6 +3709,17 @@ class GameState:
         has_cards_to_draw = total_cards > 0
 
         return not (has_actions or has_treasures or can_buy_copper or has_cards_to_draw)
+
+    def reveal_card(self, player, card):
+        """Notify the revealing player. Looking at or drawing a card is separate."""
+        react = getattr(card, "on_reveal", None)
+        if react is not None:
+            react(self, player)
+        return card
+
+    def reveal_cards(self, player, cards):
+        for card in cards:
+            self.reveal_card(player, card)
 
     def draw_cards(self, player: PlayerState, count: int) -> list[Card]:
         """Draw cards for a player and log the result."""
@@ -4108,8 +4172,7 @@ class GameState:
         # ("Knights"/"Ruins") that does NOT match the gained card's name
         # (e.g. "Sir Martin"). Resolve the owning pile by checking
         # is_knight/is_ruins first, then falling back to a pile_order scan.
-        pile_name = self._resolve_changeling_pile_name(gained_card)
-        if pile_name is None:
+        if not self.can_return_to_pile(gained_card):
             return gained_card
         # Exchanges may also return a card initially gained set aside, but
         # cannot follow it after another gain effect has moved it away.
@@ -4164,6 +4227,9 @@ class GameState:
                 return pile_key
         return None
 
+    def can_return_to_pile(self, card):
+        return CardType.LOOT in card.types or self._resolve_changeling_pile_name(card) is not None
+
     def _restore_to_supply_pile(self, card: Card) -> bool:
         """Restore one copy of ``card`` to its Supply pile.
 
@@ -4172,6 +4238,14 @@ class GameState:
         a pile was actually restored, False otherwise.
         """
 
+        if CardType.LOOT in card.types:
+            if self.loot_pile is None:
+                self._setup_loot()
+            self.loot_pile.append(card)
+            card.returned_to_supply = True
+            if card.name in self.supply:
+                self.supply[card.name] += 1
+            return True
         pile_name = self._resolve_changeling_pile_name(card)
         if pile_name is None:
             return False
@@ -4202,7 +4276,7 @@ class GameState:
 
         trait = self.pile_trait(gained_card.name)
         if trait == "Cursed":
-            self._gain_random_loot(player)
+            self.gain_loot(player)
             self.give_curse_to_player(player)
 
         if trait == "Rich":
@@ -4233,15 +4307,33 @@ class GameState:
                 if card is not None:
                     self.gain_card(player, card)
 
-    def _gain_random_loot(self, player: PlayerState):
-        """Gain a random face-up Loot."""
-        import random
+    def _setup_loot(self):
+        from dominion.cards.plunder import LOOT_CARD_NAMES
 
-        from ..cards.registry import get_card
-        from ..cards.plunder import LOOT_CARD_NAMES
+        # Hand-built states may specify a partial (even empty) inventory.
+        explicit = [name for name in LOOT_CARD_NAMES if name in self.supply]
+        self.non_supply_pile_names.update(explicit)
+        self.loot_pile = [
+            get_card(name) for name in (explicit or LOOT_CARD_NAMES)
+            for _ in range(self.supply[name] if explicit else 2)
+        ]
+        random.shuffle(self.loot_pile)
 
-        loot_name = random.choice(LOOT_CARD_NAMES)
-        return self.gain_card(player, get_card(loot_name))
+    def gain_loot(self, player, *, to_hand=False, play=False):
+        """Draw from the same face-down, non-Supply pile for every source."""
+        if self.loot_pile is None:
+            self._setup_loot()
+        if not self.loot_pile:
+            return None
+        loot = self.loot_pile.pop()
+        if loot.name in self.supply:
+            self.supply[loot.name] -= 1
+        result = self.gain_card(player, loot, from_supply=False, to_hand=to_hand)
+        if play and self.gain_is_movable(player, loot):
+            self._remove_gained_card_from_zones(player, loot)
+            player.in_play.append(loot)
+            self.play_treasure_indirectly(player, loot)
+        return result
 
     def _handle_mirror_gain(self, player: PlayerState, gained_card: Card) -> None:
         if not self.is_action(gained_card):
@@ -4260,33 +4352,23 @@ class GameState:
         if copy is not None:
             self.gain_card(player, copy)
 
-    def _handle_landing_party_gain(self, player: PlayerState, gained_card: Card, *, landing=None) -> None:
-        if not self.is_treasure(gained_card):
-            return
-        if landing is None:
-            pending = self.landing_party_pending.get(id(player))
-            if not pending:
-                return
-            landing = pending.pop(0)
-        # Locate and remove the gained card from wherever it landed
-        # (discard, deck, or hand via gain-to-hand effects). If we cannot
-        # find it, abandon the Landing Party trigger rather than re-queueing
-        # forever — the gain has already been processed by the caller.
-        if gained_card in player.discard:
-            player.discard.remove(gained_card)
-        elif gained_card in player.deck:
-            player.deck.remove(gained_card)
-        elif gained_card in player.hand:
-            player.hand.remove(gained_card)
-        else:
-            return
-        if landing in player.duration:
-            player.duration.remove(landing)
-        if landing in player.in_play:
-            player.in_play.remove(landing)
-        if not getattr(landing, "permanent_set_aside", False) and not getattr(landing, "virtual_supply_play", False):
-            player.deck.append(landing)
-        player.deck.append(gained_card)
+    def _begin_card_play(self, player, card):
+        """Reserve Landing Parties before a first play can play another card."""
+        if player.played_card_this_turn:
+            return ()
+        player.played_card_this_turn = True
+        if not player.duration or not self.is_treasure(card):
+            return ()
+        return [c for c in player.duration if c.name == "Landing Party"]
+
+    def _finish_landing_parties(self, player, landings):
+        for source in landings:
+            if source in player.duration:
+                player.duration.remove(source)
+            if source in player.in_play:
+                player.in_play.remove(source)
+                self._cover_gained_deck_top(player, source)
+                player.deck.append(source)
 
     def _handle_deliver_gain(self, player: PlayerState, gained_card: Card) -> None:
         """Handle a Deliver event "set aside next gain" trigger.
@@ -4372,7 +4454,7 @@ class GameState:
         if not player.ai.should_reveal_trader(self, player, original_card, to_deck=to_deck):
             return actual_card
 
-        if self._resolve_changeling_pile_name(original_card) is None:
+        if not self.can_return_to_pile(original_card):
             return actual_card
         # The gain event owns stop-moving eligibility. This also protects
         # callers that try to exchange a card after a prior reaction moved it.
@@ -4706,6 +4788,10 @@ class GameState:
         # (Diplomat, Secret Chamber). They don't block the attack itself.
         self._maybe_react_diplomat(target)
         self._maybe_react_secret_chamber(target)
+        if attacker is not target:
+            for card in list(target.hand):
+                if card.name == "Beggar" and card in target.hand:
+                    card.react_before_attack(self, target, attacker, attack_card)
         if self._player_blocks_attack(target, attacker, attack_card):
             return
 
@@ -4842,6 +4928,7 @@ class GameState:
             for card in player.hand:
                 if card.name == self.bane_card_name:
                     if player.ai.should_reveal_bane(self, player):
+                        self.reveal_card(player, card)
                         self.log_callback(
                             (
                                 "action",

@@ -14,6 +14,7 @@ class Magnate(Card):
 
     def play_effect(self, game_state):
         player = game_state.current_player
+        game_state.reveal_cards(player, player.hand)
         # Use the game's Treasure check so Curses count when Charlatan is in
         # the kingdom (Prosperity 2E: Curse becomes Curse-Treasure for the
         # entire game).

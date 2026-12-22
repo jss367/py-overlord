@@ -460,20 +460,18 @@ def test_frigate_attacks_to_four_next_turn():
     assert len(foe.hand) == 4
 
 
-def test_landing_party_top_decks_treasure():
+def test_landing_party_waits_for_first_treasure_to_finish():
     state = _make_state()
     player = state.current_player
-    lp = get_card("Landing Party")
-    state.landing_party_pending.setdefault(id(player), []).append(lp)
-    player.duration.append(lp)
-    # Now gain a Silver - landing party should top-deck both.
-    state.supply["Silver"] -= 1
-    state.gain_card(player, get_card("Silver"))
-    # Top of deck (last position) should be the Silver, with LP just below.
-    assert len(player.deck) >= 2
-    top_two = [c.name for c in player.deck[-2:]]
-    assert "Silver" in top_two
-    assert "Landing Party" in top_two
+    landing = get_card("Landing Party")
+    player.duration = [landing]
+    player.in_play = [landing]
+    player.deck = [get_card("Estate"), get_card("Silver")]
+    treasure = get_card("Copper")
+    treasure.play_effect = lambda s: s.draw_cards(player, 2)
+    state.play_treasure_indirectly(player, treasure)
+    assert player.deck == [landing]
+    assert landing not in player.in_play + player.duration
 
 
 def test_mining_road_plays_gained_treasure_without_gaining_another():
@@ -618,27 +616,17 @@ def test_fortune_hunter_plays_treasure_from_top_of_deck():
     assert player.coins == pre_coins + 4
 
 
-def test_landing_party_top_decks_treasure_gained_to_hand():
-    """Regression for PR #193 review: Landing Party should resolve even when
-    the gained Treasure was placed somewhere other than discard/deck (e.g.
-    Mine's gain-to-hand)."""
+def test_landing_party_ignores_gains_and_treasure_after_action():
     state = _make_state()
     player = state.current_player
-    lp = get_card("Landing Party")
-    state.landing_party_pending.setdefault(id(player), []).append(lp)
-    player.duration.append(lp)
-    # Simulate a treasure that's already been placed in hand by some prior
-    # gain-to-hand effect; the on-gain handler still needs to find and
-    # top-deck it.
-    silver = get_card("Silver")
-    player.hand.append(silver)
-    # Invoke the gain hook directly with the in-hand card.
-    state._handle_landing_party_gain(player, silver)
-    # Silver should now be on top of the deck along with Landing Party.
-    assert silver not in player.hand
-    top_two = [c.name for c in player.deck[-2:]]
-    assert "Silver" in top_two
-    assert "Landing Party" in top_two
+    landing = get_card("Landing Party")
+    player.duration = [landing]
+    player.in_play = [landing]
+    silver = state.gain_from_supply(player, "Silver", destination="hand")
+    assert silver in player.hand
+    state.play_action_indirectly(player, get_card("Village"))
+    state.play_treasure_indirectly(player, get_card("Gold"))
+    assert landing in player.in_play and landing in player.duration
 
 
 def test_secluded_shrine_updates_turn_trash_count():
