@@ -39,6 +39,7 @@ code { overflow-wrap: anywhere }
 <nav><a href="index.html">Strategy index</a><a href="../boards/butcher-sentry.html">All ten piles</a><a href="double-smithy.html">Double Smithy rules</a></nav>
 <header>
 <h1>How Butcher and Smithy beat single Smithy</h1>
+<p>For the stronger follow-up, see <a href="sentry-artisan-strategy-guide.html">How Sentry and Artisan beat Butcher and Smithy</a>.</p>
 <p><strong>Buy one Butcher and one Smithy.</strong> Together they scored 63.6% against the original single-Smithy deck over 4,000 games. The same matchup scored 63.36% in another 4,000 games. Both players took the first turn equally often.</p>
 </header>
 <h2>What to buy</h2>
@@ -78,7 +79,7 @@ code { overflow-wrap: anywhere }
 <p>The revised search tries draw cards that replace their Action, pairing them with a card that trashes or replays cards. It also tries Butcher alone and with each kind of draw, separates gains from purchases and checks whether the hand can already buy a Province. The simulator now gives one replacement per trash as specified in the <a href="https://www.riograndegames.com/wp-content/uploads/2024/02/CornucopiaGuilds.pdf#page=4">publisher’s Butcher rules</a>. The player spends the minimum Coffers needed for the selected card. The two searches used the same seeds as before. The new proposals were informed by exploratory games on this board.</p>
 <details>
 <summary>Reproduce the new comparisons</summary>
-<p>From the repository root, run both searches with standard two-player starting decks. The first exports the recommended player to <code>reports/search/butcher_sentry/seed-61/strategy.py</code>. The second writes the Laboratory player under <code>blind-seed-501/</code>.</p>
+<p>Use <a href="https://github.com/jss367/py-overlord/tree/06c7b69f215114784c638bf603771d9af04e384a">revision 06c7b69f</a> to reproduce the searches with the strategy library at that time. From the repository root, run both searches with standard two-player starting decks. The first exports the recommended player to <code>reports/search/butcher_sentry/seed-61/strategy.py</code>. The second writes the Laboratory player under <code>blind-seed-501/</code>.</p>
 <pre>python -m dominion.search --board boards/butcher_sentry.txt \
   --seed 61 --pairs 12 --validation-pairs 1000 --workers 12
 
