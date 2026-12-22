@@ -51,6 +51,14 @@ class CuratedStrategyGuide:
 
 CURATED_STRATEGY_GUIDES = (
     CuratedStrategyGuide(
+        filename="rival-evaluation.html",
+        display_name="Choosing a Dominion Deck Against Stronger Rivals",
+        description="A ten-board test of early head-to-head matches, with identical opening rounds and repeated searches on four kingdoms.",
+        kingdom_cards=("Gardens", "Workshop", "Groundskeeper", "Ironworks", "Crossroads",
+                       "Old Witch", "Rabble", "Magnate", "Hoard", "Hunting Party", "Margrave"),
+        source_label="Fresh paired games against hidden players and the previous recommendations",
+    ),
+    CuratedStrategyGuide(
         filename="butcher-sentry-smithy-comparison.html",
         display_name="How Butcher and Smithy Beat Single Smithy",
         description="When to take Butcher, when to keep the Coffers and how two different draw cards performed against the original Smithy deck.",
@@ -2369,6 +2377,33 @@ def _strategy_sections(strategy, references):
 """
 
 
+def _playoff_details(playoff) -> str:
+    """Show selection scores separately from the independent money check."""
+    rows = []
+    for i, player in enumerate(playoff["standings"], 1):
+        opponents = "".join(
+            f'<li><strong>{match["share"]:.1%}</strong> against {escape(match["label"])}</li>'
+            for match in player["opponents"]
+        )
+        note = "" if player["complete"] else " · Reached turn limit"
+        rows.append(
+            f'<tr><td>{i}</td><td><details><summary>{escape(player["label"])}{note}</summary>'
+            f'<ol>{opponents}</ol></details></td><td>{player["money"]:.1%}</td>'
+            f'<td>{player["mean"]:.1%}</td><td>{player["score"]:.1%}</td></tr>'
+        )
+    return (
+        '<details class="technical-details"><summary>How the finalists ranked</summary>'
+        '<p>Each finalist faced Big Money and the other finalists. The score gives equal '
+        'weight to the overall average and the average of the two hardest matchups. '
+        'Complete matches take priority, then players scoring at least 50% against Big Money. '
+        'Expand a plan to see every matchup, hardest first.</p>'
+        '<div style="overflow-x:auto"><table><thead><tr><th>Rank</th><th>Plan</th>'
+        '<th>Big Money</th><th>Average</th><th>Score</th></tr></thead><tbody>'
+        + "".join(rows) + '</tbody></table></div>'
+        '<p>These games selected the challenger. The independent check used fresh shuffles.</p></details>'
+    )
+
+
 def render_search_page(strategy, board, record) -> str:
     """Show the recommendation, including any reason for keeping the incumbent."""
     direct = record["validation"]
@@ -2410,6 +2445,7 @@ def render_search_page(strategy, board, record) -> str:
   Ties count half. Games stopped at the turn limit count zero for both players.</p>
   {comparison}
   <p>{record["search_games"]:,} games went into selection. The rules below describe the recommended player.</p>
+  {_playoff_details(record["playoff"]) if record.get("playoff") else ""}
   {_typed_value_list(board.kingdom_cards, "Kingdom Cards")}
   {settings}
 </header>

@@ -22,6 +22,11 @@ class Match:
         return fmean(self.shares)
 
     @property
+    def opponent_share(self):
+        """Both players get zero in a game that hits the turn limit."""
+        return 1 - self.share - self.capped / (2 * len(self.shares))
+
+    @property
     def rank(self):
         # Never select a line because of a giant score in a capped game.
         return (not self.capped, self.share, self.margin)

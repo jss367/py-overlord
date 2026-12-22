@@ -1,0 +1,1519 @@
+{
+  "primary": {
+    "search_games_per_run": 3000,
+    "validation_pairs": 200,
+    "expert_pairs": 500,
+    "results": [
+      {
+        "board": "suzhou",
+        "expert": "Suzhou Groundskeeper Engine",
+        "seed": 1101,
+        "plans": {
+          "label": "Open Ironworks. Build 5 Groundskeeper, 4 Ironworks, 5 Crossroads before Gold, up to 1 Silver. Target Province from turn 11. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+          "family": "Gain scoring",
+          "recommended": "Suzhou Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.85875,
+            "mean_margin": 11.3875,
+            "ties": 1,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.8244061649004382,
+              0.8930938350995619
+            ]
+          }
+        },
+        "rivals": {
+          "label": "Open Ironworks. Build 2 Groundskeeper, 3 Ironworks, 2 Crossroads before Gold, up to 2 Silver. Target Province from turn 9. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+          "family": "Gain scoring",
+          "recommended": "Suzhou Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.76,
+            "mean_margin": 6.635,
+            "ties": 2,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.7185262009689186,
+              0.8014737990310814
+            ]
+          }
+        },
+        "plans_vs_expert": {
+          "games": 1000,
+          "win_share": 0.538,
+          "mean_margin": 1.418,
+          "ties": 20,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.5078760039363921,
+            0.568123996063608
+          ]
+        },
+        "rivals_vs_expert": {
+          "games": 1000,
+          "win_share": 0.622,
+          "mean_margin": 3.653,
+          "ties": 12,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.5931470055675101,
+            0.6508529944324899
+          ]
+        },
+        "rivals_vs_plans": {
+          "games": 1000,
+          "win_share": 0.6565,
+          "mean_margin": 2.348,
+          "ties": 29,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.631140625186533,
+            0.6818593748134669
+          ]
+        },
+        "first_seed": 11027000000,
+        "change": 0.08399999999999996,
+        "change_interval": [
+          0.04569290079972697,
+          0.12230709920027305
+        ]
+      },
+      {
+        "board": "calibration/first_game",
+        "expert": "First Game Militia Market",
+        "seed": 1102,
+        "plans": {
+          "label": "2 Militia + 2 Market after Gold, Duchy 4, Estate 2",
+          "family": "combination",
+          "recommended": "First Game Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.8575,
+            "mean_margin": 10.205,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.8229907604755944,
+              0.8920092395244057
+            ]
+          }
+        },
+        "rivals": {
+          "label": "2 Militia + 2 Market after Gold, Duchy 4, Estate 2",
+          "family": "combination",
+          "recommended": "First Game Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.8575,
+            "mean_margin": 10.205,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.8229907604755944,
+              0.8920092395244057
+            ]
+          }
+        },
+        "plans_vs_expert": {
+          "games": 1000,
+          "win_share": 0.468,
+          "mean_margin": -1.025,
+          "ties": 0,
+          "capped": 0,
+          "status": "worse",
+          "interval": [
+            0.4393677003310469,
+            0.49663229966895317
+          ]
+        },
+        "rivals_vs_expert": {
+          "games": 1000,
+          "win_share": 0.468,
+          "mean_margin": -1.025,
+          "ties": 0,
+          "capped": 0,
+          "status": "worse",
+          "interval": [
+            0.4393677003310469,
+            0.49663229966895317
+          ]
+        },
+        "rivals_vs_plans": {
+          "games": 1000,
+          "win_share": 0.5,
+          "mean_margin": 0.0,
+          "ties": 0,
+          "capped": 0,
+          "status": "inconclusive",
+          "interval": [
+            0.5,
+            0.5
+          ]
+        },
+        "first_seed": 11037000000,
+        "change": 0.0,
+        "change_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "board": "calibration/gardens_workshop",
+        "expert": "Workshop First Gardens",
+        "seed": 1103,
+        "plans": {
+          "label": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: 10 Workshop, Gardens, Estate.",
+          "family": "Pile rush",
+          "recommended": "Gardens Workshop Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.85,
+            "mean_margin": 7.7925,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.8150529267171686,
+              0.8849470732828314
+            ]
+          }
+        },
+        "rivals": {
+          "label": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 10 Workshop, Estate.",
+          "family": "Pile rush",
+          "recommended": "Gardens Workshop Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.69,
+            "mean_margin": 4.09,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.6460388598183495,
+              0.7339611401816504
+            ]
+          }
+        },
+        "plans_vs_expert": {
+          "games": 1000,
+          "win_share": 0.5,
+          "mean_margin": 0.0,
+          "ties": 128,
+          "capped": 0,
+          "status": "inconclusive",
+          "interval": [
+            0.5,
+            0.5
+          ]
+        },
+        "rivals_vs_expert": {
+          "games": 1000,
+          "win_share": 0.926,
+          "mean_margin": 3.734,
+          "ties": 30,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.9113421023553152,
+            0.9406578976446849
+          ]
+        },
+        "rivals_vs_plans": {
+          "games": 1000,
+          "win_share": 0.926,
+          "mean_margin": 3.734,
+          "ties": 30,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.9113421023553152,
+            0.9406578976446849
+          ]
+        },
+        "first_seed": 11047000000,
+        "change": 0.42600000000000005,
+        "change_interval": [
+          0.41134210235531515,
+          0.4406578976446848
+        ]
+      },
+      {
+        "board": "calibration/chapel_witch",
+        "expert": "Chapel Witch Classic",
+        "seed": 1104,
+        "plans": {
+          "label": "2 Witch before Gold, Duchy 4, Estate 3",
+          "family": "money",
+          "recommended": "Chapel Witch Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.9675,
+            "mean_margin": 18.27,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.9502692853591399,
+              0.9847307146408601
+            ]
+          }
+        },
+        "rivals": {
+          "label": "2 Witch before Gold, Duchy 4, Estate 3",
+          "family": "money",
+          "recommended": "Chapel Witch Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.9675,
+            "mean_margin": 18.27,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.9502692853591399,
+              0.9847307146408601
+            ]
+          }
+        },
+        "plans_vs_expert": {
+          "games": 1000,
+          "win_share": 0.7,
+          "mean_margin": 6.644,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.6708291682942842,
+            0.7291708317057157
+          ]
+        },
+        "rivals_vs_expert": {
+          "games": 1000,
+          "win_share": 0.7,
+          "mean_margin": 6.644,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.6708291682942842,
+            0.7291708317057157
+          ]
+        },
+        "rivals_vs_plans": {
+          "games": 1000,
+          "win_share": 0.5,
+          "mean_margin": 0.0,
+          "ties": 0,
+          "capped": 0,
+          "status": "inconclusive",
+          "interval": [
+            0.5,
+            0.5
+          ]
+        },
+        "first_seed": 11057000000,
+        "change": 0.0,
+        "change_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "board": "minion_courtier",
+        "expert": "Minion Courtier Best Found",
+        "seed": 1105,
+        "plans": {
+          "label": "2 Courtier after Gold, Duchy 5, Estate 2",
+          "family": "money",
+          "recommended": "Minion Courtier Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.665,
+            "mean_margin": 4.69,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.6224218994220124,
+              0.7075781005779876
+            ]
+          }
+        },
+        "rivals": {
+          "label": "2 Courtier + 2 Diplomat after Gold, Duchy 4, Estate 2",
+          "family": "combination",
+          "recommended": "Minion Courtier Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.625,
+            "mean_margin": 2.74,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.5772105960380698,
+              0.6727894039619302
+            ]
+          }
+        },
+        "plans_vs_expert": {
+          "games": 1000,
+          "win_share": 0.552,
+          "mean_margin": 2.426,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.5222649971137481,
+            0.581735002886252
+          ]
+        },
+        "rivals_vs_expert": {
+          "games": 1000,
+          "win_share": 0.55,
+          "mean_margin": 1.657,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.5194686510735449,
+            0.5805313489264552
+          ]
+        },
+        "rivals_vs_plans": {
+          "games": 1000,
+          "win_share": 0.476,
+          "mean_margin": -1.529,
+          "ties": 0,
+          "capped": 0,
+          "status": "inconclusive",
+          "interval": [
+            0.44535181666693535,
+            0.5066481833330646
+          ]
+        },
+        "first_seed": 11067000000,
+        "change": -0.0020000000000000018,
+        "change_interval": [
+          -0.04259178905127923,
+          0.038591789051279225
+        ]
+      },
+      {
+        "board": "stables_highway",
+        "expert": "Stables Highway Best Found",
+        "seed": 1106,
+        "plans": {
+          "label": "2 Margrave + 2 Highway after Gold, Duchy 4, Estate 2",
+          "family": "combination",
+          "recommended": "Stables Highway Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.8375,
+            "mean_margin": 9.475,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.8025966378953545,
+              0.8724033621046455
+            ]
+          }
+        },
+        "rivals": {
+          "label": "2 Margrave + 2 Highway after Gold, Duchy 4, Estate 2",
+          "family": "combination",
+          "recommended": "Stables Highway Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.8375,
+            "mean_margin": 9.475,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.8025966378953545,
+              0.8724033621046455
+            ]
+          }
+        },
+        "plans_vs_expert": {
+          "games": 1000,
+          "win_share": 0.57,
+          "mean_margin": 2.169,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.5408159118374737,
+            0.5991840881625262
+          ]
+        },
+        "rivals_vs_expert": {
+          "games": 1000,
+          "win_share": 0.57,
+          "mean_margin": 2.169,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.5408159118374737,
+            0.5991840881625262
+          ]
+        },
+        "rivals_vs_plans": {
+          "games": 1000,
+          "win_share": 0.5,
+          "mean_margin": 0.0,
+          "ties": 0,
+          "capped": 0,
+          "status": "inconclusive",
+          "interval": [
+            0.5,
+            0.5
+          ]
+        },
+        "first_seed": 11077000000,
+        "change": 0.0,
+        "change_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "board": "groundskeeper_margrave",
+        "expert": "Margrave Library Monument Engine",
+        "seed": 1107,
+        "plans": {
+          "label": "Engine Fishing Village + Margrave",
+          "family": "engine",
+          "recommended": "Groundskeeper Margrave Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.81,
+            "mean_margin": 12.2,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.7707346653122716,
+              0.8492653346877285
+            ]
+          }
+        },
+        "rivals": {
+          "label": "Engine Fishing Village + Margrave",
+          "family": "engine",
+          "recommended": "Groundskeeper Margrave Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.81,
+            "mean_margin": 12.2,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.7707346653122716,
+              0.8492653346877285
+            ]
+          }
+        },
+        "plans_vs_expert": {
+          "games": 1000,
+          "win_share": 0.395,
+          "mean_margin": -2.801,
+          "ties": 0,
+          "capped": 0,
+          "status": "worse",
+          "interval": [
+            0.3651120275251963,
+            0.42488797247480375
+          ]
+        },
+        "rivals_vs_expert": {
+          "games": 1000,
+          "win_share": 0.395,
+          "mean_margin": -2.801,
+          "ties": 0,
+          "capped": 0,
+          "status": "worse",
+          "interval": [
+            0.3651120275251963,
+            0.42488797247480375
+          ]
+        },
+        "rivals_vs_plans": {
+          "games": 1000,
+          "win_share": 0.5,
+          "mean_margin": 0.0,
+          "ties": 0,
+          "capped": 0,
+          "status": "inconclusive",
+          "interval": [
+            0.5,
+            0.5
+          ]
+        },
+        "first_seed": 11087000000,
+        "change": 0.0,
+        "change_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "board": "old_witch_rabble",
+        "expert": "Old Witch Rabble Best Found",
+        "seed": 1108,
+        "plans": {
+          "label": "2 Old Witch + 2 Spices after Gold, Duchy 4, Estate 2",
+          "family": "combination",
+          "recommended": "Old Witch Rabble Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.9375,
+            "mean_margin": 15.2975,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.9143846837610197,
+              0.9606153162389803
+            ]
+          }
+        },
+        "rivals": {
+          "label": "2 Old Witch before Gold, Duchy 4, Estate 3",
+          "family": "money",
+          "recommended": "Old Witch Rabble Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.9475,
+            "mean_margin": 15.04,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.9260737102540763,
+              0.9689262897459238
+            ]
+          }
+        },
+        "plans_vs_expert": {
+          "games": 1000,
+          "win_share": 0.393,
+          "mean_margin": -1.839,
+          "ties": 0,
+          "capped": 0,
+          "status": "worse",
+          "interval": [
+            0.3626527744154844,
+            0.42334722558451565
+          ]
+        },
+        "rivals_vs_expert": {
+          "games": 1000,
+          "win_share": 0.318,
+          "mean_margin": -4.0,
+          "ties": 0,
+          "capped": 0,
+          "status": "worse",
+          "interval": [
+            0.28897858740334675,
+            0.34702141259665326
+          ]
+        },
+        "rivals_vs_plans": {
+          "games": 1000,
+          "win_share": 0.456,
+          "mean_margin": -0.973,
+          "ties": 0,
+          "capped": 0,
+          "status": "worse",
+          "interval": [
+            0.4279011360501145,
+            0.48409886394988555
+          ]
+        },
+        "first_seed": 11097000000,
+        "change": -0.07500000000000001,
+        "change_interval": [
+          -0.1071811982691514,
+          -0.0428188017308486
+        ]
+      },
+      {
+        "board": "sentry_hunting_party",
+        "expert": "Sentry Hunting Party Best Found",
+        "seed": 1109,
+        "plans": {
+          "label": "Open Sentry. Build 1 Sentry, 2 Hunting Party, 2 Bazaar, 2 Vassal, 1 Candlestick Maker before Gold, up to 4 Silver. Target Province from turn 8.",
+          "family": "Draw engine",
+          "recommended": "Sentry Hunting Party Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.8025,
+            "mean_margin": 9.37,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.7618065378139048,
+              0.8431934621860951
+            ]
+          }
+        },
+        "rivals": {
+          "label": "Open Sentry. Build 1 Sentry, 2 Hunting Party, 2 Bazaar, 2 Vassal, 1 Candlestick Maker before Gold, up to 4 Silver. Target Province from turn 8.",
+          "family": "Draw engine",
+          "recommended": "Sentry Hunting Party Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.8025,
+            "mean_margin": 9.37,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.7618065378139048,
+              0.8431934621860951
+            ]
+          }
+        },
+        "plans_vs_expert": {
+          "games": 1000,
+          "win_share": 0.632,
+          "mean_margin": 6.197,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.6035574531435041,
+            0.660442546856496
+          ]
+        },
+        "rivals_vs_expert": {
+          "games": 1000,
+          "win_share": 0.632,
+          "mean_margin": 6.197,
+          "ties": 0,
+          "capped": 0,
+          "status": "improved",
+          "interval": [
+            0.6035574531435041,
+            0.660442546856496
+          ]
+        },
+        "rivals_vs_plans": {
+          "games": 1000,
+          "win_share": 0.5,
+          "mean_margin": 0.0,
+          "ties": 0,
+          "capped": 0,
+          "status": "inconclusive",
+          "interval": [
+            0.5,
+            0.5
+          ]
+        },
+        "first_seed": 11107000000,
+        "change": 0.0,
+        "change_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "board": "oslo",
+        "expert": "Oslo Workers Village Magnate Multi Colony Engine",
+        "seed": 1110,
+        "plans": {
+          "label": "2 Magnate after Gold, Duchy 4, Estate 2",
+          "family": "money",
+          "recommended": "Oslo Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.65,
+            "mean_margin": 7.7675,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.605795060347774,
+              0.6942049396522261
+            ]
+          }
+        },
+        "rivals": {
+          "label": "2 Monument after Gold, Duchy 4, Estate 2",
+          "family": "money",
+          "recommended": "Oslo Challenger",
+          "promoted": true,
+          "money_check": {
+            "games": 400,
+            "win_share": 0.7025,
+            "mean_margin": 8.91,
+            "ties": 0,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.6616866658046731,
+              0.743313334195327
+            ]
+          }
+        },
+        "plans_vs_expert": {
+          "games": 1000,
+          "win_share": 0.212,
+          "mean_margin": -18.667,
+          "ties": 0,
+          "capped": 0,
+          "status": "worse",
+          "interval": [
+            0.18634896184983643,
+            0.23765103815016356
+          ]
+        },
+        "rivals_vs_expert": {
+          "games": 1000,
+          "win_share": 0.181,
+          "mean_margin": -23.902,
+          "ties": 0,
+          "capped": 0,
+          "status": "worse",
+          "interval": [
+            0.15647709340225274,
+            0.20552290659774725
+          ]
+        },
+        "rivals_vs_plans": {
+          "games": 1000,
+          "win_share": 0.523,
+          "mean_margin": 0.728,
+          "ties": 0,
+          "capped": 0,
+          "status": "inconclusive",
+          "interval": [
+            0.49240904011646924,
+            0.5535909598835308
+          ]
+        },
+        "first_seed": 11117000000,
+        "change": -0.031,
+        "change_interval": [
+          -0.06732154595718864,
+          0.005321545957188645
+        ]
+      }
+    ]
+  },
+  "repeats": [
+    {
+      "search_games_per_run": 3000,
+      "validation_pairs": 200,
+      "expert_pairs": 500,
+      "results": [
+        {
+          "board": "suzhou",
+          "expert": "Suzhou Groundskeeper Engine",
+          "seed": 1201,
+          "plans": {
+            "label": "Open Ironworks. Build 4 Groundskeeper, 3 Ironworks, 4 Crossroads, 3 Laboratory, 2 Market, 2 Bridge, 2 Village before Gold, up to 2 Silver. Target Province from turn 12. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+            "family": "Gain scoring",
+            "recommended": "Suzhou Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.86875,
+              "mean_margin": 14.5075,
+              "ties": 1,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.8357925752308409,
+                0.9017074247691591
+              ]
+            }
+          },
+          "rivals": {
+            "label": "Open Ironworks. Build 3 Groundskeeper, 4 Ironworks, 2 Crossroads before Gold, up to 1 Silver. Target Province from turn 11. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+            "family": "Gain scoring",
+            "recommended": "Suzhou Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.84375,
+              "mean_margin": 9.8625,
+              "ties": 1,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.8071910349807728,
+                0.8803089650192272
+              ]
+            }
+          },
+          "plans_vs_expert": {
+            "games": 1000,
+            "win_share": 0.468,
+            "mean_margin": -0.737,
+            "ties": 10,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.43853549081496973,
+              0.4974645091850303
+            ]
+          },
+          "rivals_vs_expert": {
+            "games": 1000,
+            "win_share": 0.659,
+            "mean_margin": 4.114,
+            "ties": 14,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.6306401191068924,
+              0.6873598808931076
+            ]
+          },
+          "rivals_vs_plans": {
+            "games": 1000,
+            "win_share": 0.671,
+            "mean_margin": 2.869,
+            "ties": 22,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.6468313813859522,
+              0.6951686186140479
+            ]
+          },
+          "first_seed": 12027000000,
+          "change": 0.191,
+          "change_interval": [
+            0.15327026088165593,
+            0.22872973911834407
+          ]
+        },
+        {
+          "board": "calibration/gardens_workshop",
+          "expert": "Workshop First Gardens",
+          "seed": 1202,
+          "plans": {
+            "label": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: 10 Workshop, Gardens, Estate.",
+            "family": "Pile rush",
+            "recommended": "Gardens Workshop Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.8975,
+              "mean_margin": 8.38,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.8667962563688665,
+                0.9282037436311334
+              ]
+            }
+          },
+          "rivals": {
+            "label": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 10 Workshop, Estate.",
+            "family": "Pile rush",
+            "recommended": "Gardens Workshop Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.685,
+              "mean_margin": 3.8875,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.6400770359254512,
+                0.7299229640745489
+              ]
+            }
+          },
+          "plans_vs_expert": {
+            "games": 1000,
+            "win_share": 0.5,
+            "mean_margin": 0.0,
+            "ties": 112,
+            "capped": 0,
+            "status": "inconclusive",
+            "interval": [
+              0.5,
+              0.5
+            ]
+          },
+          "rivals_vs_expert": {
+            "games": 1000,
+            "win_share": 0.9075,
+            "mean_margin": 3.618,
+            "ties": 35,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.890970674520856,
+              0.924029325479144
+            ]
+          },
+          "rivals_vs_plans": {
+            "games": 1000,
+            "win_share": 0.9075,
+            "mean_margin": 3.618,
+            "ties": 35,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.890970674520856,
+              0.924029325479144
+            ]
+          },
+          "first_seed": 12037000000,
+          "change": 0.4075,
+          "change_interval": [
+            0.39097067452085593,
+            0.424029325479144
+          ]
+        },
+        {
+          "board": "old_witch_rabble",
+          "expert": "Old Witch Rabble Best Found",
+          "seed": 1203,
+          "plans": {
+            "label": "2 Old Witch before Gold, Duchy 5, Estate 2",
+            "family": "money",
+            "recommended": "Old Witch Rabble Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.915,
+              "mean_margin": 14.93,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.8878310384902568,
+                0.9421689615097433
+              ]
+            }
+          },
+          "rivals": {
+            "label": "2 Old Witch before Gold, Duchy 5, Estate 2",
+            "family": "money",
+            "recommended": "Old Witch Rabble Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.915,
+              "mean_margin": 14.93,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.8878310384902568,
+                0.9421689615097433
+              ]
+            }
+          },
+          "plans_vs_expert": {
+            "games": 1000,
+            "win_share": 0.294,
+            "mean_margin": -4.436,
+            "ties": 0,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.2663871248571928,
+              0.3216128751428072
+            ]
+          },
+          "rivals_vs_expert": {
+            "games": 1000,
+            "win_share": 0.294,
+            "mean_margin": -4.436,
+            "ties": 0,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.2663871248571928,
+              0.3216128751428072
+            ]
+          },
+          "rivals_vs_plans": {
+            "games": 1000,
+            "win_share": 0.5,
+            "mean_margin": 0.0,
+            "ties": 0,
+            "capped": 0,
+            "status": "inconclusive",
+            "interval": [
+              0.5,
+              0.5
+            ]
+          },
+          "first_seed": 12047000000,
+          "change": 0.0,
+          "change_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "board": "oslo",
+          "expert": "Oslo Workers Village Magnate Multi Colony Engine",
+          "seed": 1204,
+          "plans": {
+            "label": "2 Magnate + 2 Hoard after Gold, Duchy 4, Estate 2",
+            "family": "combination",
+            "recommended": "Oslo Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.6475,
+              "mean_margin": 7.1075,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.6028565671833249,
+                0.692143432816675
+              ]
+            }
+          },
+          "rivals": {
+            "label": "2 Magnate + 2 Hoard after Gold, Duchy 4, Estate 2",
+            "family": "combination",
+            "recommended": "Oslo Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.6475,
+              "mean_margin": 7.1075,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.6028565671833249,
+                0.692143432816675
+              ]
+            }
+          },
+          "plans_vs_expert": {
+            "games": 1000,
+            "win_share": 0.233,
+            "mean_margin": -17.285,
+            "ties": 0,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.20614741792005434,
+              0.25985258207994566
+            ]
+          },
+          "rivals_vs_expert": {
+            "games": 1000,
+            "win_share": 0.233,
+            "mean_margin": -17.285,
+            "ties": 0,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.20614741792005434,
+              0.25985258207994566
+            ]
+          },
+          "rivals_vs_plans": {
+            "games": 1000,
+            "win_share": 0.5,
+            "mean_margin": 0.0,
+            "ties": 0,
+            "capped": 0,
+            "status": "inconclusive",
+            "interval": [
+              0.5,
+              0.5
+            ]
+          },
+          "first_seed": 12057000000,
+          "change": 0.0,
+          "change_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "search_games_per_run": 3000,
+      "validation_pairs": 200,
+      "expert_pairs": 500,
+      "results": [
+        {
+          "board": "suzhou",
+          "expert": "Suzhou Groundskeeper Engine",
+          "seed": 1301,
+          "plans": {
+            "label": "Open Ironworks. Build 5 Groundskeeper, 3 Ironworks, 4 Crossroads, 4 Laboratory, 3 Market, 2 Bridge, 2 Village before Gold, up to 1 Silver. Target Province from turn 14. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+            "family": "Gain scoring",
+            "recommended": "Suzhou Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.895,
+              "mean_margin": 17.6675,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.865686091623998,
+                0.924313908376002
+              ]
+            }
+          },
+          "rivals": {
+            "label": "Open Ironworks. Build 2 Groundskeeper, 3 Ironworks, 2 Crossroads, 3 Laboratory, 2 Market, 2 Bridge, 2 Village before Gold, up to 2 Silver. Target Province from turn 12. Free gains in order: Province, Great Hall, Mill, Nobles, Duchy, Estate.",
+            "family": "Gain scoring",
+            "recommended": "Suzhou Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.8775,
+              "mean_margin": 12.125,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.8429059276375016,
+                0.9120940723624983
+              ]
+            }
+          },
+          "plans_vs_expert": {
+            "games": 1000,
+            "win_share": 0.4105,
+            "mean_margin": -1.549,
+            "ties": 9,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.38111584105382057,
+              0.4398841589461794
+            ]
+          },
+          "rivals_vs_expert": {
+            "games": 1000,
+            "win_share": 0.4225,
+            "mean_margin": -1.677,
+            "ties": 5,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.39337976389767604,
+              0.45162023610232394
+            ]
+          },
+          "rivals_vs_plans": {
+            "games": 1000,
+            "win_share": 0.5215,
+            "mean_margin": 0.852,
+            "ties": 17,
+            "capped": 0,
+            "status": "inconclusive",
+            "interval": [
+              0.4934564237724377,
+              0.5495435762275622
+            ]
+          },
+          "first_seed": 13027000000,
+          "change": 0.01200000000000001,
+          "change_interval": [
+            -0.025841009801941022,
+            0.04984100980194102
+          ]
+        },
+        {
+          "board": "calibration/gardens_workshop",
+          "expert": "Workshop First Gardens",
+          "seed": 1302,
+          "plans": {
+            "label": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 10 Workshop, Estate.",
+            "family": "Pile rush",
+            "recommended": "Gardens Workshop Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.67,
+              "mean_margin": 3.265,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.6250064065617716,
+                0.7149935934382284
+              ]
+            }
+          },
+          "rivals": {
+            "label": "Open Workshop. Build 10 Workshop, then rush Gardens. Free gains in order: Gardens, 10 Workshop, Estate.",
+            "family": "Pile rush",
+            "recommended": "Gardens Workshop Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.67,
+              "mean_margin": 3.265,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.6250064065617716,
+                0.7149935934382284
+              ]
+            }
+          },
+          "plans_vs_expert": {
+            "games": 1000,
+            "win_share": 0.916,
+            "mean_margin": 3.716,
+            "ties": 44,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.9008439223649268,
+              0.9311560776350732
+            ]
+          },
+          "rivals_vs_expert": {
+            "games": 1000,
+            "win_share": 0.916,
+            "mean_margin": 3.716,
+            "ties": 44,
+            "capped": 0,
+            "status": "improved",
+            "interval": [
+              0.9008439223649268,
+              0.9311560776350732
+            ]
+          },
+          "rivals_vs_plans": {
+            "games": 1000,
+            "win_share": 0.5,
+            "mean_margin": 0.0,
+            "ties": 92,
+            "capped": 0,
+            "status": "inconclusive",
+            "interval": [
+              0.5,
+              0.5
+            ]
+          },
+          "first_seed": 13037000000,
+          "change": 0.0,
+          "change_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "board": "old_witch_rabble",
+          "expert": "Old Witch Rabble Best Found",
+          "seed": 1303,
+          "plans": {
+            "label": "2 Old Witch before Gold, Duchy 4, Estate 2",
+            "family": "money",
+            "recommended": "Old Witch Rabble Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.94,
+              "mean_margin": 15.5575,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.9172870907616519,
+                0.962712909238348
+              ]
+            }
+          },
+          "rivals": {
+            "label": "2 Old Witch before Gold, Duchy 4, Estate 3",
+            "family": "money",
+            "recommended": "Old Witch Rabble Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.94,
+              "mean_margin": 15.52,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.9172870907616519,
+                0.962712909238348
+              ]
+            }
+          },
+          "plans_vs_expert": {
+            "games": 1000,
+            "win_share": 0.318,
+            "mean_margin": -4.1,
+            "ties": 0,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.28897858740334675,
+              0.34702141259665326
+            ]
+          },
+          "rivals_vs_expert": {
+            "games": 1000,
+            "win_share": 0.327,
+            "mean_margin": -3.965,
+            "ties": 0,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.29828743511616457,
+              0.35571256488383546
+            ]
+          },
+          "rivals_vs_plans": {
+            "games": 1000,
+            "win_share": 0.507,
+            "mean_margin": 0.209,
+            "ties": 0,
+            "capped": 0,
+            "status": "inconclusive",
+            "interval": [
+              0.494118209240817,
+              0.519881790759183
+            ]
+          },
+          "first_seed": 13047000000,
+          "change": 0.009000000000000008,
+          "change_interval": [
+            -0.0019214568275793906,
+            0.01992145682757939
+          ]
+        },
+        {
+          "board": "oslo",
+          "expert": "Oslo Workers Village Magnate Multi Colony Engine",
+          "seed": 1304,
+          "plans": {
+            "label": "2 Magnate after Gold, Duchy 5, Estate 2",
+            "family": "money",
+            "recommended": "Oslo Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.605,
+              "mean_margin": 5.29,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.5572924447882945,
+                0.6527075552117054
+              ]
+            }
+          },
+          "rivals": {
+            "label": "3 Magnate after Gold, Duchy 4, Estate 2",
+            "family": "money",
+            "recommended": "Oslo Challenger",
+            "promoted": true,
+            "money_check": {
+              "games": 400,
+              "win_share": 0.62,
+              "mean_margin": 5.8175,
+              "ties": 0,
+              "capped": 0,
+              "status": "improved",
+              "interval": [
+                0.572988716928784,
+                0.667011283071216
+              ]
+            }
+          },
+          "plans_vs_expert": {
+            "games": 1000,
+            "win_share": 0.214,
+            "mean_margin": -17.272,
+            "ties": 0,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.18847775752299778,
+              0.2395222424770022
+            ]
+          },
+          "rivals_vs_expert": {
+            "games": 1000,
+            "win_share": 0.19,
+            "mean_margin": -19.049,
+            "ties": 0,
+            "capped": 0,
+            "status": "worse",
+            "interval": [
+              0.16545171266755165,
+              0.21454828733244835
+            ]
+          },
+          "rivals_vs_plans": {
+            "games": 1000,
+            "win_share": 0.499,
+            "mean_margin": -0.025,
+            "ties": 0,
+            "capped": 0,
+            "status": "inconclusive",
+            "interval": [
+              0.47790970691811874,
+              0.5200902930818813
+            ]
+          },
+          "first_seed": 13057000000,
+          "change": -0.023999999999999994,
+          "change_interval": [
+            -0.04355336082826951,
+            -0.004446639171730497
+          ]
+        }
+      ]
+    }
+  ]
+}
