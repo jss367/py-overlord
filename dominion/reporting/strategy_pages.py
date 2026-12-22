@@ -51,6 +51,14 @@ class CuratedStrategyGuide:
 
 CURATED_STRATEGY_GUIDES = (
     CuratedStrategyGuide(
+        filename="engine-generation.html",
+        display_name="Building Dominion Engines from the Cards on the Board",
+        description="How the search balances draw and Actions, chains attacks and plans big scoring turns, with results from ten kingdoms.",
+        kingdom_cards=("Anvil", "Workers' Village", "Magnate", "Bank", "King's Court", "Margrave",
+                       "Monument", "Squire", "Recruiter", "Old Witch", "Rabble", "Highway"),
+        source_label="A comparison of two strategy generators with the same game budget and repeat searches on three boards",
+    ),
+    CuratedStrategyGuide(
         filename="rival-evaluation.html",
         display_name="Choosing a Dominion Deck Against Stronger Rivals",
         description="A ten-board test of early head-to-head matches, with identical opening rounds and repeated searches on four kingdoms.",
@@ -712,6 +720,12 @@ def _humanize_condition_node(node: ast.AST) -> str:
         return _count_phrase("Provinces remaining", str(args[0]), int(args[1]))
     if name == "colonies_left":
         return _count_phrase("Colonies remaining", str(args[0]), int(args[1]))
+    if name == "multi_buy_greening":
+        card, copies, turn = args
+        return (
+            f"You have enough money and Buys for {copies} copies of {card}, "
+            f"already own one, or have reached turn {turn}"
+        )
     if name == "turn_number":
         return _count_phrase("Turn number", str(args[0]), int(args[1]))
     if name == "resources":
@@ -2404,6 +2418,35 @@ def _playoff_details(playoff) -> str:
     )
 
 
+def _search_tactics(strategy) -> str:
+    """Explain decisions that the recommended player's priority tables omit."""
+    tips = []
+    source = getattr(strategy, "balanced_gain_source", None)
+    targets = getattr(strategy, "balanced_gain_targets", [])
+    if source and targets:
+        goals = ", ".join(f"{count} {name}" for name, count in targets)
+        tips.append(
+            f"Use {source} to work toward {goals}. Among available cards below "
+            "target, gain the one with the lowest fraction of its target already owned."
+        )
+    for name in getattr(strategy, "protected_multipliers", []):
+        tips.append(
+            f"Play {name} first when only one other Action is available to multiply."
+        )
+    policies = getattr(strategy, "card_decision_policies", None) or {}
+    if policies.get("squire", {}).get("support_actions"):
+        tips.append(
+            "Choose Actions with Squire when another Action is in hand. Otherwise "
+            "take Buys with one Buy and at least $6. When trashing Squire, "
+            "choose an Attack in Action priority order."
+        )
+    if not tips:
+        return ""
+    return "<h2>How to play the deck</h2><ul>" + "".join(
+        f"<li>{escape(tip)}</li>" for tip in tips
+    ) + "</ul>"
+
+
 def render_search_page(strategy, board, record) -> str:
     """Show the recommendation, including any reason for keeping the incumbent."""
     direct = record["validation"]
@@ -2447,6 +2490,7 @@ def render_search_page(strategy, board, record) -> str:
   <p>{record["search_games"]:,} games went into selection. The rules below describe the recommended player.</p>
   {_playoff_details(record["playoff"]) if record.get("playoff") else ""}
   {_typed_value_list(board.kingdom_cards, "Kingdom Cards")}
+  {_search_tactics(strategy)}
   {settings}
 </header>
 """

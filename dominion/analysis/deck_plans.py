@@ -206,7 +206,8 @@ def _build(*slots):
     return tuple(targets.items())
 
 
-def _reachable(gainer, target, reduction):
+def reachable(gainer: CardCapabilities, target: CardCapabilities, reduction: int) -> bool:
+    """Whether a coin-limited gain can reach the target at its setup price."""
     cost = get_card(target.name).cost
     return (
         not cost.debt
@@ -242,7 +243,7 @@ def deck_plans(board: BoardConfig) -> Iterator[DeckPlan]:
 
     for gainer in gainers:
         for target in victories:
-            if not (target.scores_deck_size and _reachable(gainer, target, reduction)):
+            if not (target.scores_deck_size and reachable(gainer, target, reduction)):
                 continue
             for copies in (2, 4, 10):
                 for chain in (0, copies):
@@ -268,7 +269,7 @@ def deck_plans(board: BoardConfig) -> Iterator[DeckPlan]:
         )
         points = targets + (("Estate",) if victory else ())
         sources = [
-            g for g in gainers if any(_reachable(g, t, reduction) for t in scoring)
+            g for g in gainers if any(reachable(g, t, reduction) for t in scoring)
         ]
         for gainer in sources or [None]:
             gain_order = list(
@@ -335,8 +336,8 @@ def deck_plans(board: BoardConfig) -> Iterator[DeckPlan]:
             (
                 c
                 for c in gainers
-                if _reachable(c, draw, reduction)
-                or (village and _reachable(c, village, reduction))
+                if reachable(c, draw, reduction)
+                or (village and reachable(c, village, reduction))
             ),
             None,
         )

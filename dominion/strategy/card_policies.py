@@ -5,6 +5,7 @@ import json
 
 # Each vocabulary is deliberately finite; None inherits, {} declares no overrides.
 POLICY_DOMAINS = {
+    'squire': {'support_actions': (False, True)},
     'watchtower': {'keep_copper_below_income': (0, 3, 5), 'topdeck_min_cost': (3, 4, 5),
                   'terminal_limit': (2, 4, 6), 'topdeck_hand_limit': (3, 5, 8)},
     'clerk': {'dead_cards_first': (False, True), 'play_at_start': (False, True)},
@@ -15,7 +16,7 @@ POLICY_DOMAINS = {
                      'keep_good_copies': (0, 1, 2)},
     'gain_order': {'first': ('sleigh', 'sheepdog', 'cargo_ship')},
 }
-FAMILY_CARDS = {'watchtower': {'Watchtower'}, 'clerk': {'Clerk'},
+FAMILY_CARDS = {'squire': {'Squire'}, 'watchtower': {'Watchtower'}, 'clerk': {'Clerk'},
                 'investment': {'Investment'}, 'bounty_hunter': {'Bounty Hunter'},
                 'gain_order': {'Sleigh', 'Sheepdog', 'Cargo Ship'}}
 

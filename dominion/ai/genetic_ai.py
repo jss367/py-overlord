@@ -4,6 +4,7 @@ from dominion.ai.base_ai import AI
 from dominion.ai import tactical_defaults
 from dominion.ai.gain_context import FreeGainContext
 from dominion.cards.base_card import Card
+from dominion.strategy.card_policies import policy
 from dominion.strategy.enhanced_strategy import EnhancedStrategy
 
 if TYPE_CHECKING:  # Avoid circular imports at runtime
@@ -224,7 +225,19 @@ class GeneticAI(AI):
         hook = getattr(self.strategy, "choose_squire_option", None)
         if hook is not None:
             return hook(state, player, options)
+        if policy(self.strategy, "squire").get("support_actions"):
+            if "actions" in options and any(state.is_action(c) for c in player.hand):
+                return "actions"
+            if "buys" in options and player.buys == 1 and player.coins >= 6:
+                return "buys"
         return super().choose_squire_option(state, player, options)
+
+    def choose_attack_to_gain_from_squire(self, state, player, choices):
+        if policy(self.strategy, "squire").get("support_actions"):
+            target = self.strategy.choose_action(state, player, [*choices, None])
+            if target is not None:
+                return target
+        return super().choose_attack_to_gain_from_squire(state, player, choices)
 
     def choose_mine_treasure(self, state, player, choices):
         hook = getattr(self.strategy, "choose_mine_treasure", None)
