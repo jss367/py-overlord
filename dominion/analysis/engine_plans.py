@@ -307,40 +307,49 @@ def _engine_plans(caps, info, discount) -> Iterator[tuple[str, str, StrategicGen
         yield from _discount_engines(cards, village)
 
 
-def compiled_engines(board: BoardConfig) -> Iterator[tuple[str, str, EnhancedStrategy]]:
-    """Compile complete portable policies, retaining distinct scoring choices."""
+def engine_plans(board: BoardConfig) -> Iterator[tuple[str, str, StrategicGenome]]:
     caps = kingdom_capabilities(board.kingdom_cards)
     info = KingdomInfo.from_kingdom(list(caps))
-    for family, focus, genome in _engine_plans(caps, info, board.card_cost_reduction):
-        player = genome.compile_into(EnhancedStrategy(), info)
-        # Below we specialize the compiled rules. Keep the rules authoritative
-        # so a later edit cannot silently restore an earlier genome.
-        del player._strategic_genome
-        if genome.card_decision_policies and "squire" in genome.card_decision_policies:
-            player.trash_priority.insert(0, Rule("Squire"))
-            for card in genome.action_order:
-                if caps[card].trash_for_villagers:
-                    player.action_priority.insert(
-                        0, Rule(card, Rule.card_in_hand("Squire"))
-                    )
-        if caps[focus].discounts:
-            province = next(
-                rule for rule in player.gain_priority if rule.card == "Province"
-            )
-            province.condition = Rule.or_(
-                Rule.provinces_left("<=", 4), Rule.multi_buy_greening("Province", 2, 15)
-            )
-        opening = ", ".join(f"{t.copies} {t.card}" for t in genome.openings)
-        targets = ", ".join(f"{t.copies} {t.card}" for t in genome.build_targets)
-        label = (
-            f"{family}. "
-            + (f"Open with {opening}. " if opening else "")
-            + f"Build {targets}."
+    yield from _engine_plans(caps, info, board.card_cost_reduction)
+
+
+def compile_engine(board, family, focus, genome) -> EnhancedStrategy:
+    """Apply the same tactical rules to the initial engine and its descendants."""
+    caps = kingdom_capabilities(board.kingdom_cards)
+    info = KingdomInfo.from_kingdom(list(caps))
+    player = genome.compile_into(EnhancedStrategy(), info)
+    # Below we specialize the compiled rules. Keep the rules authoritative
+    # so a later edit cannot silently restore an earlier genome.
+    del player._strategic_genome
+    if genome.card_decision_policies and "squire" in genome.card_decision_policies:
+        player.trash_priority.insert(0, Rule("Squire"))
+        for card in genome.action_order:
+            if caps[card].trash_for_villagers:
+                player.action_priority.insert(
+                    0, Rule(card, Rule.card_in_hand("Squire"))
+                )
+    if caps[focus].discounts:
+        province = next(
+            rule for rule in player.gain_priority if rule.card == "Province"
         )
-        if info.has_colony and genome.greening.colony_mode == "multi_buy":
-            label += (
-                f" Aim for {genome.greening.colony_min_copies} Colonies in one turn."
-            )
-        player.name = family
-        player.description = label
-        yield family, focus, player
+        province.condition = Rule.or_(
+            Rule.provinces_left("<=", 4), Rule.multi_buy_greening("Province", 2, 15)
+        )
+    opening = ", ".join(f"{t.copies} {t.card}" for t in genome.openings)
+    targets = ", ".join(f"{t.copies} {t.card}" for t in genome.build_targets)
+    label = (
+        f"{family}. "
+        + (f"Open with {opening}. " if opening else "")
+        + f"Build {targets}."
+    )
+    if info.has_colony and genome.greening.colony_mode == "multi_buy":
+        label += f" Aim for {genome.greening.colony_min_copies} Colonies in one turn."
+    player.name = family
+    player.description = label
+    return player
+
+
+def compiled_engines(board: BoardConfig) -> Iterator[tuple[str, str, EnhancedStrategy]]:
+    """Compile complete portable policies, retaining distinct scoring choices."""
+    for family, focus, genome in engine_plans(board):
+        yield family, focus, compile_engine(board, family, focus, genome)

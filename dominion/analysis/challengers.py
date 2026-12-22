@@ -8,12 +8,13 @@ import random
 from dominion.analysis.card_capabilities import kingdom_capabilities
 from dominion.analysis.deck_plans import DeckPlan, compile_plan, deck_plans
 from dominion.analysis.engine_archetypes import build_engine_seeds
-from dominion.analysis.engine_plans import compiled_engines
+from dominion.analysis.engine_plans import compile_engine, engine_plans
 from dominion.analysis.seed_genomes import build_seed_genomes
 from dominion.analysis.strategy_library import BASE_SUPPLY_CARDS
 from dominion.boards.loader import BoardConfig
 from dominion.cards.registry import get_card
 from dominion.simulation.adversarial_league import genome_signature
+from dominion.simulation.strategic_genome import StrategicGenome
 from dominion.strategy.enhanced_strategy import EnhancedStrategy, PriorityRule as Rule
 from dominion.strategy.seed_policy import mutate_parameters
 from dominion.strategy.strategies.big_money import create_big_money_late_points
@@ -26,6 +27,7 @@ class Candidate:
     player: EnhancedStrategy
     focal: str | None = None
     plan: DeckPlan | None = None
+    engine: StrategicGenome | None = None
 
 
 def distinct(candidates, incumbent):
@@ -180,7 +182,7 @@ def _gain_plans(board, incumbent, *, classic):
                 yield Candidate("gain", f"Gain {copies} {name} before Victory", player)
 
 
-def _neighbors(parent, rng, count):
+def parameter_variants(parent, rng, count):
     """Rebuild the seed's live settings while retaining its free-gain experiment."""
     if not parent.player.parameter_limits:
         return
@@ -193,8 +195,13 @@ def _neighbors(parent, rng, count):
         yield Candidate("settings", f"{parent.label} / {changes}", child)
 
 
-def _candidate(board, plan):
+def plan_candidate(board, plan):
     return Candidate(plan.family, plan.label, compile_plan(board, plan), plan=plan)
+
+
+def engine_candidate(board, family, focus, genome):
+    player = compile_engine(board, family, focus, genome)
+    return Candidate(family, player.description, player, focal=focus, engine=genome)
 
 
 def opening_candidates(
@@ -216,11 +223,11 @@ def opening_candidates(
     for name, trick in build_seed_genomes(board):
         yield Candidate("interaction", name, trick)
     yield from _gain_plans(board, incumbent, classic=classic)
-    yield from _neighbors(Candidate("seed", incumbent.name, incumbent), rng, 16)
+    yield from parameter_variants(Candidate("seed", incumbent.name, incumbent), rng, 16)
     if not classic:
         yield from _butcher_plans(board, cards)
         for plan in deck_plans(board):
-            yield _candidate(board, plan)
+            yield plan_candidate(board, plan)
 
 
 def diverse_leaders(ranked, count):
@@ -252,7 +259,7 @@ def refinements(board, ranked, rng, *, classic=False, expanded=True):
             if support != card and (caps.is_action or caps.is_treasure):
                 yield _money(board, card, 2, False, support=support)
     for parent in islice((c for c in ranked if c.player.parameter_limits), 2):
-        yield from _neighbors(parent, rng, 8)
+        yield from parameter_variants(parent, rng, 8)
     if not classic:
         # A short screen against money can miss a deck specialized in racing
         # other engines. Give each plan a second try, then vary family leaders.
@@ -261,10 +268,10 @@ def refinements(board, ranked, rng, *, classic=False, expanded=True):
         yield from plans
         for parent in diverse_leaders(plans, 4):
             for variant in parent.plan.variants(rng):
-                yield _candidate(board, variant)
+                yield plan_candidate(board, variant)
 
         # Give complete, interdependent builds a trial even if none of the
         # individual cards reached the top of the opening screen.
         if expanded:
-            for family, focus, player in compiled_engines(board):
-                yield Candidate(family, player.description, player, focal=focus)
+            for family, focus, genome in engine_plans(board):
+                yield engine_candidate(board, family, focus, genome)
