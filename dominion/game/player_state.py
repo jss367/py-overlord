@@ -165,6 +165,9 @@ class PlayerState:
     # cleanup-time draws (River) but they are NEVER discarded — Druid's three
     # Boons stay set aside for the entire game.
     druid_active_boons: list[str] = field(default_factory=list)
+    # Nocturne — extra River's Gift cleanup draws from one physical Boon
+    # received more than once (Pixie), which stays in ``active_boons`` once.
+    extra_rivers_gift_draws: int = 0
     # Nocturne — Lost in the Woods state from Fool.
     lost_in_the_woods: bool = False
     # Nocturne — Cards gained this turn (count). Used by Devil's Workshop, Monastery.
@@ -398,6 +401,7 @@ class PlayerState:
         self.gained_action_or_treasure_this_buy_phase = False
         self.active_boons = []
         self.druid_active_boons = []
+        self.extra_rivers_gift_draws = 0
         self.lost_in_the_woods = False
         self.cards_gained_this_turn_count = 0
         self.pending_cobbler_gains = 0

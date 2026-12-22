@@ -3824,6 +3824,11 @@ class GameState:
             if not hasattr(player, "active_boons"):
                 player.active_boons = []
             player.active_boons.append(boon_name)
+            if boon_name == "The River's Gift" and times > 1:
+                # Remember every receipt; the physical Boon is kept only once.
+                player.extra_rivers_gift_draws = (
+                    getattr(player, "extra_rivers_gift_draws", 0) + times - 1
+                )
         else:
             self.discard_boon(boon_name)
 

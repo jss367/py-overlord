@@ -846,6 +846,16 @@ def test_footpad_draws_for_action_phase_gainer_even_with_empty_pile():
     assert [c.name for c in owner.hand] == ["Footpad"]
 
 
+def test_footpad_draws_for_start_of_turn_gain():
+    state, player = _make_state()
+    state.supply["Footpad"] = 10
+    state.phase = "start"
+    player.hand = []
+    player.deck = [get_card("Gold")]
+    state.gain_card(player, get_card("Silver"))
+    assert [c.name for c in player.hand] == ["Gold"]
+
+
 def test_footpad_does_not_draw_in_buy_phase():
     state, player = _make_state()
     state.supply["Footpad"] = 10

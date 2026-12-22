@@ -359,6 +359,28 @@ def test_pixie_trashes_for_persistent_boon():
     assert player.active_boons == ["The Field's Gift"]
 
 
+def test_pixie_rivers_gift_draws_twice_but_is_kept_once():
+    from dominion.game.cleanup import _draw_next_hand
+
+    state, player = _setup()
+    pixie = get_card("Pixie")
+    player.in_play = [pixie]
+    state.boons_deck = ["The River's Gift"]
+    state.boons_discard = []
+    pixie.play_effect(state)
+    assert pixie in state.trash
+    assert player.active_boons == ["The River's Gift"]
+
+    player.hand = []
+    player.deck = [get_card("Copper") for _ in range(10)]
+    _draw_next_hand(state, player, [])
+    assert len(player.hand) == 7
+    assert player.extra_rivers_gift_draws == 0
+
+    state.handle_start_phase()
+    assert state.boons_discard.count("The River's Gift") == 1
+
+
 def test_pooka_trashes_treasure_for_four_cards():
     state, player = _setup()
     pooka = get_card("Pooka")

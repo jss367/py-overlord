@@ -375,6 +375,9 @@ def _draw_next_hand(
     rivers_count += sum(
         1 for b in getattr(player, "druid_active_boons", []) if b == "The River's Gift"
     )
+    # A River's Gift received twice (Pixie) is kept once but draws twice.
+    rivers_count += getattr(player, "extra_rivers_gift_draws", 0)
+    player.extra_rivers_gift_draws = 0
     cards_to_draw += rivers_count
     # Adventures Expedition: +2 cards at end-of-turn redraw.
     cards_to_draw += getattr(player, "expedition_extra_draws", 0)

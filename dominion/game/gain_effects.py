@@ -189,7 +189,8 @@ def resolve_gain_effects(state, player, gained, *, in_play, cargo_ships, owner_c
     action_gain, treasure_gain, _ = gained_card_types(state, player, gained)
     add = lambda kind, callback, **kwargs: event.add(player, kind, callback, **kwargs)
     original_deck = state.gain_destination(gained) is player.deck
-    if state.phase == 'action' and (state.footpad_in_game or 'Footpad' in state.supply):
+    # Start of turn ("start" internally) is part of the Action phase.
+    if state.phase in ('start', 'action') and (state.footpad_in_game or 'Footpad' in state.supply):
         add('footpad', lambda: state.draw_cards(player, 1), priority=20)
 
     def topdeck(hook):
