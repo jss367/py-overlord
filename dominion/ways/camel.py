@@ -14,3 +14,4 @@ class WayOfTheCamel(Way):
             return
         game_state.supply["Gold"] -= 1
         player.exile.append(get_card("Gold"))
+        game_state.notify_supply_removal("Gold")

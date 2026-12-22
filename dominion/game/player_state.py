@@ -70,7 +70,7 @@ class PlayerState:
     trickster_uses_remaining: int = 0
     trickster_set_aside: list[Card] = field(default_factory=list)
     pending_gain_set_aside: list[Card] = field(default_factory=list)
-    charm_next_buy_copies: int = 0
+    pending_charms: list[Card] = field(default_factory=list)
     walled_villages_played: int = 0
     fortune_doubled_this_turn: bool = False
     # Empires Enchantress: opponent's first Action play this turn is replaced.
@@ -122,13 +122,15 @@ class PlayerState:
     cards_trashed_last_turn: int = 0
     saunas_played: int = 0
     mining_road_uses: int = 0
-    search_triggered: bool = False
+    caged_cards: list[Card] = field(default_factory=list)
+    cage_returns: list[Card] = field(default_factory=list)
     avoid_pending: int = 0
     deliver_pending: list = field(default_factory=list)
     # Plunder Deliver event: number of upcoming gains to set aside, and the
     # cards already set aside awaiting return-to-hand at next turn start.
     deliver_pending_count: int = 0
     deliver_set_aside: list = field(default_factory=list)
+    reap_set_aside: list[Card] = field(default_factory=list)
     bury_mat: list = field(default_factory=list)
     prepare_set_aside: list = field(default_factory=list)
     # Plunder Launch event: once-per-turn lockout (reset at turn start).
@@ -329,7 +331,7 @@ class PlayerState:
         self.trickster_uses_remaining = 0
         self.trickster_set_aside = []
         self.pending_gain_set_aside = []
-        self.charm_next_buy_copies = 0
+        self.pending_charms = []
         self.walled_villages_played = 0
         self.fortune_doubled_this_turn = False
         # Enchantress flags persist across turns (cleared by caster's duration
@@ -373,11 +375,13 @@ class PlayerState:
         self.cards_trashed_last_turn = 0
         self.saunas_played = 0
         self.mining_road_uses = 0
-        self.search_triggered = False
+        self.caged_cards = []
+        self.cage_returns = []
         self.avoid_pending = 0
         self.deliver_pending = []
         self.deliver_pending_count = 0
         self.deliver_set_aside = []
+        self.reap_set_aside = []
         self.bury_mat = []
         self.prepare_set_aside = []
         self.launch_used = False
@@ -616,6 +620,8 @@ class PlayerState:
             self.island_mat,
             self.trickster_set_aside,
             self.pending_gain_set_aside,
+            self.caged_cards,
+            self.cage_returns,
             self.delayed_cards,
             self.clerk_pending_replay,
             self.tavern_mat,
@@ -623,6 +629,7 @@ class PlayerState:
             self.summon_set_aside,
             self.farmhands_set_aside,
             self.deliver_set_aside,
+            self.reap_set_aside,
             getattr(self, "hound_set_aside", []),
         ]
         if self.inherited_action is not None:

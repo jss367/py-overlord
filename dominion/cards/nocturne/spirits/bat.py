@@ -41,3 +41,4 @@ class Bat(Card):
         from ...registry import get_card
 
         player.discard.append(get_card("Vampire"))
+        game_state.notify_supply_removal("Vampire")

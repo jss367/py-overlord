@@ -26,7 +26,9 @@ def _gain_random_loot(game_state, player):
 
 
 class Cage(Card):
-    """$2 Treasure-Duration. Set aside up to 4 gained cards; return at end of turn."""
+    """Set aside up to four cards until the end of the next Victory-gain turn."""
+
+    waits_for_event = True
 
     def __init__(self):
         super().__init__(
@@ -35,27 +37,20 @@ class Cage(Card):
             stats=CardStats(),
             types=[CardType.TREASURE, CardType.DURATION],
         )
-        self.duration_persistent = True
-        self.set_aside: list = []
 
     def play_effect(self, game_state):
         player = game_state.current_player
-        if self not in player.duration or getattr(self, "permanent_set_aside", False):
-            player.duration.append(self)
-        gained_names = list(getattr(player, "gained_cards_this_turn", []))
-        gained_in_discard = [c for c in player.discard if c.name in gained_names]
-        gained_in_discard.sort(key=lambda c: (c.cost.coins, c.name), reverse=True)
-        for card in gained_in_discard[:4]:
-            if card in player.discard:
-                player.discard.remove(card)
-                self.set_aside.append(card)
-
-    def on_duration(self, game_state):
-        player = game_state.current_player
-        if self.set_aside:
-            player.hand.extend(self.set_aside)
-            self.set_aside = []
-        self.duration_persistent = False
+        chosen = player.ai.choose_cards_to_set_aside_for_cage(game_state, player, list(player.hand))
+        # All of this owner's waiting Cages release on the same Victory gain.
+        count = 0
+        for card in chosen or []:
+            if card in player.hand:
+                player.hand.remove(card)
+                player.caged_cards.append(card)
+                count += 1
+                if count == 4:
+                    break
+        player.duration.append(self)
 
 
 class Grotto(Card):
@@ -133,7 +128,9 @@ class JewelledEgg(Card):
 
 
 class Search(Card):
-    """$2 Action-Duration: +$2. Start of next turn, gain a Loot if no cards on Search."""
+    """Trash this and gain a Loot the next time a Supply pile empties."""
+
+    waits_for_event = True
 
     def __init__(self):
         super().__init__(
@@ -142,17 +139,9 @@ class Search(Card):
             stats=CardStats(coins=2),
             types=[CardType.ACTION, CardType.DURATION],
         )
-        self.duration_persistent = True
 
     def play_effect(self, game_state):
-        player = game_state.current_player
-        if self not in player.duration or getattr(self, "permanent_set_aside", False):
-            player.duration.append(self)
-
-    def on_duration(self, game_state):
-        player = game_state.current_player
-        _gain_random_loot(game_state, player)
-        self.duration_persistent = False
+        game_state.current_player.duration.append(self)
 
 
 class Shaman(Card):
@@ -310,7 +299,9 @@ class Stowaway(Card):
 
 
 class Abundance(Card):
-    """Treasure-Duration. The next Action gain trigger is still outstanding."""
+    """Give one Buy and three coins on the owner's next Action gain."""
+
+    waits_for_event = True
 
     def __init__(self):
         super().__init__(
@@ -319,17 +310,9 @@ class Abundance(Card):
             stats=CardStats(),
             types=[CardType.TREASURE, CardType.DURATION],
         )
-        self.duration_persistent = True
 
     def play_effect(self, game_state):
-        player = game_state.current_player
-        if self not in player.duration or getattr(self, "permanent_set_aside", False):
-            player.duration.append(self)
-
-    def on_duration(self, game_state):
-        player = game_state.current_player
-        _gain_random_loot(game_state, player)
-        self.duration_persistent = False
+        game_state.current_player.duration.append(self)
 
 
 class CabinBoy(Card):
@@ -688,7 +671,9 @@ class BuriedTreasure(Card):
 
 
 class Cutthroat(Card):
-    """Discard down to three. The Loot trigger still needs gain-event tracking."""
+    """Attack, then wait for anyone to gain a Treasure costing at least five coins."""
+
+    waits_for_event = True
 
     def __init__(self):
         super().__init__(
@@ -697,28 +682,30 @@ class Cutthroat(Card):
             stats=CardStats(),
             types=[CardType.ACTION, CardType.DURATION, CardType.ATTACK],
         )
-        self.duration_persistent = True
 
     def play_effect(self, game_state):
         player = game_state.current_player
-        if self not in player.duration or getattr(self, "permanent_set_aside", False):
-            player.duration.append(self)
-        for other in game_state.players:
-            if other is player:
-                continue
 
-            def attack(target):
-                while len(target.hand) > 3:
-                    cand = min(target.hand, key=lambda c: (c.cost.coins, c.name))
-                    target.hand.remove(cand)
-                    game_state.discard_card(target, cand)
+        def attack(target):
+            count = len(target.hand) - 3
+            if count <= 0:
+                return
+            hand = list(target.hand)
+            chosen = target.ai.choose_cards_to_discard(
+                game_state, target, list(hand), count, reason="cutthroat"
+            )
+            discarded = []
+            for card in list(chosen or []) + hand:
+                if card in target.hand:
+                    target.hand.remove(card)
+                    discarded.append(card)
+                if len(discarded) == count:
+                    break
+            game_state.discard_cards(target, discarded)
 
-            game_state.attack_player(other, attack)
-
-    def on_duration(self, game_state):
-        player = game_state.current_player
-        _gain_random_loot(game_state, player)
-        self.duration_persistent = False
+        for other in game_state.opponents_in_order(player):
+            game_state.attack_player(other, attack, attacker=player, attack_card=self)
+        player.duration.append(self)
 
 
 class Enlarge(Card):
@@ -987,3 +974,7 @@ class KingsCache(Card):
         for _ in range(3):
             choice.on_play(game_state)
             game_state.fire_ally_play_hooks(player, choice)
+
+        from ..allies._rules import retain_multiplier
+
+        retain_multiplier(player, self, choice)

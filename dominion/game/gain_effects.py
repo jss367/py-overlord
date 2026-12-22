@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import Any, Callable
 
 from dominion.cards.registry import get_card
+from .duration_triggers import reserve_gain_triggers, resolve_search
 
 GAIN_EFFECT_LIMIT = 256
 
@@ -182,13 +183,22 @@ class GainEvent:
 
 
 def resolve_gain_effects(state, player, gained, *, in_play, cargo_ships, owner_cards,
-                         allies_effects, gained_cost, had_exiled_copy):
+                         allies_effects, gained_cost, had_exiled_copy, searches):
     """Collect per-owner instructions and resolve them in turn order."""
     event = GainEvent(state, player, gained)
     from dominion.cards.gain_decisions import gained_card_types
     action_gain, treasure_gain, _ = gained_card_types(state, player, gained)
     add = lambda kind, callback, **kwargs: event.add(player, kind, callback, **kwargs)
     original_deck = state.gain_destination(gained) is player.deck
+    # Bind all one-shot effects to this gain before any of them resolve.
+    if player.pending_charms:
+        charms, player.pending_charms = player.pending_charms, []
+        for charm in charms:
+            add('charm', lambda c=charm: c.resolve_gain(state, player, gained), source=charm)
+    reserve_gain_triggers(event, action=action_gain, treasure=treasure_gain, cost=gained_cost)
+    for owner, search in searches:
+        event.add(owner, 'search', lambda p=owner, c=search: resolve_search(state, p, c), source=search)
+
     # Start of turn ("start" internally) is part of the Action phase.
     if state.phase in ('start', 'action') and (state.footpad_in_game or 'Footpad' in state.supply):
         add('footpad', lambda: state.draw_cards(player, 1), priority=20)

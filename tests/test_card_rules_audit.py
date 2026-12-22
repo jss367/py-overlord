@@ -103,20 +103,8 @@ def test_card_rules_against_reviewed_results(name, findings):
     assert row["types"] and row["types"] == sorted(set(row["types"]))
     assert row["scenario"] in {"play", "score", "play+score", "setup", "reaction"}
     assert "points" in row["expected"] or "score" not in row["scenario"]
-    diff = findings[name]
-    if diff:
-        # A second discrepancy on a known card must also break the check.
-        prefix = f"| [{name}]("
-        line = next(
-            (line for line in REPORT.splitlines() if line.startswith(prefix)), ""
-        )
-        assert f" | {audit.describe(diff)} | " in line, (name, diff)
-
-
-def test_regenerating_report_cannot_silently_reopen_fixed_cases(findings):
-    unresolved = {"Abundance", "Cage", "Charm", "Cutthroat", "Prince", "Search"}
-    assert {name for name, diff in findings.items() if diff} <= unresolved
-    assert all("cost" not in diff and "types" not in diff for diff in findings.values())
+    # Regenerating the report must never approve a new rules difference.
+    assert not findings[name], (name, findings[name])
 
 
 def test_report_tracks_fixes_and_each_unresolved_behavior_has_a_note(findings):
@@ -140,10 +128,15 @@ def test_unexpected_effect_is_visible_even_on_an_already_flagged_card(
         original(card, state)
         state.current_player.buys += 1
 
-    baseline = audit.differences(CASES[name])
+    row = CASES[name]
+    if name == "Charm":
+        # Simulate a previously flagged discrepancy now that all examples pass.
+        row = dict(row, expected={**row["expected"], "coins": 99})
+    baseline = audit.differences(row)
+    assert bool(baseline) == (name == "Charm")
     monkeypatch.setattr(CARD_TYPES[name], "on_play", extra_buy)
     buys = CASES[name]["expected"].get("buys", 0)
-    assert audit.differences(CASES[name]) == {**baseline, "buys": [buys, buys + 1]}
+    assert audit.differences(row) == {**baseline, "buys": [buys, buys + 1]}
 
 
 def test_audit_leaves_random_state_alone():

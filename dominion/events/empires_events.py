@@ -201,6 +201,7 @@ class SaltTheEarth(Event):
             if game_state.supply.get(preferred, 0) > 0:
                 game_state.supply[preferred] -= 1
                 game_state.trash.append(get_card(preferred))
+                game_state.notify_supply_removal(preferred)
                 return
 
         for name, count in game_state.supply.items():
@@ -210,6 +211,7 @@ class SaltTheEarth(Event):
             if card.is_victory:
                 game_state.supply[name] -= 1
                 game_state.trash.append(card)
+                game_state.notify_supply_removal(name)
                 return
 
 

@@ -40,6 +40,7 @@ class CamelTrain(Card):
         chosen = candidates[0]
         game_state.supply[chosen.name] -= 1
         player.exile.append(chosen)
+        game_state.notify_supply_removal(chosen.name)
 
     def on_gain(self, game_state, player):
         super().on_gain(game_state, player)
@@ -49,3 +50,4 @@ class CamelTrain(Card):
             return
         game_state.supply["Gold"] -= 1
         player.exile.append(get_card("Gold"))
+        game_state.notify_supply_removal("Gold")

@@ -36,7 +36,7 @@ class Swindler(Card):
             if choice not in options:
                 choice = options[0]
             gained = game_state.take_top_supply_card(
-                game_state.supply_pile_key(choice.name)
+                game_state.supply_pile_key(choice.name), for_gain=True
             )
             if gained is not None:
                 game_state.gain_card(target, gained)

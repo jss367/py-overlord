@@ -26,6 +26,7 @@ class Coven(Card):
                 if game_state.supply.get("Curse", 0) > 0:
                     game_state.supply["Curse"] -= 1
                     target.exile.append(get_card("Curse"))
+                    game_state.notify_supply_removal("Curse")
                     return
                 for curse in list(target.exile):
                     if curse.name == "Curse":

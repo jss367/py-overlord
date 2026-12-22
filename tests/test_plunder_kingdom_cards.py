@@ -33,6 +33,9 @@ class _NullAI:
                 return c
         return None
 
+    def choose_cards_to_discard(self, state, player, hand, count, **kwargs):
+        return hand[:count]
+
     def should_topdeck_with_insignia(self, *args, **kwargs):
         return False
 
@@ -114,24 +117,15 @@ def test_jewelled_egg_trash_gains_loot():
     assert player.coins == pre_coins
 
 
-def test_search_gains_loot_on_duration():
+def test_search_and_abundance_wait_past_the_next_turn():
     state = _make_state()
     player = state.current_player
-    search = get_card("Search")
-    player.duration.append(search)
-    pre_count = len(player.discard)
-    search.on_duration(state)
-    assert len(player.discard) > pre_count
-
-
-def test_abundance_gains_loot_next_turn():
-    state = _make_state()
-    player = state.current_player
-    abundance = get_card("Abundance")
-    player.duration.append(abundance)
-    pre_count = len(player.discard)
-    abundance.on_duration(state)
-    assert len(player.discard) > pre_count
+    player.in_play = [get_card("Search"), get_card("Abundance")]
+    for card in player.in_play:
+        card.on_play(state)
+    state.do_duration_phase()
+    assert player.duration == player.in_play
+    assert not player.gained_cards_this_turn
 
 
 def test_buried_treasure_gives_coins_next_turn():

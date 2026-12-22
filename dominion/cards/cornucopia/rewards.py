@@ -14,6 +14,8 @@ class Coronet(Card):
         return False
 
     def play_effect(self, game_state):
+        from ..allies._rules import retain_multiplier
+
         player = game_state.current_player
         actions = [c for c in player.hand if game_state.is_action(c) and CardType.REWARD not in c.types]
         action = player.ai.choose_action(game_state, actions + [None]) if actions else None
@@ -21,6 +23,7 @@ class Coronet(Card):
             for _ in range(2):
                 if not game_state.play_action_indirectly(player, action, blocked_return_zone=player.hand):
                     break
+            retain_multiplier(player, self, action)
 
         # Draws from the Action are available for the second choice.
         treasures = [c for c in player.hand if game_state.is_treasure(c) and CardType.REWARD not in c.types]
@@ -29,6 +32,7 @@ class Coronet(Card):
             for _ in range(2):
                 treasure.on_play(game_state)
                 game_state.fire_ally_play_hooks(player, treasure)
+            retain_multiplier(player, self, treasure)
 
 
 class Demesne(Card):
