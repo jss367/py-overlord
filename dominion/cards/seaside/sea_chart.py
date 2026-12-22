@@ -6,7 +6,7 @@ from ..base_card import Card, CardCost, CardStats, CardType
 class SeaChart(Card):
     """Action ($3): +1 Card, +1 Action.
 
-    Reveal the top card of your deck. Put it into your hand if you don't
+    Reveal the top card of your deck. Put it into your hand if you
     have a copy of it in play.
     """
 
@@ -41,12 +41,7 @@ class SeaChart(Card):
             )
         )
 
-        # "Put it into your hand if you don't have a copy of it in play."
-        # Sea Chart itself counts as "in play", so revealing another Sea
-        # Chart fails the condition. Any non-matching card is put into hand.
-        # Duration cards remain "in play" while sitting in ``player.duration``
-        # (and ``player.multiplied_durations`` when re-played by Throne-style
-        # effects), so include those zones in the check.
+        # The played Sea Chart and other cards still in play count.
         in_play_zones = (
             player.in_play,
             player.duration,
@@ -55,7 +50,7 @@ class SeaChart(Card):
         has_copy_in_play = any(
             c.name == top.name for zone in in_play_zones for c in zone
         )
-        if not has_copy_in_play:
+        if has_copy_in_play:
             player.deck.pop()
             player.hand.append(top)
             game_state.log_callback(

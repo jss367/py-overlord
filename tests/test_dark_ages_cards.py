@@ -89,7 +89,7 @@ def test_marauder_attack_gives_ruin_to_opponent():
     marauder.on_play(state)
 
     assert marauder.is_looter
-    assert attacker.coins == 2
+    assert attacker.coins == 0
     assert any(c.name == "Spoils" for c in attacker.discard)
     assert any(c.is_ruins for c in victim.discard)
 

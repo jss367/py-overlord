@@ -12,49 +12,26 @@ def make_state(ai: DummyAI) -> tuple[GameState, PlayerState]:
     return state, player
 
 
-class FarmersMarketChoiceAI(DummyAI):
-    def __init__(self, choices: list[str]):
-        super().__init__()
-        self._choices = list(choices)
+def test_farmers_market_adds_token_before_awarding_coins():
+    state, player = make_state(DummyAI())
+    market = get_card("Farmers' Market")
+    for tokens in range(1, 5):
+        before = player.coins
+        market.on_play(state)
+        assert player.coins == before + tokens
+        assert state.farmers_market_pile_tokens == tokens
+        assert market not in state.trash
 
-    def choose_farmers_market_option(self, state, player, options, pile_tokens):
-        if self._choices:
-            return self._choices.pop(0)
-        return super().choose_farmers_market_option(state, player, options, pile_tokens)
 
-
-def test_farmers_market_coin_option_builds_pile_tokens():
-    ai = FarmersMarketChoiceAI(["coins", "coins"])
-    state, player = make_state(ai)
-    farmers_market = get_card("Farmers' Market")
-
-    farmers_market.play_effect(state)
+def test_farmers_market_takes_all_tokens_and_trashes_without_adding_another():
+    state, player = make_state(DummyAI())
+    market = get_card("Farmers' Market")
+    state.farmers_market_pile_tokens = 4
+    player.in_play = [market]
+    market.on_play(state)
+    assert player.vp_tokens == 4
     assert player.coins == 0
-    assert state.farmers_market_pile_tokens == 1
-
-    farmers_market.play_effect(state)
-    assert player.coins == 1
-    assert state.farmers_market_pile_tokens == 2
-
-
-def test_farmers_market_vp_option_trashes_and_awards_tokens():
-    ai = FarmersMarketChoiceAI(["coins", "coins", "vp"])
-    state, player = make_state(ai)
-    farmers_market = get_card("Farmers' Market")
-
-    farmers_market.play_effect(state)
-    farmers_market.play_effect(state)
-
-    assert state.farmers_market_pile_tokens == 2
-    assert player.coins == 1
-
-    player.in_play.append(farmers_market)
-    previous_vp = player.vp_tokens
-
-    farmers_market.play_effect(state)
-
-    assert player.vp_tokens == previous_vp + 2
-    assert player.coins == 1
-    assert farmers_market not in player.in_play
-    assert farmers_market in state.trash
-    assert state.farmers_market_pile_tokens == 1
+    assert player.buys == 2
+    assert market not in player.in_play
+    assert state.trash == [market]
+    assert state.farmers_market_pile_tokens == 0

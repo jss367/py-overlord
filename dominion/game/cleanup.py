@@ -382,6 +382,9 @@ def _draw_next_hand(
     rivers_count += sum(
         1 for b in getattr(player, "druid_active_boons", []) if b == "The River's Gift"
     )
+    # A River's Gift received twice (Pixie) is kept once but draws twice.
+    rivers_count += getattr(player, "extra_rivers_gift_draws", 0)
+    player.extra_rivers_gift_draws = 0
     cards_to_draw += rivers_count
     # Adventures Expedition: +2 cards at end-of-turn redraw.
     cards_to_draw += getattr(player, "expedition_extra_draws", 0)
@@ -463,6 +466,7 @@ def _finish_turn(
         # An off-turn Reaction play bumps the reactor's per-turn count too;
         # in 3+ player games it would otherwise leak into the next turn.
         other.actions_this_turn = 0
+        other.saunas_played = 0
         if other is player:
             continue
         # An off-turn Way can gain the reactor cards (Worm's Estate, Rat's
@@ -515,6 +519,7 @@ def _finish_turn(
     player.virtual_gain_effects = []
     player.sailor_play_uses = 0
     player.corsair_trashed_this_turn = False
+    player.cards_trashed_last_turn = player.cards_trashed_this_turn
     # Preserve Taskmaster and Smugglers history through opponents' cleanups.
     # Off-turn gains use the separate, temporary this-turn field.
     player.gained_five_last_turn = player.gained_five_this_turn

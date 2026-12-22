@@ -8,7 +8,7 @@ class Stonemason(Card):
         super().__init__(
             name="Stonemason",
             cost=CardCost(coins=2),
-            stats=CardStats(actions=1),
+            stats=CardStats(),
             types=[CardType.ACTION],
         )
 

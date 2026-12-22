@@ -6,7 +6,7 @@ class Develop(Card):
         super().__init__(
             name="Develop",
             cost=CardCost(coins=3),
-            stats=CardStats(actions=1),
+            stats=CardStats(),
             types=[CardType.ACTION],
         )
 

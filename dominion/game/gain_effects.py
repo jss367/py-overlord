@@ -11,7 +11,7 @@ GAIN_EFFECT_LIMIT = 256
 def _opponent_gain_applies(state, source, owner, gainer, gained):
     if source.name == 'Road Network':
         return gained.is_victory
-    if source.name in {'Stowaway', 'Footpad', 'Black Cat'}:
+    if source.name == 'Black Cat':
         return gained.is_victory and source in owner.hand
     if source.name == 'Monkey':
         return source in owner.duration and state.players[(state.players.index(owner) - 1) % len(state.players)] is gainer
@@ -121,7 +121,17 @@ class GainEvent:
             elif card.name == 'Falconer' and self.type_count >= 2:
                 self.add(owner, 'falconer', lambda c=card, p=owner: state._play_falconer_reaction(p, player, gained, c),
                          source=card, priority=61, eligible=eligible, dynamic=True)
-            elif owner is not player and gained.is_victory and card.name in {'Black Cat', 'Footpad', 'Stowaway'}:
+            elif card.name == 'Stowaway' and gained.is_duration:
+                def stowaway(c=card, p=owner):
+                    if p.ai.should_play_stowaway(state, p, player, gained):
+                        state.play_action_from_hand_indirectly(p, c)
+                self.add(owner, 'stowaway', stowaway, source=card, priority=55, eligible=eligible, dynamic=True)
+            elif card.name == 'Mapmaker' and gained.is_victory:
+                def mapmaker(c=card, p=owner):
+                    if p.ai.should_play_mapmaker(state, p, player, gained):
+                        state.play_action_from_hand_indirectly(p, c)
+                self.add(owner, 'mapmaker', mapmaker, source=card, priority=55, eligible=eligible, dynamic=True)
+            elif owner is not player and gained.is_victory and card.name == 'Black Cat':
                 self.add(owner, 'opponent_reaction', lambda c=card, p=owner: c.on_opponent_gain(state, p, player, gained),
                          source=card, priority=55, eligible=eligible, dynamic=True)
             elif owner is not player and card.name == "Fool's Gold" and gained.name == 'Province':
@@ -179,6 +189,9 @@ def resolve_gain_effects(state, player, gained, *, in_play, cargo_ships, owner_c
     action_gain, treasure_gain, _ = gained_card_types(state, player, gained)
     add = lambda kind, callback, **kwargs: event.add(player, kind, callback, **kwargs)
     original_deck = state.gain_destination(gained) is player.deck
+    # Start of turn ("start" internally) is part of the Action phase.
+    if state.phase in ('start', 'action') and (state.footpad_in_game or 'Footpad' in state.supply):
+        add('footpad', lambda: state.draw_cards(player, 1), priority=20)
 
     def topdeck(hook):
         if event.movable() and hook():

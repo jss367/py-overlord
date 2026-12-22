@@ -65,6 +65,7 @@ class GameState:
     trade_route_tokens_on_piles: dict[str, bool] = field(default_factory=dict)
     trade_route_mat_tokens: int = 0
     baker_in_supply: bool = False
+    footpad_in_game: bool = field(default=False, init=False)
     hex_deck: list[str] = field(default_factory=list)
     hex_discard: list[str] = field(default_factory=list)
     # Nocturne: Boons deck (analogous to Hexes)
@@ -1208,6 +1209,8 @@ class GameState:
             self._setup_ferryman_pile(kingdom_cards)
 
         self._setup_dark_ages_piles(kingdom_cards)
+        # Footpad's rule survives removal of the pile or the only Black Market copy.
+        self.footpad_in_game = "Footpad" in self.supply or "Footpad" in self.black_market_deck
 
     def _setup_young_witch_bane(self, kingdom_cards: list[Card]) -> None:
         """Designate the Bane card pile required by Young Witch."""
@@ -1692,6 +1695,8 @@ class GameState:
         player.war_chest_named_this_turn = []
         # Coppersmith bonus is per-turn.
         player.coppersmiths_played = 0
+        # Include trashing during the start phase in Goatherd history.
+        player.cards_trashed_this_turn = 0
         # Enchantress: re-arm the "first Action this turn" override flag if a
         # caster's Enchantress is still active over this opponent.
         player.enchantress_used_this_turn = False
@@ -1873,13 +1878,6 @@ class GameState:
         # their buy phase). The counters are cleared at end-of-turn cleanup
         # for the victim instead (see ``handle_cleanup_phase``).
 
-        # Adventures Hireling: while in play, +1 Card at start of each turn.
-        hireling_count = sum(
-            1 for c in self.current_player.duration if c.name == "Hireling"
-        )
-        if hireling_count:
-            self.draw_cards(self.current_player, hireling_count)
-
         # Adventures: dispatch start-of-turn tavern triggers (Guide,
         # Ratcatcher, Transmogrify, Teacher).
         self._call_tavern_triggers(self.current_player, "start_of_turn")
@@ -1917,11 +1915,6 @@ class GameState:
             )
         )
 
-        # Plunder per-turn flag resets. Performed BEFORE the duration phase
-        # so that any cards trashed by start-of-turn duration effects
-        # (e.g. Secluded Shrine) count toward this turn's "cards trashed
-        # this turn" total used by Crucible.
-        self.current_player.cards_trashed_this_turn = 0
         self.current_player.search_triggered = False
         # Plunder Launch event: reset the once-per-turn lockout.
         self.current_player.launch_used = False
@@ -3826,15 +3819,17 @@ class GameState:
         if boon_name:
             self.boons_discard.append(boon_name)
 
-    def resolve_boon(self, player: PlayerState, boon_name: str) -> None:
+    def resolve_boon(self, player: PlayerState, boon_name: str, *, times: int = 1) -> None:
         """Apply Boon ``boon_name`` to ``player`` and log it."""
 
         if not boon_name:
             return
         from dominion.boons import resolve_boon, is_persistent_boon
 
-        self.log_callback(("action", player.ai.name, f"receives Boon: {boon_name}", {}))
-        resolve_boon(boon_name, self, player)
+        # Pixie resolves one physical Boon twice, then returns or keeps it once.
+        for _ in range(times):
+            self.log_callback(("action", player.ai.name, f"receives Boon: {boon_name}", {}))
+            resolve_boon(boon_name, self, player)
 
         if is_persistent_boon(boon_name):
             # Persistent Boons hang on the player; they will be returned to
@@ -3842,6 +3837,11 @@ class GameState:
             if not hasattr(player, "active_boons"):
                 player.active_boons = []
             player.active_boons.append(boon_name)
+            if boon_name == "The River's Gift" and times > 1:
+                # Remember every receipt; the physical Boon is kept only once.
+                player.extra_rivers_gift_draws = (
+                    getattr(player, "extra_rivers_gift_draws", 0) + times - 1
+                )
         else:
             self.discard_boon(boon_name)
 
@@ -4883,7 +4883,7 @@ class GameState:
         if priest_count and player is self.turn_player:
             player.coins += 2 * priest_count
 
-        # Plunder Crucible: track trashes on the owner's actual turn.
+        # Goatherd counts trashes on the owner's actual turn.
         if player is self.turn_player:
             player.cards_trashed_this_turn = getattr(player, "cards_trashed_this_turn", 0) + 1
 
@@ -5320,7 +5320,7 @@ class GameState:
         self.add_pile_token(player, new_pile, token_kind)
 
     def _apply_external_play_bonuses(
-        self, player: PlayerState, card: Card
+        self, player: PlayerState, card: Card, *, champions: int | None = None
     ) -> None:
         """Per-play bonuses that come from outside the card's own text and
         therefore apply whether the card's instructions or a Way's ran:
@@ -5328,8 +5328,10 @@ class GameState:
         and Champion's +1 Action per Action play.
         """
         self._apply_pile_token_play_bonuses(player, card)
-        if self.is_action(card) and getattr(player, "champions_in_play", 0) > 0:
-            player.actions += player.champions_in_play
+        if champions is None:
+            champions = player.champions_in_play
+        if champions and self.is_action(card) and not player.ignore_action_bonuses:
+            player.actions += champions
 
     def _apply_pile_token_play_bonuses(
         self, player: PlayerState, card: Card

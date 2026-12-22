@@ -4,7 +4,7 @@ from ..base_card import Card, CardCost, CardStats, CardType
 
 
 class Coppersmith(Card):
-    """+1 Action. Each Copper you play this turn produces an extra $1.
+    """Each Copper you play this turn produces an extra $1.
 
     Note: applies to Coppers played AFTER Coppersmith. (The official rule
     is "this turn", but in practice the typical line is to play
@@ -16,7 +16,7 @@ class Coppersmith(Card):
         super().__init__(
             name="Coppersmith",
             cost=CardCost(coins=4),
-            stats=CardStats(actions=1),
+            stats=CardStats(),
             types=[CardType.ACTION],
         )
 

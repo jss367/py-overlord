@@ -9,7 +9,7 @@ class Necropolis(Card):
             name="Necropolis",
             cost=CardCost(coins=1),
             stats=CardStats(actions=2),
-            types=[CardType.ACTION],
+            types=[CardType.ACTION, CardType.SHELTER],
         )
 
     def starting_supply(self, game_state) -> int:
@@ -24,7 +24,7 @@ class Hovel(Card):
             name="Hovel",
             cost=CardCost(coins=1),
             stats=CardStats(),
-            types=[CardType.REACTION],
+            types=[CardType.REACTION, CardType.SHELTER],
         )
 
     def starting_supply(self, game_state) -> int:
@@ -39,7 +39,7 @@ class OvergrownEstate(Card):
             name="Overgrown Estate",
             cost=CardCost(coins=1),
             stats=CardStats(),
-            types=[CardType.VICTORY],
+            types=[CardType.VICTORY, CardType.SHELTER],
         )
 
     def starting_supply(self, game_state) -> int:

@@ -57,6 +57,13 @@ class Silver(Card):
         # would let a later Silver (after Merchant) claim the
         # "first Silver this turn" bonus.
         player.merchant_silver_bonus_used = True
+        for _ in range(player.saunas_played):
+            if not player.hand:
+                break
+            choice = player.ai.choose_card_to_trash(game_state, list(player.hand))
+            if choice in player.hand:
+                player.hand.remove(choice)
+                game_state.trash_card(player, choice)
 
 
 class Gold(Card):

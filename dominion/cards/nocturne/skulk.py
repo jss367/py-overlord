@@ -9,7 +9,7 @@ class Skulk(Card):
             name="Skulk",
             cost=CardCost(coins=4),
             stats=CardStats(buys=1),
-            types=[CardType.ACTION, CardType.ATTACK],
+            types=[CardType.ACTION, CardType.ATTACK, CardType.DOOM],
         )
 
     def play_effect(self, game_state):

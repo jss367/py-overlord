@@ -6,7 +6,7 @@ class SnowyVillage(Card):
         super().__init__(
             name="Snowy Village",
             cost=CardCost(coins=3),
-            stats=CardStats(cards=1, actions=4),
+            stats=CardStats(cards=1, actions=4, buys=1),
             types=[CardType.ACTION],
         )
 

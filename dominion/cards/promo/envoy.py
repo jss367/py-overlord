@@ -8,7 +8,7 @@ class Envoy(Card):
         super().__init__(
             name="Envoy",
             cost=CardCost(coins=4),
-            stats=CardStats(cards=4),
+            stats=CardStats(),
             types=[CardType.ACTION],
         )
 
@@ -31,7 +31,7 @@ class Envoy(Card):
             game_state, chooser, player, list(drawn_cards)
         )
 
-        if choice and choice in player.hand:
+        if choice in drawn_cards:
             player.hand.remove(choice)
             game_state.discard_card(player, choice)
         else:

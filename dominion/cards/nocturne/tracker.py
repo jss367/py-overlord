@@ -1,6 +1,6 @@
 """Tracker — $2 Action.
 
-+1 Action +$1. Receive a Boon. (Heirloom: Pouch.)
++$1. Receive a Boon. (Heirloom: Pouch.)
 """
 
 from ..base_card import Card, CardCost, CardStats, CardType
@@ -14,7 +14,7 @@ class Tracker(Card):
         super().__init__(
             name="Tracker",
             cost=CardCost(coins=2),
-            stats=CardStats(actions=1, coins=1),
+            stats=CardStats(coins=1),
             types=[CardType.ACTION, CardType.FATE],
         )
 

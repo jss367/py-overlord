@@ -111,7 +111,7 @@ class Hero(Card):
     def __init__(self):
         super().__init__(
             name="Hero",
-            cost=CardCost(coins=4),
+            cost=CardCost(coins=5),
             stats=CardStats(coins=2),
             types=[CardType.ACTION, CardType.TRAVELLER],
         )
@@ -158,8 +158,8 @@ class Champion(Card):
         super().__init__(
             name="Champion",
             cost=CardCost(coins=6),
-            stats=CardStats(),
-            types=[CardType.ACTION, CardType.DURATION, CardType.TRAVELLER],
+            stats=CardStats(actions=1),
+            types=[CardType.ACTION, CardType.DURATION],
         )
         self.duration_persistent = True
 
@@ -171,10 +171,7 @@ class Champion(Card):
 
     def play_effect(self, game_state):
         player = game_state.current_player
-        player.actions += 1
         player.champions_in_play += 1
-        if self in player.in_play:
-            player.in_play.remove(self)
         player.duration.append(self)
 
     def on_duration(self, game_state):

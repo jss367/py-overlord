@@ -191,20 +191,19 @@ def test_den_of_sin_drawn_into_hand_on_gain():
     assert dos in player.hand
 
 
-def test_devils_workshop_zero_gains_picks_card_up_to_four():
-    state, player = _setup()
-    dw = get_card("Devil's Workshop")
-    player.cards_gained_this_turn_count = 0
-    dw.play_effect(state)
-    # Should gain up to $4 — most expensive available
-    # (Silver is $3, Duchy is $5, Smithy/Village are $4)
-    assert any(c.cost.coins <= 4 for c in player.discard)
-
-
-def test_devils_workshop_one_gain_yields_gold():
+def test_devils_workshop_one_gain_picks_card_up_to_four():
     state, player = _setup()
     dw = get_card("Devil's Workshop")
     player.cards_gained_this_turn_count = 1
+    dw.play_effect(state)
+    # Should gain up to $4 — most expensive available
+    assert any(c.cost.coins <= 4 for c in player.discard)
+
+
+def test_devils_workshop_zero_gains_yield_gold():
+    state, player = _setup()
+    dw = get_card("Devil's Workshop")
+    player.cards_gained_this_turn_count = 0
     gold_before = state.supply["Gold"]
     dw.play_effect(state)
     assert state.supply["Gold"] == gold_before - 1
@@ -356,8 +355,30 @@ def test_pixie_trashes_for_persistent_boon():
     pixie.play_effect(state)
     # Pixie trashed
     assert pixie in state.trash
-    # Field's Gift gave +1 Action and +$1
-    assert player.coins >= 1
+    assert player.coins == 2
+    assert player.active_boons == ["The Field's Gift"]
+
+
+def test_pixie_rivers_gift_draws_twice_but_is_kept_once():
+    from dominion.game.cleanup import _draw_next_hand
+
+    state, player = _setup()
+    pixie = get_card("Pixie")
+    player.in_play = [pixie]
+    state.boons_deck = ["The River's Gift"]
+    state.boons_discard = []
+    pixie.play_effect(state)
+    assert pixie in state.trash
+    assert player.active_boons == ["The River's Gift"]
+
+    player.hand = []
+    player.deck = [get_card("Copper") for _ in range(10)]
+    _draw_next_hand(state, player, [])
+    assert len(player.hand) == 7
+    assert player.extra_rivers_gift_draws == 0
+
+    state.handle_start_phase()
+    assert state.boons_discard.count("The River's Gift") == 1
 
 
 def test_pooka_trashes_treasure_for_four_cards():
@@ -434,7 +455,7 @@ def test_tormentor_with_only_self_in_play_gains_imp():
     assert state.supply["Imp"] == imp_before - 1
 
 
-def test_tracker_grants_action_coin_and_boon():
+def test_tracker_grants_coin_and_boon():
     state, player = _setup()
     tracker = get_card("Tracker")
     state.boons_deck = ["The Mountain's Gift"]
@@ -444,7 +465,7 @@ def test_tracker_grants_action_coin_and_boon():
     player.hand.remove(tracker)
     player.in_play.append(tracker)
     tracker.on_play(state)
-    assert player.actions == 2
+    assert player.actions == 1
     assert player.coins >= 1
     assert state.supply["Silver"] == silver_before - 1
 

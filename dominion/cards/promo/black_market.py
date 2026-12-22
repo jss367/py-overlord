@@ -76,9 +76,6 @@ class BlackMarket(Card):
         player.coin_tokens -= tokens_spent
         player.potions -= card.cost.potions
 
-        if player.buys > 0:
-            player.buys -= 1
-
         # Guilds Overpay: Black Market purchases trigger overpay just like a
         # normal buy (Doctor/Herald/Masterpiece/Stonemason).
         overpay_amount = game_state._prompt_overpay(player, card)

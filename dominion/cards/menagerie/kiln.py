@@ -1,17 +1,17 @@
-"""Kiln - Treasure from Menagerie."""
+"""Kiln - Action from Menagerie."""
 
 from ..base_card import Card, CardCost, CardStats, CardType
 
 
 class Kiln(Card):
-    """$2. The next time you play a Card this turn, gain a copy of it."""
+    """Gain two coins and copy the next card played this turn."""
 
     def __init__(self):
         super().__init__(
             name="Kiln",
             cost=CardCost(coins=5),
             stats=CardStats(coins=2),
-            types=[CardType.TREASURE],
+            types=[CardType.ACTION],
         )
 
     def play_effect(self, game_state):

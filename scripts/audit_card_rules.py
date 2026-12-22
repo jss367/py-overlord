@@ -26,6 +26,11 @@ class AuditPlayer(AI):
     def choose_card_to_trash(self, state, choices):
         return choices[0] if choices else None
 
+    def choose_cards_to_discard(self, state, player, choices, count, *, reason=None):
+        if reason == "marchland":
+            return []
+        return super().choose_cards_to_discard(state, player, choices, count, reason=reason)
+
     def choose_buy(self, state, choices):
         for name in ("Gold", "Silver", "Village", "Estate", "Copper"):
             for card in choices:
@@ -210,6 +215,11 @@ def play(name, types):
         state.phase = "buy"
         state._commit_buy(player, get_card("Estate"))
         return {"trashed": int(card in state.trash)}
+    if name == "Temple":
+        # Select Estate and Copper, then stop even if offered a third card.
+        player.ai.choose_card_to_trash = lambda _, choices: next(
+            (c for c in choices if c and c.name in {"Estate", "Copper"}), None
+        )
     before = len(player.gained_cards_this_turn)
     card.on_play(state)
     fields = {

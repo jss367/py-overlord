@@ -6,7 +6,6 @@ from ..base_card import Card, CardCost, CardStats, CardType
 class Gatekeeper(Card):
     """Gatekeeper - Action/Duration/Attack ($5)
 
-    +$3
     At the start of your next turn, +$3.
     Until then, when another player gains an Action or Treasure card
     they don't have a copy of in Exile, they Exile it.
@@ -16,7 +15,7 @@ class Gatekeeper(Card):
         super().__init__(
             name="Gatekeeper",
             cost=CardCost(coins=5),
-            stats=CardStats(coins=3),
+            stats=CardStats(),
             types=[CardType.ACTION, CardType.DURATION, CardType.ATTACK],
         )
         self.duration_persistent = True

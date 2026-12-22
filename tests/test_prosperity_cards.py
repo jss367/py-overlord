@@ -1423,7 +1423,7 @@ class BuyMintAI(DummyAI):
 
 
 def test_mint_on_buy_trashes_charlataned_curses_in_play():
-    """Mint's on-buy trash-all-treasures-in-play must include Curses played
+    """Mint's on-gain trash effect must include Curses played
     as Treasures via Charlatan."""
     player = PlayerState(BuyMintAI())
     state = GameState([player])

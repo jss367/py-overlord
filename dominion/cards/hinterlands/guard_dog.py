@@ -5,7 +5,7 @@ class GuardDog(Card):
     def __init__(self):
         super().__init__(
             name="Guard Dog",
-            cost=CardCost(coins=4),
+            cost=CardCost(coins=3),
             stats=CardStats(cards=2),
             types=[CardType.ACTION, CardType.REACTION],
         )

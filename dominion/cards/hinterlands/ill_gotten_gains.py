@@ -27,12 +27,7 @@ class IllGottenGains(Card):
         if not self._should_gain_copper(game_state, player):
             return
 
-        from ..registry import get_card
-
-        copper = get_card("Copper")
-        game_state.supply["Copper"] -= 1
-        player.hand.append(copper)
-        copper.on_gain(game_state, player)
+        game_state.gain_from_supply(player, "Copper", destination="hand")
 
     @staticmethod
     def _should_gain_copper(game_state, player) -> bool:

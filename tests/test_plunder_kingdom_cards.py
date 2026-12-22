@@ -86,26 +86,32 @@ def _make_state(num_players: int = 1) -> GameState:
     return state
 
 
-def test_jewelled_egg_play_gains_loot():
+def test_jewelled_egg_gives_a_buy_and_coin_without_loot():
     state = _make_state()
     player = state.current_player
     egg = get_card("Jewelled Egg")
+    state.gain_card(player, egg)
+    assert player.gained_cards_this_turn == ["Jewelled Egg"]
+    player.discard.remove(egg)
     player.in_play.append(egg)
-    pre_count = len(player.discard)
-    egg.play_effect(state)
-    # At least one Loot should be added to discard (Doubloons may add a Gold).
-    assert len(player.discard) >= pre_count + 1
+    egg.on_play(state)
+    assert player.buys == 2
+    assert player.coins == 1
+    assert player.gained_cards_this_turn == ["Jewelled Egg"]
 
 
-def test_jewelled_egg_trash_gives_buy_and_coins():
+def test_jewelled_egg_trash_gains_loot():
     state = _make_state()
     player = state.current_player
     egg = get_card("Jewelled Egg")
     pre_buys = player.buys
     pre_coins = player.coins
     state.trash_card(player, egg)
-    assert player.buys == pre_buys + 1
-    assert player.coins == pre_coins + 4
+    from dominion.cards.plunder import LOOT_CARD_NAMES
+
+    assert player.gained_cards_this_turn[0] in LOOT_CARD_NAMES
+    assert player.buys == pre_buys
+    assert player.coins == pre_coins
 
 
 def test_search_gains_loot_on_duration():
@@ -152,12 +158,13 @@ def test_longship_gives_actions_now_and_cards_next_turn():
     assert len(player.hand) == pre_hand + 2
 
 
-def test_silver_mine_gains_silver_to_hand_next_turn():
+def test_silver_mine_gains_silver_to_hand_immediately():
     state = _make_state()
     player = state.current_player
     sm = get_card("Silver Mine")
     pre_silvers = sum(1 for c in player.hand if c.name == "Silver")
-    sm.on_duration(state)
+    sm.on_play(state)
+    assert sm not in player.duration
     post_silvers = sum(1 for c in player.hand if c.name == "Silver")
     assert post_silvers == pre_silvers + 1
 
@@ -178,9 +185,7 @@ def test_kings_cache_plays_treasure_three_times():
     pre_coins = player.coins
     kc = get_card("King's Cache")
     kc.on_play(state)
-    # Silver gives +$2 per play; King's Cache itself adds +$3.
-    # So expect +$3 (King's Cache) + 3 * $2 (Silver) = $9.
-    assert player.coins - pre_coins == 9
+    assert player.coins - pre_coins == 6
 
 
 def test_mapmaker_puts_2_into_hand():
@@ -303,8 +308,8 @@ def test_maroon_draws_per_type():
             return None
     player.ai = PickWitch()
     maroon.on_play(state)
-    # Witch trashed (-1) + 2 cards drawn (Action, Attack types).
-    assert len(player.hand) == pre_hand - 1 + 2
+    # Witch trashed (-1) + 4 cards drawn (Action, Attack types).
+    assert len(player.hand) == pre_hand - 1 + 4
 
 
 def test_pendant_adds_one_per_distinct_treasure_in_play():
@@ -493,7 +498,7 @@ def test_mining_road_plays_gained_treasure_without_gaining_another():
     assert player.mining_road_uses == 0
 
 
-def test_crucible_gives_one_per_trashed():
+def test_crucible_pays_only_for_the_card_it_trashes():
     state = _make_state()
     player = state.current_player
     state.current_player_index = 0
@@ -503,10 +508,12 @@ def test_crucible_gives_one_per_trashed():
     cr = get_card("Crucible")
     player.in_play.append(cr)
     pre = player.coins
-    # Will trash a card from hand + give +$2.
     player.hand = []
     cr.play_effect(state)
-    assert player.coins == pre + 2
+    assert player.coins == pre
+    player.hand = [get_card("Gold")]
+    cr.play_effect(state)
+    assert player.coins == pre + 6
 
 
 def test_cabin_boy_gives_coins_next_turn():
@@ -531,16 +538,19 @@ def test_gondola_pays_two_next_turn():
     assert player.coins == pre + 2
 
 
-def test_rope_pays_one_now_and_one_next_turn():
+def test_rope_draws_before_optional_trash_next_turn():
     state = _make_state()
     player = state.current_player
     rope = get_card("Rope")
-    pre_buys = player.buys
+    estate = get_card("Estate")
+    player.hand = []
+    player.deck = [estate]
     rope.on_play(state)
-    assert player.buys == pre_buys + 1
-    pre_coins = player.coins
-    rope.on_duration(state)
-    assert player.coins == pre_coins + 1
+    assert player.buys == 2
+    assert player.coins == 1
+    state.do_duration_phase()
+    assert player.coins == 1
+    assert estate in state.trash
 
 
 def test_grotto_sets_aside_then_redraws():
@@ -574,19 +584,19 @@ def test_grotto_with_nothing_to_set_aside_does_not_stay_in_play():
     assert player.actions >= 1
 
 
-def test_tools_takes_gained_card_to_hand():
-    state = _make_state()
-    player = state.current_player
-    state.supply["Silver"] -= 1
-    state.gain_card(player, get_card("Silver"))
-    assert "Silver" in player.gained_cards_this_turn
-    tools = get_card("Tools")
-    tools.on_play(state)
-    # Silver moves from discard to hand.
-    assert any(c.name == "Silver" for c in player.hand)
+def test_tools_gains_an_opponents_card_from_supply():
+    state = _make_state(2)
+    player, other = state.players
+    village = get_card("Village")
+    other.in_play = [village]
+    get_card("Tools").on_play(state)
+    assert player.gained_cards_this_turn == ["Village"]
+    assert state.supply["Village"] == 9
+    assert other.in_play == [village]
+    assert player.discard[-1] is not village
 
 
-def test_siren_curses_others_and_gains_action_on_gain():
+def test_siren_curses_others_and_draws_to_eight_next_turn():
     state = _make_state(num_players=2)
     me = state.players[0]
     foe = state.players[1]
@@ -597,6 +607,10 @@ def test_siren_curses_others_and_gains_action_on_gain():
     siren.on_play(state)
     # Foe should have a Curse.
     assert sum(1 for c in foe.discard if c.name == "Curse") == pre_curses + 1
+    me.hand = [get_card("Estate") for _ in range(5)]
+    me.deck = [get_card("Gold") for _ in range(5)]
+    state.do_duration_phase()
+    assert len(me.hand) == 8
 
 
 def test_fortune_hunter_plays_treasure_from_top_of_deck():
@@ -633,9 +647,9 @@ def test_landing_party_top_decks_treasure_gained_to_hand():
     assert "Landing Party" in top_two
 
 
-def test_crucible_counts_secluded_shrine_trashes():
+def test_secluded_shrine_updates_turn_trash_count():
     """Cards trashed by Secluded Shrine's Treasure-gain trigger must count
-    toward cards_trashed_this_turn for Crucible."""
+    toward cards_trashed_this_turn for Goatherd."""
     state = _make_state(num_players=2)
     state.current_player_index = 0
     player = state.players[0]

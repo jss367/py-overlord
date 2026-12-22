@@ -961,61 +961,38 @@ def test_sailor_grants_two_coins_next_turn():
 # -- Sea Chart ---------------------------------------------------------------
 
 
-def test_sea_chart_reveals_and_takes_when_no_copy_in_play():
+def test_sea_chart_leaves_unmatched_card_on_top():
     state = _make_state()
-    player = state.players[0]
+    player = state.current_player
+    village, copper = get_card("Village"), get_card("Copper")
+    player.deck = [village, copper]
+    play_action(state, player, get_card("Sea Chart"))
+    assert player.hand == [copper]
+    assert player.deck == [village]
 
-    sea_chart = get_card("Sea Chart")
-    # deck[-1] = top. We want Sea Chart's +1 Card to draw the Copper
-    # (top), then reveal Village, no matching Village in play, so Village
-    # goes to hand.
-    village = get_card("Village")
-    copper = get_card("Copper")
-    player.deck = [village, copper]  # bottom=village, top=copper
-    player.hand = [sea_chart]
 
-    play_action(state, player, sea_chart)
-
-    # +1 Card drew the Copper from the top.
-    assert copper in player.hand
-    # Sea Chart then revealed the new top (Village). No copy of Village in
-    # play, so Village goes to hand.
-    assert village in player.hand
+def test_sea_chart_takes_a_matching_copy_including_itself():
+    state = _make_state()
+    player = state.current_player
+    revealed, copper = get_card("Sea Chart"), get_card("Copper")
+    player.deck = [revealed, copper]
+    play_action(state, player, get_card("Sea Chart"))
+    assert player.hand == [copper, revealed]
     assert player.deck == []
 
 
-def test_sea_chart_revealed_card_stays_when_matching_copy_in_play():
+def test_sea_chart_takes_another_card_with_a_matching_copy_in_play():
     state = _make_state()
-    player = state.players[0]
-
-    sea_chart = get_card("Sea Chart")
-    matching = get_card("Village")
-    village_top = get_card("Village")
-    # Place a Village already in play, and arrange for the reveal to land
-    # on a Village too.
-    player.in_play = [matching]
-    # Top of deck after +1 Card draw must be Village.
-    # We need at least 2 cards: top one drawn by +1 Card, top of remaining
-    # is what Sea Chart reveals.
-    drawn_first = get_card("Copper")
-    player.deck = [village_top, drawn_first]  # top=drawn_first, then village_top
-    player.hand = [sea_chart]
-
-    play_action(state, player, sea_chart)
-
-    # +1 Card drew the Copper.
-    assert drawn_first in player.hand
-    # Sea Chart revealed Village. Copy of Village IS in play (the one set
-    # aside as `matching`), so revealed card stays on top of the deck.
-    assert village_top not in player.hand
-    assert player.deck and player.deck[-1] is village_top
+    player = state.current_player
+    player.in_play = [get_card("Village")]
+    revealed, copper = get_card("Village"), get_card("Copper")
+    player.deck = [revealed, copper]
+    play_action(state, player, get_card("Sea Chart"))
+    assert player.hand == [copper, revealed]
+    assert player.deck == []
 
 
 def test_sea_chart_treats_duration_cards_as_in_play():
-    """Duration cards still sitting in ``player.duration`` count as "in play"
-    for Sea Chart's matching check, so revealing the same card type leaves
-    the deck topdeck untouched.
-    """
     state = _make_state()
     player = state.players[0]
 
@@ -1033,10 +1010,8 @@ def test_sea_chart_treats_duration_cards_as_in_play():
 
     # +1 Card drew Copper.
     assert drawn_first in player.hand
-    # Caravan in duration counts as "in play", so the revealed Caravan is
-    # NOT moved to hand and stays on top of the deck.
-    assert revealed_caravan not in player.hand
-    assert player.deck and player.deck[-1] is revealed_caravan
+    assert revealed_caravan in player.hand
+    assert player.deck == []
 
 
 def test_sea_chart_treats_multiplied_durations_as_in_play():
@@ -1058,8 +1033,8 @@ def test_sea_chart_treats_multiplied_durations_as_in_play():
     play_action(state, player, sea_chart)
 
     assert drawn_first in player.hand
-    assert revealed_wharf not in player.hand
-    assert player.deck and player.deck[-1] is revealed_wharf
+    assert revealed_wharf in player.hand
+    assert player.deck == []
 
 
 # -- Lighthouse vs Witch -----------------------------------------------------
