@@ -21,6 +21,13 @@ def cleanup_turn(state: GameState) -> None:
     """Resolve cleanup for the active player, then select the next turn."""
     player = state.current_player
     _resolve_cleanup_triggers(state, player)
+    # An unqualified Taskmaster (and its multiplier) leaves play now, not
+    # next turn. Later plays of a shared source are the unqualified suffix.
+    for owner in state.players:
+        for card in owner.waiting_taskmasters:
+            if card in owner.duration:
+                owner.duration.remove(card)
+        owner.waiting_taskmasters.clear()
     tireless_set_aside, journey_extra_turn = _discard_cards(state, player)
     off_turn_tireless = _discard_off_turn_duplicates(state)
     outpost_extra_turn = _draw_next_hand(state, player, tireless_set_aside, off_turn_tireless=off_turn_tireless)
@@ -508,7 +515,10 @@ def _finish_turn(
     player.virtual_gain_effects = []
     player.sailor_play_uses = 0
     player.corsair_trashed_this_turn = False
-    # Rotate gain history for Smugglers.
+    # Preserve Taskmaster and Smugglers history through opponents' cleanups.
+    # Off-turn gains use the separate, temporary this-turn field.
+    player.gained_five_last_turn = player.gained_five_this_turn
+    player.gained_five_this_turn = False
     player.gained_cards_last_turn = list(getattr(player, "gained_cards_this_turn", []))
     player.gained_cards_this_turn = []
     # Outpost bookkeeping.

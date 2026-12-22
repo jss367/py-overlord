@@ -21,22 +21,16 @@ class Artisan(Card):
         player = game_state.current_player
 
         # 1) Gain a card costing up to $5 to hand.
-        options = []
-        for _name, candidate, _count in game_state._iter_gainable_supply_cards():
-            if candidate.cost.coins > 5:
-                continue
-            if candidate.cost.potions > 0 or candidate.cost.debt > 0:
-                continue
-            options.append(candidate)
+        from ..gain_decisions import gain_menu, gain_selected
 
+        options = gain_menu(game_state, player, CardCost(5))
         if options:
             chosen = player.ai.choose_buy(game_state, options + [None])
             if chosen is None or chosen not in options:
                 chosen = max(options, key=lambda c: (c.cost.coins, game_state.is_action(c), c.name))
 
-            if game_state.supply.get(chosen.name, 0) > 0:
-                game_state.supply[chosen.name] -= 1
-                game_state.gain_card(player, chosen, to_hand=True)
+            gain_selected(game_state, player, chosen, choices=options,
+                          source=self.name, destination="hand")
 
         # 2) Put a card from hand onto your deck.
         if not player.hand:

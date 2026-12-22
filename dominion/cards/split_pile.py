@@ -8,8 +8,8 @@ class SplitPileMixin(Card):
     bottom: bool = False
 
     def starting_supply(self, game_state) -> int:
-        # Each half of the split pile starts with five or eight copies
-        return 5 if len(game_state.players) <= 2 else 8
+        # Empires split piles have five of each half regardless of player count.
+        return 5
 
     def may_be_bought(self, game_state) -> bool:
         if game_state.top_supply_card(self.name) not in (None, self.name):

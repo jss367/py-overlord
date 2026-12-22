@@ -55,13 +55,15 @@ def choose_free_gain(state, player, choices, source, sacrificed=None, *, context
 
 
 def gain_selected(state, player, card, *, choices=None, source=None, sacrificed=None,
-                  destination="discard", context=None, gain_observer=None):
+                  destination="discard", context=None, gain_observer=None, spent=0):
     if card is None:
         return None
     pile = state.supply_pile_key(card.name)
     # Revalidate the exposed member before mutating the physical pile.
     if state.top_supply_card(pile) != card.name:
         return None
+    from dominion.game.invariants import check_gain
+    check_gain(state, player, card, choices, source, sacrificed, spent)
     prepare = getattr(player.ai, "prepare_free_gain_record", None)
     commit = None
     if prepare is not None and source is not None and choices is not None:
@@ -73,7 +75,9 @@ def gain_selected(state, player, card, *, choices=None, source=None, sacrificed=
         if gain_observer is not None:
             gain_observer(gained)
     kwargs = {"gain_observer": observe} if commit is not None or gain_observer is not None else {}
-    actual = state.gain_from_supply(player, card.name, **kwargs)
+    # Quartermaster moves the card to its mat after ordinary gain reactions.
+    placement = "discard" if destination == "quartermaster" else destination
+    actual = state.gain_from_supply(player, card.name, destination=placement, **kwargs)
     if actual is not None and commit is not None:
         commit(gained_identity[0] if gained_identity else actual)
     return actual

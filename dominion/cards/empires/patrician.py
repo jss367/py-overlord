@@ -15,9 +15,11 @@ class Patrician(TopSplitPileCard):
 
     def play_effect(self, game_state):
         player = game_state.current_player
-        # Reveal the top card of the deck; if it costs 5 or more, draw it
+        if not player.deck and player.discard:
+            player.shuffle_discard_into_deck()
         if player.deck:
             top = player.deck[-1]
-            if top.cost.coins >= 5:
-                player.draw_cards(1)
-        
+            game_state.log_callback(("action", player.ai.name, f"reveals {top.name}", {}))
+            # This is a reveal and put-into-hand, not a second +Card.
+            if game_state.get_card_cost(game_state.turn_player, top) >= 5:
+                player.hand.append(player.deck.pop())

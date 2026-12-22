@@ -1,5 +1,3 @@
-import random
-
 from ..base_card import Card, CardCost, CardStats, CardType
 
 
@@ -22,16 +20,20 @@ class Inn(Card):
 
         super().on_gain(game_state, player)
 
-        # Gather the action cards currently in the discard pile.
-        action_cards = [card for card in player.discard if game_state.is_action(card)]
-
-        if not action_cards:
+        actions = [c for c in player.discard if game_state.is_action(c)]
+        choose = getattr(player.ai, "choose_inn_actions", None)
+        picks = choose(game_state, player, actions.copy()) if choose else actions
+        chosen = [c for c in actions if c in (picks or ())]
+        if not chosen:
             return
-
-        # Remove the chosen cards from the discard pile.
-        for card in action_cards:
-            player.discard.remove(card)
-
-        # Shuffle them into the current deck.
-        player.deck.extend(action_cards)
-        random.shuffle(player.deck)
+        game_state.log_callback((
+            "action", player.ai.name, "reveals Actions for Inn",
+            {"revealed_cards": [c.name for c in chosen]},
+        ))
+        # Shuffle only the selected Actions and the existing deck. Keep the
+        # remaining discard accessible after the usual shuffle triggers.
+        remaining = [c for c in player.discard if c not in chosen]
+        player.discard = player.deck + chosen
+        player.deck = []
+        player.shuffle_discard_into_deck()
+        player.discard[:0] = remaining

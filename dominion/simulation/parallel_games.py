@@ -56,6 +56,8 @@ class BattleSpec:
     log_frequency: int
     use_shelters: bool
     board_config: Any = None
+    archive: Any = None
+    checks: str = "basic"
 
 
 @dataclass
@@ -127,6 +129,9 @@ def _init_worker(spec_blob: bytes) -> None:
         use_shelters=spec.use_shelters,
         board_config=spec.board_config,
         log_frequency=spec.log_frequency,
+        archive=spec.archive,
+        record=spec.archive is not None,
+        checks=spec.checks,
     )
 
 
@@ -160,6 +165,7 @@ def run_game_task(task: GameTask) -> TaskResult:
     result = TaskResult(task_id=task.task_id)
     for game_num, seed in task.games:
         random.seed(seed)
+        battle._game_seed = seed
         ai_me = GeneticAI(deepcopy(strategy) if task.fresh_strategy_per_game else strategy)
         ai_opp = GeneticAI(deepcopy(opponent) if task.fresh_strategy_per_game else opponent)
         decision_stats = None

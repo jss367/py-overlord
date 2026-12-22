@@ -229,3 +229,28 @@ def test_legacy_recovery_keeps_the_landscapes_a_row_was_indexed_by(tmp_path):
     path.write_text(render_strategy_leaderboard(results))
 
     assert read_snapshot(path)["results"] == results
+
+
+def test_hook_replays_only_from_staged_rules(staged_repo, monkeypatch):
+    root, git = staged_repo
+    monkeypatch.delenv("PY_OVERLORD_REPLAY", raising=False)
+    (root / "dominion/cards").mkdir(parents=True)
+    (root / "dominion/__init__.py").touch()
+    (root / "dominion/replay.py").write_text(
+        "from pathlib import Path\n"
+        "import os\n"
+        "if os.environ['PY_OVERLORD_RECORD'] == '0':\n"
+        "    Path(os.environ['REPLAY_RESULT']).write_text(Path('dominion/cards/example.py').read_text())\n"
+    )
+    result = root.parent / "replayed.txt"
+    monkeypatch.setenv("REPLAY_RESULT", str(result))
+    card = root / "dominion/cards/example.py"
+    card.write_text("staged")
+    git("add", "dominion")
+    card.write_text("unfinished")
+    assert refresh_staged_catalog(root) == 0
+    assert result.read_text() == "staged"
+    result.unlink()
+    monkeypatch.setenv("PY_OVERLORD_REPLAY", "0")
+    assert refresh_staged_catalog(root) == 0
+    assert not result.exists()

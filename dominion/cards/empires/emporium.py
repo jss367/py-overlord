@@ -8,8 +8,8 @@ class Emporium(BottomSplitPileCard):
         super().__init__(
             name="Emporium",
             cost=CardCost(coins=5),
-            stats=CardStats(actions=2, cards=2, vp=2),
-            types=[CardType.ACTION, CardType.VICTORY],
+            stats=CardStats(actions=1, cards=1, coins=1),
+            types=[CardType.ACTION],
         )
 
 

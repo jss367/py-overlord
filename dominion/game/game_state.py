@@ -1,4 +1,5 @@
 import copy
+import os
 import random
 from collections import Counter
 from dataclasses import dataclass, field
@@ -167,8 +168,8 @@ class GameState:
                 memo[id(ai)] = ai
 
         for key, value in self.__dict__.items():
-            if key == "logger":
-                new.logger = None
+            if key in ("logger", "_direct_game"):
+                setattr(new, key, None)
             elif key == "log_callback":
                 new.log_callback = lambda *_: None
             else:
@@ -834,6 +835,15 @@ class GameState:
         card_cost_reduction: int = 0,
     ):
         """Set up the game with given AIs and kingdom cards."""
+        self._direct_game = None
+        if (not getattr(self, "_battle_managed", False)
+                and len(ais) == 2 and any(hasattr(ai, "strategy") for ai in ais)
+                and os.getenv("PY_OVERLORD_RECORD", "1") != "0"):
+            from dominion.simulation.evidence import DirectGame
+            self._direct_game = DirectGame(
+                kingdom_cards, use_shelters, events, projects, ways, allies, prophecy,
+                riverboat_set_aside, landmarks, traits, card_cost_reduction,
+            )
         # Reset per-game state on the reused ``GameState`` so artifacts from
         # a prior game can't leak into this one. In particular, a stale
         # trashed Charlatan would otherwise let the live-zone scan in
@@ -1628,8 +1638,6 @@ class GameState:
         turtle_set_aside = list(getattr(player, "turtle_set_aside", None) or [])
         player.turtle_set_aside = []
         player.turns_taken += 1
-        player.gained_five_last_turn = player.gained_five_this_turn
-        player.gained_five_this_turn = False
 
         # Reset per-turn flags
         player.ignore_action_bonuses = False
@@ -3374,6 +3382,9 @@ class GameState:
         if self.is_game_over():
             return
 
+        recording = getattr(self, "_direct_game", None)
+        if recording and recording.start is None:
+            recording.begin(self)
         if self.phase == "start":
             self.handle_start_phase()
         elif self.phase == "action":
@@ -3386,6 +3397,8 @@ class GameState:
             self.handle_night_phase()
         elif self.phase == "cleanup":
             self.handle_cleanup_phase()
+        if recording:
+            recording.observe(self)
 
     def _normal_game_end_reached(self) -> bool:
         """True when the standard game-end condition currently holds.
@@ -4004,6 +4017,11 @@ class GameState:
         from ..cards.allies._rules import effective_cost
 
         gained_cost = effective_cost(self, actual_card)
+        # Resolve against the actual price before a gain can change costs or
+        # play another Taskmaster. Earlier gains cannot qualify later plays.
+        if gained_cost.comparison_tuple() == (5, 0, 0):
+            player.gained_five_this_turn = True
+            player.waiting_taskmasters.clear()
 
         # Record the Buy-phase gain before any on-gain hook runs: hooks can
         # nest further gains (Falconer reacting to a 2-type card, Border

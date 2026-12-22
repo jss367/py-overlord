@@ -102,7 +102,11 @@ For local work without reinforcement learning, install `.[dev]`; tests under
 `tests/rl/` are omitted when Torch or Gymnasium is unavailable. Ruff's shared
 configuration enables all Pyflakes checks, including unused and shadowed names.
 
-Card-conservation regressions use [the shared inventory checker](tests/card_conservation.py)
+[Simulator audit and experiment replay](docs/simulator-audit.md) covers the
+publisher rules checked, automated regression games, the private local game
+archive and how to replay results affected by a card fix.
+
+Card-conservation regressions use [the shared inventory checker](dominion/game/invariants.py)
 to count normal Supply piles, declared physical player zones, and trash without
 ownership deduplication. Pending Duration instructions are references, including
 references to a source now owned by someone else. The fixtures explicitly check
