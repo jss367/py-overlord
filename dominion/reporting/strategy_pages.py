@@ -51,6 +51,14 @@ class CuratedStrategyGuide:
 
 CURATED_STRATEGY_GUIDES = (
     CuratedStrategyGuide(
+        filename="strategy-search-limits.html",
+        display_name="Where Dominion Strategy Search Rules Out Choices",
+        description="Replayed turns and a source index of choices made by cards, strategy defaults, deck generators and tournament filters.",
+        kingdom_cards=("Butcher", "Throne Room", "Vassal", "Sentry", "Artisan", "Laboratory",
+                       "Candlestick Maker", "Hunting Lodge", "Scepter", "Sculptor"),
+        source_label="Code audit and controlled simulator decisions",
+    ),
+    CuratedStrategyGuide(
         filename="multiple-provinces-with-butcher.html",
         display_name="How to Gain Two Provinces with Butcher and Artisan",
         description="When to take Candlestick Maker, when to gain Butcher and how to protect an $8 purchase while upgrading a card into a Province.",
