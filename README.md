@@ -43,7 +43,10 @@ for the winning policies, failed challenges and limits of the comparison.
 `--blind` skips the strategy library. It uses Big Money Late Points as the
 baseline and constructs deck plans from card roles. A plan can specify
 opening buys, target counts, free gains, play order and when to switch to
-points. The search also tries simpler money and interaction strategies.
+points. During refinement it also tries complete engines. These can balance
+draw against available Actions, play Treasures in a deliberate order, chain
+attacks and delay scoring for multiple discounted purchases. They compete
+with the original plans and simpler money strategies for the same budget.
 
 After the first two rounds the search keeps up to 14 contenders, reserving
 room for different builds and free-gain orders. It plays them against two
@@ -66,6 +69,18 @@ The example saves the recommendation in `reports/search/suzhou/blind-seed-501/`.
 `--pairs`. The example adds 400 validation games to that budget. Omit
 `--blind` to use the new proposals against library players or a specific
 incumbent. Use `--classic` to replay the earlier generator and ranking.
+
+[See what the expanded generator found](reports/strategies/engine-generation.html).
+Use `--blind --original-plans` to replay the previous generator with the
+current rival evaluation. To compare generators with the same opening
+screen and game budget, run
+
+```bash
+PYTHONPATH=. python scripts/benchmark_blind_search.py --compare-generators --seed 2101 --workers 8
+```
+
+The comparison saves the number of added candidates, scores against each
+hidden opponent and direct matches in `reports/search/generators/summary.json`.
 
 [Compare the two ways of ranking decks](reports/strategies/rival-evaluation.html).
 Use `--blind --money-shortlist` to replay the previous ranking with deck plans.
