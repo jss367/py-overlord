@@ -2,9 +2,9 @@ from ..base_card import Card, CardCost, CardStats, CardType
 
 
 class Marchland(Card):
-    """Promo Victory-Action ($5):
+    """Promo Victory ($5):
 
-    +1 Buy. Discard any number of cards for +$1 each.
+    On gain, +1 Buy. Discard any number of cards for +$1 each.
     Worth 1 VP per 3 Victory cards in your deck (round down).
     """
 
@@ -12,12 +12,13 @@ class Marchland(Card):
         super().__init__(
             name="Marchland",
             cost=CardCost(coins=5),
-            stats=CardStats(buys=1),
-            types=[CardType.ACTION, CardType.VICTORY],
+            stats=CardStats(),
+            types=[CardType.VICTORY],
         )
 
-    def play_effect(self, game_state):
-        player = game_state.current_player
+    def on_gain(self, game_state, player):
+        super().on_gain(game_state, player)
+        player.buys += 1
         if not player.hand:
             return
         choices = player.ai.choose_cards_to_discard(

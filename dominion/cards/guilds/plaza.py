@@ -8,7 +8,7 @@ class Plaza(Card):
         super().__init__(
             name="Plaza",
             cost=CardCost(coins=4),
-            stats=CardStats(actions=1, cards=1),
+            stats=CardStats(actions=2, cards=1),
             types=[CardType.ACTION],
         )
 

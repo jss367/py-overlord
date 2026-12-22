@@ -15,8 +15,8 @@ class Miser(Card):
         coppers_in_hand = [c for c in player.hand if c.name == "Copper"]
         if coppers_in_hand:
             chosen = player.ai.choose_card_to_trash(game_state, coppers_in_hand)
-            if chosen:
+            if chosen in coppers_in_hand:
                 player.hand.remove(chosen)
-                player.miser_coppers += 1
+                player.tavern_mat.append(chosen)
                 return
-        player.coins += player.miser_coppers
+        player.coins += sum(c.name == "Copper" for c in player.tavern_mat)

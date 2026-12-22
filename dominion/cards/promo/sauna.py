@@ -15,6 +15,7 @@ class Sauna(TopSplitPileCard):
 
     def play_effect(self, game_state):
         player = game_state.current_player
+        player.saunas_played += 1
         avantos = [card for card in player.hand if card.name == "Avanto"]
         if not avantos:
             return
@@ -26,12 +27,3 @@ class Sauna(TopSplitPileCard):
         game_state.play_action_indirectly(
             player, target, blocked_return_zone=player.hand
         )
-
-    def on_gain(self, game_state, player):
-        super().on_gain(game_state, player)
-        if not player.hand:
-            return
-        to_trash = player.ai.choose_card_to_trash(game_state, list(player.hand) + [None])
-        if to_trash and to_trash in player.hand:
-            player.hand.remove(to_trash)
-            game_state.trash_card(player, to_trash)

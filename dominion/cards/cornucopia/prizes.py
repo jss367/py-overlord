@@ -35,7 +35,7 @@ class BagOfGold(_PrizeCard):
             name="Bag of Gold",
             cost=CardCost(coins=0),
             stats=CardStats(actions=1),
-            types=[CardType.ACTION],
+            types=[CardType.ACTION, CardType.PRIZE],
         )
 
     def play_effect(self, game_state):
@@ -56,7 +56,7 @@ class Diadem(_PrizeCard):
             name="Diadem",
             cost=CardCost(coins=0),
             stats=CardStats(coins=2),
-            types=[CardType.TREASURE],
+            types=[CardType.TREASURE, CardType.PRIZE],
         )
 
     def play_effect(self, game_state):
@@ -75,7 +75,7 @@ class Followers(_PrizeCard):
             name="Followers",
             cost=CardCost(coins=0),
             stats=CardStats(cards=2),
-            types=[CardType.ACTION, CardType.ATTACK],
+            types=[CardType.ACTION, CardType.ATTACK, CardType.PRIZE],
         )
 
     def play_effect(self, game_state):
@@ -125,7 +125,7 @@ class Princess(_PrizeCard):
             name="Princess",
             cost=CardCost(coins=0),
             stats=CardStats(buys=1),
-            types=[CardType.ACTION],
+            types=[CardType.ACTION, CardType.PRIZE],
         )
 
     def play_effect(self, game_state):
@@ -146,7 +146,7 @@ class TrustySteed(_PrizeCard):
             name="Trusty Steed",
             cost=CardCost(coins=0),
             stats=CardStats(),
-            types=[CardType.ACTION],
+            types=[CardType.ACTION, CardType.PRIZE],
         )
 
     def play_effect(self, game_state):

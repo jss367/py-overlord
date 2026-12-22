@@ -273,7 +273,7 @@ def test_opponent_hand_menu_filters_inactive_reactions(name, gain):
     })() for _ in range(2)]
     state.gain_from_supply(gainer, gain)
     offered = any('opponent_reaction' in kinds for _, kinds in seen)
-    assert offered == (gain == 'Province' and name in {'Black Cat', 'Footpad', 'Stowaway'})
+    assert offered == (gain == 'Province' and name == 'Black Cat')
 
 
 @pytest.mark.parametrize('order', [('gatekeeper', 'sleigh'), ('sleigh', 'gatekeeper')])
@@ -826,8 +826,8 @@ def test_stowaway_in_duration_does_not_offer_its_hand_reaction_again():
     owner.projects = [type('Observer', (), {'name': 'Observer', 'on_opponent_gain': lambda *args: None})() for _ in range(2)]
     menus = []
     owner.ai.strategy.choose_gain_effect = lambda s,p,c,choices: (menus.append([e.kind for e in choices]) or choices[0])
-    state.gain_from_supply(player, 'Province')
-    assert not any('opponent_duration' in menu for menu in menus)
+    state.gain_card(player, get_card('Wharf'))
+    assert not any('opponent_duration' in menu or 'stowaway' in menu for menu in menus)
 
 
 def test_exile_copy_menu_refreshes_after_nested_gain_discards_the_copy():

@@ -9,7 +9,7 @@ class Prince(Card):
             name="Prince",
             cost=CardCost(coins=8),
             stats=CardStats(),
-            types=[CardType.ACTION, CardType.DURATION],
+            types=[CardType.ACTION, CardType.DURATION, CardType.COMMAND],
         )
         self.duration_persistent = True
         self.set_aside_card = None

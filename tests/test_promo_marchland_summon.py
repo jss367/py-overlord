@@ -32,15 +32,14 @@ def test_marchland_gives_buy_and_dollars_for_discards():
     starting_coins = player.coins
 
     marchland = get_card("Marchland")
-    player.in_play.append(marchland)
-    marchland.on_play(state)
+    state.gain_card(player, marchland)
 
     assert player.buys == starting_buys + 1
     # All three default-low-priority cards should be discarded for $3.
     assert player.coins == starting_coins + 3
     assert player.hand == []
     discarded_names = sorted(c.name for c in player.discard)
-    assert discarded_names == ["Copper", "Curse", "Estate"]
+    assert discarded_names == ["Copper", "Curse", "Estate", "Marchland"]
 
 
 def test_marchland_with_empty_hand_just_gives_buy():
@@ -51,8 +50,7 @@ def test_marchland_with_empty_hand_just_gives_buy():
     starting_coins = player.coins
 
     marchland = get_card("Marchland")
-    player.in_play.append(marchland)
-    marchland.on_play(state)
+    state.gain_card(player, marchland)
 
     assert player.buys == starting_buys + 1
     assert player.coins == starting_coins
@@ -89,9 +87,9 @@ def test_marchland_zero_vp_with_two_victory_cards():
     assert marchland.get_victory_points(player) == 0
 
 
-def test_marchland_is_action_and_victory():
+def test_marchland_is_only_victory():
     marchland = get_card("Marchland")
-    assert marchland.is_action
+    assert not marchland.is_action
     assert marchland.is_victory
 
 

@@ -113,6 +113,12 @@ def test_card_rules_against_reviewed_results(name, findings):
         assert f" | {audit.describe(diff)} | " in line, (name, diff)
 
 
+def test_regenerating_report_cannot_silently_reopen_fixed_cases(findings):
+    unresolved = {"Abundance", "Cage", "Charm", "Cutthroat", "Prince", "Search"}
+    assert {name for name, diff in findings.items() if diff} <= unresolved
+    assert all("cost" not in diff and "types" not in diff for diff in findings.values())
+
+
 def test_report_tracks_fixes_and_each_unresolved_behavior_has_a_note(findings):
     assert audit.render(list(CASES.values()), findings) == REPORT
     notes = json.loads((audit.DATA / "notes.json").read_text())
@@ -124,7 +130,7 @@ def test_report_tracks_fixes_and_each_unresolved_behavior_has_a_note(findings):
             assert notes.get(name), name
 
 
-@pytest.mark.parametrize("name", ["Smithy", "Sea Chart"])
+@pytest.mark.parametrize("name", ["Smithy", "Charm"])
 def test_unexpected_effect_is_visible_even_on_an_already_flagged_card(
     name, monkeypatch
 ):
@@ -136,7 +142,8 @@ def test_unexpected_effect_is_visible_even_on_an_already_flagged_card(
 
     baseline = audit.differences(CASES[name])
     monkeypatch.setattr(CARD_TYPES[name], "on_play", extra_buy)
-    assert audit.differences(CASES[name]) == {**baseline, "buys": [0, 1]}
+    buys = CASES[name]["expected"].get("buys", 0)
+    assert audit.differences(CASES[name]) == {**baseline, "buys": [buys, buys + 1]}
 
 
 def test_audit_leaves_random_state_alone():

@@ -118,14 +118,22 @@ def test_wish_returns_to_pile_and_gains_to_hand():
     assert any(c.name == "Gold" for c in player.hand)
 
 
-def test_zombie_apprentice_draws_action_and_trashes():
+def test_zombie_apprentice_only_trashes_an_action_and_draws_three():
     state, player = _setup()
     za = get_card("Zombie Apprentice")
-    player.in_play = [za]
-    player.hand = [get_card("Estate")]
-    player.deck = [get_card("Silver")]
+    estate, village = get_card("Estate"), get_card("Village")
+    player.hand = [estate]
+    player.deck = [get_card("Silver") for _ in range(3)]
+    before = player.actions
     za.on_play(state)
-    assert any(c.name == "Estate" for c in state.trash)
+    assert player.hand == [estate]
+    assert player.actions == before
+    player.hand.append(village)
+    za.on_play(state)
+    assert village in state.trash
+    assert estate in player.hand
+    assert len(player.hand) == 4
+    assert player.actions == before + 1
 
 
 def test_zombie_mason_trashes_top_and_gains_one_more():

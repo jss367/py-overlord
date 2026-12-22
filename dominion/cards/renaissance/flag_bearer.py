@@ -1,4 +1,4 @@
-"""Flag Bearer: Action ($4). +$2. +1 Buy.
+"""Flag Bearer: Action ($4). +$2.
 
 When you gain or trash this, take the Flag artifact.
 """
@@ -11,7 +11,7 @@ class FlagBearer(Card):
         super().__init__(
             name="Flag Bearer",
             cost=CardCost(coins=4),
-            stats=CardStats(coins=2, buys=1),
+            stats=CardStats(coins=2),
             types=[CardType.ACTION],
         )
 

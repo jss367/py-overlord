@@ -15,7 +15,7 @@ class Patron(Card):
             name="Patron",
             cost=CardCost(coins=4),
             stats=CardStats(coins=2),
-            types=[CardType.ACTION],
+            types=[CardType.ACTION, CardType.REACTION],
         )
 
     def play_effect(self, game_state):

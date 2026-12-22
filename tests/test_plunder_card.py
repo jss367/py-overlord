@@ -43,7 +43,7 @@ def _make_state_with_player() -> tuple[GameState, PlayerState]:
     return state, player
 
 
-def test_plunder_gain_also_gains_gold():
+def test_plunder_gain_does_not_gain_gold():
     state, player = _make_state_with_player()
     plunder = get_card("Plunder")
 
@@ -53,26 +53,21 @@ def test_plunder_gain_also_gains_gold():
     state.supply[plunder.name] -= 1
     state.gain_card(player, plunder)
 
-    assert any(card.name == "Gold" for card in player.discard)
-    assert state.supply["Gold"] == 4
+    assert player.discard == [plunder]
+    assert state.supply["Gold"] == 5
 
 
-def test_plunder_play_topdecks_gold():
+def test_plunder_play_gives_two_coins_and_one_victory_token():
     state, player = _make_state_with_player()
-    plunder = get_card("Plunder")
-
-    state.supply["Gold"] = 5
-    player.deck = [get_card("Estate")]
-
-    plunder.on_play(state)
-
-    assert player.deck[-1].name == "Gold"
-    assert len(player.deck) == 2
-    assert player.deck[0].name == "Estate"
-    assert state.supply["Gold"] == 4
+    before = player.buys
+    get_card("Plunder").on_play(state)
+    assert player.coins == 2
+    assert player.vp_tokens == 1
+    assert player.buys == before
+    assert player.gained_cards_this_turn == []
 
 
-def test_plunder_play_does_nothing_when_gold_empty():
+def test_plunder_play_still_scores_when_gold_empty():
     state, player = _make_state_with_player()
     plunder = get_card("Plunder")
 
@@ -80,6 +75,7 @@ def test_plunder_play_does_nothing_when_gold_empty():
     player.deck = []
 
     plunder.on_play(state)
+    assert player.vp_tokens == 1
 
     assert player.deck == []
     assert state.supply["Gold"] == 0

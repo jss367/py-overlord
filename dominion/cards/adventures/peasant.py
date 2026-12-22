@@ -150,7 +150,7 @@ class Disciple(Card):
 
 
 class Teacher(Card):
-    """$5 Action-Duration-Reserve.
+    """$6 Action-Reserve.
 
     Put this on your Tavern mat. At the start of your turn, you may call
     this to move one of your +1 Card / +1 Action / +1 Buy / +$1 tokens to
@@ -164,14 +164,9 @@ class Teacher(Card):
     def __init__(self):
         super().__init__(
             name="Teacher",
-            cost=CardCost(coins=5),
+            cost=CardCost(coins=6),
             stats=CardStats(),
-            types=[
-                CardType.ACTION,
-                CardType.DURATION,
-                CardType.RESERVE,
-                CardType.TRAVELLER,
-            ],
+            types=[CardType.ACTION, CardType.RESERVE],
         )
 
     def starting_supply(self, game_state) -> int:

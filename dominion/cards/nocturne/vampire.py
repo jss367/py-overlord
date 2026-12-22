@@ -58,9 +58,8 @@ class Vampire(Card):
                 game_state.gain_card(player, choice)
 
         # Exchange Vampire for a Bat
-        if self in player.in_play:
+        if self in player.in_play and game_state.supply.get("Bat", 0) > 0:
             player.in_play.remove(self)
-        game_state.supply["Vampire"] = game_state.supply.get("Vampire", 0) + 1
-        if game_state.supply.get("Bat", 0) > 0:
+            game_state.supply["Vampire"] = game_state.supply.get("Vampire", 0) + 1
             game_state.supply["Bat"] -= 1
-            game_state.gain_card(player, get_card("Bat"))
+            player.discard.append(get_card("Bat"))

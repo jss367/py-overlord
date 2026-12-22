@@ -29,7 +29,7 @@ def test_expand_trashes_card_and_triggers_on_trash():
     assert len(player.hand) == 1  # drew back up to one card
 
 
-def test_mint_on_buy_trashes_treasures_in_play():
+def test_mint_on_gain_trashes_non_duration_treasures_in_play():
     ai = TrashFirstAI()
     player = PlayerState(ai)
     state = GameState([player])
@@ -37,10 +37,12 @@ def test_mint_on_buy_trashes_treasures_in_play():
 
     player.in_play = [get_card("Copper"), get_card("Silver")]
     mint = get_card("Mint")
-    mint.on_buy(state)
+    duration = get_card("Rope")
+    player.in_play.append(duration)
+    state.gain_card(player, mint)
 
     assert len(state.trash) == 2
-    assert not player.in_play
+    assert player.in_play == [duration]
 
 
 def test_loan_trashes_first_treasure():

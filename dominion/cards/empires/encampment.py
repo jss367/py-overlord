@@ -9,7 +9,7 @@ class Encampment(TopSplitPileCard):
         super().__init__(
             name="Encampment",
             cost=CardCost(coins=2),
-            stats=CardStats(actions=2, coins=2),
+            stats=CardStats(actions=2, cards=2),
             types=[CardType.ACTION],
         )
 

@@ -7,7 +7,7 @@ class Horse(Card):
     def __init__(self):
         super().__init__(
             name="Horse",
-            cost=CardCost(coins=0),
+            cost=CardCost(coins=3),
             stats=CardStats(actions=1, cards=2),
             types=[CardType.ACTION],
         )

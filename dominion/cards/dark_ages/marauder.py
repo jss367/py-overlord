@@ -2,13 +2,13 @@ from ..base_card import Card, CardCost, CardStats, CardType
 
 
 class Marauder(Card):
-    """+$2. Gain a Spoils. Each other player gains a Ruins."""
+    """Gain a Spoils. Each other player gains a Ruins."""
 
     def __init__(self):
         super().__init__(
             name="Marauder",
             cost=CardCost(coins=4),
-            stats=CardStats(coins=2),
+            stats=CardStats(),
             types=[CardType.ACTION, CardType.ATTACK, CardType.LOOTER],
         )
 
