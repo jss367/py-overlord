@@ -51,6 +51,15 @@ class CuratedStrategyGuide:
 
 CURATED_STRATEGY_GUIDES = (
     CuratedStrategyGuide(
+        filename="discovering-draw-engines.html",
+        display_name="Finding the Sentry and Artisan Engine from the Board Alone",
+        description="How blind search tests combinations of draw, trashing, extra Actions and free gains, with three searches and a second kingdom.",
+        kingdom_cards=("Laboratory", "Sentry", "Artisan", "Throne Room", "Candlestick Maker",
+                       "Butcher", "Smithy", "Hunting Party", "Bazaar"),
+        source_label="Equal game budgets, reversed starting seats and separate matches against the hand-built decks",
+        strategy_slugs=("sentry-artisan",),
+    ),
+    CuratedStrategyGuide(
         filename="engine-generation.html",
         display_name="Building Dominion Engines from the Cards on the Board",
         description="How the search balances draw and Actions, chains attacks and plans big scoring turns, with results from ten kingdoms.",
@@ -715,11 +724,14 @@ def _humanize_condition_node(node: ast.AST) -> str:
     name = _call_name(node)
     if name in {"and_", "or_"}:
         joiner = " and " if name == "and_" else " or "
-        phrases = [
-            _humanize_condition_node(argument)
-            for argument in node.args
-            if not (isinstance(argument, ast.Constant) and argument.value is None)
-        ]
+        phrases = []
+        for argument in node.args:
+            if isinstance(argument, ast.Constant) and argument.value is None:
+                continue
+            phrase = _humanize_condition_node(argument)
+            if name == "and_" and isinstance(argument, ast.Call) and _call_name(argument) == "or_":
+                phrase = f"({phrase})"
+            phrases.append(phrase)
         return joiner.join(phrases)
 
     args = _literal_args(node)
@@ -780,6 +792,15 @@ def _humanize_condition_node(node: ast.AST) -> str:
     }
     if name in count_labels:
         return _count_phrase(count_labels[name], str(args[0]), int(args[1]))
+    if name == "uncontested_piles":
+        return f"You own all copies removed from the following piles ({', '.join(args[0])})"
+    if name == "treasure_value_in_deck":
+        return _count_phrase("Total value of Treasures you own", str(args[0]), int(args[1]))
+    if name == "deck_group_diff":
+        left, right, op, amount = args
+        return _count_phrase(
+            f"({' + '.join(left)}) minus ({' + '.join(right)}) in your deck", str(op), int(amount)
+        )
     if name == "pile_count":
         return _count_phrase(f"{args[0]} cards remaining", str(args[1]), int(args[2]))
     if name == "action_density":
@@ -2443,6 +2464,16 @@ def _search_tactics(strategy) -> str:
             f"Play {name} first when only one other Action is available to multiply."
         )
     policies = getattr(strategy, "card_decision_policies", None) or {}
+    if policies.get("sentry", {}).get("follow_trash_priority"):
+        tips.append(
+            "Use your trash priorities on each card Sentry reveals. Discard other "
+            "Victory cards unless they are Actions. Keep everything else."
+        )
+    if policies.get("artisan", {}).get("keep_playable_draw"):
+        tips.append(
+            "With Actions left, keep draw in hand after playing Artisan. Otherwise "
+            "put an Action that provides draw and Actions on top for next turn if possible."
+        )
     if policies.get("squire", {}).get("support_actions"):
         tips.append(
             "Choose Actions with Squire when another Action is in hand. Otherwise "

@@ -68,6 +68,7 @@ class Search:
         classic=False,
         money_shortlist=False,
         original_plans=False,
+        chained_draw=True,
         search_games=None,
     ):
         if seed < 0 or not 1 <= pairs <= 10000:
@@ -82,6 +83,7 @@ class Search:
             raise ValueError("--money-shortlist requires --blind without --classic")
         self.use_rivals = self.blind_playoff and not money_shortlist
         self.expanded = not (classic or money_shortlist or original_plans)
+        self.chained_draw = self.expanded and chained_draw
         self.playoff = None
         self.budget = None
         if search_games is not None:
@@ -208,6 +210,7 @@ class Search:
             self.rng,
             classic=self.classic,
             expanded=self.expanded,
+            chained_draw=self.chained_draw,
         )
         ranked = self.rank("Refine", expanded, reference, 2)
         # Automatic lookup can also end up with only the money baseline.
@@ -260,6 +263,7 @@ def run(
     classic=False,
     money_shortlist=False,
     original_plans=False,
+    chained_draw=True,
     search_games=None,
 ):
     """Write a runnable challenger, full selection record and promotion decision."""
@@ -279,6 +283,7 @@ def run(
             classic=classic,
             money_shortlist=money_shortlist,
             original_plans=original_plans,
+            chained_draw=chained_draw,
             search_games=search_games,
         )
         if blind:
@@ -303,6 +308,7 @@ def run(
             classic=classic,
             money_shortlist=money_shortlist,
             expanded=search.expanded,
+            chained_draw=search.chained_draw,
             playoff=search.playoff,
             seed=seed,
             pairs=pairs if search_games is None else None,
@@ -401,6 +407,12 @@ def main():
         action="store_true",
         help="Use the earlier deck generator while keeping rival evaluation",
     )
+    replay.add_argument(
+        "--no-chained-draw",
+        action="store_false",
+        dest="chained_draw",
+        help="Replay engine generation before combining helpers for action-neutral draw",
+    )
     parser.add_argument(
         "--search-games",
         type=int,
@@ -418,6 +430,7 @@ def main():
         + ("classic-" if args.classic else "")
         + ("money-" if args.money_shortlist else "")
         + ("original-" if args.original_plans else "")
+        + ("" if args.chained_draw else "previous-")
         + f"seed-{args.seed}"
     )
     run(
@@ -432,6 +445,7 @@ def main():
         classic=args.classic,
         money_shortlist=args.money_shortlist,
         original_plans=args.original_plans,
+        chained_draw=args.chained_draw,
         search_games=args.search_games,
     )
     print(f"Results in {output}")

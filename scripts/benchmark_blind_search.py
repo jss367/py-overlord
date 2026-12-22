@@ -27,6 +27,8 @@ CASES = (
 METHODS = ("classic", "plans")
 EVALUATORS = ("plans", "rivals")
 GENERATORS = ("rivals", "expanded")
+DRAW = ("expanded", "draw")
+DRAW_CASES = (("butcher_sentry", "Sentry Artisan"), *CASES)
 
 
 def train(root, method, workers, seed, games, pairs, *, cases=CASES):
@@ -39,6 +41,7 @@ def train(root, method, workers, seed, games, pairs, *, cases=CASES):
             classic=method == "classic",
             money_shortlist=method == "plans",
             original_plans=method == "rivals",
+            chained_draw=method == "draw",
             seed=seed + i,
             search_games=games,
             validation_pairs=pairs,
@@ -52,7 +55,7 @@ def evaluate(
     root, workers, seed, games, pairs, test_pairs, *, cases=CASES, methods=METHODS
 ):
     """Compare saved recommendations on fresh shuffles, including any fallback."""
-    direct_match = methods in (EVALUATORS, GENERATORS)
+    direct_match = methods in (EVALUATORS, GENERATORS, DRAW)
     earlier, later = methods
     rows = []
     for i, (board, name) in enumerate(cases):
@@ -67,8 +70,9 @@ def evaluate(
             if not (
                 record["blind"]
                 and record["classic"] == (method == "classic")
-                and bool(record.get("playoff")) == (method in GENERATORS)
-                and record.get("expanded", False) == (method == "expanded")
+                and bool(record.get("playoff")) == (method in {"rivals", "expanded", "draw"})
+                and record.get("expanded", False) == (method in {"expanded", "draw"})
+                and record.get("chained_draw", False) == (method == "draw")
                 and record["board"] == path
                 and record["seed"] == seed + i
                 and record["validation_pairs"] == pairs
@@ -82,7 +86,7 @@ def evaluate(
                 if stages is not None and stages != prefix:
                     raise ValueError(f"Different opening rounds for {board}")
                 stages = prefix
-            if methods == GENERATORS:
+            if methods in (GENERATORS, DRAW):
                 labels = [m["left"] for m in record["stages"][1]["matches"]]
                 if originals is not None:
                     if labels[: len(originals)] != originals:
@@ -152,6 +156,11 @@ def main():
         action="store_true",
         help="Keep rival evaluation fixed and add engine plans during refinement",
     )
+    comparison.add_argument(
+        "--compare-draw",
+        action="store_true",
+        help="Compare expanded engine search with and without chaining draw and helpers",
+    )
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--seed", type=int, default=501)
     parser.add_argument("--games", type=int, default=3000)
@@ -160,11 +169,12 @@ def main():
     parser.add_argument(
         "--board",
         action="append",
-        choices=[board for board, _ in CASES],
+        choices=[board for board, _ in DRAW_CASES],
         help="Limit to one or more benchmark boards, in suite order",
     )
     args = parser.parse_args()
-    cases = [case for case in CASES if not args.board or case[0] in args.board]
+    suite = DRAW_CASES if args.compare_draw or args.board else CASES
+    cases = [case for case in suite if not args.board or case[0] in args.board]
     if not 100 <= args.test_pairs <= 1_000_000 or args.validation_pairs < 100:
         parser.error(
             "Use at least 100 pairs for validation and 100 to 1,000,000 for testing"
@@ -175,6 +185,8 @@ def main():
         methods, directory = EVALUATORS, "evaluators"
     if args.compare_generators:
         methods, directory = GENERATORS, "generators"
+    if args.compare_draw:
+        methods, directory = DRAW, "draw"
     root = args.output_dir or Path("reports/search") / directory
     for method in methods:
         train(root, method, *settings, cases=cases)

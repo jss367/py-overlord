@@ -86,9 +86,16 @@ def test_retain_and_vary_plans_even_when_money_wins_the_screen():
     )
 
 
-@pytest.mark.parametrize("classic", [True, False])
+@pytest.mark.parametrize(
+    ("classic", "path", "budget"),
+    [
+        (True, "boards/suzhou.txt", 3002),
+        (False, "boards/suzhou.txt", 3002),
+        (False, "boards/butcher_sentry.txt", 1000),
+    ],
+)
 def test_blind_search_cannot_touch_library_and_spends_exact_budget(
-    tmp_path, monkeypatch, classic
+    tmp_path, monkeypatch, classic, path, budget
 ):
     def forbid(*args, **kwargs):
         pytest.fail("Blind search tried to consult the strategy library")
@@ -102,22 +109,28 @@ def test_blind_search_cannot_touch_library_and_spends_exact_budget(
         return [Match((0.5,) * pairs, 0, 0, 0) for _ in matchups]
 
     monkeypatch.setattr(search, "play_matches", simulate)
-    path = "boards/suzhou.txt"
     record = search.run(
         path,
         tmp_path,
         blind=True,
         classic=classic,
-        search_games=3002,
+        search_games=budget,
         validation_pairs=100,
     )
     assert record["blind"] and record["classic"] == classic
-    assert record["search_games"] == record["search_budget"] == 3002
+    assert record["search_games"] == record["search_budget"] == budget
+    assert record["chained_draw"] == (not classic)
+    if path == "boards/butcher_sentry.txt":
+        proposals = [m["left"] for m in record["stages"][1]["matches"]]
+        assert any(
+            all(name in label for name in ("Sentry", "Artisan", "Laboratory", "Throne Room", "Candlestick Maker"))
+            for label in proposals
+        )
     assert record["pairs"] is None
     assert "skipped the strategy library" in (tmp_path / "index.html").read_text()
     assert seeds.pop(record["validation_seed"]) == [100]
     assert len(seeds) == 5
-    assert sum(sum(group) for group in seeds.values()) * 2 == 3002
+    assert sum(sum(group) for group in seeds.values()) * 2 == budget
     assert all(max(group) - min(group) <= 1 for group in seeds.values())
     assert len(record["stages"][-1]["matches"]) == (3 if classic else 10)
     assert not record["promoted"]
