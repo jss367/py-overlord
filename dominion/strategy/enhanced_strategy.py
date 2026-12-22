@@ -229,6 +229,19 @@ class PriorityRule:
         return PriorityRule._tag_source(fn, f"PriorityRule.terminals_in_hand({op!r}, {amount!r})")
 
     @staticmethod
+    def projected_coins(op: str, amount: int) -> Callable[[GameState, PlayerState], bool]:
+        """Estimate the buy using current coins, Coffers and printed Treasure income."""
+        compare = PriorityRule._OP_MAP[op]
+
+        def condition(_state, me):
+            income = sum(c.stats.coins for c in me.hand if c.is_treasure)
+            return compare(me.coins + me.coin_tokens + income, amount)
+
+        return PriorityRule._tag_source(
+            condition, f"PriorityRule.projected_coins({op!r}, {amount!r})"
+        )
+
+    @staticmethod
     def treasures_in_hand(op: str, amount: int) -> Callable[[GameState, PlayerState], bool]:
         """True when the number of treasure cards currently in hand satisfies the comparison."""
         cmp = PriorityRule._OP_MAP[op]

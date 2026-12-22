@@ -177,9 +177,12 @@ def compile_plan(board: BoardConfig, plan: DeckPlan) -> EnhancedStrategy:
             player.action_priority.append(
                 Rule(c.name, Rule.resources("crossroads_played", "==", 0))
             )
-    player.action_priority.extend(
-        Rule(c.name) for c in sorted(actions, key=_play_order)
-    )
+    if plan.family == "Draw engine" and not any(c.actions >= 2 for c in actions):
+        # Double the draw card before it leaves the hand.
+        actions.sort(key=lambda c: (not c.is_multiplier, _play_order(c)))
+    else:
+        actions.sort(key=_play_order)
+    player.action_priority.extend(Rule(c.name) for c in actions)
     treasures = [n for n in targets if n in cards and cards[n].is_treasure]
     player.treasure_priority = [
         Rule(n)
@@ -225,11 +228,12 @@ def deck_plans(board: BoardConfig) -> Iterator[DeckPlan]:
     gainers = [c for c in cards if c.gain_limit]
     victories = [c for c in cards if get_card(c.name).is_victory]
     village = next((c for c in cards if c.actions >= 2), None)
-    draw = max(
+    draws = sorted(
         (c for c in cards if c.draw >= 2 and c.is_action),
         key=lambda c: (c.draw, c.actions, c.buys),
-        default=None,
+        reverse=True,
     )
+    draw = next(iter(draws), None)
     buys = max(
         (c for c in cards if c.buys), key=lambda c: (c.actions, c.coins), default=None
     )
@@ -313,7 +317,13 @@ def deck_plans(board: BoardConfig) -> Iterator[DeckPlan]:
                     silver=10,
                 )
 
-    if draw and (village or draw.actions):
+    # A stronger terminal draw card can mask a self-sustaining alternative.
+    # Only the draw engine needs this constraint (scoring plans above can
+    # still use a single terminal).
+    if not village:
+        draw = next((c for c in draws if c.actions), None)
+
+    if draw:
         payload = max(
             (c for c in cards if c != draw and c.coins >= 2),
             key=lambda c: (c.coins, c.buys),
@@ -330,6 +340,18 @@ def deck_plans(board: BoardConfig) -> Iterator[DeckPlan]:
             ),
             None,
         )
+        if not village:
+            # Try simple pairings without also committing to a terminal
+            # payload and extra buys. A multiplier needs a target in hand.
+            for helper in (trash, multiplier):
+                if helper and helper != draw:
+                    yield DeckPlan(
+                        "Draw engine",
+                        _build((helper, 1), (draw, 4)),
+                        opening=helper.name if helper == trash else None,
+                        gold_first=True,
+                        silver=6,
+                    )
         for n in (3, 6):
             core = (
                 ((village, n), (draw, n))
