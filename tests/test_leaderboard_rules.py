@@ -126,6 +126,24 @@ def test_taskmaster_only_retains_plays_before_a_qualifying_gain(name, discount, 
     assert early not in p.in_play
 
 
+def test_taskmaster_qualifies_on_a_five_cost_treasure_gained_with_thief():
+    state, p = make_state()
+    target = PlayerState(DummyAI())
+    state.players.append(target)
+    relic = get_card("Relic")
+    target.deck = [get_card("Estate"), relic]
+    p.ai.should_gain_thief_treasure = lambda *_: True
+    taskmaster, thief = get_card("Taskmaster"), get_card("Thief")
+    p.in_play = [taskmaster, thief]
+    taskmaster.on_play(state)
+    thief.on_play(state)
+    assert relic in p.discard
+    state.handle_cleanup_phase()
+    assert p.duration == [taskmaster]
+    state.handle_start_phase()
+    assert (p.actions, p.coins) == (2, 1)
+
+
 def test_patrol_and_torturer_full_resolutions():
     state, p = make_state(names=("Curse",))
     target = PlayerState(DummyAI())

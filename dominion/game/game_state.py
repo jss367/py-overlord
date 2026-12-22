@@ -4017,11 +4017,7 @@ class GameState:
         from ..cards.allies._rules import effective_cost
 
         gained_cost = effective_cost(self, actual_card)
-        # Resolve against the actual price before a gain can change costs or
-        # play another Taskmaster. Earlier gains cannot qualify later plays.
-        if gained_cost.comparison_tuple() == (5, 0, 0):
-            player.gained_five_this_turn = True
-            player.waiting_taskmasters.clear()
+        self._record_gain_cost(player, gained_cost)
 
         # Record the Buy-phase gain before any on-gain hook runs: hooks can
         # nest further gains (Falconer reacting to a 2-type card, Border
@@ -4053,6 +4049,17 @@ class GameState:
             allies_effects=allies_gain_effects, gained_cost=gained_cost,
             had_exiled_copy=had_exiled_copy,
         )
+
+    def _record_gain_cost(self, player: PlayerState, gained_cost) -> None:
+        """Record cost-based gain qualifications (Taskmaster's $5 gain).
+
+        Resolve against the actual price before a gain can change costs or
+        play another Taskmaster. Earlier gains cannot qualify later plays.
+        Also used by gains that bypass gain_card(), such as Thief's.
+        """
+        if gained_cost.comparison_tuple() == (5, 0, 0):
+            player.gained_five_this_turn = True
+            player.waiting_taskmasters.clear()
 
     def _maybe_exchange_for_changeling(
         self, player: PlayerState, gained_card: Card, *, cost_at_gain=None

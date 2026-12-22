@@ -79,6 +79,11 @@ class Thief(Card):
                 continue
             game_state.trash.remove(card)
             game_state.discard_card(attacker, card)
+            # This gain bypasses gain_card(), so apply its cost-based
+            # qualifications (e.g. a waiting Taskmaster) directly.
+            from ..allies._rules import effective_cost
+
+            game_state._record_gain_cost(attacker, effective_cost(game_state, card))
             card.on_gain(game_state, attacker)
             game_state.log_callback(
                 (
