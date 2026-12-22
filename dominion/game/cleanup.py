@@ -558,6 +558,7 @@ def _finish_turn(
     player.sailor_play_uses = 0
     player.corsair_trashed_this_turn = False
     player.cards_trashed_last_turn = player.cards_trashed_this_turn
+    state.last_non_wayfarer_gain = None
     # Preserve Taskmaster and Smugglers history through opponents' cleanups.
     # Off-turn gains use the separate, temporary this-turn field.
     player.gained_five_last_turn = player.gained_five_this_turn

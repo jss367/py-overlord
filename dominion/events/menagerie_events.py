@@ -28,21 +28,27 @@ class Desperation(Event):
 
 
 class Gamble(Event):
-    """Reveal the top card of your deck and play it if possible."""
+    """Refund the Buy and optionally play the revealed Action or Treasure."""
 
     def __init__(self):
         super().__init__("Gamble", CardCost(coins=2))
 
     def on_buy(self, game_state, player) -> None:
+        player.buys += 1
         if not player.deck and player.discard:
             player.shuffle_discard_into_deck()
-        if player.deck:
-            card = player.deck.pop()
-            player.in_play.append(card)
-            card.on_play(game_state)
-            game_state.fire_ally_play_hooks(player, card)
+        if not player.deck:
+            return
+        card = game_state.reveal_card(player, player.deck.pop())
+        playable = game_state.is_action(card) or game_state.is_treasure(card)
+        if not playable or not player.ai.should_play_gamble_card(game_state, player, card):
+            game_state.discard_card(player, card)
+            return
+        player.in_play.append(card)
+        if game_state.is_treasure(card):
+            game_state.play_treasure_indirectly(player, card)
         else:
-            pass
+            game_state.play_action_indirectly(player, card)
 
 
 class March(Event):

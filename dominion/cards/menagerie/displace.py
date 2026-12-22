@@ -23,7 +23,7 @@ class Displace(Card):
         if not player.hand:
             return
 
-        choice = player.ai.choose_card_to_exile_for_sanctuary(
+        choice = player.ai.choose_displace_exile(
             game_state, player, list(player.hand)
         )
         if choice is None or choice not in player.hand:
@@ -92,7 +92,9 @@ class Displace(Card):
         if not options:
             return
 
-        gain_choice = player.ai.choose_buy(game_state, options + [None])
+        from ..gain_decisions import choose_free_gain
+
+        gain_choice = choose_free_gain(game_state, player, options, self.name, choice)
         if gain_choice is None or gain_choice not in options:
             options.sort(
                 key=lambda c: (c.cost.coins, c.cost.potions, c.stats.cards, c.name),

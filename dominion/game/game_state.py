@@ -43,6 +43,8 @@ class GameState:
     black_market_deck: list[str] = field(default_factory=list)
     trash: list[Card] = field(default_factory=list)
     events: list = field(default_factory=list)
+    # Wayfarer follows gains by any player, including off-turn reactions.
+    last_non_wayfarer_gain: str | None = field(default=None, init=False)
     projects: list = field(default_factory=list)
     ways: list = field(default_factory=list)
     allies: list = field(default_factory=list)
@@ -864,6 +866,7 @@ class GameState:
         # Charlatan-free kingdom.
         self._charlatan_seen = False
         self._shaman_seen = False
+        self.last_non_wayfarer_gain = None
         self.trash = []
         self.setup_card_cost_reduction = max(0, card_cost_reduction)
         # Create PlayerState objects for each AI
@@ -4114,6 +4117,8 @@ class GameState:
         player.cards_gained_this_turn += 1
         player.cards_gained_this_turn_count += 1
         player.gained_cards_this_turn.append(actual_card.name)
+        if actual_card.name != "Wayfarer":
+            self.last_non_wayfarer_gain = actual_card.name
 
         from .gain_effects import resolve_gain_effects
 

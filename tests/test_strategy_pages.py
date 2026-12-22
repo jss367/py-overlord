@@ -158,6 +158,7 @@ def test_render_strategy_pages_writes_index_and_strategy_page(tmp_path):
         "oslo-strategic-genome-coverage.html",
         "oslo-reflective-shared-budget-benchmark.html",
         "oslo-reflective-proposals-and-final-recommendations.html",
+        "displace-gold-or-wayfarer.html",
         "strategy-search-limits.html",
         "multiple-provinces-with-butcher.html",
         "discovering-draw-engines.html",
@@ -246,6 +247,7 @@ def test_render_strategy_pages_resolves_alias_names(tmp_path):
         "oslo-strategic-genome-coverage.html",
         "oslo-reflective-shared-budget-benchmark.html",
         "oslo-reflective-proposals-and-final-recommendations.html",
+        "displace-gold-or-wayfarer.html",
         "strategy-search-limits.html",
         "multiple-provinces-with-butcher.html",
         "discovering-draw-engines.html",
@@ -613,6 +615,7 @@ def test_strategy_leaderboard_matches_hand_typed_filter_names_case_insensitively
 
 def test_new_strategy_pages_link_their_curated_guides():
     for slug, filename in [
+        ("bounty-hunter-displace", "displace-gold-or-wayfarer.html"),
         ("sentry-artisan", "multiple-provinces-with-butcher.html"),
         ("sentry-artisan-butcher", "multiple-provinces-with-butcher.html"),
         ("sentry-artisan", "discovering-draw-engines.html"),

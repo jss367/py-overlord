@@ -4,8 +4,8 @@ from ..base_card import Card, CardCost, CardStats, CardType
 
 
 class Wayfarer(Card):
-    """+3 Cards. You may gain a Silver. This is the same cost as the most
-    recently gained card on your turn.
+    """+3 Cards. You may gain a Silver. Match the cost of the last
+    non-Wayfarer anyone gained this turn.
     """
 
     def __init__(self):
@@ -17,9 +17,10 @@ class Wayfarer(Card):
         )
 
     def cost_modifier(self, game_state, player) -> int:
-        last_name = None
-        if getattr(player, "gained_cards_this_turn", None):
-            last_name = player.gained_cards_this_turn[-1]
+        last_name = game_state.last_non_wayfarer_gain or next(
+            (name for name in reversed(player.gained_cards_this_turn) if name != self.name),
+            None,
+        )
         if not last_name:
             return 0
         from ..registry import get_card

@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bounty Hunter Displace Strategy</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #f4f0e6;
+      --surface: #fffdf8;
+      --surface-raised: #ffffff;
+      --border: #d9d0bd;
+      --border-strong: #b7aa91;
+      --text: #28231d;
+      --muted: #72695d;
+      --accent: #245f73;
+      --accent-dark: #174555;
+      --shadow: 0 12px 30px rgb(64 48 28 / 8%);
+      --action: #f3ebdd;
+      --treasure: #eadca9;
+      --victory: #83b96c;
+      --curse: #9270ac;
+      --reaction: #5b8fc4;
+      --attack: #b85d55;
+      --duration: #de914a;
+      --night: #45434a;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      background:
+        radial-gradient(circle at top left, rgb(232 198 90 / 12%), transparent 28rem),
+        var(--canvas);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      margin: 0 auto;
+      max-width: 1180px;
+      min-height: 100vh;
+      padding: 28px 28px 64px;
+    }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    a:hover { color: var(--accent-dark); }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; }
+    h1 { font-size: clamp(2.15rem, 5vw, 3.45rem); letter-spacing: -.035em; line-height: 1.05; margin: 0; }
+    h2 { font-size: 1.45rem; margin: 0; }
+    p { margin: .6rem 0; }
+    nav { align-items: center; display: flex; gap: 16px; margin-bottom: 18px; }
+    nav a, .back-link { font-size: .9rem; font-weight: 700; text-decoration: none; }
+    nav a::before, .back-link::before { content: "← "; }
+    .muted, .empty { color: var(--muted); }
+    .eyebrow { color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .14em; margin-bottom: 8px; text-transform: uppercase; }
+    .hero {
+      background: linear-gradient(135deg, rgb(255 255 255 / 92%), rgb(255 253 248 / 86%));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+      overflow: hidden;
+      padding: clamp(24px, 5vw, 44px);
+      position: relative;
+    }
+    .hero::after {
+      background: linear-gradient(180deg, var(--treasure), #b98a27);
+      content: "";
+      inset: 0 0 0 auto;
+      position: absolute;
+      width: 6px;
+    }
+    .hero-description { color: #51483e; font-size: 1.05rem; margin: 14px 0 0; max-width: 760px; }
+    .hero-links { align-items: center; display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 20px; }
+    .hero-links strong { color: var(--muted); font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; }
+    .section { margin-top: 30px; }
+    .section-heading { align-items: center; display: flex; gap: 10px; margin-bottom: 10px; }
+    .section-icon {
+      align-items: center;
+      background: var(--section-color, var(--accent));
+      border-radius: 9px;
+      color: #fff;
+      display: inline-flex;
+      font-size: .9rem;
+      font-weight: 900;
+      height: 30px;
+      justify-content: center;
+      width: 30px;
+    }
+    .section-gain { --section-color: #5f9251; }
+    .section-action { --section-color: #9b815a; }
+    .section-trash { --section-color: #a65b54; }
+    .section-treasure { --section-color: #bd8c24; }
+    .section-way { --section-color: #518ea6; }
+    .section-custom { --section-color: #7b6aa8; }
+    .section-note { color: var(--muted, #666); margin: 0 0 10px; }
+    .behavior-name { font-weight: 600; }
+    .meta {
+      display: grid;
+      gap: 12px 24px;
+      grid-template-columns: minmax(120px, max-content) 1fr;
+      margin: 16px 0 0;
+    }
+    .meta dt { color: var(--muted); font-size: .75rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+    .meta dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+    .technical-details {
+      background: rgb(255 255 255 / 55%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 18px;
+      padding: 0 16px;
+    }
+    .technical-details > summary { color: var(--muted); cursor: pointer; font-size: .86rem; font-weight: 750; padding: 12px 0; }
+    .technical-details[open] > summary { border-bottom: 1px solid var(--border); }
+    .technical-details .meta { padding-bottom: 16px; }
+    table {
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-collapse: separate;
+      border-radius: 12px;
+      border-spacing: 0;
+      box-shadow: 0 4px 14px rgb(64 48 28 / 5%);
+      margin: 0;
+      overflow: hidden;
+      width: 100%;
+    }
+    th, td {
+      border-bottom: 1px solid #e8e1d4;
+      padding: 11px 14px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { background: #eee8dc; color: #675d50; font-size: .71rem; letter-spacing: .07em; position: sticky; text-transform: uppercase; top: 0; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td, table tr:not(:first-child):hover td { background: #fffcf4; }
+    td:first-child { width: 68px; }
+    .priority-number {
+      align-items: center;
+      background: #f3efe7;
+      border: 1px solid #9d9384;
+      border-radius: 50%;
+      color: #5f574c;
+      display: inline-flex;
+      font-size: .78rem;
+      font-weight: 800;
+      height: 27px;
+      justify-content: center;
+      width: 27px;
+    }
+    .chip-list { align-items: center; display: flex; flex-wrap: wrap; gap: 7px; }
+    .card-chip, .landscape-chip, .board-chip, .strategy-link-chip, .tag {
+      align-items: center;
+      border: 1px solid rgb(48 41 31 / 22%);
+      border-radius: 999px;
+      color: #28231d;
+      display: inline-flex;
+      font-size: .8rem;
+      font-weight: 750;
+      gap: 5px;
+      line-height: 1.1;
+      min-height: 27px;
+      padding: 5px 10px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .card-chip.type-action { background: var(--action); }
+    .card-chip.type-treasure { background: var(--treasure); }
+    .card-chip.type-victory { background: var(--victory); }
+    .card-chip.type-curse { background: var(--curse); color: #fff; }
+    .card-chip.type-night { background: var(--night); color: #fff; }
+    .card-chip.type-other, .card-chip.card-unknown { background: #e9e4da; }
+    .card-chip.card-copper { background: #c88758; }
+    .card-chip.card-silver { background: #d7d9da; }
+    .card-chip.card-gold { background: #e7bd42; }
+    .card-chip.card-platinum {
+      background: linear-gradient(135deg, #f4f7f7, #c6d8dd 48%, #e5eef0);
+      border-color: #91aeb5;
+    }
+    .type-marker { border: 1px solid rgb(0 0 0 / 22%); border-radius: 50%; height: 8px; width: 8px; }
+    .marker-attack { background: var(--attack); }
+    .marker-reaction { background: var(--reaction); }
+    .marker-duration { background: var(--duration); }
+    .marker-action { background: var(--action); }
+    .marker-treasure { background: var(--treasure); }
+    .marker-victory { background: var(--victory); }
+    .marker-curse { background: var(--curse); }
+    .marker-night { background: var(--night); }
+    .marker-reserve, .marker-traveller { background: #b89563; }
+    .marker-liaison { background: #8a72a7; }
+    .marker-omen { background: #6a94a2; }
+    .landscape-chip { border-radius: 7px; }
+    .landscape-event { background: #dedbd3; }
+    .landscape-project { background: #e6a99f; }
+    .landscape-way { background: #9dc8d7; }
+    .landscape-landmark { background: #8caf72; }
+    .landscape-ally { background: #ddc99a; }
+    .landscape-trait { background: #c8b08c; }
+    .landscape-prophecy { background: #a8c9cf; }
+    .board-chip { background: #e8f0ef; border-color: #b4cbc7; color: #245f73; }
+    .board-chip::before { content: "▦"; font-size: .72rem; }
+    .strategy-link-chip { background: #f0eadc; border-color: #d6c7a9; color: #6b5327; }
+    .strategy-link-chip::before { content: "♟"; font-size: .72rem; }
+    .coin-badge {
+      align-items: center;
+      background: var(--treasure);
+      border: 2px solid #9d7620;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 2px rgb(255 255 255 / 38%);
+      display: inline-flex;
+      font-size: .78rem;
+      font-weight: 900;
+      height: 29px;
+      justify-content: center;
+      width: 29px;
+    }
+    .condition {
+      background: #edf1f2;
+      border: 1px solid #d3dfe1;
+      border-radius: 999px;
+      color: #334e57;
+      display: inline-block;
+      font-size: .79rem;
+      font-weight: 650;
+      line-height: 1.25;
+      padding: 5px 9px;
+    }
+    .condition-always { background: #f2efe9; border-color: #ded7ca; color: var(--muted); }
+    .condition-detail summary { cursor: pointer; list-style-position: outside; }
+    .condition-detail summary::marker { color: #8da1a7; font-size: .72rem; }
+    .condition-detail pre { margin: 7px 0 0; max-width: 720px; }
+    .condition-detail code { background: #282b2d; border-radius: 7px; color: #f3eee4; display: block; font-size: .73rem; overflow-wrap: anywhere; padding: 8px 10px; white-space: pre-wrap; }
+    .search {
+      background: var(--surface-raised);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgb(64 48 28 / 5%);
+      color: var(--text);
+      font: inherit;
+      margin: 20px 0 22px;
+      padding: 11px 16px;
+      width: min(520px, 100%);
+    }
+    .search:focus { border-color: var(--accent); outline: 3px solid rgb(36 95 115 / 15%); }
+    .catalog-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); }
+    .strategy-card, .board-card {
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 5px 16px rgb(64 48 28 / 5%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      padding: 20px;
+      transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+    }
+    .strategy-card:hover, .board-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow); transform: translateY(-2px); }
+    .strategy-card h2, .board-card h2 { font-size: 1.22rem; line-height: 1.2; }
+    .strategy-card h2 a, .board-card h2 a { color: var(--text); text-decoration: none; }
+    .strategy-card p, .board-card p { color: #5d554a; font-size: .88rem; margin: 0; }
+    .card-footer { align-items: center; border-top: 1px solid #ece5d9; color: var(--muted); display: flex; flex-wrap: wrap; font-size: .75rem; gap: 8px 14px; margin-top: auto; padding-top: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { background: #f0ede6; border: 0; color: #655c50; font-size: .68rem; letter-spacing: .04em; min-height: 22px; padding: 4px 8px; text-transform: uppercase; }
+    .empty-state { background: rgb(255 255 255 / 55%); border: 1px dashed var(--border-strong); border-radius: 12px; color: var(--muted); padding: 18px; }
+    @media (max-width: 680px) {
+      body { padding: 18px 14px 44px; }
+      .hero { border-radius: 14px; }
+      .meta { grid-template-columns: 1fr; gap: 3px; }
+      .meta dd + dt { margin-top: 9px; }
+      .priority-table { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+      .priority-table thead { clip: rect(0 0 0 0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+      .priority-table tbody, .priority-table tr, .priority-table td { display: block; width: 100%; }
+      .priority-table tr { background: var(--surface-raised); border: 1px solid var(--border); border-radius: 11px; box-shadow: 0 3px 10px rgb(64 48 28 / 5%); margin-bottom: 10px; overflow: hidden; padding: 9px 12px; }
+      .priority-table td { border: 0; padding: 6px 0 6px 92px; position: relative; }
+      .priority-table td::before { color: var(--muted); content: attr(data-label); font-size: .68rem; font-weight: 800; left: 0; letter-spacing: .05em; position: absolute; text-transform: uppercase; top: 9px; }
+      .priority-table td[colspan] { padding-left: 0; text-align: center; }
+      .priority-table td[colspan]::before { content: none; }
+    }
+    @media print {
+      body { background: #fff; max-width: none; padding: 0; }
+      .hero, table, .strategy-card, .board-card { box-shadow: none; }
+      .search, script { display: none; }
+      .condition-detail code { color: #000; background: #eee; }
+    }
+  </style>
+</head>
+<body>
+
+<nav><a href="index.html">Strategy index</a><a href="leaderboard.html">Leaderboard</a><a href="displace-gold-or-wayfarer.html">When to Displace Gold or Wayfarer for a Province</a></nav>
+<header class="hero">
+  <p class="eyebrow">Dominion strategy</p>
+  <h1>Bounty Hunter Displace</h1>
+  <p class="hero-description">Open Bounty Hunter and Supplies. Buy a discounted Wayfarer and use Camel Train to bring back an extra Gold. Add one Displace for Province upgrades and finish with Duchies.</p>
+
+  <div class="hero-links"><strong>Compatible boards</strong><span class="chip-list"><a class="board-chip" href="../boards/displace-animal-fair.html">Displace Animal Fair</a></span></div>
+  <details class="technical-details">
+    <summary>Implementation details and referenced components</summary>
+    <dl class="meta">
+      <dt>Internal name</dt><dd>Bounty Hunter and Displace</dd>
+      <dt>Version</dt><dd>1.0</dd>
+      <dt>Source</dt><dd>dominion/strategy/strategies/bounty_hunter_displace.py</dd>
+      <dt>Factory</dt><dd>create_bounty_hunter_displace</dd>
+      <dt>Kingdom Cards</dt><dd><span class="chip-list"><span class="card-chip type-action" aria-label="Bounty Hunter, Action card"><span>Bounty Hunter</span></span><span class="card-chip type-action" aria-label="Camel Train, Action card"><span>Camel Train</span></span><span class="card-chip type-action" aria-label="Displace, Action card"><span>Displace</span></span><span class="card-chip type-treasure" aria-label="Supplies, Treasure card"><span>Supplies</span></span><span class="card-chip type-action" aria-label="Wayfarer, Action card"><span>Wayfarer</span></span></span></dd><dt>Events</dt><dd><span class="chip-list"><span class="landscape-chip landscape-event">Gamble</span></span></dd><dt>Projects</dt><dd><span class="empty">None</span></dd><dt>Ways</dt><dd><span class="chip-list"><span class="landscape-chip landscape-way">Way of the Sheep</span></span></dd><dt>Landmarks</dt><dd><span class="empty">None</span></dd><dt>Allies</dt><dd><span class="empty">None</span></dd>
+    </dl>
+  </details>
+</header>
+
+<section class="section section-custom">
+  <div class="section-heading"><span class="section-icon" aria-hidden="true">ƒ</span><h2>Custom Behaviors</h2></div>
+  <p class="section-note">Decision hooks this strategy overrides in Python. They can bypass or reinterpret the priority tables below.</p>
+  <table class="priority-table">
+    <thead><tr><th>Hook</th><th>What it does</th></tr></thead>
+    <tbody><tr><td data-label="Hook"><span class="behavior-name">Choose gain</span></td><td data-label="What it does">Buy points first. Build around live copies, excluding cards still in Exile.<details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def choose_gain(self, state, player, choices):
+    &quot;&quot;&quot;Buy points first. Build around live copies, excluding cards still in Exile.&quot;&quot;&quot;
+    options = _menu(choices)
+    left = state.supply.get(&quot;Province&quot;, 8)
+    if &quot;Province&quot; in options:
+        return options[&quot;Province&quot;]
+    if (
+        &quot;Gamble&quot; in options
+        and player.coins in self.params[&quot;gamble&quot;]
+        and player.turns_taken &gt;= 6
+        and &quot;Gamble&quot; not in player.bought_this_turn
+        and not any(c.name == &quot;Supplies&quot; for c in player.in_play)
+    ):
+        return options[&quot;Gamble&quot;]
+    if left &lt;= self.params[&quot;duchies&quot;] and &quot;Duchy&quot; in options:
+        return options[&quot;Duchy&quot;]
+    if left &lt;= self.params[&quot;estates&quot;] and &quot;Estate&quot; in options:
+        return options[&quot;Estate&quot;]
+
+    live = Counter(c.name for c in player.all_cards() if c not in player.exile)
+    ready = live[&quot;Gold&quot;] + live[&quot;Wayfarer&quot;] &gt; 0
+    targets = [
+        (&quot;Bounty Hunter&quot;, 1),
+        (&quot;Gold&quot;, self.params[&quot;golds&quot;]),
+        (&quot;Wayfarer&quot;, self.params[&quot;wayfarers&quot;]),
+        (&quot;Displace&quot;, int(ready and self.params[&quot;upgrade&quot;])),
+        (&quot;Gold&quot;, 99),
+        (&quot;Supplies&quot;, min(1, self.params[&quot;supplies&quot;])),
+        (&quot;Camel Train&quot;, int(self.params[&quot;camel&quot;])),
+        (&quot;Supplies&quot;, self.params[&quot;supplies&quot;]),
+        (&quot;Silver&quot;, 6),
+    ]
+    for name, count in targets:
+        if name in options and live[name] &lt; count:
+            return options[name]
+    return None
+</code></pre></details></td></tr>
+<tr><td data-label="Hook"><span class="behavior-name">Should discard exiled copies</span></td><td data-label="What it does">Recover the stored Gold. Keep points off the shuffle.<details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def should_discard_exiled_copies(self, state, player, card):
+    &quot;&quot;&quot;Recover the stored Gold. Keep points off the shuffle.&quot;&quot;&quot;
+    return not card.is_victory and card.name != &quot;Copper&quot;
+</code></pre></details></td></tr>
+<tr><td data-label="Hook"><span class="behavior-name">Should gain silver for wayfarer</span></td><td data-label="What it does">Gain Silver with Wayfarer until you own six Silvers.<details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def should_gain_silver_for_wayfarer(self, state, player):
+    &quot;&quot;&quot;Gain Silver with Wayfarer until you own six Silvers.&quot;&quot;&quot;
+    return player.count(&quot;Silver&quot;) &lt; 6
+</code></pre></details></td></tr>
+<tr><td data-label="Hook"><span class="behavior-name">Choose bounty hunter exile</span></td><td data-label="What it does">Prioritize a new name. Exile a useful card only if the bonus reaches $8.<details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def choose_bounty_hunter_exile(self, state, player, choices):
+    &quot;&quot;&quot;Prioritize a new name. Exile a useful card only if the bonus reaches $8.&quot;&quot;&quot;
+    hand = _menu(choices)
+    exiled = {c.name for c in player.exile}
+    fresh = {name: card for name, card in hand.items() if name not in exiled}
+    junk = (&quot;Province&quot;, &quot;Duchy&quot;, &quot;Estate&quot;, &quot;Copper&quot;)
+    choice = _pick(fresh, *junk)
+    if choice:
+        return choice
+    for name in (&quot;Camel Train&quot;, &quot;Supplies&quot;, &quot;Silver&quot;, &quot;Wayfarer&quot;, &quot;Displace&quot;):
+        if name in fresh and 5 &lt;= _cash(player) - fresh[name].stats.coins &lt; 8:
+            return fresh[name]
+    return _pick(hand, *junk)
+</code></pre></details></td></tr>
+<tr><td data-label="Hook"><span class="behavior-name">Choose displace exile</span></td><td data-label="What it does">Trade an Action before spending Gold. Check Wayfarer&#x27;s current cost.<details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def choose_displace_exile(self, state, player, choices):
+    &quot;&quot;&quot;Trade an Action before spending Gold. Check Wayfarer&#x27;s current cost.&quot;&quot;&quot;
+    hand = _menu(choices)
+    if &quot;Wayfarer&quot; in hand and state.get_card_cost(player, hand[&quot;Wayfarer&quot;]) &lt; 6:
+        del hand[&quot;Wayfarer&quot;]
+    return _pick(
+        hand,
+        &quot;Wayfarer&quot;,
+        &quot;Animal Fair&quot;,
+        &quot;Gold&quot;,
+        &quot;Province&quot;,
+        &quot;Duchy&quot;,
+        &quot;Camel Train&quot;,
+        &quot;Horse&quot;,
+        &quot;Silver&quot;,
+        &quot;Bounty Hunter&quot;,
+    )
+</code></pre></details></td></tr>
+<tr><td data-label="Hook"><span class="behavior-name">Choose free gain</span></td><td data-label="What it does">Gain Province or late Duchy without spending the turn&#x27;s Buy.<details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def choose_free_gain(self, state, player, choices, context):
+    &quot;&quot;&quot;Gain Province or late Duchy without spending the turn&#x27;s Buy.&quot;&quot;&quot;
+    if context.source != &quot;Displace&quot;:
+        return super().choose_free_gain(state, player, choices, context)
+    options = _menu(choices)
+    if &quot;Province&quot; in options:
+        return options[&quot;Province&quot;]
+    if state.supply.get(&quot;Province&quot;, 8) &lt;= 5 and &quot;Duchy&quot; in options:
+        return options[&quot;Duchy&quot;]
+    return _pick(options, &quot;Gold&quot;, &quot;Silver&quot;, &quot;Supplies&quot;, &quot;Estate&quot;)
+</code></pre></details></td></tr>
+<tr><td data-label="Hook"><span class="behavior-name">Choose action</span></td><td data-label="What it does">Play Horses, collect Bounty Hunter bonuses and check Displace before Wayfarer.<details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def choose_action(self, state, player, choices):
+    &quot;&quot;&quot;Play Horses, collect Bounty Hunter bonuses and check Displace before Wayfarer.&quot;&quot;&quot;
+    actions = _menu(choices)
+    if &quot;Horse&quot; in actions:
+        return actions[&quot;Horse&quot;]
+    hunter = actions.get(&quot;Bounty Hunter&quot;)
+    displace = actions.get(&quot;Displace&quot;)
+    if hunter:
+        target = self._hunter_target(state, player, hunter)
+        if target and not (target.name == &quot;Wayfarer&quot; and displace):
+            return hunter
+    if displace and self._use_displace(state, player, displace):
+        return displace
+    return _pick(actions, &quot;Wayfarer&quot;, &quot;Displace&quot;, &quot;Camel Train&quot;, &quot;Bounty Hunter&quot;)
+</code></pre></details></td></tr>
+<tr><td data-label="Hook"><span class="behavior-name">Choose way</span></td><td data-label="What it does">Take $2 for Camel Train, spent Bounty Hunters and awkward terminal Actions.<details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def choose_way(self, state, player, card, ways):
+    &quot;&quot;&quot;Take $2 for Camel Train, spent Bounty Hunters and awkward terminal Actions.&quot;&quot;&quot;
+    if state.phase == &quot;buy&quot;:
+        # Gamble cannot turn newly drawn Treasures into spending money.
+        sheep = card.name not in (&quot;Animal Fair&quot;, &quot;Paddock&quot;)
+    elif card.name == &quot;Horse&quot;:
+        # Secure $8 without stranding another Action. The Horse stays in play.
+        sheep = (
+            self.params[&quot;horse_money&quot;]
+            and _cash(player) in (6, 7)
+            and sum(c.is_action for c in player.hand) == 1
+        )
+    elif card.name == &quot;Bounty Hunter&quot;:
+        sheep = not self._hunter_target(state, player, card)
+    elif card.name == &quot;Displace&quot;:
+        sheep = not self._use_displace(state, player, card)
+    elif card.name == &quot;Wayfarer&quot;:
+        sheep = _cash(player) &gt;= 6 and player.actions == 1
+    else:
+        sheep = card.name == &quot;Camel Train&quot;
+    if sheep:
+        return next((w for w in ways if w and w.name == &quot;Way of the Sheep&quot;), None)
+    return None
+</code></pre></details></td></tr></tbody>
+  </table>
+</section>
+
+<section class="section section-gain">
+  <div class="section-heading"><span class="section-icon" aria-hidden="true">↓</span><h2>Gain Decisions</h2></div>
+  <p class="section-note">Custom decision logic controls these choices. The static list alone does not describe the order or conditions used during play; it may supply references or fallback choices. See Custom Behaviors for the decision logic.</p><details class="technical-details"><summary>Static list for implementation reference</summary><p>A missing list condition does not mean this card is always chosen. The custom logic may limit, reorder, or skip it.</p>
+  <table class="priority-table">
+    <thead><tr><th>#</th><th>Card or Event</th><th>Condition</th></tr></thead>
+    <tbody><tr><td data-label="Priority"><span class="priority-number">1</span></td><td data-label="Card"><span class="card-chip type-victory" aria-label="Province, Victory card"><span>Province</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">2</span></td><td data-label="Card"><span class="card-chip type-victory" aria-label="Duchy, Victory card"><span>Duchy</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">3</span></td><td data-label="Card"><span class="card-chip type-victory" aria-label="Estate, Victory card"><span>Estate</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">4</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="Bounty Hunter, Action card"><span>Bounty Hunter</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">5</span></td><td data-label="Card"><span class="card-chip type-treasure card-gold" aria-label="Gold, Treasure card"><span>Gold</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">6</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="Wayfarer, Action card"><span>Wayfarer</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">7</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="Displace, Action card"><span>Displace</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">8</span></td><td data-label="Card"><span class="card-chip type-treasure" aria-label="Supplies, Treasure card"><span>Supplies</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">9</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="Camel Train, Action card"><span>Camel Train</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">10</span></td><td data-label="Card"><span class="card-chip type-treasure card-silver" aria-label="Silver, Treasure card"><span>Silver</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr></tbody>
+  </table></details>
+</section>
+<section class="section section-action">
+  <div class="section-heading"><span class="section-icon" aria-hidden="true">A</span><h2>Action Decisions</h2></div>
+  <p class="section-note">Custom decision logic controls these choices. The static list alone does not describe the order or conditions used during play; it may supply references or fallback choices. See Custom Behaviors for the decision logic.</p><details class="technical-details"><summary>Static list for implementation reference</summary><p>A missing list condition does not mean this card is always chosen. The custom logic may limit, reorder, or skip it.</p>
+  <table class="priority-table">
+    <thead><tr><th>#</th><th>Card</th><th>Condition</th></tr></thead>
+    <tbody><tr><td data-label="Priority"><span class="priority-number">1</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="Horse, Action card"><span>Horse</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">2</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="Bounty Hunter, Action card"><span>Bounty Hunter</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">3</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="Displace, Action card"><span>Displace</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">4</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="Wayfarer, Action card"><span>Wayfarer</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">5</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="Camel Train, Action card"><span>Camel Train</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr></tbody>
+  </table></details>
+</section>
+<section class="section section-trash">
+  <div class="section-heading"><span class="section-icon" aria-hidden="true">×</span><h2>Trash Priority</h2></div>
+  <table class="priority-table">
+    <thead><tr><th>#</th><th>Card</th><th>Condition</th></tr></thead>
+    <tbody><tr><td colspan="3" class="empty">None</td></tr></tbody>
+  </table>
+</section>
+<section class="section section-treasure">
+  <div class="section-heading"><span class="section-icon" aria-hidden="true">$</span><h2>Treasure Priority</h2></div>
+  <table class="priority-table">
+    <thead><tr><th>#</th><th>Card</th><th>Condition</th></tr></thead>
+    <tbody><tr><td colspan="3" class="empty">None</td></tr></tbody>
+  </table>
+</section>
+
+<section class="section section-way">
+  <div class="section-heading"><span class="section-icon" aria-hidden="true">W</span><h2>Way Policy</h2></div>
+  <table class="priority-table">
+    <thead><tr><th>#</th><th>Card</th><th>Way</th><th>Condition</th></tr></thead>
+    <tbody><tr><td colspan="4" class="empty">None</td></tr></tbody>
+  </table>
+</section>
+
+</body>
+</html>

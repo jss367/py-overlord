@@ -24,7 +24,7 @@ class Falconer(Card):
         from ..registry import get_card
 
         player = game_state.current_player
-        max_cost = self.cost.coins - 1
+        max_cost = game_state.get_card_cost(player, self) - 1
         candidates = []
         for name, count in game_state.supply.items():
             if count <= 0:
@@ -38,12 +38,16 @@ class Falconer(Card):
             # A card with a Debt or Potion cost never "costs less than $5".
             if card.cost.debt or card.cost.potions:
                 continue
-            if card.cost.coins <= max_cost and card.may_be_gained(game_state):
+            if game_state.get_card_cost(player, card) <= max_cost and card.may_be_gained(game_state):
                 candidates.append(card)
         if not candidates:
             return
 
-        choice = player.ai.choose_buy(game_state, candidates + [None])
+        from dominion.ai.gain_context import FreeGainContext
+        from ..gain_decisions import choose_free_gain
+
+        context = FreeGainContext.build(game_state, player, self.name, "hand")
+        choice = choose_free_gain(game_state, player, candidates, self.name, context=context)
         if choice is None:
             choice = max(candidates, key=lambda c: (c.cost.coins, c.name))
         if game_state.supply.get(choice.name, 0) <= 0:

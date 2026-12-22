@@ -52,7 +52,7 @@ def fixture(source, mode):
     def pick(choices):
         return next((c for c in choices if getattr(c, 'name', None) == target), None)
     player.ai.choose_buy = lambda s, choices: pick(choices)
-    if source == "Artisan":
+    if source in ("Artisan", "Falconer"):
         player.ai.choose_free_gain = lambda s, p, choices, context: pick(choices)
     player.ai.choose_mine_gain = lambda s, p, choices: pick(choices)
     player.ai.choose_mine_treasure = lambda s, p, choices: choices[0]
