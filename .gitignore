@@ -183,6 +183,7 @@ battle_logs/*
 !/reports/research/
 /reports/research/*
 !/reports/research/challenger-search.json
+!/reports/research/blind-strategy-search.json
 !/reports/research/oslo-reflective-strategy-comparison.json
 !/reports/research/oslo-strategic-genome-coverage.json
 !/reports/research/oslo-reflective-shared-budget-benchmark.json

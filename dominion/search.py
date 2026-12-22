@@ -49,30 +49,76 @@ def library_players(board):
     return list(distinct(players, money_control(board)))[:5]
 
 
+def run_seed_base(seed: int) -> int:
+    """Reserve ten disjoint million-pair ranges for selection and evaluation."""
+    return (seed + 1) * 10_000_000
+
+
 class Search:
     """Keep selection games separate from one final test of the saved policy."""
 
-    def __init__(self, battle, seed, pairs):
+    def __init__(
+        self, battle, seed, pairs, *, blind=False, classic=False, search_games=None
+    ):
         if seed < 0 or not 1 <= pairs <= 10000:
             raise ValueError("Use a nonnegative seed and 1 to 10,000 screening pairs")
         self.battle = battle
         self.board = battle.board_config
         self.rng = random.Random(seed)
         self.pairs = pairs
+        self.classic = classic
+        self.blind_playoff = blind and not classic
+        self.budget = None
+        if search_games is not None:
+            if not blind:
+                raise ValueError("A fixed search budget requires --blind")
+            if search_games % 2 or not 1000 <= search_games <= 1_000_000:
+                raise ValueError(
+                    "Use an even search budget from 1,000 to 1,000,000 games"
+                )
+            # Allocate whole seat pairs. Give the last stage the rounding remainder.
+            total = search_games // 2
+            # Big Money separates good plans from weak ones but is a poor
+            # judge of races between two strong engines.
+            shortlist, final = (16, 10) if self.blind_playoff else (24, 14)
+            self.budget = {
+                stage: total * percent // 100
+                for stage, percent in (
+                    ("Screen", 18),
+                    ("Refine", 36),
+                    ("Shortlist", shortlist),
+                    ("Final", final),
+                )
+            }
+            self.budget["Cross-play"] = total - sum(self.budget.values())
         self.history = []
         # Distinct run seeds give disjoint ranges for every stage, independent of
         # candidate count, worker scheduling and the number of RNG draws.
-        self.base = (seed + 1) * 10_000_000
+        self.base = run_seed_base(seed)
 
     def stage(self, name, matches, pairs):
         first_seed = self.base + len(self.history) * 1_000_000
-        print(f"{name}: {len(matches)} matches, {2 * pairs} games each", flush=True)
-        scores = play_matches(
-            self.battle,
-            [(a.player, b.player) for a, b in matches],
-            first_seed=first_seed,
-            pairs=pairs,
+        extra = 0
+        if self.budget is not None:
+            pairs, extra = divmod(self.budget[name], len(matches))
+            if pairs == 0:
+                raise ValueError(f"Too few games to cover all matches in {name}")
+        print(
+            f"{name}: {len(matches)} matches, {2 * (len(matches) * pairs + extra)} games",
+            flush=True,
         )
+        scores = []
+        # Same shuffles for every candidate, with at most one extra pair.
+        for group, size in ((matches[:extra], pairs + 1), (matches[extra:], pairs)):
+            if group:
+                scores.extend(
+                    play_matches(
+                        self.battle,
+                        [(a.player, b.player) for a, b in group],
+                        first_seed=first_seed,
+                        pairs=size,
+                    )
+                )
         self.history.append(
             dict(
                 stage=name,
@@ -121,7 +167,9 @@ class Search:
             if i == 0 and not result.capped and result.share < 0.5:
                 eligible.add(j)
             shares[i].append(result.share)
-            shares[j].append(1 - result.share - result.capped / (2 * pairs))
+            shares[j].append(
+                1 - result.share - result.capped / (2 * len(result.shares))
+            )
         return [fmean(row) if i in eligible else -1 for i, row in enumerate(shares)]
 
     def rank(self, name, candidates, reference, multiplier):
@@ -135,17 +183,23 @@ class Search:
         return [(c, score) for (c, _), score in ranked]
 
     def select(self, reference):
-        initial = opening_candidates(self.board, reference.player, self.rng)
+        initial = opening_candidates(
+            self.board, reference.player, self.rng, classic=self.classic
+        )
         screened = self.rank("Screen", initial, reference, 1)
-        expanded = refinements(self.board, [c for c, _ in screened], self.rng)
+        expanded = refinements(
+            self.board, [c for c, _ in screened], self.rng, classic=self.classic
+        )
         ranked = self.rank("Refine", expanded, reference, 2)
         survivors = diverse_leaders([c for c, _ in ranked], 10)
-        finalists = self.rank("Shortlist", survivors, reference, 6)[:3]
+        count = 5 if self.blind_playoff else 3
+        finalists = self.rank("Shortlist", survivors, reference, 6)[:count]
         final = self.rank("Final", [c for c, _ in finalists], reference, 12)
         if len(final) == 1:
             return final[0][0]
-        # Prefer direct improvements. Cross-play breaks close calls in favor
-        # of a policy that also performs well against other plausible decks.
+        # Keep the incumbent as the main objective for a direct challenge.
+        # Blind search has only a baseline, so favor wins over other finalists.
+        weight = 0.6 if self.blind_playoff else 0.2
         cross = self.tournament("Cross-play", [c for c, _ in final], self.pairs * 4)
 
         def objective(i):
@@ -153,7 +207,7 @@ class Search:
             return (
                 not match.capped,
                 match.share >= 0.5,
-                0.8 * match.share + 0.2 * cross[i],
+                (1 - weight) * match.share + weight * cross[i],
             )
 
         return final[max(range(len(final)), key=objective)][0]
@@ -168,16 +222,27 @@ def run(
     pairs=12,
     validation_pairs=800,
     workers=4,
+    blind=False,
+    classic=False,
+    search_games=None,
 ):
     """Write a runnable challenger, full selection record and promotion decision."""
     if not 1 <= validation_pairs <= 1_000_000:
         raise ValueError("Use 1 to 1,000,000 validation pairs")
+    if blind and incumbent:
+        raise ValueError("Blind search does not accept a named opponent")
     board = load_board(board_path)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     with StrategyBattle(board_config=board, workers=workers, log_frequency=0) as battle:
-        search = Search(battle, seed, pairs)
-        reference = search.incumbent(incumbent)
+        search = Search(
+            battle, seed, pairs, blind=blind, classic=classic, search_games=search_games
+        )
+        if blind:
+            money = money_control(board)
+            reference = Candidate("reference", money.name, money)
+        else:
+            reference = search.incumbent(incumbent)
         print(f"Incumbent: {reference.player.name}", flush=True)
         winner = search.select(reference)
         player = deepcopy(winner.player)
@@ -191,8 +256,11 @@ def run(
         )
         record = dict(
             board=str(board_path),
+            blind=blind,
+            classic=classic,
             seed=seed,
-            pairs=pairs,
+            pairs=pairs if search_games is None else None,
+            search_budget=search_games,
             incumbent=reference.label,
             incumbent_name=reference.player.name,
             challenger=winner.label,
@@ -266,6 +334,21 @@ def main():
         "--incumbent",
         help="Registered strategy name. Default: run a library tournament.",
     )
+    parser.add_argument(
+        "--blind",
+        action="store_true",
+        help="Use the board and a money control only, with no library lookup",
+    )
+    parser.add_argument(
+        "--classic",
+        action="store_true",
+        help="Replay the original challenger generator and ranking",
+    )
+    parser.add_argument(
+        "--search-games",
+        type=int,
+        help="Fixed blind selection budget in games, overriding --pairs",
+    )
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument(
         "--pairs", type=int, default=12, help="Seat pairs per opening match"
@@ -273,9 +356,10 @@ def main():
     parser.add_argument("--validation-pairs", type=int, default=800)
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
-    output = (
-        args.output_dir
-        or Path("reports/search") / args.board.stem / f"seed-{args.seed}"
+    output = args.output_dir or Path("reports/search") / args.board.stem / (
+        ("blind-" if args.blind else "")
+        + ("classic-" if args.classic else "")
+        + f"seed-{args.seed}"
     )
     run(
         args.board,
@@ -285,6 +369,9 @@ def main():
         pairs=args.pairs,
         validation_pairs=args.validation_pairs,
         workers=args.workers,
+        blind=args.blind,
+        classic=args.classic,
+        search_games=args.search_games,
     )
     print(f"Results in {output}")
 

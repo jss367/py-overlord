@@ -6,6 +6,7 @@ from itertools import islice
 import random
 
 from dominion.analysis.card_capabilities import kingdom_capabilities
+from dominion.analysis.deck_plans import DeckPlan, compile_plan, deck_plans
 from dominion.analysis.engine_archetypes import build_engine_seeds
 from dominion.analysis.seed_genomes import build_seed_genomes
 from dominion.analysis.strategy_library import BASE_SUPPLY_CARDS
@@ -23,6 +24,7 @@ class Candidate:
     label: str
     player: EnhancedStrategy
     focal: str | None = None
+    plan: DeckPlan | None = None
 
 
 def distinct(candidates, incumbent):
@@ -35,10 +37,12 @@ def distinct(candidates, incumbent):
             yield candidate
 
 
-def _kingdom(board):
+def _kingdom(board, *, classic):
     return {
         name: cap
-        for name, cap in kingdom_capabilities(board.kingdom_cards).items()
+        for name, cap in kingdom_capabilities(
+            board.kingdom_cards, classic=classic
+        ).items()
         if name not in BASE_SUPPLY_CARDS
     }
 
@@ -94,11 +98,11 @@ def _money(board, card, copies, before_gold, *, support=None, duchy=4, estate=2)
     return Candidate("combination" if support else "money", label, player, card)
 
 
-def _gain_plans(board, incumbent):
+def _gain_plans(board, incumbent, *, classic):
     """Separate free gains from buys when an extra gain can score immediately."""
     if type(incumbent).choose_free_gain is not EnhancedStrategy.choose_free_gain:
         return
-    cards = _kingdom(board)
+    cards = _kingdom(board, classic=classic)
     victories = sorted(
         (name for name in cards if get_card(name).is_victory),
         key=lambda name: (cards[name].cost, name),
@@ -141,21 +145,32 @@ def _neighbors(parent, rng, count):
         yield Candidate("settings", f"{parent.label} / {changes}", child)
 
 
+def _candidate(board, plan):
+    return Candidate(plan.family, plan.label, compile_plan(board, plan), plan=plan)
+
+
 def opening_candidates(
-    board: BoardConfig, incumbent: EnhancedStrategy, rng: random.Random
+    board: BoardConfig,
+    incumbent: EnhancedStrategy,
+    rng: random.Random,
+    *,
+    classic=False,
 ):
     """Probe the kingdom directly, without looking up its benchmark's card list."""
     yield Candidate("money", "Late points", money_control(board))
-    for name, card in _kingdom(board).items():
+    for name, card in _kingdom(board, classic=classic).items():
         if card.is_action or card.is_treasure:
             for copies, before in ((2, False), (2, True), (1, False)):
                 yield _money(board, name, copies, before)
-    for name, engine in build_engine_seeds(board):
+    for name, engine in build_engine_seeds(board, classic=classic):
         yield Candidate("engine", name, engine)
     for name, trick in build_seed_genomes(board):
         yield Candidate("interaction", name, trick)
-    yield from _gain_plans(board, incumbent)
+    yield from _gain_plans(board, incumbent, classic=classic)
     yield from _neighbors(Candidate("seed", incumbent.name, incumbent), rng, 16)
+    if not classic:
+        for plan in deck_plans(board):
+            yield _candidate(board, plan)
 
 
 def diverse_leaders(ranked, count):
@@ -169,14 +184,14 @@ def diverse_leaders(ranked, count):
     return picked + list(islice(rest, count - len(picked)))
 
 
-def refinements(board, ranked, rng):
+def refinements(board, ranked, rng, *, classic=False):
     """Combine successful purchases, tune scoring and revisit live seed settings."""
     yield from diverse_leaders(ranked, 10)
     focal = {}
     for c in ranked:
         if c.focal:
             focal.setdefault(c.focal, c)
-    cards = _kingdom(board)
+    cards = _kingdom(board, classic=classic)
     for card in list(focal)[:2]:
         for copies, before in ((1, True), (3, False), (3, True), (5, True)):
             yield _money(board, card, copies, before)
@@ -188,3 +203,11 @@ def refinements(board, ranked, rng):
                 yield _money(board, card, 2, False, support=support)
     for parent in islice((c for c in ranked if c.player.parameter_limits), 2):
         yield from _neighbors(parent, rng, 8)
+    if not classic:
+        # A short screen against money can miss a deck specialized in racing
+        # other engines. Give each plan a second try, then vary family leaders.
+        plans = [c for c in ranked if c.plan is not None]
+        yield from plans
+        for parent in diverse_leaders(plans, 4):
+            for variant in parent.plan.variants(rng):
+                yield _candidate(board, variant)

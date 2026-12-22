@@ -84,7 +84,7 @@ class EngineParts:
 
 
 def enumerate_engine_parts(
-    board: BoardConfig, max_engines: int = 3
+    board: BoardConfig, max_engines: int = 3, *, classic: bool = False
 ) -> list[EngineParts]:
     """Enumerate the strongest role-complete engine compositions.
 
@@ -94,7 +94,7 @@ def enumerate_engine_parts(
 
     caps = {
         name: c
-        for name, c in kingdom_capabilities(board.kingdom_cards).items()
+        for name, c in kingdom_capabilities(board.kingdom_cards, classic=classic).items()
         if name not in BASIC_CARDS
     }
 
@@ -328,7 +328,7 @@ def _treasure_priority(parts: EngineParts, board: BoardConfig) -> list[PriorityR
 
 
 def build_engine_seeds(
-    board: BoardConfig, max_engines: int = 3
+    board: BoardConfig, max_engines: int = 3, *, classic: bool = False
 ) -> list[tuple[str, EnhancedStrategy]]:
     """Build ``(name, EnhancedStrategy)`` engine seeds for ``board``.
 
@@ -337,7 +337,7 @@ def build_engine_seeds(
     """
 
     seeds: list[tuple[str, EnhancedStrategy]] = []
-    for parts in enumerate_engine_parts(board, max_engines=max_engines):
+    for parts in enumerate_engine_parts(board, max_engines=max_engines, classic=classic):
         strat = EnhancedStrategy()
         strat.name = parts.name
         support = ", ".join(c.name for c in parts.chosen()[2 if not parts.dual_core else 1 :])
