@@ -20,7 +20,7 @@ class Magpie(Card):
             player.shuffle_discard_into_deck()
         if not player.deck:
             return
-        top = player.deck[-1]
+        top = game_state.reveal_card(player, player.deck[-1])
         if game_state.is_treasure(top):
             player.deck.pop()
             player.hand.append(top)

@@ -48,7 +48,7 @@ def reserve_gain_triggers(event, *, action, treasure, cost):
                 event.add(
                     owner,
                     "cutthroat",
-                    lambda p=owner: state._gain_random_loot(p),
+                    lambda p=owner: state.gain_loot(p),
                     source=card,
                 )
 
@@ -73,7 +73,7 @@ def claim_searches(state, name):
 
 def resolve_search(state, owner, card):
     _trash_source(state, owner, card)
-    state._gain_random_loot(owner)
+    state.gain_loot(owner)
 
 
 def resolve_removal(state, name):

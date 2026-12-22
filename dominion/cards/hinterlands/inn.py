@@ -29,6 +29,7 @@ class Inn(Card):
             return
 
         # Remove the chosen cards from the discard pile.
+        game_state.reveal_cards(player, action_cards)
         for card in action_cards:
             player.discard.remove(card)
 

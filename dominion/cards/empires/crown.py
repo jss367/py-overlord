@@ -17,7 +17,7 @@ class Crown(Card):
 
         player = game_state.current_player
 
-        if game_state.phase == "action":
+        if game_state.phase in ("start", "action"):
             targets = [card for card in player.hand if game_state.is_action(card)]
             if not targets:
                 return
@@ -34,7 +34,7 @@ class Crown(Card):
                     player, choice, blocked_return_zone=player.hand
                 ):
                     break
-        else:
+        elif game_state.phase in ("treasure", "buy"):
             treasures = [card for card in player.hand if game_state.is_treasure(card)]
             if not treasures:
                 return
@@ -47,8 +47,9 @@ class Crown(Card):
                 return
 
             for _ in range(2):
-                choice.on_play(game_state)
-                game_state.fire_ally_play_hooks(player, choice)
+                game_state.play_treasure_indirectly(player, choice)
+        else:
+            return
 
         from ..allies._rules import retain_multiplier
 

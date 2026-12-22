@@ -21,7 +21,7 @@ class Harvest(Card):
                 player.shuffle_discard_into_deck()
             if not player.deck:
                 break
-            revealed.append(player.deck.pop())
+            revealed.append(game_state.reveal_card(player, player.deck.pop()))
 
         if revealed:
             unique_names = len({card.name for card in revealed})

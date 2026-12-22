@@ -35,7 +35,7 @@ class Ghost(Card):
                 player.shuffle_discard_into_deck()
             if not player.deck:
                 break
-            top = player.deck.pop()
+            top = game_state.reveal_card(player, player.deck.pop())
             if game_state.is_action(top):
                 action_card = top
                 break

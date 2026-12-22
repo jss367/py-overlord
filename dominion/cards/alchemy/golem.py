@@ -27,7 +27,7 @@ class Golem(Card):
                 player.shuffle_discard_into_deck()
             if not player.deck:
                 break
-            card = player.deck.pop()
+            card = game_state.reveal_card(player, player.deck.pop())
             if game_state.is_action(card) and card.name != "Golem":
                 actions_found.append(card)
             else:

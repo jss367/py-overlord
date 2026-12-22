@@ -104,7 +104,7 @@ class Sorceress(_Augurs):
         if not player.deck:
             return
 
-        revealed = player.deck.pop()
+        revealed = game_state.reveal_card(player, player.deck.pop())
         player.hand.append(revealed)
         if not named or revealed.name != named:
             return

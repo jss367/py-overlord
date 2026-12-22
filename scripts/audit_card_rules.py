@@ -44,6 +44,10 @@ class AuditPlayer(AI):
     def choose_treasure(self, state, choices):
         return next((c for c in choices if c), None)
 
+    def choose_black_market_treasure(self, state, player, choices, revealed):
+        # Keep the reviewed purchase at the printed two coins.
+        return None
+
     def choose_treasures_to_set_aside_for_crypt(self, state, player, treasures):
         return treasures
 

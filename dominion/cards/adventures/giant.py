@@ -29,7 +29,7 @@ class Giant(Card):
                 game_state.give_curse_to_player(target)
                 return
 
-            revealed = target.deck.pop()
+            revealed = game_state.reveal_card(target, target.deck.pop())
             cost = revealed.cost.coins
             if 3 <= cost <= 6:
                 game_state.trash_card(target, revealed)

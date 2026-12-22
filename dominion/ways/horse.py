@@ -12,6 +12,9 @@ def _resolve_pile_name(game_state, card) -> str | None:
     pile_order registry so that e.g. Dame Anna resolves to "Knights"
     instead of looking for a non-existent "Dame Anna" pile.
     """
+    from dominion.cards.base_card import CardType
+    if CardType.LOOT in card.types:
+        return "Loot"
     name = card.name
     if name in game_state.supply:
         return name

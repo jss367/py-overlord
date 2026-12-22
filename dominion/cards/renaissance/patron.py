@@ -1,9 +1,6 @@
 """Patron: Action ($4). +1 Villager. +$2.
 
-(Worth 0 VP — implicit since the card has no VP stats.)
-
-When something causes you to reveal this (from your hand, deck, or
-discard), +1 Coffers.
+Receive a Coffer for each explicit reveal in an Action phase.
 """
 
 from ..base_card import Card, CardCost, CardStats, CardType
@@ -23,4 +20,5 @@ class Patron(Card):
 
     def on_reveal(self, game_state, player) -> None:
         """Hook used by code paths that explicitly reveal cards."""
-        player.coin_tokens += 1
+        if game_state.phase in ("start", "action"):
+            player.coin_tokens += 1

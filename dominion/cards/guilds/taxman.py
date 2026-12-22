@@ -53,6 +53,7 @@ class Taxman(Card):
                 return
             matching = [card for card in target.hand if card.name == trashed_name]
             if not matching:
+                game_state.reveal_cards(target, target.hand)
                 return
             card = matching[0]
             target.hand.remove(card)

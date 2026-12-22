@@ -20,7 +20,7 @@ class Rabble(Card):
                     target.shuffle_discard_into_deck()
                 if not target.deck:
                     break
-                revealed.append(target.deck.pop())
+                revealed.append(game_state.reveal_card(target, target.deck.pop()))
 
             to_discard = [
                 c for c in list(revealed) if game_state.is_action(c) or game_state.is_treasure(c)

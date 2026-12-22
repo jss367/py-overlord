@@ -16,7 +16,7 @@ class ChariotRace(Card):
             player.shuffle_discard_into_deck()
         if not player.deck:
             return
-        revealed = player.deck.pop()
+        revealed = game_state.reveal_card(player, player.deck.pop())
         player.hand.append(revealed)
 
         if len(game_state.players) <= 1:
@@ -30,7 +30,7 @@ class ChariotRace(Card):
 
         opponent_cost = (0, 0, 0)
         if opponent.deck:
-            opponent_cost = opponent.deck[-1].cost.comparison_tuple()
+            opponent_cost = game_state.reveal_card(opponent, opponent.deck[-1]).cost.comparison_tuple()
 
         if revealed.cost.comparison_tuple() > opponent_cost:
             player.coins += 1

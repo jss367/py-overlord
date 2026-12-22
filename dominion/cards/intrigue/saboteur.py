@@ -28,7 +28,7 @@ class Saboteur(Card):
                     target.shuffle_discard_into_deck()
                 if not target.deck:
                     break
-                top = target.deck.pop()
+                top = game_state.reveal_card(target, target.deck.pop())
                 if top.cost.coins >= 3:
                     trashed_cost = top.cost.coins
                     game_state.trash_card(target, top)

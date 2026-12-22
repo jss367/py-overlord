@@ -1,5 +1,3 @@
-import random
-
 from ..base_card import Card, CardCost, CardStats, CardType
 
 
@@ -23,12 +21,4 @@ class Pickaxe(Card):
         player.hand.remove(choice)
         game_state.trash_card(player, choice)
         if trashed_cost >= 3:
-            self._gain_loot(game_state, player)
-
-    def _gain_loot(self, game_state, player):
-        from ..registry import get_card
-        from ..plunder.loot_cards import LOOT_CARD_NAMES
-
-        loot_name = random.choice(LOOT_CARD_NAMES)
-        loot = get_card(loot_name)
-        game_state.gain_card(player, loot, to_hand=True)
+            game_state.gain_loot(player, to_hand=True)

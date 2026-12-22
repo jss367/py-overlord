@@ -23,7 +23,7 @@ class FortuneTeller(Card):
                 if not target.deck:
                     break
 
-                card = target.deck.pop()
+                card = game_state.reveal_card(target, target.deck.pop())
                 if card.is_victory or card.name == "Curse":
                     target.deck.append(card)
                     break

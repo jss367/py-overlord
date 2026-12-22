@@ -22,7 +22,7 @@ class Carnival(Card):
                 player.shuffle_discard_into_deck()
             if not player.deck:
                 break
-            revealed.append(player.deck.pop())
+            revealed.append(game_state.reveal_card(player, player.deck.pop()))
 
         seen_names: set[str] = set()
         for card in revealed:

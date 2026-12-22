@@ -16,6 +16,7 @@ class HuntingParty(Card):
         player = game_state.current_player
         revealed: list = []
 
+        game_state.reveal_cards(player, player.hand)
         hand_names = {card.name for card in player.hand}
 
         while True:
@@ -24,7 +25,7 @@ class HuntingParty(Card):
             if not player.deck:
                 break
 
-            card = player.deck.pop()
+            card = game_state.reveal_card(player, player.deck.pop())
             if card.name not in hand_names:
                 player.hand.append(card)
                 break

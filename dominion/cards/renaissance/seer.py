@@ -25,7 +25,7 @@ class Seer(Card):
                 player.shuffle_discard_into_deck()
             if not player.deck:
                 break
-            revealed.append(player.deck.pop())
+            revealed.append(game_state.reveal_card(player, player.deck.pop()))
 
         keep = [c for c in revealed if 2 <= c.cost.coins <= 4]
         leftover = [c for c in revealed if c not in keep]

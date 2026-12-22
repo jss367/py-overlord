@@ -338,3 +338,87 @@ def test_reap_is_both_a_gold_gain_and_a_possible_pile_depletion():
     state.handle_start_phase()
     assert not other.reap_set_aside
     assert other.count("Gold") == 1 and other.coins == 3
+
+
+def test_nested_treasure_multipliers_release_only_after_last_target():
+    state, owner, _ = game(Village=3, Estate=2)
+    state.phase = "treasure"
+    crown, abundance, cage = map(get_card, ("Crown", "Abundance", "Cage"))
+    owner.hand = [crown, abundance, cage]
+    owner.ai.choose_treasure = lambda s, choices: choices[0]
+    cache = play(state, "King's Cache")
+    assert owner.duration == [abundance, abundance, cage, cage]
+    state.handle_cleanup_phase()
+    assert set(owner.in_play) == {cache, crown, abundance, cage}
+    state.handle_cleanup_phase()
+    state.handle_start_phase()
+    state.gain_from_supply(owner, "Village")
+    assert owner.coins == 6 and owner.buys == 3
+    state.handle_cleanup_phase()
+    assert set(owner.in_play) == {cache, crown, cage}
+    state.handle_cleanup_phase()
+    state.gain_from_supply(owner, "Estate")
+    assert state.trash == [cage]
+    state.handle_cleanup_phase()
+    assert not owner.in_play
+
+
+@pytest.mark.parametrize("name", ["Crown", "Coronet", "King's Cache"])
+def test_moved_duration_does_not_leave_multiplier_in_play_or_cancel_its_effect(name):
+    state, owner, _ = game(Village=2)
+    state.phase = "treasure"
+    owner.hand = [get_card("Abundance")]
+    target = owner.hand[0]
+    owner.ai.choose_treasure = lambda s, cs: cs[0]
+    source = play(state, name)
+    owner.in_play.remove(target)
+    state.trash_card(owner, target)
+    state.handle_cleanup_phase()
+    assert source not in owner.in_play and not owner.count("Abundance")
+    state.handle_cleanup_phase()
+    state.handle_start_phase()
+    state.gain_from_supply(owner, "Village")
+    assert owner.coins == (9 if name == "King's Cache" else 6)
+    assert (
+        state.trash == [target] and not owner.duration and not owner.count("Abundance")
+    )
+
+
+def test_replayed_inherited_search_keeps_estate_and_crown_until_pile_empties():
+    state, owner, other = game(Village=1)
+    owner.inherited_action_name = "Search"
+    owner.inherited_action = get_card("Search")
+    estate = get_card("Estate")
+    owner.hand = [estate]
+    owner.ai.choose_action = lambda s, choices: choices[0]
+    crown = play(state, "Crown")
+    assert owner.coins == 4
+    state.handle_cleanup_phase()
+    assert set(owner.in_play) == {estate, crown}
+    state.gain_from_supply(other, "Village")
+    assert not state.trash and len(loot(owner)) == 2
+    assert owner.count("Search") == 1 and owner.count("Estate") == 1
+    state.handle_cleanup_phase()
+    state.handle_cleanup_phase()
+    assert not owner.in_play and not owner.duration
+
+
+def test_inherited_crown_keeps_only_the_estate_that_replayed_the_duration():
+    state, owner, other = game(Gold=2)
+    owner.inherited_action_name = "Crown"
+    owner.inherited_action = get_card("Crown")
+    first, second = get_card("Estate"), get_card("Estate")
+    owner.in_play = [first, second]
+    owner.ai.choose_action = lambda s, choices: choices[0]
+    cut = get_card("Cutthroat")
+    owner.hand = [cut]
+    state.play_action_indirectly(owner, first)
+    owner.hand = [get_card("Smithy")]
+    state.play_action_indirectly(owner, second)
+    state.handle_cleanup_phase()
+    assert set(owner.in_play) == {first, cut}
+    state.gain_from_supply(other, "Gold")
+    assert len(loot(owner)) == 2
+    state.handle_cleanup_phase()
+    state.handle_cleanup_phase()
+    assert not owner.in_play

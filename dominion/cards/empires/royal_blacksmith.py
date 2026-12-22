@@ -12,6 +12,7 @@ class RoyalBlacksmith(Card):
 
     def play_effect(self, game_state):
         player = game_state.current_player
+        game_state.reveal_cards(player, player.hand)
         coppers = [card for card in player.hand if card.name == "Copper"]
         for copper in coppers:
             player.hand.remove(copper)

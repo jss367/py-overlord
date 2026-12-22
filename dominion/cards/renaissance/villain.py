@@ -25,6 +25,7 @@ class Villain(Card):
                 return
             options = [c for c in target.hand if c.cost.coins >= 2]
             if not options:
+                game_state.reveal_cards(target, target.hand)
                 return
             # Target picks (default heuristic via choose_cards_to_discard).
             picks = target.ai.choose_cards_to_discard(

@@ -47,7 +47,7 @@ class ScryingPool(Card):
                 attacker.shuffle_discard_into_deck()
             if not attacker.deck:
                 break
-            card = attacker.deck.pop()
+            card = game_state.reveal_card(attacker, attacker.deck.pop())
             revealed.append(card)
             if not game_state.is_action(card):
                 break
@@ -60,7 +60,7 @@ class ScryingPool(Card):
             target.shuffle_discard_into_deck()
         if not target.deck:
             return
-        revealed = target.deck.pop()
+        revealed = game_state.reveal_card(target, target.deck.pop())
         discard = attacker.ai.choose_topdeck_or_discard(
             game_state, attacker, target, revealed, is_self=is_self
         )

@@ -43,6 +43,7 @@ class Investment(Card):
             player.in_play.remove(self)
             game_state.trash_card(player, self)
 
+            game_state.reveal_cards(player, player.hand)
             from ..gain_decisions import live_treasures
             player.vp_tokens += len({c.name for c in live_treasures(game_state, player, player.hand)})
             return
