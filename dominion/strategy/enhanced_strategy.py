@@ -85,6 +85,19 @@ class PriorityRule:
         return PriorityRule._tag_source(fn, f"PriorityRule.colonies_left({op!r}, {amount!r})")
 
     @staticmethod
+    def can_buy_copies(card: str, copies: int):
+        """Check live prices, Coffers, available Buys and remaining copies."""
+        def condition(state, player):
+            from dominion.cards.registry import get_card
+
+            if player.buys < copies or state.supply.get(card, 0) < copies:
+                return False
+            price = state.get_card_cost(player, get_card(card))
+            return player.coins + player.coin_tokens >= price * copies
+
+        return PriorityRule._tag_source(condition, f"PriorityRule.can_buy_copies({card!r}, {copies!r})")
+
+    @staticmethod
     def multi_buy_greening(card: str, copies: int, fallback_turn: int):
         """Commit after the first scoring card, or when a multi-buy is affordable."""
         def condition(state, player):

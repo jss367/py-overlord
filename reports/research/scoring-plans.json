@@ -1,0 +1,1125 @@
+{
+  "results": [
+    {
+      "board": "butcher_sentry",
+      "change": 0.14999999999999997,
+      "change_interval": [
+        0.11972308341705329,
+        0.1802769165829467
+      ],
+      "draw": {
+        "family": "Chained draw",
+        "label": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+        "money_check": {
+          "capped": 0,
+          "games": 1000,
+          "interval": [
+            0.9298550858825074,
+            0.9581449141174925
+          ],
+          "mean_margin": 17.746,
+          "status": "improved",
+          "ties": 0,
+          "win_share": 0.944
+        },
+        "promoted": true,
+        "recommended": "Butcher Sentry Challenger"
+      },
+      "draw_vs_expert": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 0,
+          "butcher_gains_games": 0,
+          "double_buy_turns": 15,
+          "double_buy_turns_games": 15,
+          "double_gain_turns": 15,
+          "double_gain_turns_games": 15,
+          "duchies": 3860,
+          "duchies_games": 1000,
+          "extra_buy_turns": 5994,
+          "extra_buy_turns_games": 933,
+          "maker_gains": 944,
+          "maker_gains_games": 944,
+          "money_only_turns": 6,
+          "money_only_turns_games": 6,
+          "province_buys": 3857,
+          "province_buys_games": 1000,
+          "province_gains": 3857,
+          "province_gains_games": 1000,
+          "ready_turns": 16,
+          "ready_turns_games": 16,
+          "turns": 17190,
+          "turns_games": 1000,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 1229,
+          "used_extra_turns_games": 689
+        },
+        "games": 1000,
+        "interval": [
+          0.43125355201355303,
+          0.476746447986447
+        ],
+        "mean_margin": -1.517,
+        "status": "worse",
+        "ties": 0,
+        "win_share": 0.454
+      },
+      "draw_vs_upgrades": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 0,
+          "butcher_gains_games": 0,
+          "double_buy_turns": 9,
+          "double_buy_turns_games": 9,
+          "double_gain_turns": 9,
+          "double_gain_turns_games": 9,
+          "duchies": 4075,
+          "duchies_games": 1000,
+          "extra_buy_turns": 5138,
+          "extra_buy_turns_games": 898,
+          "maker_gains": 906,
+          "maker_gains_games": 906,
+          "money_only_turns": 3,
+          "money_only_turns_games": 3,
+          "province_buys": 2958,
+          "province_buys_games": 999,
+          "province_gains": 2958,
+          "province_gains_games": 999,
+          "ready_turns": 9,
+          "ready_turns_games": 9,
+          "turns": 15237,
+          "turns_games": 1000,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 978,
+          "used_extra_turns_games": 565
+        },
+        "games": 1000,
+        "interval": [
+          0.32165090719226486,
+          0.3683490928077351
+        ],
+        "mean_margin": -5.208,
+        "status": "worse",
+        "ties": 0,
+        "win_share": 0.345
+      },
+      "expert": "Sentry Artisan",
+      "first_seed": 7027000000,
+      "refinement": {
+        "advanced": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+        "descendants": [
+          "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces. Add up to 1 Bureaucrat.",
+          "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces. Add up to 1 Smithy."
+        ],
+        "leader": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+        "parent": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+        "parents": [
+          "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low."
+        ]
+      },
+      "scoring": {
+        "family": "Chained draw",
+        "label": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+        "money_check": {
+          "capped": 0,
+          "games": 1000,
+          "interval": [
+            0.9298550858825074,
+            0.9581449141174925
+          ],
+          "mean_margin": 17.746,
+          "status": "improved",
+          "ties": 0,
+          "win_share": 0.944
+        },
+        "promoted": true,
+        "recommended": "Butcher Sentry Challenger"
+      },
+      "scoring_vs_draw": {
+        "capped": 0,
+        "games": 1000,
+        "interval": [
+          0.6281882743215748,
+          0.6718117256784253
+        ],
+        "mean_margin": 3.164,
+        "status": "improved",
+        "ties": 0,
+        "win_share": 0.65
+      },
+      "scoring_vs_expert": {
+        "capped": 0,
+        "counts": {
+          "Artisan to Province": 780,
+          "Artisan to Province_games": 772,
+          "Duchy to Province": 119,
+          "Duchy to Province_games": 119,
+          "Estate to Province": 25,
+          "Estate to Province_games": 25,
+          "Gold to Province": 227,
+          "Gold to Province_games": 223,
+          "Silver to Province": 52,
+          "Silver to Province_games": 52,
+          "butcher_gains": 999,
+          "butcher_gains_games": 999,
+          "double_buy_turns": 109,
+          "double_buy_turns_games": 106,
+          "double_gain_turns": 1040,
+          "double_gain_turns_games": 769,
+          "duchies": 1221,
+          "duchies_games": 659,
+          "extra_buy_turns": 5234,
+          "extra_buy_turns_games": 857,
+          "maker_gains": 858,
+          "maker_gains_games": 858,
+          "money_only_turns": 0,
+          "money_only_turns_games": 0,
+          "province_buys": 3691,
+          "province_buys_games": 1000,
+          "province_gains": 4894,
+          "province_gains_games": 1000,
+          "ready_turns": 109,
+          "ready_turns_games": 106,
+          "turns": 15342,
+          "turns_games": 1000,
+          "upgrade_and_buy_turns": 929,
+          "upgrade_and_buy_turns_games": 725,
+          "used_extra_turns": 1187,
+          "used_extra_turns_games": 626
+        },
+        "games": 1000,
+        "interval": [
+          0.5795647880730271,
+          0.6284352119269728
+        ],
+        "mean_margin": 1.661,
+        "status": "improved",
+        "ties": 0,
+        "win_share": 0.604
+      },
+      "scoring_vs_upgrades": {
+        "capped": 0,
+        "counts": {
+          "Artisan to Province": 679,
+          "Artisan to Province_games": 675,
+          "Duchy to Province": 51,
+          "Duchy to Province_games": 51,
+          "Estate to Province": 17,
+          "Estate to Province_games": 17,
+          "Gold to Province": 190,
+          "Gold to Province_games": 189,
+          "Silver to Province": 42,
+          "Silver to Province_games": 42,
+          "butcher_gains": 999,
+          "butcher_gains_games": 999,
+          "double_buy_turns": 102,
+          "double_buy_turns_games": 100,
+          "double_gain_turns": 896,
+          "double_gain_turns_games": 709,
+          "duchies": 1143,
+          "duchies_games": 619,
+          "extra_buy_turns": 4625,
+          "extra_buy_turns_games": 852,
+          "maker_gains": 856,
+          "maker_gains_games": 856,
+          "money_only_turns": 0,
+          "money_only_turns_games": 0,
+          "province_buys": 2982,
+          "province_buys_games": 999,
+          "province_gains": 3961,
+          "province_gains_games": 1000,
+          "ready_turns": 104,
+          "ready_turns_games": 102,
+          "turns": 14150,
+          "turns_games": 1000,
+          "upgrade_and_buy_turns": 792,
+          "upgrade_and_buy_turns_games": 654,
+          "used_extra_turns": 1037,
+          "used_extra_turns_games": 577
+        },
+        "games": 1000,
+        "interval": [
+          0.40409191062239225,
+          0.45290808937760774
+        ],
+        "mean_margin": -1.983,
+        "status": "worse",
+        "ties": 1,
+        "win_share": 0.4285
+      },
+      "seed": 701,
+      "trials": [
+        {
+          "first_seed": 7025000000,
+          "matches": [
+            {
+              "capped": 0,
+              "games": 38,
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+              "mean_margin": 1.0263157894736843,
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.6578947368421053
+            },
+            {
+              "capped": 0,
+              "games": 38,
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Use Candlestick Maker and Gold to buy two Provinces.",
+              "mean_margin": -4.7368421052631575,
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.3157894736842105
+            },
+            {
+              "capped": 0,
+              "games": 38,
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+              "mean_margin": 0.6052631578947368,
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.6052631578947368
+            },
+            {
+              "capped": 0,
+              "games": 38,
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Buy one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+              "mean_margin": 0.8947368421052632,
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.5526315789473685
+            },
+            {
+              "capped": 0,
+              "games": 38,
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Buy one Butcher after the first Province. Upgrade for extra Provinces.",
+              "mean_margin": -0.23684210526315788,
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.5
+            },
+            {
+              "capped": 0,
+              "games": 38,
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Add up to 1 Butcher.",
+              "mean_margin": -16.44736842105263,
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.21052631578947367
+            },
+            {
+              "capped": 0,
+              "games": 36,
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Add up to 1 Bureaucrat.",
+              "mean_margin": -10.63888888888889,
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.19444444444444445
+            },
+            {
+              "capped": 0,
+              "games": 36,
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Add up to 1 Smithy.",
+              "mean_margin": -3.7222222222222223,
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.3333333333333333
+            }
+          ],
+          "stage": "Explore"
+        },
+        {
+          "first_seed": 7026000000,
+          "matches": [
+            {
+              "capped": 0,
+              "games": 60,
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+              "mean_margin": 4.016666666666667,
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.6666666666666666
+            },
+            {
+              "capped": 0,
+              "games": 60,
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+              "mean_margin": 2.7333333333333334,
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.6333333333333333
+            },
+            {
+              "capped": 0,
+              "games": 60,
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces. Add up to 1 Bureaucrat.",
+              "mean_margin": -5.45,
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.4166666666666667
+            },
+            {
+              "capped": 0,
+              "games": 60,
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces. Add up to 1 Smithy.",
+              "mean_margin": -0.48333333333333334,
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.5333333333333333
+            }
+          ],
+          "stage": "Develop"
+        }
+      ]
+    },
+    {
+      "board": "butcher_sentry",
+      "change": 0.09400000000000003,
+      "change_interval": [
+        0.06263577510160519,
+        0.12536422489839483
+      ],
+      "draw": {
+        "family": "Chained draw",
+        "label": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+        "money_check": {
+          "capped": 0,
+          "games": 1000,
+          "interval": [
+            0.9398684121008678,
+            0.9661315878991321
+          ],
+          "mean_margin": 17.719,
+          "status": "improved",
+          "ties": 0,
+          "win_share": 0.953
+        },
+        "promoted": true,
+        "recommended": "Butcher Sentry Challenger"
+      },
+      "draw_vs_expert": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 0,
+          "butcher_gains_games": 0,
+          "double_buy_turns": 23,
+          "double_buy_turns_games": 22,
+          "double_gain_turns": 23,
+          "double_gain_turns_games": 22,
+          "duchies": 3894,
+          "duchies_games": 1000,
+          "extra_buy_turns": 5936,
+          "extra_buy_turns_games": 926,
+          "maker_gains": 934,
+          "maker_gains_games": 934,
+          "money_only_turns": 5,
+          "money_only_turns_games": 5,
+          "province_buys": 3865,
+          "province_buys_games": 1000,
+          "province_gains": 3865,
+          "province_gains_games": 1000,
+          "ready_turns": 24,
+          "ready_turns_games": 23,
+          "turns": 17098,
+          "turns_games": 1000,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 1184,
+          "used_extra_turns_games": 689
+        },
+        "games": 1000,
+        "interval": [
+          0.4411145406929549,
+          0.48688545930704513
+        ],
+        "mean_margin": -1.451,
+        "status": "worse",
+        "ties": 0,
+        "win_share": 0.464
+      },
+      "draw_vs_upgrades": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 0,
+          "butcher_gains_games": 0,
+          "double_buy_turns": 19,
+          "double_buy_turns_games": 18,
+          "double_gain_turns": 19,
+          "double_gain_turns_games": 18,
+          "duchies": 4116,
+          "duchies_games": 1000,
+          "extra_buy_turns": 5065,
+          "extra_buy_turns_games": 889,
+          "maker_gains": 897,
+          "maker_gains_games": 897,
+          "money_only_turns": 2,
+          "money_only_turns_games": 2,
+          "province_buys": 2921,
+          "province_buys_games": 994,
+          "province_gains": 2921,
+          "province_gains_games": 994,
+          "ready_turns": 19,
+          "ready_turns_games": 18,
+          "turns": 15232,
+          "turns_games": 1000,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 951,
+          "used_extra_turns_games": 565
+        },
+        "games": 1000,
+        "interval": [
+          0.3002324028189694,
+          0.3477675971810306
+        ],
+        "mean_margin": -5.599,
+        "status": "worse",
+        "ties": 0,
+        "win_share": 0.324
+      },
+      "expert": "Sentry Artisan",
+      "first_seed": 7037000000,
+      "refinement": {
+        "advanced": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+        "descendants": [
+          "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces. Add up to 1 Bureaucrat.",
+          "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces. Add up to 1 Smithy."
+        ],
+        "leader": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+        "parent": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+        "parents": [
+          "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+          "2 Butcher after Gold then 1 Smithy. Upgrade Gold at 6 Provinces left, Silver at 5."
+        ]
+      },
+      "scoring": {
+        "family": "Chained draw",
+        "label": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+        "money_check": {
+          "capped": 0,
+          "games": 1000,
+          "interval": [
+            0.8538966070049308,
+            0.8951033929950694
+          ],
+          "mean_margin": 9.468,
+          "status": "improved",
+          "ties": 1,
+          "win_share": 0.8745
+        },
+        "promoted": true,
+        "recommended": "Butcher Sentry Challenger"
+      },
+      "scoring_vs_draw": {
+        "capped": 0,
+        "games": 1000,
+        "interval": [
+          0.5743451886073564,
+          0.6226548113926437
+        ],
+        "mean_margin": 1.419,
+        "status": "improved",
+        "ties": 1,
+        "win_share": 0.5985
+      },
+      "scoring_vs_expert": {
+        "capped": 0,
+        "counts": {
+          "Artisan to Province": 868,
+          "Artisan to Province_games": 840,
+          "Duchy to Province": 120,
+          "Duchy to Province_games": 115,
+          "Estate to Province": 22,
+          "Estate to Province_games": 22,
+          "Gold to Province": 139,
+          "Gold to Province_games": 138,
+          "Silver to Province": 45,
+          "Silver to Province_games": 45,
+          "butcher_gains": 1000,
+          "butcher_gains_games": 1000,
+          "double_buy_turns": 73,
+          "double_buy_turns_games": 69,
+          "double_gain_turns": 1014,
+          "double_gain_turns_games": 750,
+          "duchies": 1089,
+          "duchies_games": 609,
+          "extra_buy_turns": 5842,
+          "extra_buy_turns_games": 939,
+          "maker_gains": 939,
+          "maker_gains_games": 939,
+          "money_only_turns": 0,
+          "money_only_turns_games": 0,
+          "province_buys": 3627,
+          "province_buys_games": 1000,
+          "province_gains": 4821,
+          "province_gains_games": 1000,
+          "ready_turns": 73,
+          "ready_turns_games": 69,
+          "turns": 15415,
+          "turns_games": 1000,
+          "upgrade_and_buy_turns": 942,
+          "upgrade_and_buy_turns_games": 745,
+          "used_extra_turns": 1208,
+          "used_extra_turns_games": 678
+        },
+        "games": 1000,
+        "interval": [
+          0.5352957620937774,
+          0.5807042379062227
+        ],
+        "mean_margin": 0.043,
+        "status": "improved",
+        "ties": 0,
+        "win_share": 0.558
+      },
+      "scoring_vs_upgrades": {
+        "capped": 0,
+        "counts": {
+          "Artisan to Province": 795,
+          "Artisan to Province_games": 781,
+          "Duchy to Province": 51,
+          "Duchy to Province_games": 49,
+          "Estate to Province": 13,
+          "Estate to Province_games": 13,
+          "Gold to Province": 106,
+          "Gold to Province_games": 106,
+          "Silver to Province": 34,
+          "Silver to Province_games": 34,
+          "butcher_gains": 1000,
+          "butcher_gains_games": 1000,
+          "double_buy_turns": 63,
+          "double_buy_turns_games": 60,
+          "double_gain_turns": 880,
+          "double_gain_turns_games": 701,
+          "duchies": 979,
+          "duchies_games": 570,
+          "extra_buy_turns": 5113,
+          "extra_buy_turns_games": 938,
+          "maker_gains": 939,
+          "maker_gains_games": 939,
+          "money_only_turns": 0,
+          "money_only_turns_games": 0,
+          "province_buys": 2851,
+          "province_buys_games": 998,
+          "province_gains": 3850,
+          "province_gains_games": 1000,
+          "ready_turns": 63,
+          "ready_turns_games": 60,
+          "turns": 14127,
+          "turns_games": 1000,
+          "upgrade_and_buy_turns": 818,
+          "upgrade_and_buy_turns_games": 692,
+          "used_extra_turns": 1028,
+          "used_extra_turns_games": 618
+        },
+        "games": 1000,
+        "interval": [
+          0.34454026512608554,
+          0.39345973487391445
+        ],
+        "mean_margin": -3.883,
+        "status": "worse",
+        "ties": 0,
+        "win_share": 0.369
+      },
+      "seed": 702,
+      "trials": [
+        {
+          "first_seed": 7035000000,
+          "matches": [
+            {
+              "capped": 0,
+              "games": 38,
+              "left": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+              "mean_margin": 0.2631578947368421,
+              "right": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.5263157894736842
+            },
+            {
+              "capped": 0,
+              "games": 38,
+              "left": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Use Candlestick Maker and Gold to buy two Provinces.",
+              "mean_margin": -2.263157894736842,
+              "right": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.4473684210526316
+            },
+            {
+              "capped": 0,
+              "games": 38,
+              "left": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+              "mean_margin": 2.1052631578947367,
+              "right": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.5526315789473685
+            },
+            {
+              "capped": 0,
+              "games": 38,
+              "left": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Buy one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+              "mean_margin": -0.6052631578947368,
+              "right": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.42105263157894735
+            },
+            {
+              "capped": 0,
+              "games": 38,
+              "left": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Buy one Butcher after the first Province. Upgrade for extra Provinces.",
+              "mean_margin": 1.263157894736842,
+              "right": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.5
+            },
+            {
+              "capped": 0,
+              "games": 38,
+              "left": "2 Butcher after Gold then 1 Smithy. Upgrade Gold at 6 Provinces left, Silver at 5. Add up to 1 Sentry.",
+              "mean_margin": -4.578947368421052,
+              "right": "2 Butcher after Gold then 1 Smithy. Upgrade Gold at 6 Provinces left, Silver at 5.",
+              "ties": 0,
+              "win_share": 0.2894736842105263
+            },
+            {
+              "capped": 0,
+              "games": 36,
+              "left": "2 Butcher after Gold then 1 Smithy. Upgrade Gold at 6 Provinces left, Silver at 5. Add up to 1 Bureaucrat.",
+              "mean_margin": -5.583333333333333,
+              "right": "2 Butcher after Gold then 1 Smithy. Upgrade Gold at 6 Provinces left, Silver at 5.",
+              "ties": 1,
+              "win_share": 0.2638888888888889
+            },
+            {
+              "capped": 0,
+              "games": 36,
+              "left": "2 Butcher after Gold then 1 Smithy. Upgrade Gold at 6 Provinces left, Silver at 5. Add up to 2 Laboratory.",
+              "mean_margin": -5.944444444444445,
+              "right": "2 Butcher after Gold then 1 Smithy. Upgrade Gold at 6 Provinces left, Silver at 5.",
+              "ties": 0,
+              "win_share": 0.2222222222222222
+            }
+          ],
+          "stage": "Explore"
+        },
+        {
+          "first_seed": 7036000000,
+          "matches": [
+            {
+              "capped": 0,
+              "games": 60,
+              "left": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+              "mean_margin": 2.65,
+              "right": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.6166666666666667
+            },
+            {
+              "capped": 0,
+              "games": 60,
+              "left": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+              "mean_margin": 2.533333333333333,
+              "right": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.5666666666666667
+            },
+            {
+              "capped": 0,
+              "games": 60,
+              "left": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces. Add up to 1 Bureaucrat.",
+              "mean_margin": -9.166666666666666,
+              "right": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.23333333333333334
+            },
+            {
+              "capped": 0,
+              "games": 60,
+              "left": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces. Add up to 1 Smithy.",
+              "mean_margin": -4.316666666666666,
+              "right": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.36666666666666664
+            }
+          ],
+          "stage": "Develop"
+        }
+      ]
+    },
+    {
+      "board": "butcher_sentry",
+      "change": 0.10699999999999998,
+      "change_interval": [
+        0.06875788011739052,
+        0.1452421198826095
+      ],
+      "draw": {
+        "family": "Draw engine",
+        "label": "Open Sentry. Build 1 Sentry, 6 Laboratory, 1 Throne Room, 2 Vassal, 1 Candlestick Maker before Gold, up to 4 Silver. Target Province from turn 12.",
+        "money_check": {
+          "capped": 0,
+          "games": 1000,
+          "interval": [
+            0.7462046104673664,
+            0.7977953895326336
+          ],
+          "mean_margin": 7.779,
+          "status": "improved",
+          "ties": 0,
+          "win_share": 0.772
+        },
+        "promoted": true,
+        "recommended": "Butcher Sentry Challenger"
+      },
+      "draw_vs_expert": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 0,
+          "butcher_gains_games": 0,
+          "double_buy_turns": 940,
+          "double_buy_turns_games": 588,
+          "double_gain_turns": 940,
+          "double_gain_turns_games": 588,
+          "duchies": 1369,
+          "duchies_games": 752,
+          "extra_buy_turns": 7944,
+          "extra_buy_turns_games": 1000,
+          "maker_gains": 1000,
+          "maker_gains_games": 1000,
+          "money_only_turns": 69,
+          "money_only_turns_games": 67,
+          "province_buys": 4505,
+          "province_buys_games": 1000,
+          "province_gains": 4505,
+          "province_gains_games": 1000,
+          "ready_turns": 1062,
+          "ready_turns_games": 601,
+          "turns": 16020,
+          "turns_games": 1000,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 5065,
+          "used_extra_turns_games": 986
+        },
+        "games": 1000,
+        "interval": [
+          0.4584529045047287,
+          0.5175470954952712
+        ],
+        "mean_margin": -2.85,
+        "status": "inconclusive",
+        "ties": 0,
+        "win_share": 0.488
+      },
+      "draw_vs_upgrades": {
+        "capped": 0,
+        "counts": {
+          "butcher_gains": 0,
+          "butcher_gains_games": 0,
+          "double_buy_turns": 757,
+          "double_buy_turns_games": 537,
+          "double_gain_turns": 757,
+          "double_gain_turns_games": 537,
+          "duchies": 1302,
+          "duchies_games": 690,
+          "extra_buy_turns": 7020,
+          "extra_buy_turns_games": 1000,
+          "maker_gains": 1000,
+          "maker_gains_games": 1000,
+          "money_only_turns": 54,
+          "money_only_turns_games": 54,
+          "province_buys": 3429,
+          "province_buys_games": 1000,
+          "province_gains": 3429,
+          "province_gains_games": 1000,
+          "ready_turns": 909,
+          "ready_turns_games": 566,
+          "turns": 14590,
+          "turns_games": 1000,
+          "upgrade_and_buy_turns": 0,
+          "upgrade_and_buy_turns_games": 0,
+          "used_extra_turns": 4395,
+          "used_extra_turns_games": 977
+        },
+        "games": 1000,
+        "interval": [
+          0.26695323134539395,
+          0.321046768654606
+        ],
+        "mean_margin": -8.412,
+        "status": "worse",
+        "ties": 0,
+        "win_share": 0.294
+      },
+      "expert": "Sentry Artisan",
+      "first_seed": 7047000000,
+      "refinement": {
+        "advanced": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+        "descendants": [
+          "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces. Add up to 1 Bureaucrat.",
+          "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces. Add up to 1 Smithy."
+        ],
+        "leader": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+        "parent": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+        "parents": [
+          "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+          "Open Sentry. Build 1 Sentry, 6 Laboratory, 1 Throne Room, 2 Vassal, 1 Candlestick Maker before Gold, up to 4 Silver. Target Province from turn 12."
+        ]
+      },
+      "scoring": {
+        "family": "Chained draw",
+        "label": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+        "money_check": {
+          "capped": 0,
+          "games": 1000,
+          "interval": [
+            0.8851804456271222,
+            0.9228195543728779
+          ],
+          "mean_margin": 12.844,
+          "status": "improved",
+          "ties": 0,
+          "win_share": 0.904
+        },
+        "promoted": true,
+        "recommended": "Butcher Sentry Challenger"
+      },
+      "scoring_vs_draw": {
+        "capped": 0,
+        "games": 1000,
+        "interval": [
+          0.6176790158580647,
+          0.6743209841419353
+        ],
+        "mean_margin": 5.48,
+        "status": "improved",
+        "ties": 0,
+        "win_share": 0.646
+      },
+      "scoring_vs_expert": {
+        "capped": 0,
+        "counts": {
+          "Artisan to Province": 798,
+          "Artisan to Province_games": 790,
+          "Duchy to Province": 101,
+          "Duchy to Province_games": 99,
+          "Estate to Province": 23,
+          "Estate to Province_games": 23,
+          "Gold to Province": 108,
+          "Gold to Province_games": 106,
+          "Silver to Province": 31,
+          "Silver to Province_games": 31,
+          "butcher_gains": 1000,
+          "butcher_gains_games": 1000,
+          "double_buy_turns": 68,
+          "double_buy_turns_games": 67,
+          "double_gain_turns": 897,
+          "double_gain_turns_games": 723,
+          "duchies": 1081,
+          "duchies_games": 624,
+          "extra_buy_turns": 5926,
+          "extra_buy_turns_games": 947,
+          "maker_gains": 947,
+          "maker_gains_games": 947,
+          "money_only_turns": 1,
+          "money_only_turns_games": 1,
+          "province_buys": 3868,
+          "province_buys_games": 1000,
+          "province_gains": 4929,
+          "province_gains_games": 1000,
+          "ready_turns": 69,
+          "ready_turns_games": 68,
+          "turns": 15419,
+          "turns_games": 1000,
+          "upgrade_and_buy_turns": 833,
+          "upgrade_and_buy_turns_games": 700,
+          "used_extra_turns": 1152,
+          "used_extra_turns_games": 673
+        },
+        "games": 1000,
+        "interval": [
+          0.5706772759864577,
+          0.6193227240135423
+        ],
+        "mean_margin": 1.313,
+        "status": "improved",
+        "ties": 0,
+        "win_share": 0.595
+      },
+      "scoring_vs_upgrades": {
+        "capped": 0,
+        "counts": {
+          "Artisan to Province": 729,
+          "Artisan to Province_games": 725,
+          "Duchy to Province": 37,
+          "Duchy to Province_games": 37,
+          "Estate to Province": 14,
+          "Estate to Province_games": 14,
+          "Gold to Province": 72,
+          "Gold to Province_games": 72,
+          "Silver to Province": 21,
+          "Silver to Province_games": 21,
+          "butcher_gains": 1000,
+          "butcher_gains_games": 1000,
+          "double_buy_turns": 54,
+          "double_buy_turns_games": 54,
+          "double_gain_turns": 774,
+          "double_gain_turns_games": 659,
+          "duchies": 1032,
+          "duchies_games": 564,
+          "extra_buy_turns": 5216,
+          "extra_buy_turns_games": 946,
+          "maker_gains": 947,
+          "maker_gains_games": 947,
+          "money_only_turns": 0,
+          "money_only_turns_games": 0,
+          "province_buys": 3069,
+          "province_buys_games": 1000,
+          "province_gains": 3942,
+          "province_gains_games": 1000,
+          "ready_turns": 56,
+          "ready_turns_games": 56,
+          "turns": 14196,
+          "turns_games": 1000,
+          "upgrade_and_buy_turns": 724,
+          "upgrade_and_buy_turns_games": 640,
+          "used_extra_turns": 1020,
+          "used_extra_turns_games": 618
+        },
+        "games": 1000,
+        "interval": [
+          0.3870444817310349,
+          0.43695551826896506
+        ],
+        "mean_margin": -2.775,
+        "status": "worse",
+        "ties": 2,
+        "win_share": 0.412
+      },
+      "seed": 703,
+      "trials": [
+        {
+          "first_seed": 7045000000,
+          "matches": [
+            {
+              "capped": 0,
+              "games": 38,
+              "left": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+              "mean_margin": 2.3947368421052633,
+              "right": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.6052631578947368
+            },
+            {
+              "capped": 0,
+              "games": 38,
+              "left": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Use Candlestick Maker and Gold to buy two Provinces.",
+              "mean_margin": -2.0,
+              "right": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.47368421052631576
+            },
+            {
+              "capped": 0,
+              "games": 38,
+              "left": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+              "mean_margin": 1.368421052631579,
+              "right": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.5789473684210527
+            },
+            {
+              "capped": 0,
+              "games": 38,
+              "left": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Buy one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+              "mean_margin": -0.42105263157894735,
+              "right": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.5263157894736842
+            },
+            {
+              "capped": 0,
+              "games": 38,
+              "left": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Buy one Butcher after the first Province. Upgrade for extra Provinces.",
+              "mean_margin": 0.15789473684210525,
+              "right": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.5263157894736842
+            },
+            {
+              "capped": 0,
+              "games": 38,
+              "left": "Open Sentry. Build 1 Sentry, 6 Laboratory, 1 Throne Room, 2 Vassal, 1 Candlestick Maker before Gold, up to 4 Silver. Target Province from turn 12. Buy one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+              "mean_margin": -1.394736842105263,
+              "right": "Open Sentry. Build 1 Sentry, 6 Laboratory, 1 Throne Room, 2 Vassal, 1 Candlestick Maker before Gold, up to 4 Silver. Target Province from turn 12.",
+              "ties": 0,
+              "win_share": 0.47368421052631576
+            },
+            {
+              "capped": 0,
+              "games": 36,
+              "left": "Open Sentry. Build 1 Sentry, 6 Laboratory, 1 Throne Room, 2 Vassal, 1 Candlestick Maker before Gold, up to 4 Silver. Target Province from turn 12. Use Candlestick Maker and Gold to buy two Provinces.",
+              "mean_margin": -2.1944444444444446,
+              "right": "Open Sentry. Build 1 Sentry, 6 Laboratory, 1 Throne Room, 2 Vassal, 1 Candlestick Maker before Gold, up to 4 Silver. Target Province from turn 12.",
+              "ties": 0,
+              "win_share": 0.3611111111111111
+            },
+            {
+              "capped": 0,
+              "games": 36,
+              "left": "Open Sentry. Build 1 Sentry, 6 Laboratory, 1 Throne Room, 2 Vassal, 1 Candlestick Maker before Gold, up to 4 Silver. Target Province from turn 12. Buy one Butcher after the first Province. Upgrade for extra Provinces.",
+              "mean_margin": -5.472222222222222,
+              "right": "Open Sentry. Build 1 Sentry, 6 Laboratory, 1 Throne Room, 2 Vassal, 1 Candlestick Maker before Gold, up to 4 Silver. Target Province from turn 12.",
+              "ties": 0,
+              "win_share": 0.3888888888888889
+            }
+          ],
+          "stage": "Explore"
+        },
+        {
+          "first_seed": 7046000000,
+          "matches": [
+            {
+              "capped": 0,
+              "games": 60,
+              "left": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+              "mean_margin": 2.7333333333333334,
+              "right": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.6333333333333333
+            },
+            {
+              "capped": 0,
+              "games": 60,
+              "left": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+              "mean_margin": 2.033333333333333,
+              "right": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.6
+            },
+            {
+              "capped": 0,
+              "games": 60,
+              "left": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces. Add up to 1 Bureaucrat.",
+              "mean_margin": -6.933333333333334,
+              "right": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.36666666666666664
+            },
+            {
+              "capped": 0,
+              "games": 60,
+              "left": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces. Add up to 1 Smithy.",
+              "mean_margin": -0.9166666666666666,
+              "right": "Chained draw. 8 Laboratory, 1 Artisan, 2 Sentry, 1 Candlestick Maker. Score sooner if piles run low.",
+              "ties": 0,
+              "win_share": 0.5166666666666667
+            }
+          ],
+          "stage": "Develop"
+        }
+      ]
+    }
+  ]
+}

@@ -30,6 +30,7 @@ GENERATORS = ("rivals", "expanded")
 REFINEMENT = ("expanded", "adaptive")
 # Chained draw builds on the current search, including adaptive refinement.
 DRAW = ("adaptive", "draw")
+SCORING = ("draw", "scoring")
 DRAW_CASES = (("butcher_sentry", "Sentry Artisan"), *CASES)
 
 
@@ -43,7 +44,8 @@ def train(root, method, workers, seed, games, pairs, *, cases=CASES):
             classic=method == "classic",
             money_shortlist=method == "plans",
             original_plans=method == "rivals",
-            chained_draw=method == "draw",
+            chained_draw=method in ("draw", "scoring"),
+            scoring=method == "scoring",
             fixed_refinement=method == "expanded",
             seed=seed + i,
             search_games=games,
@@ -59,7 +61,7 @@ def evaluate(
 ):
     """Compare saved recommendations on fresh shuffles, including any fallback."""
     # Require every round before the experimental change to be identical.
-    shared_rounds = {GENERATORS: 1, EVALUATORS: 2, REFINEMENT: 3, DRAW: 1}.get(
+    shared_rounds = {GENERATORS: 1, EVALUATORS: 2, REFINEMENT: 3, DRAW: 1, SCORING: 3}.get(
         methods, 0
     )
     earlier, later = methods
@@ -77,11 +79,12 @@ def evaluate(
                 record["blind"]
                 and record["classic"] == (method == "classic")
                 and bool(record.get("playoff"))
-                == (method in ("rivals", "expanded", "adaptive", "draw"))
+                == (method in ("rivals", "expanded", "adaptive", "draw", "scoring"))
                 and record.get("expanded", False)
-                == (method in ("expanded", "adaptive", "draw"))
-                and record.get("adaptive", False) == (method in ("adaptive", "draw"))
-                and record.get("chained_draw", False) == (method == "draw")
+                == (method in ("expanded", "adaptive", "draw", "scoring"))
+                and record.get("adaptive", False) == (method in ("adaptive", "draw", "scoring"))
+                and record.get("chained_draw", False) == (method in ("draw", "scoring"))
+                and record.get("scoring", False) == (method == "scoring")
                 and record["board"] == path
                 and record["seed"] == seed + i
                 and record["validation_pairs"] == pairs
@@ -119,7 +122,7 @@ def evaluate(
                 promoted=record["promoted"],
                 money_check=record["validation"],
             )
-            if method == "adaptive":
+            if method in ("adaptive", "scoring"):
                 row["refinement"] = record["refinement"]
                 row["trials"] = [
                     s for s in record["stages"] if s["stage"] in ("Explore", "Develop")
@@ -177,6 +180,11 @@ def main():
         help="Keep rival evaluation fixed and add engine plans during refinement",
     )
     comparison.add_argument(
+        "--compare-scoring",
+        action="store_true",
+        help="Compare identical opening rounds with and without scoring plans in refinement",
+    )
+    comparison.add_argument(
         "--compare-draw",
         action="store_true",
         help="Compare expanded engine search with and without chaining draw and helpers",
@@ -198,7 +206,7 @@ def main():
         help="Limit to one or more benchmark boards, in suite order",
     )
     args = parser.parse_args()
-    suite = DRAW_CASES if args.compare_draw or args.board else CASES
+    suite = DRAW_CASES if args.compare_draw or args.compare_scoring or args.board else CASES
     cases = [case for case in suite if not args.board or case[0] in args.board]
     if not 100 <= args.test_pairs <= 1_000_000 or args.validation_pairs < 100:
         parser.error(
@@ -210,6 +218,8 @@ def main():
         methods, directory = EVALUATORS, "evaluators"
     if args.compare_generators:
         methods, directory = GENERATORS, "generators"
+    if args.compare_scoring:
+        methods, directory = SCORING, "scoring"
     if args.compare_draw:
         methods, directory = DRAW, "draw"
     if args.compare_refinement:

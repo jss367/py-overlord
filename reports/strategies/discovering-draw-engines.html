@@ -32,12 +32,63 @@ pre,code{font:.89rem/1.55 ui-monospace,monospace}
 </head>
 <body>
 <main>
-<nav><a href="index.html">Strategy index</a><a href="../boards/butcher-sentry.html">The ten piles</a><a href="sentry-artisan-strategy-guide.html">Hand-built engine</a><a href="#replay">Repeat the search</a><a href="../research/discovering-draw-engines.json">Match data</a></nav>
+<nav><a href="index.html">Strategy index</a><a href="../boards/butcher-sentry.html">The ten piles</a><a href="sentry-artisan-strategy-guide.html">Hand-built engine</a><a href="#draw">Earlier draw experiments</a><a href="../research/discovering-draw-engines.json">Earlier match data</a></nav>
 <header>
-<div class="kicker">Blind strategy search · Two kingdoms</div>
+<div class="kicker">Blind strategy search · Two-Province turns</div>
 <h1>Finding the Sentry and Artisan engine from the board alone</h1>
-<p>All three searches found Sentry, Artisan and Laboratory. Two added Throne Room and extra Artisans. The selected decks scored <strong>61.7%</strong> in direct games against the Butcher and Smithy decks chosen by the previous search.</p>
+<p>Three searches on the Butcher and Sentry kingdom chose to gain Butcher with Artisan late in the game. The selected decks scored <strong>63.15%</strong> against the previous search’s selections in 3,000 games. The <a href="multiple-provinces-with-butcher.html">hand-built Butcher player</a> still beat all three.</p>
 </header>
+<section id="two-provinces">
+<h2>Why the search missed two Provinces</h2>
+<p>The earlier search could build draw decks with an extra Buy. Its dedicated Butcher plans would only upgrade Gold when projected spending money was below $8. That excluded hands that could gain a Province and still buy another. Adding Butcher to a draw deck as an ordinary trasher could even make it spend its Coffers on the cards Sentry wanted to remove.</p>
+<p>There was also a problem with the opponent. Big Money leaves the engine piles alone. A plan that changes only when both players take Laboratories looks identical to its parent in those games.</p>
+<div class="pair">
+<article><h3>Buy twice</h3><p>Look for an extra Buy and try adding Gold once the deck has draw. Check both Buys, the current price, available Coffers and the number of Provinces left. When two are affordable, buy the first and follow through on the second.</p></article>
+<article><h3>Upgrade and buy</h3><p>Look for a card that can turn something in hand into a Province. Compare each exchange with keeping the hand. Deduct any Coffers spent, lost Treasure income and points on the trashed card. Favor upgrades that increase this turn’s projected points.</p></article>
+</div>
+<p>For a promising draw deck, the search now tests when to add an upgrader and whether to buy it or gain it for free. It checks what the deck’s gainers can actually reach. The variants play against the original deck, so they have to compete for the same piles. A winning variation must win again on new shuffles to join the finals.</p>
+<h2>What the search chose</h2>
+<p>All three selections used Sentry, Laboratory, Artisan, one Candlestick Maker and a late Butcher. The first also used Throne Room. Two waited until the contested Laboratory pile emptied. One gained Butcher with up to two Laboratories left. All three used Artisan for the gain with at least two Provinces remaining.</p>
+<p>Against the original Sentry and Artisan guide, the new selections gained two or more Provinces in a turn in <strong>2,242 of 3,000 games</strong>. In 2,170 games, they gained a Province through Butcher and bought another on the same turn. The earlier selections had a multiple-Province turn in 625 games, all through purchases.</p>
+<div class="scroll">
+<table aria-label="Win shares for the search with new scoring choices">
+<thead><tr><th scope="col">When to gain Butcher</th><th scope="col">Against prior search</th><th scope="col">Against original guide</th><th scope="col">Against Butcher guide</th></tr></thead>
+<tbody>
+<tr><td><strong>Shared pile empty</strong><small>Seed 701 · With Throne Room</small></td><td>65.00%<small>62.82–67.18%</small></td><td>60.40%</td><td>42.85%</td></tr>
+<tr><td><strong>Two or fewer left</strong><small>Seed 702 · No Throne Room</small></td><td>59.85%<small>57.43–62.27%</small></td><td>55.80%</td><td>36.90%</td></tr>
+<tr><td><strong>Shared pile empty</strong><small>Seed 703 · No Throne Room</small></td><td>64.60%<small>61.77–67.43%</small></td><td>59.50%</td><td>41.20%</td></tr>
+</tbody></table>
+</div>
+<p class="note">Each matchup used 500 fresh shuffles, each played from both seats. A tie counts half. The ranges are 95% intervals over the seat-pair scores for each direct matchup. Three runs tell us little about other search seeds. <a href="../research/scoring-plans.json">Selection trials, intervals and turn counts</a></p>
+<p>The earlier selections averaged 46.87% against the original guide and 32.10% against the Butcher guide. With the new choices those scores rose to 58.57% and 40.32%. For play on this kingdom, the <a href="multiple-provinces-with-butcher.html">hand-built guide and calculator</a> remain the stronger recommendation.</p>
+<h3>What was supplied to the search?</h3>
+<p>The earlier experiments on this kingdom informed the options. The program knows that Butcher and Remodel can upgrade cards and tries specific timings, including a shared draw pile running out. It receives no saved deck or opponent strategy during blind selection. It selects among these options by playing games. Its estimate uses current Buys and printed Treasure income and does not look ahead through later Actions or resolve every endgame consequence.</p>
+<p>On the Sentry and Hunting Party kingdom, both searches selected the same deck. In a separate check we replaced Candlestick Maker, Butcher and Laboratory with Market, Remodel and Hunting Party. The search tried both extra purchases and Remodel upgrades. None of those changes beat its parent in the initial trials. These checks show the options can be proposed or rejected on other boards. They do not establish an improvement on other kingdoms.</p>
+<details>
+<summary>Reproduce the scoring comparisons</summary>
+<p>Each search used 6,000 selection games. The first three rounds had to match exactly between versions. Each selection was saved before a separate 1,000-game check against Big Money. The comparison then tested the exported recommendations, including any fallback. The replay counts actual gains and purchases and checks that its results against the original guide match the benchmark.</p>
+<pre>for seed in 701 702 703 704
+do
+  board=butcher_sentry
+  if [ "$seed" = 704 ]; then board=sentry_hunting_party; fi
+  PYTHONPATH=. python scripts/benchmark_blind_search.py --compare-scoring \
+    --board "$board" --seed "$seed" --games 6000 --validation-pairs 500 \
+    --test-pairs 500 --workers 12 --output-dir "reports/search/scoring-$seed"
+done
+PYTHONPATH=. python scripts/compare_multi_province.py --workers 8 \
+  --blind-results reports/search/scoring-701 reports/search/scoring-702 \
+  reports/search/scoring-703 &gt; reports/research/scoring-plans.json</pre>
+<p>For the card substitution check, run the following from the repository root. The search record lists which plans played the original deck and which advanced.</p>
+<pre>mkdir -p .context
+sed -e 's/^Candlestick Maker$/Market/' -e 's/^Butcher$/Remodel/' \
+  -e 's/^Laboratory$/Hunting Party/' boards/butcher_sentry.txt &gt; .context/remodel.txt
+python -m dominion.search --blind --board .context/remodel.txt --seed 705 \
+  --search-games 6000 --validation-pairs 500 --workers 6 \
+  --output-dir reports/search/scoring-705</pre>
+</details>
+</section>
+<h2 id="draw">Earlier experiments with draw and free gains</h2>
+<p>All three earlier searches found Sentry, Artisan and Laboratory. Two added Throne Room and extra Artisans. The selected decks scored <strong>61.7%</strong> in direct games against the Butcher and Smithy decks chosen by the previous search.</p>
 <h2>Why the combination was hard to find</h2>
 <p>The earlier search tried adding a trasher or a gainer to a draw deck. Its main engine builder looked for a card like Village that supplies two Actions. On this board those choices hid a productive interaction. Playing Throne Room on Laboratory costs one Action, draws four cards and gives back two Actions. That leaves room for a terminal Action such as Artisan.</p>
 <p>The new search starts with a card that draws at least two cards and replaces its Action. It tests four kinds of support independently. A helper can be absent even when the kingdom offers it.</p>
@@ -72,9 +123,9 @@ pre,code{font:.89rem/1.55 ui-monospace,monospace}
 <p>The earlier and new generators saw the same opening games and each spent 6,000 games selecting a player. The extra plans shared the existing refinement budget. The top five played one another and Big Money. Each recommendation then had to pass 1,000 independent games against Big Money. Only after selection did the benchmark load the specialist and play the three comparisons on new shuffles.</p>
 <p>We knew the hand-built strategy when designing the rules. The search has that human guidance about how cards can work together. It receives no strategy name, card combination or saved player as a hint. The comparison measures whether those rules let it rediscover this family of decks. It cannot establish the best possible strategy, and this search still skips these draw combinations in Colony games.</p>
 <h2 id="replay">Repeat the search</h2>
-<p>Run from the repository root. The first command saves the selected player, its priority lists, the playoff standings and a separate validation result. Add <code>--no-chained-draw</code> to replay the previous search.</p>
+<p>Run from the repository root. The first command replays the draw search before the new scoring choices and saves the selected player, its priority lists, the playoff standings and a separate validation result. Add <code>--no-chained-draw</code> to replay the previous search.</p>
 <pre>python -m dominion.search --blind --board boards/butcher_sentry.txt \
-  --seed 502 --search-games 6000 --validation-pairs 500 --workers 12</pre>
+  --no-scoring-plans --seed 502 --search-games 6000 --validation-pairs 500 --workers 12</pre>
 <p>To reproduce all four comparisons, use a separate output folder for each seed. Each folder contains both exported players and a summary of the matches.</p>
 <pre>for seed in 501 502 503
 do
