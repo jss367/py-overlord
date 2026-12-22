@@ -259,6 +259,8 @@ def render():
     lines = ["# Card decision evidence inventory", "",
         "Generated from `scripts/render_tactical_inventory.py` and the canonical card registry.",
         "Run `PYTHONPATH=. python scripts/render_tactical_inventory.py` after adding cards or evidence.", "",
+        "See the separate [544-card rules audit](card-rules-results.md) for prices, types and isolated "
+        "effects. The decision reviews below track choices, engine wiring and tactical evaluation.", "",
         "This is the coverage source for [the shared-decision plan](card-tactical-defaults.md) and "
         "[parent #344](https://github.com/jss367/py-overlord/issues/344). Rules audits, engine wiring, "
         "and tactical evaluation are independent columns. Evaluated means measured on the declared panel, "
@@ -294,8 +296,8 @@ def render():
         issues = ", ".join(f"[#{n}](https://github.com/jss367/py-overlord/issues/{n})" for n in audit.followups)
         lines.append(f"| {name} | {expansion} | {audit.decision} | {audit.rules} | "
                      f"{audit.wiring}: {link(audit.adapter)}{hook_path} | {audit.tactical} | {evidence}; {issues} |")
-    lines += ["", "## Explicitly unreviewed cards", "",
-              "Each row has unreviewed rules, wiring and tactical quality in this inventory. "
+    lines += ["", "## Cards without a decision review", "",
+              "This inventory leaves decision rules, wiring and tactical quality open for these cards. "
               "A source link identifies the implementation to audit, not evidence of correctness.", "",
               "| Card | Expansion | Decision | Rules | Wiring | Tactics | Source |",
               "| --- | --- | --- | --- | --- | --- | --- |"]
