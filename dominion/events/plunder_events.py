@@ -8,19 +8,9 @@ Launch, Mirror, Prepare, Scrounge, Maelstrom, Invasion, Prosper, Journey.
 Combined with ``Looting`` that yields 15 Plunder Events in the registry.
 """
 
-import random
-
 from dominion.cards.base_card import CardCost
-from dominion.cards.registry import get_card
 
 from .base_event import Event
-
-
-def _gain_random_loot(game_state, player):
-    from dominion.cards.plunder import LOOT_CARD_NAMES
-
-    loot_name = random.choice(LOOT_CARD_NAMES)
-    return game_state.gain_card(player, get_card(loot_name))
 
 
 class Bury(Event):
@@ -75,7 +65,7 @@ class Deliver(Event):
 
 
 class Peril(Event):
-    """$2: Trash an Action from your hand. Gain a Loot."""
+    """$2: You may trash an Action from your hand to gain a Loot."""
 
     def __init__(self):
         super().__init__("Peril", CardCost(coins=2))
@@ -84,11 +74,15 @@ class Peril(Event):
         actions = [c for c in player.hand if game_state.is_action(c)]
         if not actions:
             return
-        # Greedy: trash the cheapest Action.
-        pick = min(actions, key=lambda c: (c.cost.coins, c.name))
+        choose = getattr(player.ai, "choose_peril_action", None)
+        pick = choose(game_state, player, list(actions)) if choose else min(
+            actions, key=lambda c: (c.cost.coins, c.name)
+        )
+        if pick not in actions:
+            return
         player.hand.remove(pick)
         game_state.trash_card(player, pick)
-        _gain_random_loot(game_state, player)
+        game_state.gain_loot(player)
 
 
 class Rush(Event):
@@ -104,30 +98,26 @@ class Rush(Event):
 
 
 class Foray(Event):
-    """$3: Discard 3 differently named cards. If you do, gain a Loot."""
+    """$3: Discard and reveal three cards. Three different names earn Loot."""
 
     def __init__(self):
         super().__init__("Foray", CardCost(coins=3))
 
     def on_buy(self, game_state, player) -> None:
-        if len(player.hand) < 3:
-            return
-        # Find 3 differently-named cards (greedy: cheapest names first).
-        seen: set[str] = set()
-        chosen: list = []
-        for card in sorted(player.hand, key=lambda c: (c.cost.coins, c.name)):
-            if card.name in seen:
-                continue
-            seen.add(card.name)
-            chosen.append(card)
-            if len(chosen) >= 3:
-                break
+        # Discard as many as possible, even when the names cannot qualify.
+        cheapest = sorted(player.hand, key=lambda c: (c.cost.coins, c.name))
+        unique = {}
+        for card in cheapest:
+            unique.setdefault(card.name, card)
+        chosen = list(unique.values())[:3]
         if len(chosen) < 3:
-            return
+            chosen.extend([c for c in cheapest if c not in chosen][:3 - len(chosen)])
+        game_state.reveal_cards(player, chosen)
         for card in chosen:
             player.hand.remove(card)
-            game_state.discard_card(player, card)
-        _gain_random_loot(game_state, player)
+        game_state.discard_cards(player, chosen)
+        if len({card.name for card in chosen}) == 3:
+            game_state.gain_loot(player)
 
 
 class Launch(Event):
@@ -261,61 +251,54 @@ class Maelstrom(Event):
 
 
 class Invasion(Event):
-    """$10: Gain an Action; gain a Duchy; gain a Loot. Play any Attacks in hand.
-    Gain 2 Silvers."""
+    """Optionally play an Attack, gain a Duchy, topdeck an Action and play a new Loot."""
 
     def __init__(self):
         super().__init__("Invasion", CardCost(coins=10))
 
     def on_buy(self, game_state, player) -> None:
-        # Gain an Action.
-        action_candidates = []
-        for name, count in game_state.supply.items():
-            if count <= 0:
-                continue
-            try:
-                card = get_card(name)
-            except ValueError:
-                continue
-            if game_state.is_action(card) and not card.is_victory:
-                action_candidates.append(card)
-        if action_candidates:
-            action_candidates.sort(key=lambda c: (c.cost.coins, c.name), reverse=True)
-            pick = action_candidates[0]
-            game_state.supply[pick.name] -= 1
-            game_state.gain_card(player, pick)
-        # Gain a Duchy.
-        if game_state.supply.get("Duchy", 0) > 0:
-            game_state.supply["Duchy"] -= 1
-            game_state.gain_card(player, get_card("Duchy"))
-        # Gain a Loot.
-        _gain_random_loot(game_state, player)
-        # Play any Attacks in hand.
-        for card in list(player.hand):
-            if card.is_attack:
-                player.hand.remove(card)
-                player.in_play.append(card)
-                card.on_play(game_state)
-                game_state.fire_ally_play_hooks(player, card)
-        # Gain 2 Silvers.
-        for _ in range(2):
-            if game_state.supply.get("Silver", 0) <= 0:
-                break
-            game_state.supply["Silver"] -= 1
-            game_state.gain_card(player, get_card("Silver"))
+        from dominion.cards.gain_decisions import choose_free_gain, gain_selected
+
+        attacks = [c for c in player.hand if c.is_attack]
+        if attacks:
+            choice = player.ai.choose_action(game_state, attacks + [None])
+            if choice in attacks:
+                game_state.play_action_from_hand_indirectly(player, choice)
+        game_state.gain_from_supply(player, "Duchy")
+        actions = [card for _, card, _ in game_state._iter_gainable_supply_cards()
+                   if game_state.is_action(card) and game_state.top_supply_card(card.name) == card.name]
+        if actions:
+            choice = choose_free_gain(game_state, player, actions, self.name)
+            gain_selected(game_state, player, choice or actions[0], choices=actions,
+                          source=self.name, destination="deck")
+        game_state.gain_loot(player, play=True)
 
 
 class Prosper(Event):
-    """$10: Gain one of each Loot."""
+    """Gain a Loot, then any number of differently named Supply Treasures."""
 
     def __init__(self):
         super().__init__("Prosper", CardCost(coins=10))
 
     def on_buy(self, game_state, player) -> None:
-        from dominion.cards.plunder import LOOT_CARD_NAMES
+        from dominion.ai.gain_context import FreeGainContext
+        from dominion.cards.gain_decisions import gain_selected, resolve_gain
 
-        for name in LOOT_CARD_NAMES:
-            game_state.gain_card(player, get_card(name))
+        game_state.gain_loot(player)
+        taken = set()
+        while True:
+            choices = [card for _, card, _ in game_state._iter_gainable_supply_cards()
+                       if card.name not in taken and game_state.is_treasure(card)
+                       and game_state.top_supply_card(card.name) == card.name]
+            if not choices:
+                return
+            context = FreeGainContext.build(game_state, player, self.name, mandatory=False)
+            pick = player.ai.choose_free_gain(game_state, player, list(choices), context)
+            choice = resolve_gain(pick, choices)
+            if choice is None:
+                return
+            taken.add(choice.name)
+            gain_selected(game_state, player, choice, choices=choices, source=self.name, context=context)
 
 
 class Journey(Event):

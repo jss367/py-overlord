@@ -254,7 +254,7 @@ class Courier(Card):
         if not player.deck and player.discard:
             player.shuffle_discard_into_deck()
         if player.deck:
-            game_state.discard_card(player, player.deck.pop())
+            game_state.discard_card(player, game_state.reveal_card(player, player.deck.pop()))
 
         # Discard reactions may gain cards, play cards, or cause a shuffle.
         # Build the menu only after those effects have completely resolved.

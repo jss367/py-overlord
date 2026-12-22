@@ -26,7 +26,7 @@ class WillOWisp(Card):
             player.shuffle_discard_into_deck()
         if not player.deck:
             return
-        top = player.deck[-1]
+        top = game_state.reveal_card(player, player.deck[-1])
         # Reveal — keep on top of deck regardless.
         if top.cost.coins <= 2 and top.cost.potions == 0 and top.cost.debt == 0:
             game_state.draw_cards(player, 1)

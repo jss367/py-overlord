@@ -20,7 +20,7 @@ class Ironmonger(Card):
         if not player.deck and player.discard:
             player.shuffle_discard_into_deck()
         if player.deck:
-            revealed = player.deck.pop()
+            revealed = game_state.reveal_card(player, player.deck.pop())
         else:
             return
 

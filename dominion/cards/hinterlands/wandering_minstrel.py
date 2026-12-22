@@ -24,7 +24,7 @@ class WanderingMinstrel(Card):
                 player.shuffle_discard_into_deck()
             if not player.deck:
                 break
-            revealed.append(player.deck.pop())
+            revealed.append(game_state.reveal_card(player, player.deck.pop()))
 
         actions = [c for c in revealed if game_state.is_action(c)]
         non_actions = [c for c in revealed if not game_state.is_action(c)]

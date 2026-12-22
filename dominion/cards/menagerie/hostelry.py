@@ -38,6 +38,7 @@ class Hostelry(Card):
                 continue
             if game_state.supply.get("Horse", 0) <= 0:
                 break
+            game_state.reveal_card(player, card)
             player.hand.remove(card)
             game_state.discard_card(player, card)
             game_state.supply["Horse"] -= 1

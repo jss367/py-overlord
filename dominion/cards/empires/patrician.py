@@ -17,7 +17,7 @@ class Patrician(TopSplitPileCard):
         player = game_state.current_player
         # Reveal the top card of the deck; if it costs 5 or more, draw it
         if player.deck:
-            top = player.deck[-1]
+            top = game_state.reveal_card(player, player.deck[-1])
             if top.cost.coins >= 5:
                 player.draw_cards(1)
         

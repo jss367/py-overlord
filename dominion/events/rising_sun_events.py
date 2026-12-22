@@ -139,7 +139,7 @@ class Foresight(Event):
                 player.shuffle_discard_into_deck()
             if not player.deck:
                 break
-            card = player.deck.pop()
+            card = game_state.reveal_card(player, player.deck.pop())
             revealed.append(card)
             if game_state.is_action(card):
                 found = card

@@ -208,23 +208,24 @@ def test_landing_party_does_not_revive_or_own_an_instruction_proxy(trashed,virtu
     player.in_play=[] if virtual or trashed else [landing]
     if trashed:state.trash.append(landing)
     player.duration=[landing]
-    state.landing_party_pending[id(player)]=[landing,landing]
     gold=state.gain_from_supply(player,'Gold')
-    assert player.count('Gold')==1 and gold in player.deck
+    assert player.count('Gold')==1 and gold in player.discard
+    assert landing in player.duration
+    state.play_treasure_indirectly(player, get_card("Silver"))
+    assert (landing in player.deck) == (not (trashed or virtual))
     assert sum(c is landing for c in player.all_cards())==(not (virtual or trashed))
     assert landing not in player.duration
-    assert state.landing_party_pending[id(player)]==[]
 
 
 def test_cloned_gain_instruction_maps_follow_the_cloned_owner():
     import copy
     state,player,_=setup()
     state.mirror_pending[id(player)]=1
-    state.landing_party_pending[id(player)]=[get_card('Landing Party')]
+    player.duration=[get_card('Landing Party')]
     clone=copy.deepcopy(state)
     cloned=clone.players[0]
     assert clone.mirror_pending[id(cloned)]==1
-    assert clone.landing_party_pending[id(cloned)][0] is not state.landing_party_pending[id(player)][0]
+    assert cloned.duration[0] is not player.duration[0]
 
 
 def test_already_triggered_royal_seal_survives_its_source_leaving_play():

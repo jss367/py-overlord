@@ -24,7 +24,7 @@ class WishingWell(Card):
         if not player.deck:
             return
 
-        card = player.deck.pop()
+        card = game_state.reveal_card(player, player.deck.pop())
 
         if guessed_name and card.name == guessed_name:
             player.hand.append(card)

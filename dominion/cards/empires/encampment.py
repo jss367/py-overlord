@@ -16,6 +16,8 @@ class Encampment(TopSplitPileCard):
     def play_effect(self, game_state):
         player = game_state.current_player
         keep = any(card.name in {"Gold", "Plunder"} for card in player.hand)
-        if not keep and self in player.in_play:
+        if keep and player.ai.should_reveal_for_encampment(game_state, player):
+            return
+        if self in player.in_play:
             player.in_play.remove(self)
-            game_state.supply[self.name] = game_state.supply.get(self.name, 0) + 1
+            player.encampments.append(self)

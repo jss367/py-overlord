@@ -23,7 +23,7 @@ class Poet(Card):
         if not player.deck:
             return
 
-        top_card = player.deck[-1]
+        top_card = game_state.reveal_card(player, player.deck[-1])
         cost = game_state.get_card_cost(player, top_card)
         # "Up to $3" excludes cards with debt in the cost.
         if top_card.cost.debt > 0 or cost > 3:

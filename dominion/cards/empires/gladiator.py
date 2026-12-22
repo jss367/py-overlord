@@ -32,6 +32,7 @@ class Gladiator(TopSplitPileCard):
                 key=lambda card: (card.cost.coins, card.stats.coins, card.name),
             )
 
+        game_state.reveal_card(player, reveal_target)
         game_state.log_callback(
             (
                 "action",
@@ -53,6 +54,7 @@ class Gladiator(TopSplitPileCard):
             if opponent.ai.should_reveal_matching_gladiator(
                 game_state, opponent, reveal_target.name, player
             ):
+                game_state.reveal_card(opponent, matching_cards[0])
                 game_state.log_callback(
                     (
                         "action",

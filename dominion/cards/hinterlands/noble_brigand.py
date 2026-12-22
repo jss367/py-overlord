@@ -27,7 +27,7 @@ class NobleBrigand(Card):
                     target.shuffle_discard_into_deck()
                 if not target.deck:
                     break
-                revealed.append(target.deck.pop())
+                revealed.append(game_state.reveal_card(target, target.deck.pop()))
 
             saw_treasure = any(game_state.is_treasure(card) for card in revealed)
             eligible = [c for c in revealed if c.name in {"Silver", "Gold"}]

@@ -31,6 +31,7 @@ class Courtier(Card):
             revealed = courtier_reveal(game_state, player, player.hand)
 
         # Number of types on the revealed card determines bonuses.
+        game_state.reveal_card(player, revealed)
         num_types = game_state.live_type_count(revealed, player)
         # The four available options:
         options = ["action", "buy", "coins", "gold"]

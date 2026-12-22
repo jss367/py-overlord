@@ -14,6 +14,7 @@ class Menagerie(Card):
 
     def play_effect(self, game_state):
         player = game_state.current_player
+        game_state.reveal_cards(player, player.hand)
         hand_names = [card.name for card in player.hand]
         has_duplicates = len(hand_names) != len(set(hand_names))
         draw_count = 3 if not has_duplicates else 1

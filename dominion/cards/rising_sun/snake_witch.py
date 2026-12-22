@@ -27,6 +27,7 @@ class SnakeWitch(Card):
             return
 
         # Return Snake Witch from in_play to its pile, then curse opponents.
+        game_state.reveal_cards(player, player.hand)
         if self in player.in_play:
             player.in_play.remove(self)
             game_state.supply["Snake Witch"] = game_state.supply.get("Snake Witch", 0) + 1

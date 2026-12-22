@@ -19,7 +19,7 @@ class Sage(Card):
             drawn = player.draw_cards(1)
             if not drawn:
                 break
-            card = drawn[0]
+            card = game_state.reveal_card(player, drawn[0])
             # Remove from hand since draw_cards puts it there
             player.hand.remove(card)
 

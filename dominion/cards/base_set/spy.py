@@ -45,7 +45,7 @@ class Spy(Card):
         return player.deck.pop()
 
     def _spy_self(self, game_state, attacker):
-        revealed = self._reveal_top(attacker)
+        revealed = game_state.reveal_card(attacker, self._reveal_top(attacker))
         if revealed is None:
             return
         # Attacker chooses for themselves. Default heuristic: discard junk,
@@ -75,7 +75,7 @@ class Spy(Card):
             )
 
     def _spy_other(self, game_state, attacker, target):
-        revealed = self._reveal_top(target)
+        revealed = game_state.reveal_card(target, self._reveal_top(target))
         if revealed is None:
             return
         # Attacker chooses what the target does. Default: discard good cards,

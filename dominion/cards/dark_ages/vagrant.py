@@ -29,7 +29,7 @@ class Vagrant(Card):
         if not player.deck:
             return
 
-        top = player.deck[-1]
+        top = game_state.reveal_card(player, player.deck[-1])
         is_pickup = (
             top.name == "Curse"
             or top.is_ruins

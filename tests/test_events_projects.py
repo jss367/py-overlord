@@ -72,7 +72,7 @@ def test_event_looting_gain_loot():
     state = GameState(players=[])
     state.initialize_game([ai], [get_card("Village")], events=[Looting()])
     player = state.players[0]
-    player.coins = 5
+    player.coins = 6
     state.phase = "buy"
     state.handle_buy_phase()
     assert any(card.name in LOOT_CARD_NAMES for card in player.discard)

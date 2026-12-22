@@ -303,29 +303,34 @@ def test_maelstrom_trashes_three_from_hand_and_attacks():
     assert foe_trashed
 
 
-def test_invasion_gains_action_duchy_loot_silvers():
+def test_invasion_gains_duchy_topdecks_action_and_plays_the_gained_loot():
     state = _make_state()
     player = state.current_player
-    pre_discard = len(player.discard)
-    inv = get_event("Invasion")
-    inv.on_buy(state, player)
-    # Should have gained: Action, Duchy, Loot, 2 Silvers = 5 cards added.
-    assert len(player.discard) >= pre_discard + 5
-    assert any(c.name == "Duchy" for c in player.discard)
-    assert sum(1 for c in player.discard if c.name == "Silver") >= 2
+    player.hand = []
+    shield = get_card("Shield")
+    state.loot_pile = [shield]
+    player.ai.choose_free_gain = lambda s, p, choices, ctx: get_card("Village")
+    get_event("Invasion").on_buy(state, player)
+    assert player.gained_cards_this_turn == ["Duchy", "Village", "Shield"]
+    assert player.deck[-1].name == "Village"
+    assert shield in player.in_play and player.coins == 3
 
 
-def test_prosper_gains_one_of_each_loot():
-    from dominion.cards.plunder import LOOT_CARD_NAMES
-
+def test_prosper_gains_one_loot_then_offers_distinct_treasures_until_pass():
     state = _make_state()
     player = state.current_player
-    pr = get_event("Prosper")
-    pr.on_buy(state, player)
-    # All 15 Loots in discard (Doubloons may have added an extra Gold).
-    discard_names = {c.name for c in player.discard}
-    for name in LOOT_CARD_NAMES:
-        assert name in discard_names
+    state.loot_pile = [get_card("Hammer"), get_card("Shield")]
+    seen = []
+
+    def choose(s, p, choices, ctx):
+        seen.append({card.name for card in choices})
+        return get_card("Silver") if len(seen) == 1 else None
+
+    player.ai.choose_free_gain = choose
+    get_event("Prosper").on_buy(state, player)
+    assert seen == [{"Copper", "Silver", "Gold"}, {"Gold", "Copper"}]
+    assert player.gained_cards_this_turn == ["Shield", "Silver"]
+    assert len(state.loot_pile) == 1
 
 
 def test_launch_lockout_clears_at_turn_start():

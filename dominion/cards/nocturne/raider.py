@@ -34,6 +34,7 @@ class Raider(Card):
                 # The target chooses which matching card to discard.
                 matches = [c for c in target.hand if c.name in in_play_names]
                 if not matches:
+                    game_state.reveal_cards(target, target.hand)
                     return
                 chosen = target.ai.choose_card_to_discard_with_raider(
                     game_state, target, matches

@@ -20,6 +20,8 @@ def bad_omens(game_state: "GameState", player: "PlayerState") -> None:
         player.deck.clear()
 
     coppers = [card for card in player.discard if card.name == "Copper"]
+    if len(coppers) < 2:
+        game_state.reveal_cards(player, player.discard)
     for _ in range(min(2, len(coppers))):
         copper = coppers.pop()
         if copper in player.discard:
@@ -50,7 +52,7 @@ def famine(game_state: "GameState", player: "PlayerState") -> None:
             player.shuffle_discard_into_deck()
         if not player.deck:
             break
-        revealed.append(player.deck.pop())
+        revealed.append(game_state.reveal_card(player, player.deck.pop()))
 
     to_keep = []
     for card in revealed:
@@ -188,7 +190,7 @@ def war(game_state: "GameState", player: "PlayerState") -> None:
             player.shuffle_discard_into_deck()
         if not player.deck:
             break
-        card = player.deck.pop()
+        card = game_state.reveal_card(player, player.deck.pop())
         revealed.append(card)
         if card.cost.coins in (3, 4):
             target = card

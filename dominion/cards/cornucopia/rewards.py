@@ -30,8 +30,7 @@ class Coronet(Card):
         treasure = player.ai.choose_treasure(game_state, treasures + [None]) if treasures else None
         if treasure in treasures and game_state.move_card_from_hand_to_play(player, treasure):
             for _ in range(2):
-                treasure.on_play(game_state)
-                game_state.fire_ally_play_hooks(player, treasure)
+                game_state.play_treasure_indirectly(player, treasure)
             retain_multiplier(player, self, treasure)
 
 
