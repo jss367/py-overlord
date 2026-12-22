@@ -60,7 +60,7 @@ class Ambassador(Card):
             # taken the last exposed copy and uncovered a different card.
             if game_state.top_supply_card(pile) != choice.name:
                 return
-            gained = game_state.take_top_supply_card(pile)
+            gained = game_state.take_top_supply_card(pile, for_gain=True)
             if gained is not None:
                 game_state.gain_card(target, gained)
 

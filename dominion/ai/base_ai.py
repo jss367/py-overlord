@@ -101,11 +101,15 @@ class AI(ABC):
     def choose_charm_option(self, state: GameState, player: PlayerState, options: list[str]) -> str:
         """Select which of Charm's modes to use when played."""
 
-        if "gain" in options:
-            return "gain"
-        if "coins" in options:
-            return "coins"
-        return options[0] if options else "coins"
+        hook = getattr(getattr(self, "strategy", None), "choose_charm_option", None)
+        return hook(state, player, options) if hook else "coins"
+
+    def choose_cards_to_set_aside_for_cage(self, state, player, hand):
+        """Hold low-value cards until the next Victory gain."""
+        hook = getattr(getattr(self, "strategy", None), "choose_cards_to_set_aside_for_cage", None)
+        if hook:
+            return hook(state, player, hand)
+        return [c for c in hand if c.name in {"Curse", "Estate", "Copper"}][:4]
 
     def choose_courier_target(self, state, player, choices: list[Card]) -> Optional[Card]:
         """Choose a free discard play; return None to decline."""
@@ -644,6 +648,9 @@ class AI(ABC):
         self, state: GameState, player: PlayerState, choices: list[Optional[Card]]
     ) -> Optional[Card]:
         """Select which Action to set aside with Prince."""
+        hook = getattr(getattr(self, "strategy", None), "choose_prince_target", None)
+        if hook:
+            return hook(state, player, choices)
 
         actual_choices = [card for card in choices if card]
         if not actual_choices:

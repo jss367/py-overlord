@@ -239,6 +239,7 @@ class Invest(Event):
         game_state.supply[chosen.name] -= 1
         player.exile.append(chosen)
         player.invested_exile.append(chosen)
+        game_state.notify_supply_removal(chosen.name)
         game_state.notify_invest(chosen.name, player)
 
 
@@ -372,10 +373,11 @@ class Reap(Event):
             return
         game_state.supply["Gold"] -= 1
         gold = get_card("Gold")
-        # Track on player so it gets played at start of next turn.
-        if not hasattr(player, "reap_set_aside"):
-            player.reap_set_aside = []
-        player.reap_set_aside.append(gold)
+        # Reap is a gain, so Cutthroat, Charm and pile depletion all apply.
+        game_state.gain_card(player, gold, to_zone=player.pending_gain_set_aside)
+        if gold in player.pending_gain_set_aside:
+            player.pending_gain_set_aside.remove(gold)
+            player.reap_set_aside.append(gold)
 
 
 class Enclave(Event):
@@ -391,6 +393,7 @@ class Enclave(Event):
         if game_state.supply.get("Duchy", 0) > 0:
             game_state.supply["Duchy"] -= 1
             player.exile.append(get_card("Duchy"))
+            game_state.notify_supply_removal("Duchy")
 
 
 class Alliance(Event):
@@ -438,3 +441,4 @@ class Transport(Event):
         chosen = available[0]
         game_state.supply[chosen.name] -= 1
         player.exile.append(chosen)
+        game_state.notify_supply_removal(chosen.name)

@@ -29,8 +29,9 @@ class Madman(Card):
         player.actions += 2
 
         # Return Madman to the Madman pile (non-supply pile).
-        if self in player.in_play:
-            player.in_play.remove(self)
+        if self not in player.in_play:
+            return
+        player.in_play.remove(self)
         game_state.supply["Madman"] = game_state.supply.get("Madman", 0) + 1
 
         # +1 Card per card in hand

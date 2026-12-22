@@ -70,3 +70,4 @@ class Gladiator(TopSplitPileCard):
         player.coins += 1
         if game_state.supply.get("Gladiator", 0) > 0:
             game_state.supply["Gladiator"] -= 1
+            game_state.notify_supply_removal("Gladiator")

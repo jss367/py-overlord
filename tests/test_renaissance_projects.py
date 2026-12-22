@@ -839,11 +839,13 @@ def test_citadel_replays_prince_set_aside_action():
     state.current_player_index = 0
     village = get_card("Village")
     prince = Prince()
-    prince.set_aside_card = village
+    p.hand = [village]
+    p.in_play.append(prince)
+    prince.on_play(state)
+    assert not p.hand
     p.deck = [get_card("Copper") for _ in range(10)]
-    p.hand = []
     actions_before = p.actions
-    prince.on_duration(state)
+    state.do_duration_phase()
     # Village plays once via Prince (+2 actions); Citadel replays it
     # via the helper (+2 actions).
     assert p.citadel_used

@@ -19,4 +19,4 @@ class Horse(Card):
         player = game_state.current_player
         if self in player.in_play:
             player.in_play.remove(self)
-        game_state.supply["Horse"] = game_state.supply.get("Horse", 0) + 1
+            game_state.supply["Horse"] = game_state.supply.get("Horse", 0) + 1
