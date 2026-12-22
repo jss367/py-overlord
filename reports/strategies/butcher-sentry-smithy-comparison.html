@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Smithy or Two on the Butcher and Sentry Board?</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #fbfaf5; color: #1d342e; font: 1rem/1.6 system-ui, sans-serif }
+main { max-width: 54rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 2.5rem) 4rem }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.3rem; font-size: .9rem }
+a, summary { color: #126350; text-underline-offset: .18em }
+header { margin: 2.5rem 0 2rem; border-bottom: 2px solid #28584c }
+h1, h2 { font: normal 2rem/1.12 Georgia, serif; text-wrap: balance; margin: 2.2rem 0 1rem }
+h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); letter-spacing: -.035em }
+header p { font-size: 1.17rem }
+ol { padding-left: 1.4rem }
+li { margin: .6rem 0; padding-left: .35rem }
+li::marker, strong { color: #124f41; font-weight: 700 }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .95rem }
+th, td { text-align: right; padding: .75rem .4rem; border-bottom: 1px solid #c7d6cf }
+tr > :first-child { text-align: left; padding-left: 0 }
+tr > :last-child { padding-right: 0 }
+thead, .note { color: #465f55; font-size: .9rem }
+td { white-space: nowrap }
+summary { cursor: pointer; font-weight: 650 }
+details { border-top: 1px solid #c7d6cf; padding: 1rem 0 }
+pre { overflow-x: auto; background: #173b32; color: #fafbf8; padding: 1rem; border-radius: .4rem; font-size: .85rem }
+code { overflow-wrap: anywhere }
+@media (max-width: 520px) {
+  table, thead { font-size: .8rem }
+  th, td { padding: .65rem .2rem }
+  td:last-child { white-space: normal }
+}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">Strategy index</a><a href="../boards/butcher-sentry.html">All ten piles</a><a href="double-smithy.html">Double Smithy rules</a></nav>
+<header>
+<h1>One Smithy or two on the Butcher and Sentry board?</h1>
+<p><strong>Buy one Smithy.</strong> It won 2,102 of 4,000 games against Double Smithy. A second copy makes it easier to draw a Smithy each turn. The catch is that both decks have just one Action. If the first Smithy draws the second, it sits unused in your hand.</p>
+</header>
+<h2>How to play</h2>
+<p>On a <strong>$4/$3</strong> opening, buy Smithy and Silver in whichever order the hands allow. On <strong>$5/$2</strong>, buy Smithy and pass on $2. Use the same opening in either seat.</p>
+<p>Play Smithy when you draw it, then play your Treasures. Buy the first available card that fits these rules.</p>
+<ol>
+<li><strong>Province</strong> whenever you have $8 or more.</li>
+<li><strong>Duchy</strong> at $5–$7 with four or fewer Provinces left. With two or fewer Provinces left, take <strong>Estate</strong> at $2–$4.</li>
+<li><strong>Gold</strong> at $6–$7. Take your first <strong>Smithy</strong> at $4–$5 if you still need it.</li>
+<li><strong>Silver</strong> with any remaining $3–$5 hand. Pass below $3.</li>
+</ol>
+<p>For example, with $5 and a Smithy already in your deck, buy Silver while five Provinces remain. Once the fourth Province sells, the same hand buys a Duchy.</p>
+<h2>What the games showed</h2>
+<table>
+<thead><tr><th scope="col">Matchup</th><th scope="col">Wins</th><th scope="col">Win rate</th><th scope="col">95% interval</th></tr></thead>
+<tbody>
+<tr><th scope="row">One Smithy vs. two</th><td>2,102 / 4,000</td><td><strong>52.55%</strong></td><td>51.10–54.00%</td></tr>
+<tr><th scope="row">One Smithy vs. Big Money</th><td>1,474 / 2,000</td><td>73.70%</td><td>71.83–75.57%</td></tr>
+<tr><th scope="row">Two Smithies vs. Big Money</th><td>1,420 / 2,000</td><td>71.00%</td><td>69.08–72.92%</td></tr>
+</tbody>
+</table>
+<p class="note">Wins belong to the first deck listed. Each pair used the same shuffle seed with seats reversed. The 95% confidence intervals use the average result of each pair. Both decks faced Big Money Late Points on the same 1,000 pairs. All games in the table finished with a winner before the turn limit.</p>
+<p>The library search used 6,864 selection games and kept Double Smithy. Its challenger added a priority list for free gains. Neither deck could gain cards that way, so each won exactly half of 2,000 validation games. A separate search without the library used 6,000 selection games and chose one Smithy. The one-Smithy and two-Smithy decks then played each other on 2,000 fresh pairs of shuffles.</p>
+<p><strong>How much does Butcher matter?</strong> The simulator can award two cards for one trash. The <a href="https://www.riograndegames.com/wp-content/uploads/2024/02/CornucopiaGuilds.pdf#page=4">printed rule</a> allows one gain. Replaying both searches with a single gain and paying only the required Coffers changed individual Butcher results but left both recommendations unchanged. None of the three decks in the table buys Butcher. The results apply to the tested decks. A different approach to Butcher could still be competitive.</p>
+<details>
+<summary>Reproduce the searches and head-to-head games</summary>
+<p>From the repository root, run both searches on the standard two-player board with seven Coppers and three Estates per player. Each command saves its player, selection record and results under <code>reports/search/butcher_sentry/</code>.</p>
+<pre>python -m dominion.search --board boards/butcher_sentry.txt \
+  --seed 61 --pairs 12 --validation-pairs 1000 --workers 10
+
+python -m dominion.search --board boards/butcher_sentry.txt --blind \
+  --seed 501 --search-games 6000 --validation-pairs 1000 --workers 10</pre>
+<p>The second command reports the one-Smithy result against Big Money. Save the following as <code>compare_smithies.py</code> at the repository root and run <code>python compare_smithies.py</code> for the other two rows.</p>
+<pre>from runpy import run_path
+from dominion.analysis.challenge_matches import play_matches, verdict
+from dominion.analysis.challengers import money_control
+from dominion.boards.loader import load_board
+from dominion.simulation.strategy_battle import StrategyBattle
+
+def load(folder):
+    path = f"reports/search/butcher_sentry/{folder}/strategy.py"
+    return run_path(path)["create_recommendation"]()
+
+if __name__ == "__main__":
+    board = load_board("boards/butcher_sentry.txt")
+    one, two = load("blind-seed-501"), load("seed-61")
+    with StrategyBattle(board_config=board, workers=6, log_frequency=0) as battle:
+        direct, = play_matches(battle, [(one, two)], first_seed=5027000000, pairs=2000)
+        print(verdict(direct), flush=True)
+        control, = play_matches(battle, [(two, money_control(board))],
+                                first_seed=5029000000, pairs=1000)
+        print(verdict(control), flush=True)</pre>
+</details>
+<details>
+<summary>Repeat the single-gain check for Butcher</summary>
+<p>This check is specific to this board, where all costs are in coins. It keeps the existing trash and card selection rules, offers one gain within reach of the available Coffers and spends the price difference. Save the code as <code>single_gain.py</code> at the repository root and run <code>python single_gain.py</code>. The change lasts only for these runs. Compare each exported <code>strategy.py</code> with the original from the same seed.</p>
+<pre>"""One-gain check for the coin-only Butcher/Sentry board."""
+from dominion.cards.guilds.butcher import Butcher
+from dominion.cards.base_card import CardCost
+from dominion.cards.gain_decisions import gain_menu, resolve_gain
+from dominion.search import run
+
+
+def single_gain(self, state):
+    player = state.current_player
+    player.coin_tokens += 2
+    if not player.hand:
+        return
+    trash = player.ai.choose_card_to_trash(state, [*player.hand, None])
+    if trash is None or trash not in player.hand:
+        return
+    player.hand.remove(trash)
+    state.trash_card(player, trash)
+    base = state.get_card_cost(player, trash)
+    menu = gain_menu(state, player, CardCost(base + player.coin_tokens))
+    if not menu:
+        return
+    card = resolve_gain(player.ai.choose_buy(state, [*menu, None]), menu)
+    if card is None:
+        card = max(menu, key=lambda c: (c.cost.coins, c.stats.vp, c.name))
+    player.coin_tokens -= max(0, state.get_card_cost(player, card) - base)
+    assert player.coin_tokens &gt;= 0
+    assert state.gain_from_supply(player, card.name) is not None
+
+
+Butcher.play_effect = single_gain
+
+if __name__ == '__main__':
+    for blind, seed in ((False,61),(True,501)):
+        run('boards/butcher_sentry.txt', f'reports/search/butcher_sentry/one-gain-{seed}',
+            seed=seed, blind=blind, search_games=6000 if blind else None,
+            pairs=12, validation_pairs=1000, workers=10)</pre>
+</details>
+</main>
+</body>
+</html>

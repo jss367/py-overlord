@@ -59,6 +59,15 @@ CURATED_STRATEGY_GUIDES = (
         source_label="Fresh paired games against hidden players and the previous recommendations",
     ),
     CuratedStrategyGuide(
+        filename="butcher-sentry-smithy-comparison.html",
+        display_name="One Smithy or Two on the Butcher and Sentry Board?",
+        description="Opening buys, when to take points, and how the two Smithy decks fared against each other and Big Money.",
+        kingdom_cards=("Candlestick Maker", "Vassal", "Bureaucrat", "Gardens", "Smithy",
+                       "Throne Room", "Butcher", "Laboratory", "Sentry", "Artisan"),
+        source_label="Two strategy searches and 4,000 head-to-head games with starting seats reversed",
+        strategy_slugs=("double-smithy",),
+    ),
+    CuratedStrategyGuide(
         filename="blind-strategy-search.html",
         display_name="Finding Dominion Strategies from the Board Alone",
         description="Ten kingdoms, two searches with equal game budgets and a final test against hidden opponents. Includes repeat runs on Suzhou and Workshop with Gardens.",
