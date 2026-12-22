@@ -12,7 +12,7 @@ from dominion.strategy.strategies.bounty_hunter_displace import (
     create_bounty_hunter_displace,
 )
 from dominion.ways.sheep import WayOfTheSheep
-from scripts.compare_displace_animal_fair import BOARD, record_turn
+from scripts.compare_displace_animal_fair import BOARD, Guide, record_turn
 from tests.utils import DummyAI
 
 
@@ -128,3 +128,125 @@ def test_gaining_province_keeps_previously_exiled_points_out_of_the_deck():
     assert player.exile[0].name == "Province"
     assert player.bought_this_turn == ["Province"]
     assert player.get_victory_points() == 13
+
+
+def test_supplies_after_upgrade_reprices_and_recovers_wayfarer():
+    state, player = hand(
+        "Displace", "Wayfarer", "Gold", "Supplies", "Estate", provinces=7
+    )
+    player.turns_taken = 8
+    player.discard = [get_card("Bounty Hunter")]
+    original = player.hand[1]
+    assert state.get_card_cost(player, original) == 6
+    state.handle_action_phase()
+    assert state.get_card_cost(player, original) == 8
+    assert player.exile == [original]
+    state.handle_treasure_phase()
+    assert state.get_card_cost(player, original) == 3
+    state.handle_buy_phase()
+    assert player.gained_cards_this_turn == ["Province", "Horse", "Wayfarer"]
+    assert original in player.discard
+    assert [c.name for c in player.discard].count("Wayfarer") == 2
+    assert player.deck[-1].name == "Horse"
+
+
+@pytest.mark.parametrize("last", ["Copper", "Silver"])
+def test_wayfarer_as_sheep_buys_province_with_six_or_seven(last):
+    state, player = hand("Wayfarer", "Gold", "Silver", last, "Estate")
+    player.deck = [get_card("Estate") for _ in range(3)]
+    finish_buys(state)
+    assert player.gained_cards_this_turn == ["Province"]
+    assert len(player.deck) == 3
+
+
+def test_displace_camel_train_for_two_duchies_keeps_stored_gold():
+    state, player = hand("Displace", "Silver", "Silver", "Copper", provinces=3)
+    state.gain_from_supply(player, "Camel Train", destination="hand")
+    finish_buys(state)
+    assert [c.name for c in player.exile] == ["Gold", "Camel Train"]
+    assert player.gained_cards_this_turn == ["Camel Train", "Duchy", "Duchy"]
+    assert player.bought_this_turn == ["Duchy"]
+
+
+@pytest.mark.parametrize(
+    "top,purchase", [("Gold", "Gold"), ("Estate", "Supplies"), ("Silver", "Supplies")]
+)
+def test_gamble_on_five_retains_buy_for_fallback(top, purchase):
+    from scripts.compare_displace_decisions import Decision
+
+    state, player = hand("Gold", "Silver", "Estate", "Estate", "Estate")
+    player.ai = Decision("Gamble Supplies")
+    player.deck = [get_card(top)]
+    state.handle_treasure_phase()
+    state.handle_buy_phase()
+    assert player.bought_this_turn == ["Gamble", purchase]
+
+
+@pytest.mark.parametrize("treasure,redraw", [("Copper", True), ("Gold", False)])
+def test_hunting_lodge_keeps_upgrade_and_redraws_weak_hand(treasure, redraw):
+    from scripts.compare_displace_decisions import Lodge
+
+    state, player = hand("Hunting Lodge", "Displace", treasure, "Estate", "Estate")
+    player.ai = GeneticAI(Lodge())
+    player.deck = [get_card("Copper") for _ in range(6)]
+    state.handle_action_phase()
+    assert len(player.deck) == (0 if redraw else 5)
+    assert player.gained_cards_this_turn == ([] if redraw else ["Province"])
+
+
+@pytest.mark.parametrize(
+    "provinces,last,draw",
+    [
+        (5, "Copper", True),
+        (4, "Copper", False),
+        (2, "Silver", True),
+        (1, "Silver", False),
+    ],
+)
+def test_guide_wayfarer_draw_depends_on_money_and_provinces(provinces, last, draw):
+    state, player = hand(
+        "Wayfarer", "Gold", "Silver", last, "Estate", provinces=provinces
+    )
+    player.ai = GeneticAI(Guide())
+    player.deck = [get_card("Estate") for _ in range(3)]
+    state.handle_action_phase()
+    assert ("Silver" in player.gained_cards_this_turn) == draw
+    assert player.coins == (0 if draw else 2)
+
+
+@pytest.mark.parametrize(
+    "remaining,behind,buy",
+    [(4, True, "Supplies"), (5, True, "Estate"), (4, False, "Estate")],
+)
+def test_guide_last_two_dollars(remaining, behind, buy):
+    state, player = hand("Silver", "Estate", "Estate", "Estate", "Estate", provinces=3)
+    player.ai = GeneticAI(Guide())
+    player.deck = [get_card("Copper") for _ in range(remaining)]
+    if behind:
+        state.players[1].discard.append(get_card("Province"))
+    finish_buys(state)
+    assert player.bought_this_turn == [buy]
+
+
+@pytest.mark.parametrize(
+    "provinces,expected",
+    [(7, ["Duchy"]), (8, ["Gamble", "Gold"])],
+)
+def test_guide_spare_five_after_displace(provinces, expected):
+    state, player = hand(
+        "Gold", "Silver", "Estate", "Estate", "Estate", provinces=provinces
+    )
+    player.ai = GeneticAI(Guide())
+    player.discard = [get_card("Bounty Hunter"), get_card("Displace")]
+    player.deck = [get_card("Gold")]
+    finish_buys(state)
+    assert player.bought_this_turn == expected
+
+
+def test_guide_trades_camel_for_duchy_with_three_dollars():
+    state, player = hand(
+        "Displace", "Camel Train", "Silver", "Copper", "Estate", provinces=5
+    )
+    player.ai = GeneticAI(Guide())
+    state.handle_action_phase()
+    assert player.gained_cards_this_turn == ["Duchy"]

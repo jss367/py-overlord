@@ -189,6 +189,7 @@ battle_logs/*
 !/reports/research/discovering-draw-engines.json
 !/reports/research/multiple-provinces.json
 !/reports/research/displace-animal-fair.jsonl
+!/reports/research/displace-guide-matches.jsonl
 !/reports/research/scoring-plans.json
 !/reports/research/adaptive-refinement.json
 !/reports/research/oslo-reflective-strategy-comparison.json
