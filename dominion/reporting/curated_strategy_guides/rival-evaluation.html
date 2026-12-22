@@ -110,10 +110,10 @@ for seed in 1201 1301; do
     --board old_witch_rabble --board oslo \
     --output-dir "reports/search/evaluators-$seed"
 done</pre>
-<p>For a single search, run the command below. Add <code>--money-shortlist</code> to replay the previous ranking. Both approaches keep the same deck generator.</p>
+<p>For a single search, run the command below. Replace <code>--original-plans</code> with <code>--money-shortlist</code> to replay the previous ranking. Both approaches keep the same deck generator.</p>
 <pre>python -m dominion.search --board boards/calibration/gardens_workshop.txt \
-  --blind --seed 1103 --search-games 3000 --validation-pairs 200 --workers 8</pre>
-<p>Open <code>reports/search/gardens_workshop/blind-seed-1103/index.html</code> and expand “How the finalists ranked” for the head-to-head results. The same folder contains the runnable recommendation in <code>strategy.py</code>. The <a href="../research/rival-evaluation.json">recorded data</a> include all searches and repeats, named opponents, validation results and test intervals.</p>
+  --blind --original-plans --seed 1103 --search-games 3000 --validation-pairs 200 --workers 8</pre>
+<p>Open <code>reports/search/gardens_workshop/blind-original-seed-1103/index.html</code> and expand “How the finalists ranked” for the head-to-head results. The same folder contains the runnable recommendation in <code>strategy.py</code>. The <a href="../research/rival-evaluation.json">recorded data</a> include all searches and repeats, named opponents, validation results and test intervals.</p>
 </main>
 </body>
 </html>

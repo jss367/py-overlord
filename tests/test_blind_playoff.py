@@ -118,8 +118,9 @@ def test_automatic_money_fallback_uses_rivals_and_previous_ranking_is_replayable
             search.run(board, tmp_path, money_shortlist=True, **kwargs)
 
 
+@pytest.mark.parametrize("methods", [benchmark.EVALUATORS, benchmark.GENERATORS])
 def test_comparison_requires_identical_opening_rounds_and_tests_direct_match(
-    tmp_path, monkeypatch
+    tmp_path, monkeypatch, methods
 ):
     cases = benchmark.CASES[:1]
     seen = set()
@@ -129,7 +130,7 @@ def test_comparison_requires_identical_opening_rounds_and_tests_direct_match(
         return [Match((0.5,) * pairs, 0, 0, 0) for _ in matchups]
 
     monkeypatch.setattr(search, "play_matches", simulate)
-    for method in benchmark.EVALUATORS:
+    for method in methods:
         benchmark.train(tmp_path, method, 1, 71, 3000, 100, cases=cases)
 
     def evaluate(battle, matchups, *, first_seed, pairs):
@@ -142,14 +143,23 @@ def test_comparison_requires_identical_opening_rounds_and_tests_direct_match(
 
     def compare():
         benchmark.evaluate(
-            tmp_path, 1, 71, 3000, 100, 150, cases=cases, methods=benchmark.EVALUATORS
+            tmp_path, 1, 71, 3000, 100, 150, cases=cases, methods=methods
         )
 
     compare()
     row = json.loads((tmp_path / "summary.json").read_text())["results"][0]
-    assert row["rivals_vs_plans"]["win_share"] == pytest.approx(0.6)
+    assert row[f"{methods[1]}_vs_{methods[0]}"]["win_share"] == pytest.approx(0.6)
     assert row["change_interval"] == [0.5, 0.5]
-    path = tmp_path / "rivals/suzhou/result.json"
+    path = tmp_path / methods[1] / "suzhou/result.json"
+    if methods == benchmark.GENERATORS:
+        assert row["added_candidates"] > 0
+        original = path.read_text()
+        record = json.loads(original)
+        record["stages"][1]["matches"].pop(0)
+        path.write_text(json.dumps(record))
+        with pytest.raises(ValueError, match="Missing original refinements"):
+            compare()
+        path.write_text(original)
     record = json.loads(path.read_text())
     record["stages"][0]["first_seed"] += 1
     path.write_text(json.dumps(record))

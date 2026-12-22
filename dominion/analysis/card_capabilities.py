@@ -46,6 +46,13 @@ class CardCapabilities:
     draws_per_victory: bool = False
     scores_deck_size: bool = False
     discounts: bool = False
+    draw_per_treasure: bool = False
+    coins_per_treasure: bool = False
+    points_per_play: bool = False
+    flexible_village: bool = False
+    trash_for_villagers: bool = False
+    gain_villager: bool = False
+    gain_cheaper_card: bool = False
 
 
 # Hand-annotated corrections for cards whose CardStats misrepresent their
@@ -114,6 +121,13 @@ _OVERRIDES: dict[str, dict] = {
 
 # Keep the original features available for replaying pre-composition searches.
 _PLAN_ROLES = {
+    "Magnate": dict(draw_per_treasure=True),
+    "Bank": dict(coins_per_treasure=True),
+    "Monument": dict(points_per_play=True),
+    "Squire": dict(flexible_village=True),
+    "Recruiter": dict(trash_for_villagers=True),
+    "Silk Merchant": dict(gain_villager=True),
+    "Border Village": dict(gain_cheaper_card=True),
     "Ironworks": dict(is_gainer=True, gain_limit=4),
     "Workshop": dict(gain_limit=4),
     "Anvil": dict(gain_limit=4),
