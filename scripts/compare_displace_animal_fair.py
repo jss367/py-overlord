@@ -13,7 +13,7 @@ from statistics import fmean
 import cloudpickle
 
 from dominion.ai.genetic_ai import GeneticAI
-from dominion.analysis.challenge_matches import Match, verdict
+from dominion.analysis.challenge_matches import Match, compare_control, verdict
 from dominion.boards.loader import load_board
 from dominion.cards.registry import get_card
 from dominion.events.registry import get_event
@@ -32,6 +32,62 @@ from dominion.ways.registry import get_way
 BOARD = load_board(
     Path(__file__).resolve().parents[1] / "boards/displace_animal_fair.txt"
 )
+
+
+class Guide(BountyHunterDisplace):
+    """Combine the guide's follow-up decisions without changing the original."""
+
+    def choose_gain(self, state, player, choices):
+        normal = super().choose_gain(state, player, choices)
+        left = state.supply["Province"]
+        if player.coins == 2 and left == 3:
+            # A new Supplies can make the next hand only if we shuffle now.
+            behind = (
+                player.get_victory_points()
+                < state.opponents_in_order(player)[0].get_victory_points()
+            )
+            name = "Supplies" if len(player.deck) < 5 and behind else "Estate"
+            return _menu(choices).get(name, normal)
+
+        if player.coins != 5 or left <= 4:
+            return normal
+        if normal and normal.name in ("Wayfarer", "Bounty Hunter", "Displace"):
+            return normal
+        live = Counter(c.name for c in player.all_cards() if c not in player.exile)
+        if not live["Displace"]:
+            return normal
+        options = _menu(choices)
+        if left <= 7 and "Duchy" in options:
+            return options["Duchy"]
+        if (
+            "Gamble" in options
+            and "Gamble" not in player.bought_this_turn
+            and "Supplies" not in _menu(player.in_play)
+        ):
+            return options["Gamble"]
+        name = "Supplies" if live["Supplies"] < 2 else "Silver"
+        return options.get(name, normal)
+
+    def _use_displace(self, state, player, displace):
+        if (
+            state.supply["Province"] <= 5
+            and state.supply["Duchy"]
+            and _cash(player) in (3, 4)
+        ):
+            target = self.choose_displace_exile(
+                state, player, [c for c in player.hand if c is not displace]
+            )
+            if target and target.name == "Camel Train":
+                return True
+        return super()._use_displace(state, player, displace)
+
+    def choose_way(self, state, player, card, ways):
+        if card.name == "Wayfarer" and state.phase == "action":
+            cash = _cash(player)
+            left = state.supply["Province"]
+            if (cash == 6 and left >= 5) or (cash == 7 and left > 1):
+                return None
+        return super().choose_way(state, player, card, ways)
 
 
 class Support(BountyHunterDisplace):
@@ -214,6 +270,7 @@ def compare(pool, opponents, first_seed, pairs):
     ]
     payloads = [cloudpickle.dumps(pair) for pair in opponents.values()]
     results = pool.map(chunk, ((p, part) for p in payloads for part in parts))
+    matches = {}
     for label in opponents:
         totals = [Counter(), Counter()]
         scores, ties = [], 0
@@ -227,6 +284,7 @@ def compare(pool, opponents, first_seed, pairs):
         match = Match(
             tuple(scores), (left["score"] - right["score"]) / (2 * pairs), ties, 0
         )
+        matches[label] = match
         print(
             json.dumps(
                 dict(
@@ -238,6 +296,29 @@ def compare(pool, opponents, first_seed, pairs):
                 )
             ),
             flush=True,
+        )
+
+    return matches
+
+
+def compare_guide(pool, pairs, blind_path):
+    original, revised = BountyHunterDisplace(), Guide()
+    opponents = {"guide vs original": (revised, original)}
+    if blind_path:
+        blind = run_path(str(blind_path))["create_recommendation"]()
+        opponents["original vs blind"] = (original, blind)
+        opponents["guide vs blind"] = (revised, blind)
+    matches = compare(pool, opponents, 971000000, pairs)
+    if blind_path:
+        old, new = matches["original vs blind"], matches["guide vs blind"]
+        print(
+            json.dumps(
+                dict(
+                    match="change vs blind",
+                    difference=new.share - old.share,
+                    **compare_control(old, new),
+                )
+            )
         )
 
 
@@ -310,14 +391,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--pairs", type=int)
+    parser.add_argument(
+        "--guide",
+        action="store_true",
+        help="Play the revised guide against the original. Add --blind to compare both against the search winner.",
+    )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--refine", action="store_true")
     mode.add_argument(
         "--blind", type=Path, help="Validate against this blind strategy.py and rivals"
     )
     args = parser.parse_args()
+    if args.guide and args.refine:
+        parser.error("--guide and --refine are separate comparisons")
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        if args.blind:
+        if args.guide:
+            compare_guide(pool, args.pairs or 5000, args.blind)
+        elif args.blind:
             compare(pool, validation(args.blind), 963000000, args.pairs or 1200)
         elif args.refine:
             compare(pool, refinement(), 97000, args.pairs or 320)

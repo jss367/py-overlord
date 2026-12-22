@@ -12,7 +12,7 @@ from dominion.strategy.strategies.bounty_hunter_displace import (
     create_bounty_hunter_displace,
 )
 from dominion.ways.sheep import WayOfTheSheep
-from scripts.compare_displace_animal_fair import BOARD, record_turn
+from scripts.compare_displace_animal_fair import BOARD, Guide, record_turn
 from tests.utils import DummyAI
 
 
@@ -192,3 +192,61 @@ def test_hunting_lodge_keeps_upgrade_and_redraws_weak_hand(treasure, redraw):
     state.handle_action_phase()
     assert len(player.deck) == (0 if redraw else 5)
     assert player.gained_cards_this_turn == ([] if redraw else ["Province"])
+
+
+@pytest.mark.parametrize(
+    "provinces,last,draw",
+    [
+        (5, "Copper", True),
+        (4, "Copper", False),
+        (2, "Silver", True),
+        (1, "Silver", False),
+    ],
+)
+def test_guide_wayfarer_draw_depends_on_money_and_provinces(provinces, last, draw):
+    state, player = hand(
+        "Wayfarer", "Gold", "Silver", last, "Estate", provinces=provinces
+    )
+    player.ai = GeneticAI(Guide())
+    player.deck = [get_card("Estate") for _ in range(3)]
+    state.handle_action_phase()
+    assert ("Silver" in player.gained_cards_this_turn) == draw
+    assert player.coins == (0 if draw else 2)
+
+
+@pytest.mark.parametrize(
+    "remaining,behind,buy",
+    [(4, True, "Supplies"), (5, True, "Estate"), (4, False, "Estate")],
+)
+def test_guide_last_two_dollars(remaining, behind, buy):
+    state, player = hand("Silver", "Estate", "Estate", "Estate", "Estate", provinces=3)
+    player.ai = GeneticAI(Guide())
+    player.deck = [get_card("Copper") for _ in range(remaining)]
+    if behind:
+        state.players[1].discard.append(get_card("Province"))
+    finish_buys(state)
+    assert player.bought_this_turn == [buy]
+
+
+@pytest.mark.parametrize(
+    "provinces,expected",
+    [(7, ["Duchy"]), (8, ["Gamble", "Gold"])],
+)
+def test_guide_spare_five_after_displace(provinces, expected):
+    state, player = hand(
+        "Gold", "Silver", "Estate", "Estate", "Estate", provinces=provinces
+    )
+    player.ai = GeneticAI(Guide())
+    player.discard = [get_card("Bounty Hunter"), get_card("Displace")]
+    player.deck = [get_card("Gold")]
+    finish_buys(state)
+    assert player.bought_this_turn == expected
+
+
+def test_guide_trades_camel_for_duchy_with_three_dollars():
+    state, player = hand(
+        "Displace", "Camel Train", "Silver", "Copper", "Estate", provinces=5
+    )
+    player.ai = GeneticAI(Guide())
+    state.handle_action_phase()
+    assert player.gained_cards_this_turn == ["Duchy"]
