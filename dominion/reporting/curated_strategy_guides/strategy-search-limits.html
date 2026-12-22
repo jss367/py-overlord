@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Dominion Strategy Search Rules Out Choices</title>
+<style>
+:root{color-scheme:light;--ink:#162f37;--link:#04635c;--light:#d3dedb;--faint:#52676d}
+*{box-sizing:border-box}
+body{background:#fafaf6;color:var(--ink);font:17px/1.55 system-ui,sans-serif;margin:0}
+main{max-width:1050px;margin:auto;padding:2rem 5% 6rem}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.18em}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,serif;line-height:1.1;letter-spacing:-.025em}
+h1{font-size:clamp(2.5rem,6vw,4.3rem);max-width:780px;margin:2.5rem 0 1rem}
+h2{font-size:clamp(1.8rem,4vw,2.4rem);margin:2.8rem 0 .8rem}
+h3{font-size:1.04rem;line-height:1.35;margin-top:.3rem}
+p{margin-bottom:1rem;max-width:82ch}
+header p{font-size:1.2rem;max-width:69ch}
+nav,.tag,.refs,summary,label{font-size:.88rem;font-weight:650}
+nav{display:flex;gap:1rem;flex-wrap:wrap}
+.tag{color:#8b401b;letter-spacing:.04em;font-variant:all-small-caps;font-size:1rem}
+aside{background:#e6f1eb;padding:1.3rem;border-left:.25rem solid var(--link);margin:1.5rem 0}
+aside p:last-child,article p{margin:0}
+article{display:grid;grid-template-columns:29% 1fr;gap:1.5rem;padding:1.12rem 0;border-top:1px solid var(--light)}
+.refs,.list{display:flex;flex-wrap:wrap;gap:.35rem 1rem;overflow-wrap:anywhere}
+.refs{margin-top:.5rem;font-size:.8rem;font-family:ui-monospace,monospace}
+details{border-top:1px solid var(--light);margin:.7rem 0;padding:.7rem 0}
+summary{cursor:pointer;padding:.35rem 0;color:var(--link);font-size:1rem}
+.list{font-size:.93rem;gap:.55rem 1rem}
+input{font:inherit;padding:.6rem .9rem;width:100%;max-width:30rem;color:inherit;border:1px solid var(--faint);border-radius:.35rem;background:white;display:block}
+#status{font-size:.9rem;color:var(--faint)}
+pre{background:var(--ink);color:white;padding:1rem;font-size:.87rem;white-space:pre-wrap;overflow-wrap:anywhere}
+[hidden]{display:none}
+@media(max-width:670px){article{grid-template-columns:1fr;gap:.5rem}main{padding-top:1rem}nav{gap:.6rem}body{font-size:16px}}
+@media print{article{break-inside:avoid}nav,#filter{display:none}body{font-size:10pt}main{padding:0}h1{font-size:30pt}}
+</style>
+</head>
+<body><main>
+<nav><a href="index.html">Strategy catalog</a><a href="#find">Find a card</a><a href="#index">Source indexes</a><a href="#repeat">Reproduce</a></nav>
+<header>
+<h1>Where Dominion Strategy Search Rules Out Choices</h1>
+<p>On the Butcher board, the search can miss a winning turn even when the player has the right cards, the right buy order and enough money. Several parts of the code make decisions before the strategy gets to compare alternatives.</p>
+</header>
+<aside>
+<p><strong>Start with the last Province.</strong> Put $13 and two Buys in front of a player trailing 0–7. Tell it to buy the last Province, then a Duchy once Provinces are gone. The simulator rejects the first buy at 6–7. With the veto turned off, the same player buys both and finishes ahead 9–7.</p>
+<p><strong>On the original board</strong>, the new draw strategy does find the two-Province upgrade at $13. It still overlooks Province plus Duchy at $8. Throne Room and Vassal also take decisions away from the strategy.</p>
+</aside>
+<p>This audit covers the 894 tracked Python files outside tests at revision <a href="https://github.com/jss367/py-overlord/tree/bfb900d8b99263884b321dda315aa84d19c6a354">bfb900d8</a>, including 512 card modules. The scan produced 3,530 review entries. The findings below separate replayed decisions from code inspection. A fixed choice can be sensible in many positions. The concern is whether another choice can ever be tried.</p>
+
+<h2>How the assumptions accumulated</h2><p>These decisions arrived in separate changes. <a href="https://github.com/jss367/py-overlord/commit/66adf68209291068a911ea60d5e6535a0c73fce0">Throne Room</a> and <a href="https://github.com/jss367/py-overlord/commit/65e4544be92916600c5598d9011042a7e614e5f3">Cellar and Vassal</a> shipped with the card implementations. <a href="https://github.com/jss367/py-overlord/commit/8bbf947dcce063503464dc5acc6826bbdcc32c70">The Renaissance expansion</a> embedded choices in Scepter, Improve and Sculptor. <a href="https://github.com/jss367/py-overlord/commit/cd76f7e8308b7125be111d742a182833cd399213">The endgame veto</a> aimed to prevent immediate losses. <a href="https://github.com/jss367/py-overlord/commit/ab2753046a99c19c53ba04ac1ba6f17087b8666a">Buy menu normalization</a> filtered out weak random players. <a href="https://github.com/jss367/py-overlord/commit/06c7b69f215114784c638bf603771d9af04e384a">The original Butcher search</a> encoded a preference for saving one purchase. <a href="https://github.com/jss367/py-overlord/commit/bfb900d8b99263884b321dda315aa84d19c6a354">The later scoring change</a> added a separate way to play draw decks. The older decisions still run in their original paths.</p>
+<div id="find"></div><div id="filter" hidden><label>Filter findings and source indexes<input id="query" type="search" placeholder="Try Butcher, gain, Colony or Scepter"></label><div id="status" aria-live="polite"></div></div>
+<div id="items">
+<h2>Turns the simulator can change</h2><p>These are small, deterministic positions. Each replay uses the relevant card effect, purchase path or condition directly. The examples establish which choice was made, without estimating how often the situation arises.</p>
+<article>
+<div><span class="tag">Replayed</span><h3>Endgame purchase veto</h3></div>
+<div><p>The guard simulates one purchase and rejects a finish at equal or lower points. It ignores later Buys and the turns tiebreaker. In the $13 example above the Duchy rule requires an empty Province pile, so the retry buys nothing. The opt-out is allow_losing_pileout. Players that disallow cloned decisions also bypass the guard.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/game/game_state.py#L3514">game state · 3514</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/game/game_state.py#L3560">game state · 3560</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/game/game_state.py#L2938">game state · 2938</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/game/outcome.py#L11">outcome · 11</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Replayed</span><h3>Butcher still has two policies</h3></div>
+<div><p>With three Gold, Silver, two Coffers from Butcher, one Buy and four Provinces left, the dedicated money plan keeps the Gold and buys one Province. The draw plan trades a Gold, spends two Coffers and buys another Province with the remaining $8. The money plan also gates Silver at less than $5 and Estate at less than $8.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/challengers.py#L137">challengers · 137</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/genetic_ai.py#L64">genetic ai · 64</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/tactical_defaults.py#L583">tactical defaults · 583</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Replayed</span><h3>Copper into Candlestick Maker</h3></div>
+<div><p>Even if Candlestick Maker heads the free-gain list, the new Butcher policy declines to trash a lone Copper. Its trash chooser only considers Province exchanges. Change just the trash decision and the same player spends the two Coffers and gains Candlestick Maker. The card goes to discard, so the extra Buy is for a future play.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/genetic_ai.py#L64">genetic ai · 64</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/tactical_defaults.py#L612">tactical defaults · 612</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/guilds/butcher.py#L24">butcher · 24</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Replayed</span><h3>Butcher misses the last Duchy</h3></div>
+<div><p>With Artisan and two Gold after playing Butcher, taking the last Province costs two Coffers. The remaining $6 buys Duchy. The evaluator counts only extra Provinces, sees no increase and declines. The same purchase rules score 6 VP normally and 9 VP when only the trash choice changes. Remodel shares this calculation but can fall through to its normal mandatory choice.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/tactical_defaults.py#L603">tactical defaults · 603</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/genetic_ai.py#L54">genetic ai · 54</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/genetic_ai.py#L71">genetic ai · 71</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/guilds/butcher.py#L19">butcher · 19</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Replayed</span><h3>Throne Room ignores a pass</h3></div>
+<div><p>The strategy receives the option to pass and explicitly returns it. Throne Room substitutes the first Action anyway. Smithy draws six cards. King’s Court respects exactly the same pass and draws zero. A targeted Action order also doubles as the order for ordinary play.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/base_set/throne_room.py#L22">throne room · 22</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/prosperity/kings_court.py#L20">kings court · 20</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/genetic_ai.py#L25">genetic ai · 25</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Replayed</span><h3>Vassal always plays</h3></div>
+<div><p>A strategy that says to decline never receives the question. The inherited method returns true and Smithy draws three cards. A different AI can decline. This matters especially for a revealed card with a forced trash or discard.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/base_set/vassal.py#L46">vassal · 46</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L456">base ai · 456</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Replayed</span><h3>Cellar filters an explicit choice</h3></div>
+<div><p>Ask to discard Silver and Copper from a two-card hand. Cellar recognizes a full-hand answer as the generic fallback and discards only Copper. The filter also excludes expensive Victory cards from a full redraw.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/base_set/cellar.py#L26">cellar · 26</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/genetic_ai.py#L628">genetic ai · 628</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Replayed</span><h3>Scepter chooses replay over cash</h3></div>
+<div><p>At $6 with Smithy in play, Scepter replays Smithy and leaves $6, even though its $2 mode would reach $8. It takes money only when it sees no eligible Action. Among eligible cards, printed cost takes priority.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/renaissance/scepter.py#L39">scepter · 39</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Replayed</span><h3>Improve picks the material first</h3></div>
+<div><p>With Village and Expand in play, and Smithy and Province available, Improve upgrades Village into Smithy. Expand could instead become Province. It omits itself from consideration, chooses the cheapest other eligible Action first, and stops if that material has no match.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/renaissance/improve.py#L23">improve · 23</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/renaissance/improve.py#L32">improve · 32</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/renaissance/improve.py#L62">improve · 62</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Replayed</span><h3>Masterpiece spends the next buy</h3></div>
+<div><p>With $11 and two Buys, a player taking one Masterpiece before Province overpays the entire $8 and gains eight Silvers. Change only the overpay answer to zero and it buys the Province. The base AI also restricts Stonemason overpay to $5, $4, $3 or zero, and caps Doctor, Herald and Infirmary.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2178">base ai · 2178</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/game/game_state.py#L3300">game state · 3300</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/guilds/masterpiece.py#L18">masterpiece · 18</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Replayed</span><h3>Wild Hunt leaves points unclaimed</h3></div>
+<div><p>With six tokens waiting and Estates available, the default picks draw and scores zero now. Supplying a custom mode choice gains an Estate and scores seven. The general mode override works, but the ordinary search has no Wild Hunt token threshold.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L667">base ai · 667</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/empires/wild_hunt.py#L18">wild hunt · 18</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L32">base ai · 32</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/card_policies.py#L7">card policies · 7</a>
+</div></div>
+</article>
+<h2>Different answers to “can I afford it?”</h2><p>The purchase phase already knows live prices and spendable Coffers. Several earlier decisions estimate buying power independently.</p>
+<article>
+<div><span class="tag">Replayed</span><h3>Hunting Lodge</h3></div>
+<div><p>With two Gold and two Coffers, it discards both Gold for five new cards. It checks only printed Treasure in hand against $8. Coins already earned, Coffers, price reductions and the target purchase cannot affect this decision.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/menagerie/hunting_lodge.py#L30">hunting lodge · 30</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Replayed</span><h3>Mining Village</h3></div>
+<div><p>Two Gold in hand plus the $2 from trashing would reach Province. The inherited rule sees zero coins in play and keeps the Village, even with an explicit strategy method asking it to trash. Its breakpoints are fixed at $8, $11 and sometimes $6.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/intrigue/mining_village.py#L31">mining village · 31</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1048">base ai · 1048</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Replayed</span><h3>Ill-Gotten Gains</h3></div>
+<div><p>At $6 in play and one Coffer, another Copper in hand would fund Province. The card compares the most expensive single buy at $6 and $7. With Gold, Copper and Province available, it declines. Remaining Treasures and multiple Buys also fall outside this comparison.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/hinterlands/ill_gotten_gains.py#L33">ill gotten gains · 33</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Replayed</span><h3>Two ways to check two purchases</h3></div>
+<div><p>At $14 plus two Coffers with two Buys, two available Provinces and no early fallback, can_buy_copies accepts the pair. The older multi_buy_greening rejects it. That older check also omits pile size and is used for discount engines and multi-Colony plans.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/enhanced_strategy.py#L88">enhanced strategy · 88</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/enhanced_strategy.py#L101">enhanced strategy · 101</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/engine_plans.py#L336">engine plans · 336</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/simulation/strategic_genome.py#L231">strategic genome · 231</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Replayed</span><h3>Bank and other variable Treasures</h3></div>
+<div><p>Two Gold followed by Bank actually yield $9. The projected-coins rule says the hand falls short of $8. The deck income floor and Province upgrade evaluator also use printed Treasure income. The planner knows about Bank separately.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/enhanced_strategy.py#L245">enhanced strategy · 245</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/enhanced_strategy.py#L362">enhanced strategy · 362</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/tactical_defaults.py#L598">tactical defaults · 598</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/prosperity/bank.py#L13">bank · 13</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/card_capabilities.py#L67">card capabilities · 67</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Replayed</span><h3>Wharf and Bridge</h3></div>
+<div><p>Bridge reduces Province to $7. The simulator offers it alongside Wharf and Bridge. The named strategy still demands $8 and picks Wharf. This is one example of a strategy-specific restriction. The source index lists every direct resources check on coins.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/wharf_bridge_chapel_village.py#L15">wharf bridge chapel village · 15</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/enhanced_strategy.py#L137">enhanced strategy · 137</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/intrigue/bridge.py#L14">bridge · 14</a>
+</div></div>
+</article>
+<h2>Gains, replays and discards decided inside effects</h2><p>In these paths the card or landscape makes part of the decision. Changing a purchase list alone cannot express a separate preference for that step.</p>
+<article>
+<div><span class="tag">Replayed</span><h3>Sculptor bypasses free-gain priorities</h3></div>
+<div><p>Give the same player a buy order headed by Smithy and a free-gain order headed by Silver. Sculptor gains Smithy to hand and misses the Villager from Silver. Workshop takes Silver. The individual calls to the purchase chooser are indexed below.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/renaissance/sculptor.py#L33">sculptor · 33</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/base_set/workshop.py#L17">workshop · 17</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/genetic_ai.py#L44">genetic ai · 44</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/enhanced_strategy.py#L869">enhanced strategy · 869</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Fixed choice</span><h3>Expand and Forge</h3></div>
+<div><p>Expand asks what to trash before choosing a gain, defaults to the first hand card, and consults purchases for the reward. Forge accumulates independent trash answers, stops at zero total and uses purchases for exact-cost gains. Neither compares complete exchanges the way Remodel can.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/prosperity/expand.py#L19">expand · 19</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/prosperity/forge.py#L17">forge · 17</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/base_set/remodel.py#L23">remodel · 23</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Fixed choice</span><h3>Stonemason and Enlarge</h3></div>
+<div><p>Stonemason sorts cheaper piles by cost and points, then walks the list once. That cannot choose two copies from a single pile. Overpay uses a separate fixed ranking. Enlarge lets the player select material but ranks replacements by cost and name.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/guilds/stonemason.py#L41">stonemason · 41</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/guilds/stonemason.py#L84">stonemason · 84</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/plunder/kingdom_cards.py#L732">kingdom cards · 732</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Fixed choice</span><h3>Cabin Boy, Explorer and Sprawling Castle</h3></div>
+<div><p>Cabin Boy trades itself for the most expensive qualifying Duration as soon as one exists. Explorer reveals Province for Gold whenever stocked. Sprawling Castle takes three Estates if available, even when choosing Duchy would avoid emptying the Estate pile.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/plunder/kingdom_cards.py#L334">kingdom cards · 334</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/seaside/explorer.py#L25">explorer · 25</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/empires/castles.py#L217">castles · 217</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Fixed choice</span><h3>Changeling and Camel Train</h3></div>
+<div><p>Changeling copies a highest-cost available card in play. Camel Train exiles the highest-cost eligible non-Victory card. Neither can target a cheaper piece based on the deck’s next turn.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/nocturne/changeling.py#L28">changeling · 28</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/menagerie/camel_train.py#L38">camel train · 38</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Fixed choice</span><h3>King’s Cache and Fortune Hunter</h3></div>
+<div><p>Both sort candidate Treasures by price and name. A cheaper Treasure that gives a Buy or triggers a gain cannot be preferred over an expensive coin source in that menu.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/plunder/kingdom_cards.py#L945">kingdom cards · 945</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/plunder/kingdom_cards.py#L396">kingdom cards · 396</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Fixed choice</span><h3>Border Guard, Mountain Village and Mapmaker</h3></div>
+<div><p>Border Guard and Mountain Village prefer an Action and then printed cost when choosing a card for hand. Border Guard prioritizes Horn over Lantern when neither is owned. Mapmaker keeps two by type and cost.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/renaissance/border_guard.py#L49">border guard · 49</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/renaissance/border_guard.py#L78">border guard · 78</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/renaissance/mountain_village.py#L27">mountain village · 27</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/plunder/kingdom_cards.py#L480">kingdom cards · 480</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Fixed choice</span><h3>Ducat, Urchin and Souk</h3></div>
+<div><p>Ducat automatically trashes an available Copper. Urchin automatically takes the Mercenary exchange when its checks pass. Souk chooses up to two from Curses, non-Action Victory cards and Copper, which can sacrifice valuable points.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/renaissance/ducat.py#L23">ducat · 23</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/dark_ages/urchin.py#L63">urchin · 63</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/hinterlands/souk.py#L28">souk · 28</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Fixed choice</span><h3>Lookout, Sentinel and Jack of All Trades</h3></div>
+<div><p>Lookout ranks the trash and discard locally. Sentinel considers a fixed list of trash names. Jack of All Trades uses its own rules for both top-card disposal and hand trashing. The strategy’s regular trash priorities do not control these decisions.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/seaside/lookout.py#L31">lookout · 31</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/allies/standalone.py#L672">standalone · 672</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/hinterlands/jack_of_all_trades.py#L40">jack of all trades · 40</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Fixed choice</span><h3>Oasis, Embassy, Mandarin and Berserker</h3></div>
+<div><p>Oasis and Embassy decide their discards locally. Mandarin ranks a hand card to put back. Berserker uses a local ranking even for the opponent’s discards. Other attacks such as Goons ask for the player’s selection before filling any gap.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/hinterlands/oasis.py#L18">oasis · 18</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/hinterlands/embassy.py#L19">embassy · 19</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/hinterlands/mandarin.py#L19">mandarin · 19</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/hinterlands/berserker.py#L67">berserker · 67</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/prosperity/goons.py#L22">goons · 22</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Fixed choice</span><h3>Cartographer, Oracle and Duchess</h3></div>
+<div><p>Cartographer discards negative scores and sorts the rest. Oracle uses separate cutoffs for its own hand and opponent reveals. Duchess uses card names and types to make each discard decision.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/hinterlands/cartographer.py#L24">cartographer · 24</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/hinterlands/oracle.py#L29">oracle · 29</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/hinterlands/duchess.py#L36">duchess · 36</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Fixed choice</span><h3>Small Castle, Haunted Castle and Seer</h3></div>
+<div><p>Small Castle trashes itself first and otherwise takes the first Castle in hand. Haunted Castle uses a cheapest-first hand order for affected opponents. Seer puts back the leftover cards by printed price and name.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/empires/castles.py#L116">castles · 116</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/empires/castles.py#L170">castles · 170</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/renaissance/seer.py#L36">seer · 36</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Fixed choice</span><h3>Navigator, Pearl Diver and Ironmonger</h3></div>
+<div><p>Navigator discards the group at three junk cards and only asks about ordering if it keeps the group. Pearl Diver moves Actions and Treasures costing at least $3 to the top. Ironmonger discards Victory, Curse and Ruins automatically.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/seaside/navigator.py#L31">navigator · 31</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/seaside/pearl_diver.py#L27">pearl diver · 27</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/dark_ages/ironmonger.py#L35">ironmonger · 35</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Fixed choice</span><h3>Doctor, Journeyman and Advisor</h3></div>
+<div><p>Doctor and Journeyman use fixed lists when naming cards. Advisor removes the highest locally scored reveal. Those choices cannot reflect an independent plan to draw, preserve or deny a particular card.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/guilds/doctor.py#L42">doctor · 42</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/guilds/journeyman.py#L41">journeyman · 41</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/guilds/advisor.py#L29">advisor · 29</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Fixed choice</span><h3>Capital City, Mountebank and Old Witch</h3></div>
+<div><p>Capital City checks a list of junk names and a small-hand threshold to exchange cards and money. Mountebank discards a Curse if present. Old Witch trashes an available Curse for the target.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/allies/standalone.py#L723">standalone · 723</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/prosperity/mountebank.py#L17">mountebank · 17</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/renaissance/old_witch.py#L25">old witch · 25</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Fixed choice</span><h3>Silos, Crop Rotation and Star Chart</h3></div>
+<div><p>Silos cycles every Copper. Crop Rotation takes the cheapest non-Action Victory and omits dual Action cards. Star Chart selects only an Action or Treasure and favors Actions first.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/projects/silos.py#L14">silos · 14</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/projects/crop_rotation.py#L14">crop rotation · 14</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/projects/star_chart.py#L16">star chart · 16</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Fixed choice</span><h3>Ritual, Salt the Earth and Tax</h3></div>
+<div><p>Ritual trashes the most expensive non-Curse, ignoring the points on the card itself. Salt the Earth always targets Province before Duchy or Estate. Tax takes the most expensive non-Curse pile.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/events/empires_events.py#L182">empires events · 182</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/events/empires_events.py#L199">empires events · 199</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/events/empires_events.py#L116">empires events · 116</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Fixed choice</span><h3>Annex, Pilgrimage, Banish and Prepare</h3></div>
+<div><p>Annex leaves the five cheapest in discard. Pilgrimage picks the three most expensive distinct Action names before checking stock. Banish selects the largest same-name group. Prepare sets aside up to five of the most expensive cards.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/events/empires_events.py#L36">empires events · 36</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/events/adventures_events.py#L265">adventures events · 265</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/events/menagerie_events.py#L177">menagerie events · 177</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/events/plunder_events.py#L165">plunder events · 165</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Fixed choice</span><h3>Bury, Foray and Maelstrom</h3></div>
+<div><p>Bury sorts the discard pile itself. Foray starts with the cheapest cards. Maelstrom fixes the active player’s trash order and chooses a cheapest card for affected opponents.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/events/plunder_events.py#L28">plunder events · 28</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/events/plunder_events.py#L108">plunder events · 108</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/events/plunder_events.py#L226">plunder events · 226</a>
+</div></div>
+</article>
+<h2>Defaults and strategy overrides</h2><p>Some decisions are reachable through a custom method or a policy setting. Others are inherited from the base AI and never ask the attached strategy directly. Changing a base AI, writing a custom strategy and mutating a generated rule list offer different amounts of control.</p>
+<article>
+<div><span class="tag">Default</span><h3>Sentry and Artisan</h3></div>
+<div><p>Sentry’s fallback trashes Copper, Curse and cheap non-Action Victory cards. A draw policy can connect it to generic trash priorities. Artisan’s optional setting uses Actions left and printed card statistics to choose what goes back. These two switches do not search arbitrary reveal or topdeck orders.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/base_set/sentry.py#L31">sentry · 31</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/genetic_ai.py#L173">genetic ai · 173</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/genetic_ai.py#L183">genetic ai · 183</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/card_policies.py#L29">card policies · 29</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Default</span><h3>Engineer, Charm and Amulet</h3></div>
+<div><p>Engineer normally keeps itself even on the last turn. Charm defaults to coins. Amulet tries trashing junk and otherwise prefers a coin, leaving Silver behind an always-present coin option. Engineer and Charm accept direct overrides. Amulet also goes through the shared mode chooser.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L153">base ai · 153</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L119">base ai · 119</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2372">base ai · 2372</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/adventures/amulet.py#L40">amulet · 40</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Default</span><h3>Minion, Steward and Count</h3></div>
+<div><p>Minion redraws small or junk-heavy hands. Steward chooses trash when any junk is present. Count favors Duchy from turn ten. These defaults can be changed through card-specific or general mode choices.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1168">base ai · 1168</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1185">base ai · 1185</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/dark_ages/count.py#L82">count · 82</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L32">base ai · 32</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Default</span><h3>Replace, Upgrade and Transmogrify</h3></div>
+<div><p>The inherited gain methods rank by printed price, type or name instead of consulting the contextual free-gain order. Replace and Upgrade also construct their own price-filtered menus.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1207">base ai · 1207</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1233">base ai · 1233</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2451">base ai · 2451</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Default</span><h3>Alms, Ball, Seaway, Summon and Hero</h3></div>
+<div><p>Separate inherited methods choose among eligible cards, favoring Actions or expensive cards. Changing the player’s main free-gain ordering alone does not affect these rankings.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2393">base ai · 2393</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2404">base ai · 2404</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2415">base ai · 2415</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2423">base ai · 2423</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2465">base ai · 2465</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Default</span><h3>Gold Mine, Pirate Ship and debt</h3></div>
+<div><p>The Gold Mine test checks Gold stock and existing debt, without measuring the ability to repay. Pirate Ship favors money at three tokens and attacks earlier. The base debt choice spends the maximum Coffers, although the strategy adapter exposes an override for that choice.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1752">base ai · 1752</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1680">base ai · 1680</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1872">base ai · 1872</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/genetic_ai.py#L161">genetic ai · 161</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Default</span><h3>Cargo Ship and topdeck effects</h3></div>
+<div><p>Cargo Ship sets aside cards at printed cost $3 or more. Royal Seal and Insignia decline topdecking, while Way of the Seal, Treasury and Alchemist accept. These answers ignore the next hand’s needs.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1525">base ai · 1525</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L823">base ai · 823</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L838">base ai · 838</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L856">base ai · 856</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1531">base ai · 1531</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Default</span><h3>Anvil and Bounty Hunter</h3></div>
+<div><p>The ordinary Anvil path compares one gain score with one discarded Treasure’s utility. An explicit strategy can replace the pair. Bounty Hunter’s optional policy uses an income breakpoint drawn from $5, $6, $8 or $11 and omits Coffers.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/tactical_defaults.py#L133">tactical defaults · 133</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/genetic_ai.py#L85">genetic ai · 85</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/enhanced_strategy.py#L727">enhanced strategy · 727</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/card_policies.py#L19">card policies · 19</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Default</span><h3>Investment and Torturer</h3></div>
+<div><p>Investment’s optional purchase protection chooses a coin when it crosses $5, $6, $8 or $11, even if the target is unavailable or discounted. A separate opt-in Torturer helper protects the most expensive affordable price using printed hand income. The ordinary Torturer decision uses a different rule.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/card_policies.py#L123">card policies · 123</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/enhanced_strategy.py#L1002">enhanced strategy · 1002</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/tactical_defaults.py#L527">tactical defaults · 527</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/tactical_defaults.py#L562">tactical defaults · 562</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Default</span><h3>Ordering can change a choice</h3></div>
+<div><p>The shared strategy can force a protected multiplier with one other target, play an unlisted Action or Treasure, promote an Action over Silver or Copper while Collection is active, or substitute Trail for a higher-ranked Butterfly gain. A failed condition on a listed card is treated separately from an unlisted card.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/enhanced_strategy.py#L574">enhanced strategy · 574</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/enhanced_strategy.py#L596">enhanced strategy · 596</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/enhanced_strategy.py#L626">enhanced strategy · 626</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/enhanced_strategy.py#L638">enhanced strategy · 638</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/enhanced_strategy.py#L661">enhanced strategy · 661</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Default</span><h3>Free-gain fallbacks</h3></div>
+<div><p>When no specific free-gain list exists, purchases take priority. With a separate list, the fallback usually avoids covered cards whose conditions failed. Ironworks and Engineer have special mandatory fallbacks. A fallback needed to complete a required choice should be distinguished from a veto of an explicit choice.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/enhanced_strategy.py#L869">enhanced strategy · 869</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/gain_decisions.py#L46">gain decisions · 46</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/tactical_defaults.py#L84">tactical defaults · 84</a>
+</div></div>
+</article>
+<h2>What the search can generate and keep</h2><p>Each restriction here belongs to a specific generator, training mode or selection stage. Another path can sometimes reach the omitted play. Running more games with the same candidates cannot expand their available choices.</p>
+<article>
+<div><span class="tag">Replayed</span><h3>Only two named Province upgrades</h3></div>
+<div><p>The role table supplies a Province exchange policy only for Remodel and Butcher. With Laboratory and Village held fixed, adding Butcher creates two scoring proposals for the first draw parent. Adding Expand creates none, even though Expand can turn a $5 card into Province. Replace, Tanuki and Enlarge are also absent from this role.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/card_capabilities.py#L133">card capabilities · 133</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/scoring_plans.py#L66">scoring plans · 66</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/prosperity/expand.py#L26">expand · 26</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Replayed</span><h3>Extra Buys with spare Actions</h3></div>
+<div><p>The draw and scoring generators accept a Buy source if it supplies Actions or is a Treasure. With Laboratory and Village, Candlestick Maker produces a scoring proposal. Woodcutter produces none despite the Village. A terminal source already in a deck can still give its ordinary Buy.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/draw_plans.py#L21">draw plans · 21</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/scoring_plans.py#L72">scoring plans · 72</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Replayed</span><h3>Kingdoms with Colony</h3></div>
+<div><p>Adding Colony to Laboratory and Village shuts off chained draw generation. The scoring generator separately returns early for Colony, and the engine generator skips its Action, attack and discount branches. Other generators, including Treasure engines, still support some Colony decks.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/draw_plans.py#L175">draw plans · 175</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/scoring_plans.py#L53">scoring plans · 53</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/engine_plans.py#L301">engine plans · 301</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Search limit</span><h3>Missing roles in card metadata</h3></div>
+<div><p>Printed statistics alone hide dynamic effects. For example, Inventor and Bridge Troll lack the discount flag, Mastermind and Procession lack the multiplier flag, and Groom lacks a general gain limit. A card can be buyable in the simulator while invisible to the generator looking for that role.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/card_capabilities.py#L61">card capabilities · 61</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/card_capabilities.py#L133">card capabilities · 133</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/card_capabilities.py#L164">card capabilities · 164</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/engine_plans.py#L229">engine plans · 229</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Search limit</span><h3>One representative per role</h3></div>
+<div><p>The deck builder picks one village, draw, Buy source, discount and selected helpers by sorting or taking the first match. A village changes how it chooses draw. The engine builder separately picks one terminal draw for its main core. This can hide a cheaper or more compatible alternative before any games.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/deck_plans.py#L231">deck plans · 231</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/deck_plans.py#L324">deck plans · 324</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/engine_plans.py#L295">engine plans · 295</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Search limit</span><h3>Engine seeds</h3></div>
+<div><p>The older engine builder needs a village and draw, then prefers two money sources, one multiplier, one cheap gainer and at most one supplemental Buy source. It delays Province until two draw cards or turn 14, or until two Colonies remain or turn 18 on Colony boards.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/engine_archetypes.py#L101">engine archetypes · 101</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/engine_archetypes.py#L119">engine archetypes · 119</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/engine_archetypes.py#L207">engine archetypes · 207</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Search limit</span><h3>Chained draw and support</h3></div>
+<div><p>The draw has to replace its Action and draw at least two. Selected trash support must supply Actions. Each helper occupies one role, at least one helper is required, and at most 16 combinations are sampled at depths four and eight. The free-gain price check sees setup discounts only.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/draw_plans.py#L15">draw plans · 15</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/draw_plans.py#L170">draw plans · 170</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/deck_plans.py#L209">deck plans · 209</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Search limit</span><h3>Throne Room and Candlestick Maker</h3></div>
+<div><p>The chained draw list requires a larger pool of targets for free multipliers than for purchased ones. Further copies depend on whether piles look contested. Cheap Buy support is capped at one, falls behind Silver, and is absent from the ordinary free-gain list. The Gold priority uses an $8 printed Treasure floor.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/draw_plans.py#L116">draw plans · 116</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/draw_plans.py#L134">draw plans · 134</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/draw_plans.py#L157">draw plans · 157</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Search limit</span><h3>Reading competition from a pile</h3></div>
+<div><p>Missing copies are counted against owned cards. A player’s own trashed cards can look like an opponent took them. This can block extra gainers or multipliers and trigger a different scoring plan.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/enhanced_strategy.py#L335">enhanced strategy · 335</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/draw_plans.py#L101">draw plans · 101</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/scoring_plans.py#L95">scoring plans · 95</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Search limit</span><h3>Which finishers get paired</h3></div>
+<div><p>Only Chained draw and Draw engine parents qualify. One draw pile and one preferred Buy source are selected. New upgraders are capped at one with more than one Province left. The combined trial with a new Buy source appears only on the contested empty-pile route. Existing targets receive policy changes without retiming their purchase.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/scoring_plans.py#L53">scoring plans · 53</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/scoring_plans.py#L87">scoring plans · 87</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/scoring_plans.py#L110">scoring plans · 110</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/scoring_plans.py#L135">scoring plans · 135</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Search limit</span><h3>Standalone free-gain alternatives</h3></div>
+<div><p>This challenger generator skips players with custom free-gain methods. It also returns early without a kingdom Victory card, because the candidate pool excludes basic piles. The presence of Duchy or Province alone cannot trigger this family. Other generators supply their own gain rules.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/challengers.py#L44">challengers · 44</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/challengers.py#L152">challengers · 152</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Search limit</span><h3>Opening purchases and partnerships</h3></div>
+<div><p>The simple money screen tests one copy after Gold and two before or after. Refinement expands only the first two distinct focal cards for its paired purchases. The dedicated Butcher generator takes just one terminal and one nonterminal draw partner and varies three late-game threshold pairs.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/challengers.py#L105">challengers · 105</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/challengers.py#L218">challengers · 218</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/challengers.py#L245">challengers · 245</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Search limit</span><h3>Support additions</h3></div>
+<div><p>Refinement prioritizes trashers and attacks, then Actions and draw. Trashers and cards with no added Action get a one-copy cap. Others get two. This edit adds purchase and play rules without independently finding the support card’s best tactical decisions.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/adaptive_refinement.py#L59">adaptive refinement · 59</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/adaptive_refinement.py#L87">adaptive refinement · 87</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Search limit</span><h3>Interaction seeds and library</h3></div>
+<div><p>Only interactions with registered builders become seeds. The first generated seed with a given name wins. The nonblind library path takes five distinct compatible candidates before evaluation. These are coverage limits on the starting field.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/seed_genomes.py#L326">seed genomes · 326</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/search.py#L42">search · 42</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Search limit</span><h3>Which rivals survive</h3></div>
+<div><p>The rival playoff reserves rank and approach diversity within 14 contenders. Without a deck plan, the approach key uses family and focal card. Distinct Laboratory support packages can therefore count as one approach. The final ordering prioritizes completed games and at least half against the money opponent before the combined score.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/blind_playoff.py#L8">blind playoff · 8</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/blind_playoff.py#L19">blind playoff · 19</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/blind_playoff.py#L131">blind playoff · 131</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Search limit</span><h3>Who gets another try</h3></div>
+<div><p>Adaptive refinement starts with the first two parents and eight probes. Only two initial winners can continue. Children need more than half against their parent with no capped games. A change that only pays off alongside a later edit can disappear here. Separate validation tests serve as checks on the final recommendation.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/adaptive_refinement.py#L140">adaptive refinement · 140</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/analysis/adaptive_refinement.py#L165">adaptive refinement · 165</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/search.py#L395">search · 395</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Replayed</span><h3>Training rewrites purchase lists</h3></div>
+<div><p>In the structured buy menu, a Gardens list with unconditional Copper and a late Curse becomes Province then Gardens. Normalization removes even conditional Curse rules and adds missing Province and applicable Colony rules. It also reorders unconditional Treasures relative to scoring cards. This belongs to the genetic trainer, outside the ordinary blind playoff.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/simulation/structured_genome.py#L689">structured genome · 689</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/simulation/structured_genome.py#L711">structured genome · 711</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/simulation/genetic_trainer.py#L1440">genetic trainer · 1440</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Replayed</span><h3>Training drops timing during a copy edit</h3></div>
+<div><p>Change a two-copy Sentry cap paired with a requirement for more than five Provinces. At four Provinces the rule changes from false to true with no Sentries owned. The operation replaces the entire compound condition with the new cap.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/simulation/structured_genome.py#L212">structured genome · 212</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/simulation/structured_genome.py#L252">structured genome · 252</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Search limit</span><h3>Action order and rare decisions</h3></div>
+<div><p>The trainer reorders many unconditional Action rules by role, with protection for conditional rules and multiplier targets. Empirical pruning can remove rules that never fired in the evaluation window after warmup. A rare endgame line may be valid even if its position never appeared.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/simulation/structured_genome.py#L519">structured genome · 519</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/simulation/genetic_trainer.py#L1491">genetic trainer · 1491</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/rule_pruning.py#L76">rule pruning · 76</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Search limit</span><h3>Training vocabulary</h3></div>
+<div><p>The strategic compiler always emits a Province rule, with a limited set of conditions. The mutation vocabulary for named tactical policies currently covers ten families. A method that a programmer could write is not necessarily a choice the trainer can vary.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/simulation/strategic_genome.py#L236">strategic genome · 236</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/simulation/strategic_genome.py#L1051">strategic genome · 1051</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/card_policies.py#L7">card policies · 7</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Search limit</span><h3>Reinforcement learning</h3></div>
+<div><p>Both learning agents expose direct decisions for Action, Treasure, buy and trash. Other choices can reuse those paths or inherit defaults. The general agent also restricts the kingdom and setup. The training recorder has extra hooks for free gains and Remodel. These are separate systems from blind search.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/rl/rl_ai.py#L61">rl ai · 61</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/rl/general/policy.py#L68">policy · 68</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/rl/general/policy.py#L90">policy · 90</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/rl/general/train.py#L66">train · 66</a>
+</div></div>
+</article>
+<h2>Local strategies with similar assumptions</h2><p>These choices belong to named players and saved strategies. They limit those players when reused as seeds or opponents. Their existence does not force the same decisions on every generated deck.</p>
+<article>
+<div><span class="tag">Named player</span><h3>Sentry, Artisan and Butcher</h3></div>
+<div><p>The named strategy watches Laboratory and Artisan depletion, can cap Artisan and Throne Room at one when contested, and uses a fixed list of Artisan targets. Its Butcher variant uses a printed $8 fee calculation and an explicit list of materials that omits Copper. It does allow an exchange for the last Province.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/sentry_artisan.py#L98">sentry artisan · 98</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/sentry_artisan.py#L111">sentry artisan · 111</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/sentry_artisan_butcher.py#L56">sentry artisan butcher · 56</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Named players</span><h3>Anvil and Quartermaster</h3></div>
+<div><p>Bilbao protects the $8 threshold when discarding to Anvil. The Port Moresby player checks printed hand money below $8 before drawing on stored Silver in its early branch. Both patterns also appear in generated versions.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/bilbao_seeds.py#L87">bilbao seeds · 87</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/generated_strategies/bilbao_best_found.py#L103">bilbao best found · 103</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/port_moresby_seeds.py#L403">port moresby seeds · 403</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/generated_strategies/port_moresby_best_found.py#L87">port moresby best found · 87</a>
+</div></div>
+</article>
+<article>
+<div><span class="tag">Named players</span><h3>Smithy, Minion and Squire</h3></div>
+<div><p>Both Smithy money implementations check $8 directly. A separate kingdom policy fixes Minion’s cash preference at $8 and favors Squire’s buys at $8 with one Buy. A saved Lucky Coin strategy also uses $8 to decide when to take extra money.</p>
+<div class="refs">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/big_money_smithy.py#L32">big money smithy · 32</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/big_money_smithy2.py#L42">big money smithy2 · 42</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/three_unused_kingdoms.py#L236">three unused kingdoms · 236</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/three_unused_kingdoms.py#L253">three unused kingdoms · 253</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/generated_strategies/lucky_coin_cleanup.py#L269">lucky coin cleanup · 269</a>
+</div></div>
+</article>
+</div><div id="index"></div>
+<h2>Source indexes</h2><p>Open a group to inspect individual locations at the audited revision. Filtering also searches the closed groups. A match here identifies a review site and can include a deliberate fallback, an alternate path or a valid restriction.</p>
+<details><summary>39 purchase calls outside the buy phase</summary><p>Every direct call found in card and landscape effects. Contraband chooses a ban. Rebuild has an earlier override. The shared Allies helper serves multiple cards. Counting these as 39 broken gainers would overstate the evidence.</p><div class="list">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/adventures/messenger.py#L56">Messenger · 56</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/alchemy/university.py#L55">University · 55</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/allies/_rules.py#L86">Allies helper · 86</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/allies/modify.py#L31">Modify · 31</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/base_set/feast.py#L37">Feast · 37</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/cornucopia/joust.py#L47">Joust · 47</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/cornucopia/remake.py#L58">Remake · 58</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/dark_ages/graverobber.py#L45">Graverobber · 45</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/dark_ages/graverobber.py#L72">Graverobber · 72</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/dark_ages/procession.py#L65">Procession · 65</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/dark_ages/rebuild.py#L132">Rebuild · 132</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/guilds/taxman.py#L43">Taxman · 43</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/hinterlands/berserker.py#L40">Berserker · 40</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/hinterlands/border_village.py#L29">Border Village · 29</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/hinterlands/farmland.py#L44">Farmland · 44</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/hinterlands/wheelwright.py#L68">Wheelwright · 68</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/menagerie/displace.py#L95">Displace · 95</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/menagerie/falconer.py#L46">Falconer · 46</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/menagerie/groom.py#L47">Groom · 47</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/plunder/loot_cards.py#L107">Hammer · 107</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/plunder/loot_cards.py#L266">Spell Scroll · 266</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/prosperity/contraband.py#L28">Contraband · 28</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/prosperity/expand.py#L39">Expand · 39</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/prosperity/forge.py#L38">Forge · 38</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/renaissance/inventor.py#L35">Inventor · 35</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/renaissance/sculptor.py#L33">Sculptor · 33</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/rising_sun/change.py#L61">Change · 61</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/rising_sun/craftsman.py#L46">Craftsman · 46</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/rising_sun/river_shrine.py#L57">River Shrine · 57</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/cards/rising_sun/tanuki.py#L52">Tanuki · 52</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/events/menagerie_events.py#L356">Demand · 356</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/events/rising_sun_events.py#L44">Amass · 44</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/events/rising_sun_events.py#L114">Credit · 114</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/events/rising_sun_events.py#L183">Gather · 183</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/events/rising_sun_events.py#L232">Kintsugi · 232</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/events/rising_sun_events.py#L297">Receive Tribute · 297</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/prophecies/growth.py#L43">Growth · 43</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ways/butterfly.py#L52">Way Of The Butterfly · 52</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ways/rat.py#L27">Way Of The Rat · 27</a>
+</div></details>
+<details><summary>147 inherited methods without a direct strategy reference</summary><p>The 173 call sites resolve by name to these base methods. A method can reach a strategy indirectly, for example by calling the general discard chooser. Wild Hunt illustrates how another stage can replace an inherited answer.</p><div class="list">
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L954">choose action to gain from trash</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L328">choose action to play from trash</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L934">choose action to trash from supply</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2372">choose amulet mode</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L723">choose archive card</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1811">choose asceticism overpay</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2108">choose card for war chest</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L755">choose card to delay</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L904">choose card to discard for cave dwellers</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2674">choose card to discard for pillage</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L439">choose card to discard with raider</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L3025">choose card to exile for cardinal</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L3102">choose card to exile for sanctuary</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1207">choose card to gain for replace</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1276">choose card to gain for saboteur</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1233">choose card to gain for upgrade</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L337">choose card to gain for zombie mason</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L226">choose card to gain up to</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2705">choose card to gain with altar</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1700">choose card to gain with blockade</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2628">choose card to gain with catacombs</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2783">choose card to gain with dame natalie</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2336">choose card to inherit</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L3037">choose card to invest</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1091">choose card to place for secret passage</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2317">choose card to save</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1659">choose card to set aside for island</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2472">choose card to set aside for ratcatcher</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1449">choose card to topdeck from discard</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2753">choose card to topdeck with scavenger</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2438">choose card to transmogrify</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2690">choose card to trash for altar</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L185">choose cards for coastal haven</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L699">choose cards to set aside for church</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L398">choose cards to topdeck or discard</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L344">choose cards to trash for cemetery</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L711">choose church trash</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L970">choose continue target</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L830">choose coppers for counting house</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2146">choose crystal ball action</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2767">choose dame anna trash</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2225">choose doctor overpay action</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L308">choose druid boon</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L647">choose envoy discard</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2393">choose gain for alms</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2404">choose gain for ball</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2415">choose gain for seaway</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2423">choose gain for summon</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2451">choose gain for transmogrify</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L570">choose gladiator reveal target</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1554">choose golem play order</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1457">choose graverobber mode</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2491">choose herald overpay topdeck</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L876">choose hunting grounds reward</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1767">choose kitsune options</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L962">choose lurker mode</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L166">choose mountain pass bid</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L3130">choose name for pursue</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2178">choose overpay amount</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2279">choose pile for token</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1621">choose pile to embargo</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1680">choose pirate ship mode</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2305">choose quest mode</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1737">choose sailor trash</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2976">choose scrap options</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1320">choose secret chamber discards</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1333">choose secret chamber topdeck</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1125">choose secret passage position</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L427">choose shepherd discards</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1827">choose sickness mode</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1651">choose smugglers target</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2582">choose storeroom first discards</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2590">choose storeroom second discards</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1480">choose tournament prize</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1436">choose tragic hero treasure</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2465">choose treasure for hero</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L243">choose treasure to discard for earths gift</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1408">choose treasure to return from crypt</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1562">choose treasure to topdeck with herbalist</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L488">choose treasure to trash with bandit</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1688">choose treasure to trash with pirate ship</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L501">choose treasure to trash with thief</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L3048">choose treasures to discard for hostelry</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2431">choose treasures to play for storyteller</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1421">choose treasures to set aside with trickster</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1512">choose trusty steed options</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2138">choose war chest gain</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L667">choose wild hunt option</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1349">name card for wishing well</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1544">order cards for apothecary topdeck</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L640">order cards for black market bottom</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1384">order cards for patrol</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1263">order cards for scout</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L862">order cards for topdeck</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2244">should call from tavern</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2614">should catacombs discard three</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L468">should chancellor discard deck</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L850">should discard deck with messenger</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1039">should discard estate for baron</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L782">should discard exiled copies</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L802">should discard for vault</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1303">should discard secret chamber</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2518">should discard survivors reveal</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L318">should exchange changeling</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L3120">should gain copy with kiln</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L3114">should gain silver for wayfarer</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L514">should gain thief treasure</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1465">should joust province</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L689">should play avanto from sauna</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1726">should play gain with sailor</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L556">should play guard dog</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L382">should play haunted mirror action discard</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2950">should play mapmaker</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2716">should play mercenary trash</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L365">should play pixie for boon</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L694">should play sauna from avanto</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2960">should play stowaway</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L456">should play vassal action</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L3054">should play village green now</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L795">should play weaver on discard</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L372">should pooka trash treasure</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2940">should react with black cat</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L869">should react with market square</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2099">should replay treasure with tiara</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1504">should reveal bane</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1080">should reveal diplomat</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L563">should reveal gold for legionary</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L583">should reveal matching gladiator</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L211">should reveal moat</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1798">should reveal snake witch</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1469">should reveal tournament province</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1782">should rustic village discard</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2747">should scavenger discard deck</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1525">should set aside cargo ship</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L889">should spend favor on cave dwellers</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1752">should take gold mine gold</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1537">should topdeck alchemist</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1531">should topdeck treasury</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L856">should topdeck with insignia</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L823">should topdeck with royal seal</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2083">should topdeck with tiara</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2268">should topdeck with travelling fair</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L838">should topdeck with way of seal</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2596">should trash action for death cart</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L2512">should trash hovel on victory</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L1048">should trash mining village</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/ai/base_ai.py#L989">use amphora now</a>
+</div></details>
+<details><summary>87 coin conditions in 28 files</summary><p>These rules read the current coin field. A condition can be an intentional reserve. When its purpose is affordability, check the live price and Coffers. Each numbered link opens the exact line.</p><div class="list">
+<div>genetic trainer &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/simulation/genetic_trainer.py#L468">468</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/simulation/genetic_trainer.py#L1228">1228</a></div>
+<div>bilbao seeds &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/bilbao_seeds.py#L142">142</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/bilbao_seeds.py#L144">144</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/bilbao_seeds.py#L171">171</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/bilbao_seeds.py#L181">181</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/bilbao_seeds.py#L201">201</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/bilbao_seeds.py#L237">237</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/bilbao_seeds.py#L239">239</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/bilbao_seeds.py#L290">290</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/bilbao_seeds.py#L292">292</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/bilbao_seeds.py#L297">297</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/bilbao_seeds.py#L332">332</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/bilbao_seeds.py#L334">334</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/bilbao_seeds.py#L469">469</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/bilbao_seeds.py#L484">484</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/bilbao_seeds.py#L698">698</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/bilbao_seeds.py#L719">719</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/bilbao_seeds.py#L720">720</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/bilbao_seeds.py#L768">768</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/bilbao_seeds.py#L775">775</a></div>
+<div>black cat and livery board seeds &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/black_cat_and_livery_board_seeds.py#L62">62</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/black_cat_and_livery_board_seeds.py#L80">80</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/black_cat_and_livery_board_seeds.py#L112">112</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/black_cat_and_livery_board_seeds.py#L146">146</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/black_cat_and_livery_board_seeds.py#L181">181</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/black_cat_and_livery_board_seeds.py#L243">243</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/black_cat_and_livery_board_seeds.py#L294">294</a></div>
+<div>calibration known best &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/calibration_known_best.py#L265">265</a></div>
+<div>cauldron curse &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/cauldron_curse.py#L78">78</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/cauldron_curse.py#L94">94</a></div>
+<div>chapel witch &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/chapel_witch.py#L15">15</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/chapel_witch.py#L21">21</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/chapel_witch.py#L22">22</a></div>
+<div>chapel witch test &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/chapel_witch_test.py#L15">15</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/chapel_witch_test.py#L24">24</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/chapel_witch_test.py#L25">25</a></div>
+<div>custom board strategy4 &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/custom_board_strategy4.py#L20">20</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/custom_board_strategy4.py#L28">28</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/custom_board_strategy4.py#L42">42</a></div>
+<div>hyderabad seeds &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/hyderabad_seeds.py#L48">48</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/hyderabad_seeds.py#L86">86</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/hyderabad_seeds.py#L124">124</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/hyderabad_seeds.py#L167">167</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/hyderabad_seeds.py#L200">200</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/hyderabad_seeds.py#L260">260</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/hyderabad_seeds.py#L297">297</a></div>
+<div>kolkata seeds &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/kolkata_seeds.py#L235">235</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/kolkata_seeds.py#L291">291</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/kolkata_seeds.py#L349">349</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/kolkata_seeds.py#L401">401</a></div>
+<div>lisbon festival bigmoney &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/lisbon_festival_bigmoney.py#L46">46</a></div>
+<div>lisbon investment rush &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/lisbon_investment_rush.py#L45">45</a></div>
+<div>lisbon watchtower topdeck &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/lisbon_watchtower_topdeck.py#L46">46</a></div>
+<div>lisbon wv peddler engine &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/lisbon_wv_peddler_engine.py#L47">47</a></div>
+<div>port moresby seeds &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/port_moresby_seeds.py#L191">191</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/port_moresby_seeds.py#L195">195</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/port_moresby_seeds.py#L271">271</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/port_moresby_seeds.py#L275">275</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/port_moresby_seeds.py#L332">332</a></div>
+<div>village smithy lab &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/village_smithy_lab.py#L16">16</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/village_smithy_lab.py#L22">22</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/village_smithy_lab.py#L24">24</a></div>
+<div>wharf bridge chapel village &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/wharf_bridge_chapel_village.py#L15">15</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/wharf_bridge_chapel_village.py#L28">28</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/wharf_bridge_chapel_village.py#L29">29</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/wharf_bridge_chapel_village.py#L30">30</a></div>
+<div>wharf wild hunt engine &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/wharf_wild_hunt_engine.py#L36">36</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/wharf_wild_hunt_engine.py#L62">62</a></div>
+<div>wizards lich engine &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/wizards_lich_engine.py#L31">31</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/dominion/strategy/strategies/wizards_lich_engine.py#L98">98</a></div>
+<div>bilbao best found &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/generated_strategies/bilbao_best_found.py#L60">60</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/generated_strategies/bilbao_best_found.py#L76">76</a></div>
+<div>black cat stockpile best found &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/generated_strategies/black_cat_stockpile_best_found.py#L44">44</a></div>
+<div>lisbon city engine &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/generated_strategies/lisbon_city_engine.py#L45">45</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/generated_strategies/lisbon_city_engine.py#L52">52</a></div>
+<div>siege engine evolved evolvedsiegeenginev11 &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/generated_strategies/siege_engine_evolved_evolvedsiegeenginev11.py#L12">12</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/generated_strategies/siege_engine_evolved_evolvedsiegeenginev11.py#L13">13</a></div>
+<div>siege engine evolved evolvedsiegeenginev1 20260212 230423 &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/generated_strategies/siege_engine_evolved_evolvedsiegeenginev1_20260212_230423.py#L12">12</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/generated_strategies/siege_engine_evolved_evolvedsiegeenginev1_20260212_230423.py#L13">13</a></div>
+<div>siege engine evolved evolvedsiegeenginev2 20260213 005730 &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/generated_strategies/siege_engine_evolved_evolvedsiegeenginev2_20260213_005730.py#L12">12</a></div>
+<div>strategy 20260212 094841 &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/generated_strategies/strategy_20260212_094841.py#L16">16</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/generated_strategies/strategy_20260212_094841.py#L18">18</a></div>
+<div>strategy 20260212 122221 &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/generated_strategies/strategy_20260212_122221.py#L25">25</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/generated_strategies/strategy_20260212_122221.py#L33">33</a></div>
+<div>wizards lich evolved 20260429 163005 &nbsp;<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/generated_strategies/wizards_lich_evolved_20260429_163005.py#L12">12</a>
+<a href="https://github.com/jss367/py-overlord/blob/bfb900d8b99263884b321dda315aa84d19c6a354/generated_strategies/wizards_lich_evolved_20260429_163005.py#L14">14</a></div>
+</div></details>
+<h2>Where fixes would help most</h2>
+<ol>
+<li><strong>Respect the player’s answer.</strong> Distinguish an explicit pass from an absent or invalid answer. Keep fixed heuristics available as defaults. Start with Throne Room, Cellar, Vassal and Mining Village.</li>
+<li><strong>Compare complete turns.</strong> Evaluate the exchange, remaining money, further gains and remaining Buys together. Reuse the simulator’s pricing and ending logic. Test the last Province, discounts, Coffers and a possible tie.</li>
+<li><strong>Give gains their own choices.</strong> Carry the source, destination and sacrificed card through each gain. Check the two conflicting purchase and free-gain priorities for every migrated effect.</li>
+<li><strong>Track what actually gets tried.</strong> Record which roles, purchase combinations and policy choices were proposed, skipped, changed or pruned. Protect a small number of distinct alternatives. Validate any change against fresh, seat-balanced games on multiple boards.</li>
+</ol>
+<h2 id="repeat">Reproduce the audit</h2>
+<p>Run these commands from the checkout containing the audit. The first command reports counts and writes a tab-separated review queue. The second prints the outcomes of the controlled decisions. The source links above point to the simulator before the audit was added.</p>
+<pre><code>python scripts/audit_strategy_limits.py --output strategy-limit-review.tsv
+PYTHONPATH=. python scripts/probe_strategy_limits.py</code></pre>
+<p>The scan reads tracked Python outside tests and the two audit scripts. It matches decision calls, named hook lookups, local selection and indexing operations, resource comparisons, rule constructors and candidate selection. It does not execute every branch or resolve arbitrary dynamic dispatch. Entries can overlap. Unmatched code may still constrain play.</p>
+<p>The replays use small hands, supplies and deck fragments to isolate decisions. They do not measure win rates or prove an optimal strategy. This report changes no game behavior.</p>
+<script>
+const query=document.querySelector('#query'), items=[...document.querySelectorAll('article')];
+const groups=[...document.querySelectorAll('details')];
+const normalized=text=>text.toLowerCase().replace(/[_’']/g,'');
+document.querySelector('#filter').hidden=false;
+query.addEventListener('input',()=>{
+  const term=normalized(query.value.trim());
+  const match=node=>normalized(node.textContent).includes(term);
+  let count=0;
+  for(const item of items){item.hidden=!match(item); if(!item.hidden)count++}
+  for(const heading of document.querySelectorAll('#items h2')){
+    let next=heading.nextElementSibling.nextElementSibling, show=false;
+    while(next && next.tagName==='ARTICLE'){show ||= !next.hidden; next=next.nextElementSibling}
+    heading.hidden=heading.nextElementSibling.hidden=!show;
+  }
+  let hits=0;
+  for(const group of groups){
+    const entries=[...group.querySelector('.list').children];
+    for(const entry of entries){entry.hidden=!match(entry); if(!entry.hidden)hits++}
+    group.hidden=entries.every(e=>e.hidden);
+    group.open=!!term && !group.hidden;
+  }
+  document.querySelector('#status').textContent=term ? count+' matching findings · '+hits+' source entries' : '';
+});
+</script>
+</main></body>
+</html>
