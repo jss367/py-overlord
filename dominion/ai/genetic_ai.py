@@ -56,12 +56,31 @@ class GeneticAI(AI):
         return hook(state, player, gained_card, choices) if hook else super().choose_gain_effect(state, player, gained_card, choices)
 
     def choose_free_gain(self, state, player, choices, context):
+        if context.source == "Butcher" and policy(self.strategy, "butcher").get("preserve_purchases"):
+            province = next((c for c in choices if c.name == "Province"), None)
+            if province:
+                return province
         hook = getattr(self.strategy, "choose_free_gain", None)
         if hook is not None:
             return hook(state, player, choices, context)
         return super().choose_free_gain(state, player, choices, context)
 
+    def choose_butcher_trash(self, state, choices):
+        if not policy(self.strategy, "butcher").get("preserve_purchases"):
+            return self.choose_card_to_trash(state, choices)
+        return tactical_defaults.province_upgrade(
+            state, state.current_player, choices, spend_coffers=True
+        )
+
     def choose_remodel_option(self, state, player, options):
+        if policy(self.strategy, "remodel").get("preserve_purchases"):
+            eligible = [(card, gain) for card, gains in options for gain in gains if gain.name == "Province"]
+            material = tactical_defaults.province_upgrade(
+                state, player, [c for c, _ in eligible], spend_coffers=False
+            )
+            if material is not None:
+                return next(pair for pair in eligible if pair[0] is material)
+            # Remodel is mandatory. Fall through to its usual trash and gain rules.
         hook = getattr(self.strategy, "choose_remodel_option", None)
         if hook is not None:
             return hook(state, player, options)

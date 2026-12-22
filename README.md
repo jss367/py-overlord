@@ -89,6 +89,18 @@ both versions before loading a benchmark opponent.
 PYTHONPATH=. python scripts/benchmark_blind_search.py --compare-draw --board butcher_sentry --seed 501 --games 6000 --validation-pairs 500 --test-pairs 500 --workers 8
 ```
 
+### Test how a draw deck finishes
+
+The default search tests extra purchases and Province upgrades when a draw
+deck reaches adaptive refinement. It plays each variation against its parent
+before the finals, using the existing game budget. Use `--no-scoring-plans`
+to replay the earlier draw search. [The results and reproduction commands](reports/strategies/discovering-draw-engines.html#two-provinces)
+include the independent matches against both hand-built players.
+
+```bash
+PYTHONPATH=. python scripts/benchmark_blind_search.py --compare-scoring --board butcher_sentry --seed 701 --games 6000 --validation-pairs 500 --test-pairs 500 --workers 8
+```
+
 ### Compare adaptive and fixed refinement
 
 With `--search-games`, the two adaptive rounds use up to 5% and 4% of the

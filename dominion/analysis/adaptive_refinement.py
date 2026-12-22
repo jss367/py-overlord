@@ -2,7 +2,7 @@
 
 from copy import deepcopy
 from dataclasses import replace
-from itertools import islice
+from itertools import chain, islice
 
 from dominion.analysis.card_capabilities import kingdom_capabilities
 from dominion.analysis.challengers import (
@@ -10,6 +10,7 @@ from dominion.analysis.challengers import (
     plan_candidate,
     parameter_variants,
 )
+from dominion.analysis.scoring_plans import scoring_plans
 from dominion.analysis.strategy_library import BASE_SUPPLY_CARDS
 from dominion.simulation.adversarial_league import genome_signature
 from dominion.strategy.enhanced_strategy import EnhancedStrategy, PriorityRule as Rule
@@ -59,6 +60,11 @@ def _support_variants(board, parent):
     """Add a complementary pile to a money, interaction or simple engine deck."""
     cards = kingdom_capabilities(board.kingdom_cards)
     owned = {r.card for r in parent.player.gain_priority}
+    # Keep intentionally gain-only finishers out of the opening buy order.
+    policies = parent.player.card_decision_policies or {}
+    for rule in parent.player.free_gain_priority or ():
+        if rule.card in cards and cards[rule.card].province_upgrade in policies:
+            owned.add(rule.card)
     options = [
         c
         for c in cards.values()
@@ -131,12 +137,13 @@ def variants(board, parent, rng):
         yield from _support_variants(board, parent)
 
 
-def refine_finalists(board, parents, previous, stage, pairs, rng):
+def refine_finalists(board, parents, previous, stage, pairs, rng, *, scoring=True):
     """Let one new deck earn an extra seat. Never displace an original finalist."""
     seen = {genome_signature(c.player) for c in previous}
 
-    def fresh(parent):
-        for child in variants(board, parent, rng):
+    def fresh(parent, *, initial=False):
+        trials = scoring_plans(board, parent) if scoring and initial else ()
+        for child in chain(trials, variants(board, parent, rng)):
             key = genome_signature(child.player)
             if key not in seen:
                 seen.add(key)
@@ -144,7 +151,7 @@ def refine_finalists(board, parents, previous, stage, pairs, rng):
 
     # Give the leader five trials and a distinct approach three. Reuse spare
     # slots when one family has fewer reachable edits.
-    streams = [(parent, fresh(parent)) for parent in parents[:2]]
+    streams = [(parent, fresh(parent, initial=True)) for parent in parents[:2]]
     probes = []
     for parent, stream in streams:
         probes.extend(

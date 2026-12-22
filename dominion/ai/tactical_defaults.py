@@ -578,3 +578,47 @@ def torturer_should_discard(state, player):
         or c in terminals[budget:]
         for c in picks
     )
+
+
+def province_upgrade(state, player, materials, *, spend_coffers):
+    """Find a Province gain worth more than keeping the hand for purchases.
+
+    Remodel supplies legal materials. Butcher adds two Coffers before asking
+    and pays the live price difference from the same pool used for purchases.
+    Estimate the turn using printed Treasure income and current Buys only.
+    """
+    from dominion.cards.registry import get_card
+
+    left = state.supply.get("Province", 0)
+    if not left or state.top_supply_card("Province") != "Province":
+        return None
+    target = get_card("Province")
+    price = state.get_card_cost(player, target)
+
+    def coins(card):
+        return card.stats.coins if state.is_treasure(card) else 0
+
+    cash = player.coins + player.coin_tokens + sum(coins(c) for c in player.hand)
+
+    def purchases(money, supply):
+        affordable = money // price if price else supply
+        return min(player.buys, supply, affordable)
+
+    ordinary = purchases(cash, left)
+    best = None
+    best_score = None
+    for card in materials:
+        if card is None or card.name == target.name:
+            continue
+        fee = max(0, price - state.get_card_cost(player, card)) if spend_coffers else 0
+        if fee > player.coin_tokens:
+            continue
+        remaining = cash - fee - coins(card)
+        extra = 1 + purchases(remaining, left - 1) - ordinary
+        net = extra * target.stats.vp - card.get_victory_points(player)
+        if net <= 0:
+            continue
+        score = (net, remaining, -fee)
+        if best_score is None or score > best_score:
+            best_score, best = score, card
+    return best

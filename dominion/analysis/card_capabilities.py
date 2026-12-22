@@ -53,6 +53,8 @@ class CardCapabilities:
     trash_for_villagers: bool = False
     gain_villager: bool = False
     gain_cheaper_card: bool = False
+    # Can exchange a card in hand for a Province during the Action phase.
+    province_upgrade: str | None = None
 
 
 # Hand-annotated corrections for cards whose CardStats misrepresent their
@@ -132,7 +134,8 @@ _PLAN_ROLES = {
     "Workshop": dict(gain_limit=4),
     "Anvil": dict(gain_limit=4),
     "Artisan": dict(is_gainer=True, gain_limit=5),
-    "Butcher": dict(is_gainer=True, is_trasher=True, coins=2),
+    "Butcher": dict(is_gainer=True, is_trasher=True, coins=2, province_upgrade="butcher"),
+    "Remodel": dict(province_upgrade="remodel"),
     "Candlestick Maker": dict(coins=1),
     "Armory": dict(gain_limit=4),
     "Sculptor": dict(gain_limit=4),

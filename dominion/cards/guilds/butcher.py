@@ -20,7 +20,9 @@ class Butcher(Card):
         if not player.hand:
             return
 
-        trashed = player.ai.choose_card_to_trash(game_state, [*player.hand, None])
+        # Keep paid upgrades separate from ordinary trashing decisions.
+        choose = getattr(player.ai, "choose_butcher_trash", player.ai.choose_card_to_trash)
+        trashed = choose(game_state, [*player.hand, None])
         if trashed is None or trashed not in player.hand:
             return
         player.hand.remove(trashed)
