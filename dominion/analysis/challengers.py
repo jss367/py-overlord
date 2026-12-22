@@ -8,6 +8,7 @@ import random
 from dominion.analysis.card_capabilities import kingdom_capabilities
 from dominion.analysis.deck_plans import DeckPlan, compile_plan, deck_plans
 from dominion.analysis.engine_archetypes import build_engine_seeds
+from dominion.analysis.engine_plans import compiled_engines
 from dominion.analysis.seed_genomes import build_seed_genomes
 from dominion.analysis.strategy_library import BASE_SUPPLY_CARDS
 from dominion.boards.loader import BoardConfig
@@ -233,7 +234,7 @@ def diverse_leaders(ranked, count):
     return picked + list(islice(rest, count - len(picked)))
 
 
-def refinements(board, ranked, rng, *, classic=False):
+def refinements(board, ranked, rng, *, classic=False, expanded=True):
     """Combine successful purchases, tune scoring and revisit live seed settings."""
     yield from diverse_leaders(ranked, 10)
     focal = {}
@@ -261,3 +262,9 @@ def refinements(board, ranked, rng, *, classic=False):
         for parent in diverse_leaders(plans, 4):
             for variant in parent.plan.variants(rng):
                 yield _candidate(board, variant)
+
+        # Give complete, interdependent builds a trial even if none of the
+        # individual cards reached the top of the opening screen.
+        if expanded:
+            for family, focus, player in compiled_engines(board):
+                yield Candidate(family, player.description, player, focal=focus)

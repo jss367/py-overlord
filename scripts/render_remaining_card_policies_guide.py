@@ -82,7 +82,7 @@ def render():
 <p>The corrected inherited strategy compares actual points with a conservative threshold of three names, discounted to two when the weakest live Treasure name is repeated. Copper is the weakest name when present; otherwise printed cost and name break ties. This preserves the legacy decisions on ordinary Treasure hands without pretending to remove a hand card. Tests exhaust ordinary Copper/Silver/Gold/Investment multisets through six cards. Explicit mode overrides still take precedence. The old Treasure-selection method remains callable for compatibility and is documented as unused by the card engine; the historical keyword spelling of the self-trash flag remains accepted.</p>
 <p>Counting two real points does not by itself prove that cashing out now is best. The screen separately varies a uniform three-name rule, two-name rule, buy-breakpoint protection, Treasure play order, mandatory hand-trash priorities, future junk retention, excessive-copy cash-out and closing points. The latter three are separate ablations; they are not bundled with the hand-trash change. The corrected compatibility policy was the predeclared production candidate, locked before fresh validation. No diagnostic late-only policy is promoted.</p>
 <h2>Finite settings available to search</h2>
-<p><code>card_decision_policies=None</code> inherits; <code>{}</code> declares no family overrides and remains distinct in signatures and exports. An omitted field inherits that family's fallback. The complete finite vocabulary is below. Unknown keys, out-of-domain values and bool/integer substitutions are rejected. Configuring a Watchtower family enables its fallback hand and terminal limits of eight and six unless explicitly set.</p>''']
+<p><code>card_decision_policies=None</code> inherits; <code>{}</code> declares no family overrides and remains distinct in signatures and exports. An omitted field inherits that family's fallback. The table lists the settings available during this study. Unknown keys, out-of-domain values and bool/integer substitutions are rejected. Configuring a Watchtower family enables its fallback hand and terminal limits of eight and six unless explicitly set.</p>''']
     meanings = {
         'watchtower': 'Keep Copper below owned live-Treasure printed income; minimum gain cost for topdeck; terminal-Action ownership and current hand limits.',
         'clerk': 'Prefer non-Action/non-Treasure Victory cards for the victim topdeck; choose whether to play the start-turn reaction.',
@@ -90,7 +90,11 @@ def render():
         'bounty_hunter': 'Prefer fresh eligible names; prioritize a +$3 crossing the selected buy price after losing the exiled card; retain useful names at or below the owned-copy threshold. Junk and Victory names remain eligible.',
         'gain_order': 'Prefer one available simultaneous-effect kind; all remaining effects retain the legal fallback order.',
     }
-    body.append(table(('Family', 'Allowed parameter values', 'Meaning'), [(family, '; '.join(f'{k} = {v}' for k, v in fields.items()), meanings[family]) for family, fields in POLICY_DOMAINS.items()]))
+    # The retained experiments predate later policies such as Squire.
+    body.append(table(('Family', 'Allowed parameter values', 'Meaning'), [
+        (family, '; '.join(f'{k} = {v}' for k, v in POLICY_DOMAINS[family].items()), meaning)
+        for family, meaning in meanings.items()
+    ]))
     body += ['''<p>Typed genome promotion, compilation, synchronization, native mutation and crossover preserve nullable settings and copy mappings without aliasing. Python export and strategy discovery retain settings and card references. Explicit Bounty Hunter exile priorities and custom callable hooks remain authoritative. Existing purchase, supply-play, free-gain and trash rules are independent; arbitrary Python functions are not converted into genes. Income breakpoints use printed money in the current live-Treasure hand, not a forecast of all future Action effects.</p>
 <pre>strategy.card_decision_policies = {
     "gain_order": {"first": "sheepdog"},

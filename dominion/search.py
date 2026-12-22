@@ -67,6 +67,7 @@ class Search:
         blind=False,
         classic=False,
         money_shortlist=False,
+        original_plans=False,
         search_games=None,
     ):
         if seed < 0 or not 1 <= pairs <= 10000:
@@ -80,6 +81,7 @@ class Search:
         if money_shortlist and not self.blind_playoff:
             raise ValueError("--money-shortlist requires --blind without --classic")
         self.use_rivals = self.blind_playoff and not money_shortlist
+        self.expanded = not (classic or money_shortlist or original_plans)
         self.playoff = None
         self.budget = None
         if search_games is not None:
@@ -201,7 +203,11 @@ class Search:
         )
         screened = self.rank("Screen", initial, reference, 1)
         expanded = refinements(
-            self.board, [c for c, _ in screened], self.rng, classic=self.classic
+            self.board,
+            [c for c, _ in screened],
+            self.rng,
+            classic=self.classic,
+            expanded=self.expanded,
         )
         ranked = self.rank("Refine", expanded, reference, 2)
         # Automatic lookup can also end up with only the money baseline.
@@ -253,6 +259,7 @@ def run(
     blind=False,
     classic=False,
     money_shortlist=False,
+    original_plans=False,
     search_games=None,
 ):
     """Write a runnable challenger, full selection record and promotion decision."""
@@ -271,6 +278,7 @@ def run(
             blind=blind,
             classic=classic,
             money_shortlist=money_shortlist,
+            original_plans=original_plans,
             search_games=search_games,
         )
         if blind:
@@ -294,6 +302,7 @@ def run(
             blind=blind,
             classic=classic,
             money_shortlist=money_shortlist,
+            expanded=search.expanded,
             playoff=search.playoff,
             seed=seed,
             pairs=pairs if search_games is None else None,
@@ -376,15 +385,21 @@ def main():
         action="store_true",
         help="Use the board and a money control only, with no library lookup",
     )
-    parser.add_argument(
+    replay = parser.add_mutually_exclusive_group()
+    replay.add_argument(
         "--classic",
         action="store_true",
         help="Replay the original challenger generator and ranking",
     )
-    parser.add_argument(
+    replay.add_argument(
         "--money-shortlist",
         action="store_true",
         help="Replay the earlier blind ranking with only Big Money before the finals",
+    )
+    replay.add_argument(
+        "--original-plans",
+        action="store_true",
+        help="Use the earlier deck generator while keeping rival evaluation",
     )
     parser.add_argument(
         "--search-games",
@@ -402,6 +417,7 @@ def main():
         ("blind-" if args.blind else "")
         + ("classic-" if args.classic else "")
         + ("money-" if args.money_shortlist else "")
+        + ("original-" if args.original_plans else "")
         + f"seed-{args.seed}"
     )
     run(
@@ -415,6 +431,7 @@ def main():
         blind=args.blind,
         classic=args.classic,
         money_shortlist=args.money_shortlist,
+        original_plans=args.original_plans,
         search_games=args.search_games,
     )
     print(f"Results in {output}")
