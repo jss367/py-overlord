@@ -118,6 +118,8 @@ _PLAN_ROLES = {
     "Workshop": dict(gain_limit=4),
     "Anvil": dict(gain_limit=4),
     "Artisan": dict(is_gainer=True, gain_limit=5),
+    "Butcher": dict(is_gainer=True, is_trasher=True, coins=2),
+    "Candlestick Maker": dict(coins=1),
     "Armory": dict(gain_limit=4),
     "Sculptor": dict(gain_limit=4),
     "Engineer": dict(is_gainer=True, gain_limit=4),

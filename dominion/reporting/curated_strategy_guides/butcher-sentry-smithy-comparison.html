@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One Smithy or Two on the Butcher and Sentry Board?</title>
+<title>How Butcher and Smithy Beat Single Smithy</title>
 <style>
 * { box-sizing: border-box }
 body { margin: 0; background: #fbfaf5; color: #1d342e; font: 1rem/1.6 system-ui, sans-serif }
@@ -38,20 +38,102 @@ code { overflow-wrap: anywhere }
 <main>
 <nav><a href="index.html">Strategy index</a><a href="../boards/butcher-sentry.html">All ten piles</a><a href="double-smithy.html">Double Smithy rules</a></nav>
 <header>
-<h1>One Smithy or two on the Butcher and Sentry board?</h1>
-<p><strong>Buy one Smithy.</strong> It won 2,102 of 4,000 games against Double Smithy. A second copy makes it easier to draw a Smithy each turn. The catch is that both decks have just one Action. If the first Smithy draws the second, it sits unused in your hand.</p>
+<h1>How Butcher and Smithy beat single Smithy</h1>
+<p><strong>Buy one Butcher and one Smithy.</strong> Together they scored 63.6% against the original single-Smithy deck over 4,000 games. The same matchup scored 63.36% in another 4,000 games. Both players took the first turn equally often.</p>
 </header>
-<h2>How to play</h2>
-<p>On a <strong>$4/$3</strong> opening, buy Smithy and Silver in whichever order the hands allow. On <strong>$5/$2</strong>, buy Smithy and pass on $2. Use the same opening in either seat.</p>
-<p>Play Smithy when you draw it, then play your Treasures. Buy the first available card that fits these rules.</p>
+<h2>What to buy</h2>
+<p>Open <strong>Smithy and Silver on $4/$3</strong> in either order. On <strong>$5/$2</strong>, buy Butcher and pass on $2. Play Butcher when both Actions are in hand. Play Smithy when it’s the only Action.</p>
 <ol>
-<li><strong>Province</strong> whenever you have $8 or more.</li>
-<li><strong>Duchy</strong> at $5–$7 with four or fewer Provinces left. With two or fewer Provinces left, take <strong>Estate</strong> at $2–$4.</li>
-<li><strong>Gold</strong> at $6–$7. Take your first <strong>Smithy</strong> at $4–$5 if you still need it.</li>
-<li><strong>Silver</strong> with any remaining $3–$5 hand. Pass below $3.</li>
+<li><strong>Buy Province</strong> whenever you can afford it. With four or fewer Provinces left, take Duchy on $5–$7. With two or fewer left, take Estate on $2–$4.</li>
+<li><strong>Build with Gold</strong> on $6–$7. On $5, get your first Butcher. If you reach $6 before you own Butcher, take Gold and wait for a $5 hand.</li>
+<li><strong>Buy your first Smithy</strong> on $4, or on $5 if you have Butcher. Take Silver on other $3–$5 hands. Pass below $3 until it’s time for Estates.</li>
 </ol>
-<p>For example, with $5 and a Smithy already in your deck, buy Silver while five Provinces remain. Once the fourth Province sells, the same hand buys a Duchy.</p>
-<h2>What the games showed</h2>
+<h2>When to use Butcher</h2>
+<p>Add two Coffers, then count the coins in hand and all your Coffers. <strong>If you already have $8, buy Province and keep the Gold.</strong> Otherwise, use the first applicable trade below. The replacement goes to your discard pile and you still have your buy.</p>
+<ul>
+<li>With six or fewer Provinces left, turn Gold into Province for two Coffers.</li>
+<li>With five or fewer Provinces left and less than $5 available, turn Silver into Duchy for two Coffers.</li>
+<li>With more than two Provinces left, turn Estate into Silver for one Coffer. With three to five Provinces left and at least three Coffers, prefer a Duchy. If you can reach a Province with the trade, take it first.</li>
+</ul>
+<p>For example, early in the game a hand of Butcher, Estate and three Coppers can gain Silver, then spend the three Coppers and the remaining Coffer to buy Smithy. If you already own Smithy, buy Silver and bank the Coffer.</p>
+<h2>Both searches found Butcher</h2>
+<p>The search against the strategy library chose Butcher with Smithy after 8,568 selection games. It scored 64.05% against Double Smithy in 2,000 validation games. The search without the library chose Butcher with up to three Laboratories in 6,000 selection games, then scored 81.98% against Big Money Late Points in 2,000 games. The Laboratory player opens Silver and Silver on $4/$3 and plays Laboratory before Butcher.</p>
+<p>Both searches saved their choices before the following comparisons. Single Smithy is the previous recommendation, which buys Gold ahead of a single Smithy and otherwise takes Silver until it can score.</p>
+<table>
+<thead><tr><th scope="col">First deck vs. opponent</th><th scope="col">Games</th><th scope="col">Win share</th><th scope="col">95% interval</th></tr></thead>
+<tbody>
+<tr><th scope="row">Butcher and Smithy vs. single Smithy</th><td>4,000</td><td><strong>63.60%</strong></td><td>62.21–64.99%</td></tr>
+<tr><th scope="row">Butcher and Laboratory vs. single Smithy</th><td>4,000</td><td>58.61%</td><td>57.08–60.14%</td></tr>
+<tr><th scope="row">Butcher and Smithy vs. Butcher and Laboratory</th><td>4,000</td><td>55.48%</td><td>54.00–56.95%</td></tr>
+<tr><th scope="row">Butcher and Smithy vs. single Smithy, repeat</th><td>4,000</td><td>63.36%</td><td>61.99–64.73%</td></tr>
+</tbody>
+</table>
+<p class="note">The first three rows used the same 2,000 fresh seeds, each played once per seat. The repeat used another 2,000 seeds and the original saved opponent. A win scores one, a tie scores half. Each 95% confidence interval uses a Student’s t distribution over the paired scores for that matchup. No game reached the turn limit. The intervals measure shuffle variation for these fixed decks. Repeating the search itself could produce different decks.</p>
+<h2>Which decisions mattered?</h2>
+<p>In 2,000 games each against single Smithy on the same shuffles, the full plan scored <strong>62.23%</strong>. Allowing only Estates to be trashed scored <strong>61.65%</strong>. Keeping the Coffers and never trashing scored <strong>55.65%</strong>.</p>
+<p>In direct play the full plan scored 57.25% against the Coffers-only player, but just 49.63% against the Estate-only player (95% interval 48.61–50.64%). The evidence supports using Butcher to improve Estates. It gives no clear edge to the extra Gold and Silver trades. For a simpler game, keep your Treasures.</p>
+<p>Two other plans bought Gold first and aimed for four Laboratories. Adding one Sentry scored 37.2% against single Smithy, and adding one Throne Room scored 9.25%, each in 2,000 games. Those particular purchase orders fell behind. The tests leave open other ways to build with these cards.</p>
+<h2>Why the earlier search missed it</h2>
+<p>The old search chose Smithy for its three-card draw. With no Village to supply extra Actions, it skipped the draw engine entirely, overlooking Laboratory’s extra Action. It tested Butcher with generic trash priorities and never tried exactly one Butcher with one Smithy. It also let Butcher gain twice for one trash. The earlier single-gain check fixed the rule for that run but left the same limited plans in place.</p>
+<p>The revised search tries draw cards that replace their Action, pairing them with a card that trashes or replays cards. It also tries Butcher alone and with each kind of draw, separates gains from purchases and checks whether the hand can already buy a Province. The simulator now gives one replacement per trash as specified in the <a href="https://www.riograndegames.com/wp-content/uploads/2024/02/CornucopiaGuilds.pdf#page=4">publisher’s Butcher rules</a>. The player spends the minimum Coffers needed for the selected card. The two searches used the same seeds as before. The new proposals were informed by exploratory games on this board.</p>
+<details>
+<summary>Reproduce the new comparisons</summary>
+<p>From the repository root, run both searches with standard two-player starting decks. The first exports the recommended player to <code>reports/search/butcher_sentry/seed-61/strategy.py</code>. The second writes the Laboratory player under <code>blind-seed-501/</code>.</p>
+<pre>python -m dominion.search --board boards/butcher_sentry.txt \
+  --seed 61 --pairs 12 --validation-pairs 1000 --workers 12
+
+python -m dominion.search --board boards/butcher_sentry.txt --blind \
+  --seed 501 --search-games 6000 --validation-pairs 1000 --workers 12</pre>
+<p>Save the following as <code>compare_butcher.py</code> at the repository root and run <code>python compare_butcher.py</code>. The script reconstructs the original single-Smithy rules, verified to match the earlier saved player. It prints the three initial comparisons, the seven checks on shared shuffles, then the independent repeat.</p>
+<pre>from copy import deepcopy
+from runpy import run_path
+
+from dominion.analysis.challenge_matches import play_matches, verdict
+from dominion.analysis.challengers import _money
+from dominion.analysis.deck_plans import compile_plan, deck_plans
+from dominion.boards.loader import load_board
+from dominion.simulation.strategy_battle import StrategyBattle
+
+
+def load(folder):
+    path = f"reports/search/butcher_sentry/{folder}/strategy.py"
+    return run_path(path)["create_recommendation"]()
+
+
+def compare(battle, games, seed, pairs):
+    results = play_matches(battle, games, first_seed=seed, pairs=pairs)
+    for (left, right), result in zip(games, results, strict=True):
+        print(left.name, "vs.", right.name, verdict(result))
+
+
+if __name__ == "__main__":
+    board = load_board("boards/butcher_sentry.txt")
+    one = _money(board, "Smithy", 1, False).player
+    smithy, lab = load("seed-61"), load("blind-seed-501")
+    one.name, smithy.name, lab.name = "Smithy", "Butcher Smithy", "Butcher Laboratory"
+    estates = deepcopy(smithy)
+    estates.name = "Trash only Estates"
+    estates.trash_priority = [r for r in smithy.trash_priority if r.card == "Estate"]
+    cash = deepcopy(smithy)
+    cash.name = "Coffers only"
+    cash.trash_priority = []
+    controls = [smithy, estates, cash]
+    for helper in ("Sentry", "Throne Room"):
+        plan = next(p for p in deck_plans(board)
+                    if p.build == ((helper, 1), ("Laboratory", 4)))
+        deck = compile_plan(board, plan)
+        deck.name = helper + " Laboratory"
+        controls.append(deck)
+    with StrategyBattle(board_config=board, workers=12, log_frequency=0) as battle:
+        compare(battle, [(smithy, one), (lab, one), (smithy, lab)], 81000000, 2000)
+        compare(battle, [(p, one) for p in controls] +
+                [(smithy, estates), (smithy, cash)], 82000000, 1000)
+        compare(battle, [(smithy, one)], 83000000, 2000)</pre>
+</details>
+<details>
+<summary>Original results and reproduction commands</summary>
+<p>These results predate the revised search and Butcher implementation. Use <a href="https://github.com/jss367/py-overlord/tree/dd7ec9a5">revision dd7ec9a5</a> in a separate checkout for the commands in this section. The original recommendation still wins the narrower comparison against Double Smithy.</p>
+<h2>Earlier Smithy comparison</h2>
 <table>
 <thead><tr><th scope="col">Matchup</th><th scope="col">Wins</th><th scope="col">Win rate</th><th scope="col">95% interval</th></tr></thead>
 <tbody>
@@ -62,9 +144,9 @@ code { overflow-wrap: anywhere }
 </table>
 <p class="note">Wins belong to the first deck listed. Each pair used the same shuffle seed with seats reversed. The 95% confidence intervals use the average result of each pair. Both decks faced Big Money Late Points on the same 1,000 pairs. All games in the table finished with a winner before the turn limit.</p>
 <p>The library search used 6,864 selection games and kept Double Smithy. Its challenger added a priority list for free gains. Neither deck could gain cards that way, so each won exactly half of 2,000 validation games. A separate search without the library used 6,000 selection games and chose one Smithy. The one-Smithy and two-Smithy decks then played each other on 2,000 fresh pairs of shuffles.</p>
-<p><strong>How much does Butcher matter?</strong> The simulator can award two cards for one trash. The <a href="https://www.riograndegames.com/wp-content/uploads/2024/02/CornucopiaGuilds.pdf#page=4">printed rule</a> allows one gain. Replaying both searches with a single gain and paying only the required Coffers changed individual Butcher results but left both recommendations unchanged. None of the three decks in the table buys Butcher. The results apply to the tested decks. A different approach to Butcher could still be competitive.</p>
+<p><strong>How much does Butcher matter?</strong> The simulator in that revision could award two cards for one trash. The <a href="https://www.riograndegames.com/wp-content/uploads/2024/02/CornucopiaGuilds.pdf#page=4">printed rule</a> allows one gain. Replaying both searches with a single gain and paying only the required Coffers changed individual Butcher results but left both recommendations unchanged. None of the three decks in the table buys Butcher. Those runs kept the original trash priorities, so they missed the new Butcher plans.</p>
 <details>
-<summary>Reproduce the searches and head-to-head games</summary>
+<summary>Reproduce the earlier searches and head-to-head games</summary>
 <p>From the repository root, run both searches on the standard two-player board with seven Coppers and three Estates per player. Each command saves its player, selection record and results under <code>reports/search/butcher_sentry/</code>.</p>
 <pre>python -m dominion.search --board boards/butcher_sentry.txt \
   --seed 61 --pairs 12 --validation-pairs 1000 --workers 10
@@ -93,7 +175,7 @@ if __name__ == "__main__":
         print(verdict(control), flush=True)</pre>
 </details>
 <details>
-<summary>Repeat the single-gain check for Butcher</summary>
+<summary>Repeat the earlier single-gain check for Butcher</summary>
 <p>This check is specific to this board, where all costs are in coins. It keeps the existing trash and card selection rules, offers one gain within reach of the available Coffers and spends the price difference. Save the code as <code>single_gain.py</code> at the repository root and run <code>python single_gain.py</code>. The change lasts only for these runs. Compare each exported <code>strategy.py</code> with the original from the same seed.</p>
 <pre>"""One-gain check for the coin-only Butcher/Sentry board."""
 from dominion.cards.guilds.butcher import Butcher
@@ -131,6 +213,7 @@ if __name__ == '__main__':
         run('boards/butcher_sentry.txt', f'reports/search/butcher_sentry/one-gain-{seed}',
             seed=seed, blind=blind, search_games=6000 if blind else None,
             pairs=12, validation_pairs=1000, workers=10)</pre>
+</details>
 </details>
 </main>
 </body>

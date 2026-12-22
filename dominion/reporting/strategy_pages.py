@@ -52,11 +52,11 @@ class CuratedStrategyGuide:
 CURATED_STRATEGY_GUIDES = (
     CuratedStrategyGuide(
         filename="butcher-sentry-smithy-comparison.html",
-        display_name="One Smithy or Two on the Butcher and Sentry Board?",
-        description="Opening buys, when to take points, and how the two Smithy decks fared against each other and Big Money.",
+        display_name="How Butcher and Smithy Beat Single Smithy",
+        description="When to take Butcher, when to keep the Coffers and how two different draw cards performed against the original Smithy deck.",
         kingdom_cards=("Candlestick Maker", "Vassal", "Bureaucrat", "Gardens", "Smithy",
                        "Throne Room", "Butcher", "Laboratory", "Sentry", "Artisan"),
-        source_label="Two strategy searches and 4,000 head-to-head games with starting seats reversed",
+        source_label="Two strategy searches and two independent 4,000-game comparisons with the original player",
         strategy_slugs=("double-smithy",),
     ),
     CuratedStrategyGuide(
@@ -741,6 +741,7 @@ def _humanize_condition_node(node: ast.AST) -> str:
         "actions_in_hand": "Actions in hand",
         "terminals_in_hand": "Terminal Actions in hand",
         "treasures_in_hand": "Treasures in hand",
+        "projected_coins": "Coins including Coffers and Treasures in hand",
         "excess_actions": "Spare Actions",
         "empty_piles": "Empty Supply piles",
         "deck_size": "Deck size",

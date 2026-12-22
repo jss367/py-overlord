@@ -160,3 +160,56 @@ def test_benchmark_plays_exported_fallback_on_fresh_common_shuffles(
     benchmark.evaluate(tmp_path, 1, 501, 3000, 100, 150, cases=cases)
     (row,) = json.loads((tmp_path / "summary.json").read_text())["results"]
     assert row["change_interval"] == [0.5, 0.5]
+
+
+def test_no_village_keeps_draw_that_replaces_its_action():
+    board = BoardConfig(["Throne Room", "Smithy", "Sentry", "Laboratory"])
+    plans = list(deck_plans(board))
+    assert plans == list(deck_plans(BoardConfig(board.kingdom_cards[::-1])))
+    pairs = {
+        plan.build: compile_plan(board, plan)
+        for plan in plans if plan.family == "Draw engine" and len(plan.build) == 2
+    }
+    assert (("Sentry", 1), ("Laboratory", 4)) in pairs
+    throne = pairs[(("Throne Room", 1), ("Laboratory", 4))]
+    assert [r.card for r in throne.action_priority] == ["Throne Room", "Laboratory"]
+
+
+def test_butcher_upgrades_survive_refinement_export_and_play(tmp_path):
+    board = BoardConfig(["Butcher", "Smithy", "Laboratory"])
+    money = money_control(board)
+    rng = random.Random(42)
+    seeds = list(opening_candidates(board, money, rng))
+    partners = {
+        tuple(rule.card for rule in c.player.action_priority)
+        for c in seeds if c.family == "Butcher upgrades"
+    }
+    assert {("Butcher",), ("Laboratory", "Butcher"), ("Butcher", "Smithy")} <= partners
+    assert not any(
+        c.family == "Butcher upgrades"
+        for c in opening_candidates(board, money, rng, classic=True)
+    )
+    initial = {genome_signature(seed.player) for seed in seeds}
+    policy = next(
+        c.player for c in refinements(board, seeds, rng)
+        if c.family == "Butcher upgrades"
+        and [r.card for r in c.player.action_priority] == ["Butcher", "Smithy"]
+        and genome_signature(c.player) not in initial
+    )
+    saved = search.save_strategy_as_python(
+        policy, tmp_path / "butcher.py", "Upgrades", clean_for_publication=False
+    )
+    assert genome_signature(saved) == genome_signature(policy)
+    state, me = make_state(saved, names=("Province", "Duchy", "Gold", "Silver"))
+    state.supply["Province"] = 4
+    me.hand = [get_card("Gold"), get_card("Silver"), get_card("Copper")]
+    # $6 in hand and two new Coffers already buy Province. With $5 in hand
+    # instead, the same Gold should be turned into a Province directly.
+    get_card("Butcher").play_effect(state)
+    assert me.coin_tokens == 2 and not state.trash
+    me.coin_tokens = 0
+    me.hand.pop()
+    get_card("Butcher").play_effect(state)
+    assert [c.name for c in state.trash] == ["Gold"]
+    assert me.gained_cards_this_turn == ["Province"]
+    assert me.coin_tokens == 0
