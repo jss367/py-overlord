@@ -23,7 +23,7 @@ class CamelTrain(Card):
         # Choose a non-Victory card from supply with at least 1 in pile.
         candidates = []
         for name, count in game_state.supply.items():
-            if count <= 0:
+            if count <= 0 or name in game_state.non_supply_pile_names:
                 continue
             try:
                 card = get_card(name)
@@ -35,9 +35,9 @@ class CamelTrain(Card):
         if not candidates:
             return
 
-        # Prefer most expensive non-Victory (Gold strongest)
-        candidates.sort(key=lambda c: (c.cost.coins, c.name), reverse=True)
-        chosen = candidates[0]
+        chosen = player.ai.choose_camel_train_exile(game_state, player, list(candidates))
+        if chosen not in candidates:
+            chosen = candidates[0]
         game_state.supply[chosen.name] -= 1
         player.exile.append(chosen)
         game_state.notify_supply_removal(chosen.name)

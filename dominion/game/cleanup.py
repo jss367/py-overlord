@@ -530,6 +530,7 @@ def _finish_turn(
     player.sailor_play_uses = 0
     player.corsair_trashed_this_turn = False
     player.cards_trashed_last_turn = player.cards_trashed_this_turn
+    state.last_non_wayfarer_gain = None
     # Rotate gain history for Smugglers.
     player.gained_cards_last_turn = list(getattr(player, "gained_cards_this_turn", []))
     player.gained_cards_this_turn = []

@@ -51,6 +51,42 @@ class GeneticAI(AI):
         hook = getattr(self.strategy, "choose_gain_effect", None)
         return hook(state, player, gained_card, choices) if hook else super().choose_gain_effect(state, player, gained_card, choices)
 
+    def choose_displace_exile(self, state, player, choices):
+        hook = getattr(self.strategy, "choose_displace_exile", None)
+        if hook is not None:
+            return hook(state, player, choices)
+        return super().choose_displace_exile(state, player, choices)
+
+    def should_discard_for_hunting_lodge(self, state, player):
+        hook = getattr(self.strategy, "should_discard_for_hunting_lodge", None)
+        if hook is not None:
+            return hook(state, player)
+        return super().should_discard_for_hunting_lodge(state, player)
+
+    def should_discard_exiled_copies(self, state, player, gained_card):
+        hook = getattr(self.strategy, "should_discard_exiled_copies", None)
+        if hook is not None:
+            return hook(state, player, gained_card)
+        return super().should_discard_exiled_copies(state, player, gained_card)
+
+    def choose_camel_train_exile(self, state, player, choices):
+        hook = getattr(self.strategy, "choose_camel_train_exile", None)
+        if hook is not None:
+            return hook(state, player, choices)
+        return super().choose_camel_train_exile(state, player, choices)
+
+    def should_gain_silver_for_wayfarer(self, state, player):
+        hook = getattr(self.strategy, "should_gain_silver_for_wayfarer", None)
+        if hook is not None:
+            return hook(state, player)
+        return super().should_gain_silver_for_wayfarer(state, player)
+
+    def should_play_gamble_card(self, state, player, card):
+        hook = getattr(self.strategy, "should_play_gamble_card", None)
+        if hook is not None:
+            return hook(state, player, card)
+        return super().should_play_gamble_card(state, player, card)
+
     def choose_free_gain(self, state, player, choices, context):
         if context.source == "Butcher" and policy(self.strategy, "butcher").get("preserve_purchases"):
             province = next((c for c in choices if c.name == "Province"), None)

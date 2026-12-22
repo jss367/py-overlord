@@ -1,0 +1,13 @@
+Supplies
+Camel Train
+Bounty Hunter
+Displace
+Falconer
+Gatekeeper
+Hunting Lodge
+Paddock
+Wayfarer
+Animal Fair
+
+Event: Gamble
+Way: Way of the Sheep

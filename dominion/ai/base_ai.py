@@ -611,6 +611,18 @@ class AI(ABC):
 
         return selected
 
+    def should_play_gamble_card(self, state, player, card):
+        return True
+
+    def choose_displace_exile(self, state, player, choices):
+        return self.choose_card_to_exile_for_sanctuary(state, player, choices)
+
+    def choose_camel_train_exile(self, state, player, choices):
+        return max(choices, key=lambda c: (c.cost.coins, c.name))
+
+    def should_discard_for_hunting_lodge(self, state, player):
+        return sum(c.stats.coins for c in player.hand if state.is_treasure(c)) < 8
+
     def choose_animal_fair_payment(self, state, player, actions, can_pay_coins):
         """Choose an Action in hand to trash, or None to pay money."""
         hook = getattr(getattr(self, "strategy", None), "choose_animal_fair_payment", None)

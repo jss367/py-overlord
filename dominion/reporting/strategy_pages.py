@@ -51,6 +51,15 @@ class CuratedStrategyGuide:
 
 CURATED_STRATEGY_GUIDES = (
     CuratedStrategyGuide(
+        filename="displace-gold-or-wayfarer.html",
+        display_name="When to Displace Gold or Wayfarer for a Province",
+        description="Open Bounty Hunter and Supplies, buy Wayfarer for $3 and decide when to use Displace or Way of the Sheep. Includes a test of Animal Fair for extra Buys.",
+        kingdom_cards=("Supplies", "Camel Train", "Bounty Hunter", "Displace", "Falconer",
+                       "Gatekeeper", "Hunting Lodge", "Paddock", "Wayfarer", "Animal Fair"),
+        source_label="Two-player games with Gamble and Way of the Sheep",
+        strategy_slugs=("bounty-hunter-displace",),
+    ),
+    CuratedStrategyGuide(
         filename="strategy-search-limits.html",
         display_name="Where Dominion Strategy Search Rules Out Choices",
         description="Replayed turns and a source index of choices made by cards, strategy defaults, deck generators and tournament filters.",
