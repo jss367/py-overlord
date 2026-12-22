@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can Small Changes Improve a Winning Dominion Deck?</title>
+<style>
+*{box-sizing:border-box}
+body{background:#faf9f5;color:#1a342f;font:16px/1.6 system-ui,sans-serif;margin:0}
+main{max-width:1100px;margin:auto;padding:28px clamp(16px,4vw,52px) 64px}
+nav{display:flex;gap:10px 24px;flex-wrap:wrap;font-size:.9rem}
+a{color:#096552;text-underline-offset:.18em}
+header{margin:48px 0 28px;border-bottom:2px solid #214d43;padding-bottom:15px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.12;font-weight:normal;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6vw,4.6rem);letter-spacing:-.04em;margin:14px 0 24px;max-width:21ch}
+h2{font-size:clamp(1.7rem,4vw,2.35rem);margin:44px 0 14px}h3{font-size:1.5rem;margin:0 0 10px}
+p,li{max-width:78ch}header p{font-size:1.14rem;max-width:68ch}
+.eyebrow,th{font:700 .77rem/1.4 system-ui,sans-serif;letter-spacing:.065em;text-transform:uppercase;color:#49645d}
+.scroll{overflow-x:auto}table{font-size:.94rem;font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse;text-align:right}
+td,th{padding:12px 9px;border-bottom:1px solid #cbd7d1;white-space:nowrap}
+td:first-child,th:first-child{padding-left:0;text-align:left;white-space:normal;min-width:166px}
+td small{display:block;color:#526560;font-size:.84rem}td strong{font-weight:640}
+.positive{color:#006653;font-weight:650}.negative{color:#963f0e;font-weight:650}.note{color:#485f59;font-size:.92rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+article{padding:22px;background:#fff;border:1px solid #d6ded8;border-radius:9px}
+article p{margin:0}article p+p{margin-top:12px}
+code,pre{font:.89rem/1.65 ui-monospace,monospace}code{overflow-wrap:anywhere}pre{padding:18px;color:#eaf3ed;background:#183b35;border-radius:8px;overflow-x:auto}
+@media(max-width:680px){.two{grid-template-columns:1fr}td,th{padding:10px 7px}header{margin-top:36px}}
+.example{padding:20px 24px;background:#eaf2ed;border-left:4px solid #0d6754}
+.example p{margin:0}.example p+p{margin-top:10px}
+td:last-child{font-weight:600}th{white-space:normal;min-width:100px}
+table{font-variant-numeric:tabular-nums}.scroll{margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">Strategy index</a><a href="engine-generation.html">Previous study</a><a href="#results">All ten boards</a><a href="../research/adaptive-refinement.json">Match data</a><a href="#replay">Reproduce the tests</a></nav>
+<header>
+<div class="eyebrow">Adaptive refinement · Ten kingdoms</div>
+<h1>Can small changes improve a winning Dominion deck?</h1>
+<p>Once the search has identified a strong deck, it can try changing the number of cards it buys, the order it buys them in and when it starts taking points. The original deck stays in the final round. In the first ten searches, a new variation won once. The largest gain came from choosing a different original finalist.</p>
+</header>
+<h2>What happened on First Game</h2>
+<p>All five original finalists in this run combined Market and Militia. The strongest version going into refinement wanted four of each. The search found a variation that kept the attack count and shifted money toward an additional Market.</p>
+<div class="two">
+<article><h3>Original deck</h3><p>Buy Gold first. Then build toward four Markets and four Militias, with up to nine Silvers. Start taking Provinces on turn three.</p></article>
+<article><h3>New finalist</h3><p>Keep Gold first and raise the Market limit to five. Stop at eight Silvers. Start taking Provinces on turn five, or sooner if four or fewer remain.</p></article>
+</div>
+<p>The variation scored 57.7% against the original in 26 games. It scored 56.7% on 30 fresh games and won the six-deck final. The search also tried waiting until turn seven and opening with Militia. None of these short trials by itself establishes that a change is better.</p>
+<h2>Where the games go</h2>
+<p>Both searches spent 540 games on the opening screen, 1,080 on the first round of refinements and 540 against rivals. The benchmark verifies that every matchup, shuffle range and score in these rounds is identical. This leaves 840 of the 3,000 games for the decisions below.</p>
+<ol>
+<li><strong>Try nearby variations.</strong> Spend 150 games on up to eight variations from the two strongest distinct approaches among the finalists. The leader gets five slots and the other approach gets three. They can share spare slots. Skip rules already tested.</li>
+<li><strong>Follow the best result.</strong> Retest up to two variations that scored above 50% against their original deck. Make up to two further changes to the strongest variation. Split 120 games among these trials. Each plays the original deck on fresh shuffles. A game stopped by the turn limit disqualifies that result.</li>
+<li><strong>Keep the original finalists.</strong> The best variation that clears 50% in the second round earns one extra place. The final 570 games test the field against Big Money and one another. If either earlier round has no trials, its games stay in the finals.</li>
+</ol>
+<p>The fixed search puts all 840 games into the original finals. Spending fewer games per matchup can change which of the original decks wins, even if no variation advances.</p>
+<h2 id="results">How often did the extra work pay off?</h2>
+<p>Across the ten primary searches the adaptive method tested 74 initial changes and 18 further variations. Three reached the finals. Only the Market and Militia variation won its search. On eight boards the two methods recommended the same deck.</p>
+<div class="example"><p>Against the specialists, the average score across ten boards went from <strong>59.92%</strong> with fixed refinement to <strong>60.91%</strong> with adaptive refinement. The new recommendations scored <strong>50.58%</strong> directly against the old ones.</p></div>
+<p>Both searches selected a deck without consulting the strategy library. Each used 400 extra games to check it against Big Money and would have recommended Big Money if that check failed. Only after both searches finished did the benchmark load the specialists.</p>
+<p>The first two scores in each row are against the same specialist. Changes are percentage points. The last column gives the adaptive recommendation’s score against the fixed recommendation. Wins count one and ties count half.</p>
+<div class="scroll"><table><thead><tr><th>Kingdom and hidden opponent</th><th>Fixed</th><th>Adaptive</th><th>Change</th><th>95% interval for change</th><th>Adaptive vs. fixed</th></tr></thead><tbody>
+<tr><td><strong>Suzhou</strong><small>Suzhou Groundskeeper Engine</small></td><td>64.75%</td><td>64.75%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>First Game</strong><small>First Game Militia Market · New variation selected</small></td><td>48.80%</td><td>51.00%</td><td class="positive">+2.20</td><td>+0.59 to +3.81</td><td>51.90%</td></tr>
+<tr><td><strong>Gardens Workshop</strong><small>Workshop First Gardens</small></td><td>91.25%</td><td>91.25%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Chapel Witch</strong><small>Chapel Witch Classic</small></td><td>70.10%</td><td>70.10%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Minion Courtier</strong><small>Minion Courtier Best Found</small></td><td>60.30%</td><td>60.30%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Stables Highway</strong><small>Stables Highway Best Found</small></td><td>51.80%</td><td>51.80%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Groundskeeper Margrave</strong><small>Margrave Library Monument Engine</small></td><td>42.00%</td><td>42.00%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Old Witch Rabble</strong><small>Old Witch Rabble Best Found · Different original finalist selected</small></td><td>31.60%</td><td>39.30%</td><td class="positive">+7.70</td><td>+3.89 to +11.51</td><td>53.90%</td></tr>
+<tr><td><strong>Sentry Hunting Party</strong><small>Sentry Hunting Party Best Found</small></td><td>61.60%</td><td>61.60%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Oslo</strong><small>Oslo Workers Village Magnate Multi Colony Engine</small></td><td>77.00%</td><td>77.00%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+</tbody></table></div>
+<p class="note">Each matchup used 500 fresh pairs of shuffles with seats reversed. The 95% intervals use paired differences on the same shuffles against the specialist. They describe uncertainty for the two saved decks. They do not cover variation across search seeds or correct for multiple comparisons.</p>
+<p>On First Game, the new deck gained 2.2 percentage points against the specialist. The paired interval ran from +0.59 to +3.81 points. It also scored 51.9% head-to-head against the old deck, with a 95% interval of 50.48% to 53.32%. On Old Witch and Rabble, a simpler deck with Old Witch and Spices scored 39.3%, up from 31.6% for the chained attack deck. Both decks had already qualified before the extra trials. The revised final round changed the decision, and the specialist still had the advantage.</p>
+<h2>Three boards across multiple searches</h2>
+<p>Two additional seeds on each of the three boards from the previous study tested how often the changes repeated. Each group includes the first run. Both methods chose the same decks on all three Oslo runs and on all three Groundskeeper and Margrave runs. On Old Witch and Rabble the large gain from the first run did not repeat.</p>
+<div class="scroll"><table><thead><tr><th>Kingdom and search seed</th><th>Fixed</th><th>Adaptive</th><th>Change</th><th>95% interval for change</th><th>Adaptive vs. fixed</th></tr></thead><tbody>
+<tr><td><strong>Groundskeeper Margrave</strong><small>Seed 3107</small></td><td>42.00%</td><td>42.00%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Groundskeeper Margrave</strong><small>Seed 3201</small></td><td>43.60%</td><td>43.60%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Groundskeeper Margrave</strong><small>Seed 3301</small></td><td>46.80%</td><td>46.80%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Old Witch Rabble</strong><small>Seed 3108 · Different original finalist selected</small></td><td>31.60%</td><td>39.30%</td><td class="positive">+7.70</td><td>+3.89 to +11.51</td><td>53.90%</td></tr>
+<tr><td><strong>Old Witch Rabble</strong><small>Seed 3202 · Different original finalist selected</small></td><td>32.00%</td><td>31.60%</td><td>−0.40</td><td>−1.51 to +0.71</td><td>47.80%</td></tr>
+<tr><td><strong>Old Witch Rabble</strong><small>Seed 3302</small></td><td>35.70%</td><td>35.70%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Oslo</strong><small>Seed 3110</small></td><td>77.00%</td><td>77.00%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Oslo</strong><small>Seed 3203</small></td><td>74.70%</td><td>74.70%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Oslo</strong><small>Seed 3303</small></td><td>75.50%</td><td>75.50%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+</tbody></table></div>
+<h2>Following up on Market and Militia</h2>
+<p>After seeing the first ten results we chose First Game for two extra searches because it was the one board where a new variation won. These rows are separate from the ten-board average.</p>
+<div class="scroll"><table><thead><tr><th>Kingdom and search seed</th><th>Fixed</th><th>Adaptive</th><th>Change</th><th>95% interval for change</th><th>Adaptive vs. fixed</th></tr></thead><tbody>
+<tr><td><strong>First Game</strong><small>Seed 3401</small></td><td>50.00%</td><td>50.00%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>First Game</strong><small>Seed 3501 · New variation selected</small></td><td>42.00%</td><td>51.40%</td><td class="positive">+9.40</td><td>+5.99 to +12.81</td><td>56.70%</td></tr>
+</tbody></table></div>
+<p>The first repeat chose the same Militia opening under both methods. In the second, the adaptive search improved a plan twice. Starting from two Markets, it tried three and scored 60% against the original over 20 games. It then tried four Markets, cut the Silver cap to eight and delayed Provinces to turn five. This version scored 55% against the starting plan over 40 fresh games and won the final.</p>
+<p>The fixed search on that seed chose a different deck with two Militias and two Markets. The four-Market deck scored 56.7% directly against that recommendation. Against the specialist it raised the score from 42.0% to 51.4%. This is the clearest example of a second change paying off. The extra trials were on a board chosen after seeing the first results, so they cannot establish a typical gain across boards.</p>
+<p>Each comparison took 9,800 games including selection, validation, two matches against a specialist and one direct match. The <a href="../research/adaptive-refinement.json">match data</a> cover 176,400 games across all 18 comparisons, with the changes, parent decks and individual trial results. These are familiar boards with one specialist apiece. The small sample gives limited evidence about other kingdoms.</p>
+<h2 id="replay">Reproduce the comparison</h2>
+<p>Run the ten-board comparison and two smaller repeats from the repository root. The benchmark saves each fixed and adaptive player, including its complete search history. The search seed increases by one per board within each group.</p>
+<pre>PYTHONPATH=. python scripts/benchmark_blind_search.py \
+  --compare-refinement --seed 3101 --workers 8 \
+  --output-dir reports/search/refinement-3101
+
+for seed in 3201 3301; do
+  PYTHONPATH=. python scripts/benchmark_blind_search.py \
+    --compare-refinement --workers 8 --seed "$seed" \
+    --board groundskeeper_margrave --board old_witch_rabble --board oslo \
+    --output-dir "reports/search/refinement-$seed"
+done
+
+for seed in 3401 3501; do
+  PYTHONPATH=. python scripts/benchmark_blind_search.py \
+    --compare-refinement --workers 8 --seed "$seed" \
+    --board calibration/first_game --output-dir "reports/search/refinement-$seed"
+done</pre>
+<p>To inspect the Market and Militia experiment alone, run</p>
+<pre>python -m dominion.search --board boards/calibration/first_game.txt \
+  --blind --search-games 3000 --validation-pairs 200 --seed 3102 --workers 8</pre>
+<p>Open <code>reports/search/first_game/blind-seed-3102/index.html</code> and expand “How the search refined the finalists” for the head-to-head trials. The folder includes <code>strategy.py</code> and the selection record. Add <code>--fixed-refinement</code> to replay the earlier search.</p>
+</main>
+</body>
+</html>

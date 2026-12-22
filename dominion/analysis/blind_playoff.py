@@ -89,12 +89,18 @@ def _qualify(ranked, stage, pairs):
             for i in order
         ],
     )
-    return [candidates[i] for i in finalists], report
+    parents = {}
+    for i in order:
+        if complete[i] and i in finalists:
+            parents.setdefault(_approach(candidates[i]), candidates[i])
+    return [candidates[i] for i in finalists], report, list(parents.values())
 
 
-def select_with_rivals(ranked, reference, stage, pairs):
-    """Play the final five against money and each other on two fresh panels."""
-    finalists, report = _qualify(ranked, stage, pairs * 2)
+def select_with_rivals(ranked, reference, stage, pairs, *, adapt=None):
+    """Play all finalists against money and each other on two fresh panels."""
+    finalists, report, parents = _qualify(ranked, stage, pairs * 2)
+    if adapt and (extra := adapt(parents)) is not None:
+        finalists.append(extra)
     money = stage("Final", [(c, reference) for c in finalists], pairs * 8)
     indices = list(combinations(range(len(finalists)), 2))
     scores, incomplete = _play(finalists, indices, stage, "Cross-play", pairs * 8)
