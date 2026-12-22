@@ -143,6 +143,13 @@ class StrategyLoader:
         "big_money", "big-money", "bigmoney"). All aliases point to the same
         factory, so users can choose whichever they prefer.
         """
+        # A replacement for the same display name must also replace its
+        # existing aliases. Otherwise two spellings can run different players.
+        previous = self.strategies.get(name)
+        if previous is not None and previous is not strategy_factory and name in self._display_names:
+            for alias, factory in self.strategies.items():
+                if factory is previous and alias not in self._display_names:
+                    self.strategies[alias] = strategy_factory
         # Primary display name (kept as provided)
         self.strategies[name] = strategy_factory
         self._display_names.add(name)

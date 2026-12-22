@@ -42,6 +42,24 @@ def render(root: Path, output: Path | None = None) -> None:
     subprocess.run(command, cwd=root, env=env, check=True)
 
 
+def replay_affected(snapshot: Path, staged: list[str]) -> None:
+    """Check the indexed rules against private local evidence, never folder imports."""
+    if os.environ.get("PY_OVERLORD_REPLAY") == "0":
+        return
+    if not any(p.startswith(("dominion/cards/", "dominion/game/", "dominion/ai/",
+                             "dominion/strategy/", "generated_strategies/"))
+               and p.endswith(".py") for p in staged):
+        return
+    if not (snapshot / "dominion/replay.py").is_file():
+        return
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env.update(PYTHONPATH=str(snapshot), PY_OVERLORD_RECORD="0")
+    # An unreadable archive should not block an unrelated correction.
+    replay = subprocess.run([sys.executable, "-m", "dominion.replay"], cwd=snapshot, env=env)
+    if replay.returncode:
+        print("Warning: local replay incomplete. Run python -m dominion.replay for details.", file=sys.stderr)
+
+
 def refresh_staged_catalog(root: Path) -> int:
     staged = git(root, "diff", "--cached", "--name-only", "--no-renames", "-z").decode().split("\0")
     if not any(relevant(path) for path in staged):
@@ -54,6 +72,7 @@ def refresh_staged_catalog(root: Path) -> int:
         after = catalog_files(snapshot)
         changed = sorted(path for path in before.keys() | after.keys() if before.get(path) != after.get(path))
         if not changed:
+            replay_affected(snapshot, staged)
             return 0
         # Check every destination before writing anything. Partial staging and
         # hand edits must never get silently overwritten by generated output.

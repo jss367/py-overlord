@@ -22,6 +22,8 @@ class Artisan(Card):
         from ..gain_decisions import choose_free_gain, gain_menu, gain_selected
 
         player = game_state.current_player
+
+        # 1) Gain a card costing up to $5 to hand.
         options = gain_menu(game_state, player, CardCost(5))
         if options:
             context = FreeGainContext.build(game_state, player, self.name, destination="hand")
@@ -31,7 +33,7 @@ class Artisan(Card):
                 destination="hand", context=context,
             )
 
-        # Resolve the topdeck even if no card could be gained.
+        # 2) Put a card from hand onto your deck, even if no card was gained.
         if not player.hand:
             return
 
