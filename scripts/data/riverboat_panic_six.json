@@ -1,0 +1,107 @@
+{
+  "first_seed": 300000,
+  "games": 8000,
+  "truncated": 0,
+  "comparisons": {
+    "All": {
+      "positions": 25899,
+      "seeds": 7727,
+      "change": 0.007920842117490235,
+      "interval": [
+        0.00022409359895869327,
+        0.015617590636021778
+      ],
+      "double_duchies": 11550
+    },
+    "Butcher": {
+      "positions": 2811,
+      "seeds": 2507,
+      "change": 0.028520143597925807,
+      "interval": [
+        0.008200840961025614,
+        0.048839446234826
+      ],
+      "double_duchies": 1492
+    },
+    "Duchy": {
+      "positions": 9395,
+      "seeds": 5108,
+      "change": 0.001603693552597233,
+      "interval": [
+        -0.00923390056869373,
+        0.012441287673888198
+      ],
+      "double_duchies": 5017
+    },
+    "Estate": {
+      "positions": 347,
+      "seeds": 311,
+      "change": -0.11307609860664522,
+      "interval": [
+        -0.1513591754174569,
+        -0.07479302179583355
+      ],
+      "double_duchies": 0
+    },
+    "First Soothsayer": {
+      "positions": 3018,
+      "seeds": 2709,
+      "change": -0.08960871170173496,
+      "interval": [
+        -0.11289592309858917,
+        -0.06632150030488074
+      ],
+      "double_duchies": 664
+    },
+    "Gold": {
+      "positions": 1346,
+      "seeds": 1135,
+      "change": 0.09820117474302496,
+      "interval": [
+        0.07052771561161425,
+        0.12587463387443568
+      ],
+      "double_duchies": 786
+    },
+    "Plaza": {
+      "positions": 706,
+      "seeds": 660,
+      "change": 0.06477272727272727,
+      "interval": [
+        0.0230053585600015,
+        0.10654009598545305
+      ],
+      "double_duchies": 361
+    },
+    "River Shrine": {
+      "positions": 194,
+      "seeds": 193,
+      "change": 0.02072538860103627,
+      "interval": [
+        -0.06054817364682413,
+        0.10199895084889668
+      ],
+      "double_duchies": 73
+    },
+    "Ronin": {
+      "positions": 4416,
+      "seeds": 3785,
+      "change": -0.025121092029942754,
+      "interval": [
+        -0.043115020449919675,
+        -0.007127163609965837
+      ],
+      "double_duchies": 1602
+    },
+    "Second Soothsayer": {
+      "positions": 3666,
+      "seeds": 3205,
+      "change": 0.07940717628705148,
+      "interval": [
+        0.06083049567573931,
+        0.09798385689836364
+      ],
+      "double_duchies": 1555
+    }
+  }
+}

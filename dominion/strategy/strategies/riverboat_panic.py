@@ -361,3 +361,51 @@ def create_soothsayer_ronin() -> EnhancedStrategy:
         "with two Soothsayers and finish with Butcher or Continue."
     )
     return strategy
+
+
+PLAZA_ALTERNATIVES = ("Plaza", "Gold", "Butcher", "Second Soothsayer")
+
+
+class DoublePlazaPlan(RiverboatPanic):
+    """Keep the first Soothsayer and Ronin ahead of the $6 overpay."""
+
+    def __init__(self, *, six=PLAZA_ALTERNATIVES, single=True, **settings):
+        super().__init__(**settings)
+        self.params.update(six=six, single=single)
+
+    def choose_gain(self, state, player, choices):
+        """With exactly $6, consider replacing a lower-priority buy with two Plazas."""
+        target = super().choose_gain(state, player, choices)
+        if (
+            self.params["six"]
+            and target
+            and state.phase == "buy"
+            and player.coins + player.coin_tokens == 6
+            and state.supply.get("Plaza", 0) >= 2
+            and (not self.params["single"] or not player.count("Stonemason"))
+        ):
+            name = target.name
+            if name == "Soothsayer" and player.count("Soothsayer"):
+                name = "Second Soothsayer"
+            if name in self.params["six"]:
+                return _menu(choices).get("Stonemason", target)
+        return target
+
+    def choose_free_gain(self, state, player, choices, context):
+        """For a $4 overpayment, choose Plaza for each of the two gains."""
+        if self.params["six"] and context.source == "Stonemason" and context.sacrificed is None:
+            plaza = _menu(choices).get("Plaza")
+            if plaza:
+                return plaza
+        return super().choose_free_gain(state, player, choices, context)
+
+
+def create_soothsayer_ronin_double_plaza() -> EnhancedStrategy:
+    """The selective $6 follow-up to the original Soothsayer and Ronin plan."""
+    strategy = DoublePlazaPlan(**create_soothsayer_ronin().strategy_parameters())
+    strategy.name = "Soothsayer and Ronin with Double Plaza"
+    strategy.description = (
+        "After Soothsayer, River Shrine and Ronin, spend $6 on Stonemason and two Plazas "
+        "if you lack Stonemason and are still building. Save Gold for two Duchies."
+    )
+    return strategy

@@ -165,10 +165,13 @@ def tactics():
 
 def deal(pair, seed, seat):
     random.seed(seed)
-    ais = [
-        GeneticAI(RiverboatPanic(**cfg) if cfg is not None else create_big_money_late_points())
-        for cfg in pair
-    ]
+
+    def strategy(cfg):
+        if isinstance(cfg, RiverboatPanic):
+            return cfg
+        return RiverboatPanic(**cfg) if cfg is not None else create_big_money_late_points()
+
+    ais = [GeneticAI(strategy(cfg)) for cfg in pair]
     state = GameState(players=[])
     state.log_callback = lambda *_: None
     state.initialize_game(
@@ -187,7 +190,8 @@ def game(pair, seed, seat, trace=False):
     opening = sum(c.stats.coins for c in state.players[seat].hand)
     while not state.is_game_over():
         player = state.current_player
-        if state.phase == "cleanup":
+        cleanup = state.phase == "cleanup"
+        if cleanup:
             if trace:
                 print(
                     ais.index(player.ai),
@@ -201,13 +205,18 @@ def game(pair, seed, seat, trace=False):
             if player.ai is ais[0]:
                 gains = player.gained_cards_this_turn
                 stats["reached"] |= int("Province" in gains)
-                stats.update(gains)
+                for card in player.in_play:
+                    if card.name in (ENVOY, BROKER):
+                        stats[f"played {card.name}"] += 1
                 stats["province_buys"] += player.bought_this_turn.count("Province")
                 stats["doubles"] += gains.count("Province") >= 2
                 stats["continue"] += "Continue" in player.bought_this_turn
                 if "Province" in gains and not stats["first"]:
                     stats["first"] = player.turns_taken
         state.play_turn()
+        if cleanup and player.ai is ais[0]:
+            # River Shrine can gain a Plaza during cleanup itself.
+            stats.update(player.gained_cards_last_turn)
     outcome = GameOutcome.from_state(state)
     stats["panic"] = int(state.prophecy.is_active)
     stats["opening_5_2"] = int(opening in (2, 5))

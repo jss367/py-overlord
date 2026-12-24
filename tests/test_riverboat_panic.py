@@ -192,3 +192,156 @@ def test_registered_policy_matches_selection_and_saved_games():
             assert row["share"] == (counts["win"] + counts["tie"] / 2) / (2 * data["pairs"])
             if filename == "openings":
                 assert counts["opening_5_2"] == 2 * data["pairs"]
+
+
+@pytest.mark.parametrize(
+    ("owned", "provinces", "plazas", "expected"),
+    [
+        ([], 8, 10, "Soothsayer"),
+        (["Soothsayer", "River Shrine"], 8, 10, "Ronin"),
+        (["Soothsayer", "River Shrine", "Ronin"], 8, 10, "Stonemason"),
+        (["Soothsayer", "River Shrine", "Ronin"], 8, 1, "Soothsayer"),
+        (["Soothsayer", "River Shrine", "Ronin", "Stonemason"], 8, 8, "Soothsayer"),
+        (["Soothsayer", "River Shrine", "Ronin"], 4, 10, "Duchy"),
+    ],
+)
+def test_selective_double_plaza(owned, provinces, plazas, expected):
+    state, player = setup()
+    player.ai = GeneticAI(StrategyLoader().get_strategy("Soothsayer and Ronin with Double Plaza"))
+    state.supply.update(Province=provinces, Plaza=plazas)
+    player.discard = [get_card(name) for name in owned]
+    player.coins, player.coin_tokens = 4, 2
+    state.phase = "buy"
+    state.play_turn()
+    assert player.bought_this_turn == [expected]
+    if expected == "Stonemason":
+        assert player.gained_cards_this_turn == ["Stonemason", "Plaza", "Plaza"]
+        assert not player.coins and not player.coin_tokens
+
+
+def test_six_dollar_branch_leaves_original_game_and_shuffle_untouched():
+    import random
+
+    from scripts.compare_riverboat_decisions import PLAN, alternative, deal
+
+    state, ais = deal((PLAN, PLAN), 300000, 0)
+    while state.phase != "buy":
+        state.play_turn()
+    player = state.current_player
+    player.coins = 6
+    rng = random.getstate()
+    supply = state.supply.copy()
+    assert alternative(state) is not None
+    assert random.getstate() == rng
+    assert state.supply == supply and state.phase == "buy" and player.ai is ais[0]
+    state.play_turn()
+    assert player.bought_this_turn == ["Soothsayer"]
+
+
+def test_search_includes_river_shrine_cleanup_gain(monkeypatch):
+    from scripts import search_riverboat_panic as search
+
+    state, player = setup(**create_soothsayer_ronin().strategy_parameters())
+    player.in_play = [get_card("River Shrine")]
+    state.phase = "cleanup"
+    state.supply["Province"] = 0
+    monkeypatch.setattr(search, "deal", lambda *_: (state, [p.ai for p in state.players]))
+    _, stats = search.game((None, None), 0, 0)
+    assert player.gained_cards_last_turn == ["Estate"]
+    assert stats["Estate"] == 1
+
+
+@pytest.mark.parametrize(
+    ("owned", "provinces", "gains"),
+    [
+        ([], 8, ["Stonemason", "Soothsayer", "Ronin"]),
+        (["Soothsayer"], 8, ["Stonemason", "Soothsayer", "Ronin"]),
+        (["Soothsayer", "River Shrine", "Ronin"], 8, ["Soothsayer"]),
+        (["Soothsayer"], 4, ["Duchy"]),
+    ],
+)
+def test_exact_seven_pair_when_missing_a_card(owned, provinces, gains):
+    from scripts.search_riverboat_stonemason import DOUBLE, MasonTrial
+
+    state, player = setup()
+    player.ai = GeneticAI(MasonTrial(**DOUBLE, seven="missing"))
+    player.discard = [get_card(name) for name in owned]
+    state.supply["Province"] = provinces
+    state.phase = "buy"
+    player.coins, player.coin_tokens = 5, 2
+    state.play_turn()
+    assert player.gained_cards_this_turn == gains
+
+
+@pytest.mark.parametrize(
+    ("provinces", "duchies", "trash", "gains"),
+    [(8, 8, "Stonemason", 0), (4, 8, "Gold", 2), (4, 1, "Stonemason", 0)],
+)
+def test_broker_vs_immediate_duchies(provinces, duchies, trash, gains):
+    from scripts.search_riverboat_stonemason import RICE, MasonTrial
+
+    state, player = setup()
+    player.ai = GeneticAI(MasonTrial(**RICE, broker="split"))
+    player.hand = [get_card(n) for n in ("Rice Broker", "Stonemason", "Gold")]
+    player.deck = [get_card("Silver") for _ in range(5)]
+    state.supply.update(Province=provinces, Duchy=duchies)
+    state.play_turn()
+    assert [c.name for c in state.trash] == [trash]
+    assert player.count("Duchy") == gains
+    if trash == "Stonemason":
+        assert [c.name for c in player.hand].count("Silver") == 5
+
+
+def test_river_shrine_protects_only_last_stonemason():
+    from scripts.search_riverboat_stonemason import DOUBLE, MasonTrial
+
+    state, player = setup()
+    player.ai = GeneticAI(MasonTrial(**DOUBLE, shrine="last"))
+    player.hand = [get_card(n) for n in ("River Shrine", "Stonemason", "Stonemason")]
+    state.play_turn()
+    assert [c.name for c in state.trash] == ["Stonemason"]
+    assert player.count("Stonemason") == 1
+
+
+def test_trashing_comparison_does_not_change_game_or_shuffle():
+    import random
+
+    from dominion.game.outcome import GameOutcome
+    from dominion.strategy.strategies.riverboat_panic import create_soothsayer_ronin_double_plaza
+    from scripts.compare_riverboat_trashing import Observe
+    from scripts.search_riverboat_engines import Trial, engines
+    from scripts.search_riverboat_panic import deal
+
+    def finish(observe):
+        state, _ = deal(
+            (Trial(**engines()["instead/8"]), create_soothsayer_ronin_double_plaza()), 420000, 0
+        )
+        if observe:
+            forks = []
+            for player in state.players:
+                player.ai = Observe(player.ai.strategy, forks)
+        while not state.is_game_over():
+            state.play_turn()
+        if observe:
+            assert {row[1] for row in forks} == {"Rice Broker", "River Shrine"}
+        return GameOutcome.from_state(state), random.getstate()
+
+    assert finish(False) == finish(True)
+
+
+def test_broker_pair_override_leaves_other_overpays_intact():
+    from scripts.search_riverboat_stonemason import RICE, MasonTrial
+
+    for ronin, expected in [
+        (False, ["Soothsayer", "Ronin"]),
+        (True, ["Rice Broker", "Butcher"]),
+    ]:
+        state, player = setup()
+        player.ai = GeneticAI(MasonTrial(**RICE, seven="missing"))
+        player.discard = [get_card("Soothsayer"), get_card("River Shrine")]
+        if ronin:
+            player.discard.append(get_card("Ronin"))
+        state.phase = "buy"
+        player.coins = 7
+        state.play_turn()
+        assert player.gained_cards_this_turn == ["Stonemason", *expected]

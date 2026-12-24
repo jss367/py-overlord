@@ -1,0 +1,52 @@
+{
+  "first_seed": 500000,
+  "games": 12000,
+  "truncated": 0,
+  "results": {
+    "Neither": {
+      "positions": 1117,
+      "seeds": 1097,
+      "delta": 0.07976298997265269,
+      "interval": [
+        0.04323145020336813,
+        0.11629452974193724
+      ]
+    },
+    "Neither vs Soothsayer": {
+      "positions": 1117,
+      "seeds": 1097,
+      "delta": 0.07976298997265269,
+      "interval": [
+        0.04323145020336813,
+        0.11629452974193724
+      ]
+    },
+    "Soothsayer": {
+      "positions": 3986,
+      "seeds": 3631,
+      "delta": 0.02710456256311393,
+      "interval": [
+        0.00830763820777209,
+        0.04590148691845577
+      ]
+    },
+    "Soothsayer vs River Shrine": {
+      "positions": 187,
+      "seeds": 187,
+      "delta": 0.18181818181818182,
+      "interval": [
+        0.09764572049172274,
+        0.26599064314464094
+      ]
+    },
+    "Soothsayer vs Ronin": {
+      "positions": 3799,
+      "seeds": 3493,
+      "delta": 0.020183223590037217,
+      "interval": [
+        0.0009709768745668028,
+        0.039395470305507635
+      ]
+    }
+  }
+}
