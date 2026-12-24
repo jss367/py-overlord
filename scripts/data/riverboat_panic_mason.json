@@ -1,0 +1,298 @@
+{
+  "double": {
+    "first_seed": 440000,
+    "pairs": 1000,
+    "options": {
+      "neither": {
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "single": true,
+        "seven": "neither"
+      },
+      "missing": {
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "single": true,
+        "seven": "missing"
+      },
+      "always": {
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "single": true,
+        "seven": "always"
+      },
+      "usual pairs": {
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "single": true,
+        "mason": 7
+      },
+      "shrine always": {
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "single": true,
+        "shrine": "always"
+      },
+      "shrine last": {
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "single": true,
+        "shrine": "last"
+      }
+    },
+    "results": {
+      "neither": {
+        "share": 0.50475,
+        "interval": [
+          0.4989291724980516,
+          0.5105708275019485
+        ],
+        "truncated": 0,
+        "wins": 993,
+        "ties": 33
+      },
+      "missing": {
+        "share": 0.49625,
+        "interval": [
+          0.48522240613304024,
+          0.5072775938669598
+        ],
+        "truncated": 0,
+        "wins": 978,
+        "ties": 29
+      },
+      "always": {
+        "share": 0.44425,
+        "interval": [
+          0.4286259129101901,
+          0.45987408708980987
+        ],
+        "truncated": 0,
+        "wins": 876,
+        "ties": 25
+      },
+      "usual pairs": {
+        "share": 0.5025,
+        "interval": [
+          0.4867941799950687,
+          0.5182058200049312
+        ],
+        "truncated": 0,
+        "wins": 993,
+        "ties": 24
+      },
+      "shrine always": {
+        "share": 0.51,
+        "interval": [
+          0.5009442042176419,
+          0.5190557957823582
+        ],
+        "truncated": 0,
+        "wins": 1005,
+        "ties": 30
+      },
+      "shrine last": {
+        "share": 0.51,
+        "interval": [
+          0.5009442042176419,
+          0.5190557957823582
+        ],
+        "truncated": 0,
+        "wins": 1005,
+        "ties": 30
+      }
+    }
+  },
+  "rice": {
+    "first_seed": 450000,
+    "pairs": 1000,
+    "options": {
+      "always": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Ronin",
+          "Rice Broker",
+          "Plaza",
+          "Butcher",
+          "Plaza"
+        ],
+        "opening": "River Shrine",
+        "food": "junk",
+        "mason": 7,
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "keep": 6,
+        "broker": "always"
+      },
+      "late": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Ronin",
+          "Rice Broker",
+          "Plaza",
+          "Butcher",
+          "Plaza"
+        ],
+        "opening": "River Shrine",
+        "food": "junk",
+        "mason": 7,
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "keep": 6,
+        "broker": "late"
+      },
+      "split": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Ronin",
+          "Rice Broker",
+          "Plaza",
+          "Butcher",
+          "Plaza"
+        ],
+        "opening": "River Shrine",
+        "food": "junk",
+        "mason": 7,
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "keep": 6,
+        "broker": "split"
+      },
+      "shrine always": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Ronin",
+          "Rice Broker",
+          "Plaza",
+          "Butcher",
+          "Plaza"
+        ],
+        "opening": "River Shrine",
+        "food": "junk",
+        "mason": 7,
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "keep": 6,
+        "shrine": "always"
+      },
+      "shrine last": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Ronin",
+          "Rice Broker",
+          "Plaza",
+          "Butcher",
+          "Plaza"
+        ],
+        "opening": "River Shrine",
+        "food": "junk",
+        "mason": 7,
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "keep": 6,
+        "shrine": "last"
+      }
+    },
+    "results": {
+      "always": {
+        "share": 0.4665,
+        "interval": [
+          0.45253032993058373,
+          0.4804696700694163
+        ],
+        "truncated": 0,
+        "wins": 920,
+        "ties": 26
+      },
+      "late": {
+        "share": 0.488,
+        "interval": [
+          0.47821169584387135,
+          0.4977883041561286
+        ],
+        "truncated": 0,
+        "wins": 962,
+        "ties": 28
+      },
+      "split": {
+        "share": 0.49575,
+        "interval": [
+          0.4903573123240407,
+          0.5011426876759594
+        ],
+        "truncated": 0,
+        "wins": 977,
+        "ties": 29
+      },
+      "shrine always": {
+        "share": 0.51225,
+        "interval": [
+          0.5037968867843879,
+          0.520703113215612
+        ],
+        "truncated": 0,
+        "wins": 1012,
+        "ties": 25
+      },
+      "shrine last": {
+        "share": 0.514,
+        "interval": [
+          0.5065422133938712,
+          0.5214577866061288
+        ],
+        "truncated": 0,
+        "wins": 1015,
+        "ties": 26
+      }
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "first_seed": 420000,
+  "games": 8000,
+  "truncated": 0,
+  "results": {
+    "Broker early": {
+      "positions": 2580,
+      "seeds": 2279,
+      "delta": 0.041758081029691384,
+      "interval": [
+        0.018419438596385732,
+        0.06509672346299704
+      ]
+    },
+    "Broker early last": {
+      "positions": 1905,
+      "seeds": 1747,
+      "delta": 0.024375119252051138,
+      "interval": [
+        -0.002645338260924078,
+        0.05139557676502635
+      ]
+    },
+    "Broker early spare": {
+      "positions": 675,
+      "seeds": 628,
+      "delta": 0.0977972399150743,
+      "interval": [
+        0.0545058900834316,
+        0.141088589746717
+      ]
+    },
+    "Broker late, fewer than two Duchies": {
+      "positions": 539,
+      "seeds": 528,
+      "delta": 0.03409090909090909,
+      "interval": [
+        0.007655813531643789,
+        0.06052600465017439
+      ]
+    },
+    "Broker late, fewer than two Duchies last": {
+      "positions": 410,
+      "seeds": 408,
+      "delta": 0.04044117647058824,
+      "interval": [
+        0.011664954749342024,
+        0.06921739819183445
+      ]
+    },
+    "Broker late, fewer than two Duchies spare": {
+      "positions": 129,
+      "seeds": 127,
+      "delta": 0.007874015748031496,
+      "interval": [
+        -0.05370145202147629,
+        0.06944948351753928
+      ]
+    },
+    "Broker late, no immediate split": {
+      "positions": 1394,
+      "seeds": 1322,
+      "delta": 0.015948058497226424,
+      "interval": [
+        -0.008561298607938764,
+        0.04045741560239161
+      ]
+    },
+    "Broker late, no immediate split last": {
+      "positions": 1092,
+      "seeds": 1075,
+      "delta": 0.010232558139534883,
+      "interval": [
+        -0.016692003860683202,
+        0.03715712013975297
+      ]
+    },
+    "Broker late, no immediate split spare": {
+      "positions": 302,
+      "seeds": 295,
+      "delta": 0.05084745762711865,
+      "interval": [
+        -0.0035409305554116657,
+        0.10523584580964895
+      ]
+    },
+    "Broker vs immediate split": {
+      "positions": 400,
+      "seeds": 394,
+      "delta": 0.01649746192893401,
+      "interval": [
+        -0.03312472053899387,
+        0.06611964439686188
+      ]
+    },
+    "Broker vs immediate split last": {
+      "positions": 315,
+      "seeds": 313,
+      "delta": 0.01437699680511182,
+      "interval": [
+        -0.04322150309796848,
+        0.07197549670819212
+      ]
+    },
+    "Broker vs immediate split spare": {
+      "positions": 85,
+      "seeds": 84,
+      "delta": 0.023809523809523808,
+      "interval": [
+        -0.0682995655304156,
+        0.11591861314946322
+      ]
+    },
+    "Rice Broker": {
+      "positions": 4913,
+      "seeds": 3886,
+      "delta": 0.02524017841825356,
+      "interval": [
+        0.00958889642839137,
+        0.04089146040811575
+      ]
+    },
+    "River Shrine": {
+      "positions": 2605,
+      "seeds": 2251,
+      "delta": -0.0211017325633052,
+      "interval": [
+        -0.0415696201225943,
+        -0.0006338450040160974
+      ]
+    },
+    "Shrine with Broker": {
+      "positions": 1135,
+      "seeds": 1070,
+      "delta": -0.029283489096573207,
+      "interval": [
+        -0.06098879026659744,
+        0.002421812073451029
+      ]
+    },
+    "Shrine with Broker last": {
+      "positions": 847,
+      "seeds": 818,
+      "delta": -0.02363488182559087,
+      "interval": [
+        -0.06041109338746295,
+        0.01314132973628121
+      ]
+    },
+    "Shrine with Broker spare": {
+      "positions": 288,
+      "seeds": 278,
+      "delta": -0.048561151079136694,
+      "interval": [
+        -0.11003513138222615,
+        0.012912829223952753
+      ]
+    },
+    "Shrine without Broker": {
+      "positions": 1470,
+      "seeds": 1358,
+      "delta": -0.01644575355915562,
+      "interval": [
+        -0.04317919138040347,
+        0.010287684262092228
+      ]
+    },
+    "Shrine without Broker last": {
+      "positions": 1469,
+      "seeds": 1357,
+      "delta": -0.016457872758535986,
+      "interval": [
+        -0.04321102527372714,
+        0.010295279756655163
+      ]
+    },
+    "Shrine without Broker spare": {
+      "positions": 1,
+      "seeds": 1,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

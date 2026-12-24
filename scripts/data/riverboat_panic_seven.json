@@ -1,0 +1,214 @@
+{
+  "first_seed": 400000,
+  "games": 7000,
+  "truncated": 0,
+  "results": {
+    "Both": {
+      "positions": 7094,
+      "seeds": 4372,
+      "delta": -0.10140096065873742,
+      "interval": [
+        -0.11588502598193118,
+        -0.08691689533554367
+      ]
+    },
+    "Both vs Butcher": {
+      "positions": 2278,
+      "seeds": 2042,
+      "delta": -0.18278648383937315,
+      "interval": [
+        -0.20544977842826864,
+        -0.16012318925047767
+      ]
+    },
+    "Both vs Gold": {
+      "positions": 717,
+      "seeds": 622,
+      "delta": -0.08118971061093247,
+      "interval": [
+        -0.12006354800845759,
+        -0.04231587321340736
+      ]
+    },
+    "Both vs Plaza": {
+      "positions": 272,
+      "seeds": 260,
+      "delta": -0.10384615384615385,
+      "interval": [
+        -0.16742349086717112,
+        -0.0402688168251366
+      ]
+    },
+    "Both vs Soothsayer": {
+      "positions": 3827,
+      "seeds": 3293,
+      "delta": -0.06387286162567062,
+      "interval": [
+        -0.08237464160161839,
+        -0.045371081649722846
+      ]
+    },
+    "Both, Mason False": {
+      "positions": 5719,
+      "seeds": 3847,
+      "delta": -0.1112805896988377,
+      "interval": [
+        -0.1272727819383523,
+        -0.0952883974593231
+      ]
+    },
+    "Both, Mason True": {
+      "positions": 1375,
+      "seeds": 1101,
+      "delta": -0.06304874356645475,
+      "interval": [
+        -0.09423556569738674,
+        -0.03186192143552276
+      ]
+    },
+    "Neither": {
+      "positions": 670,
+      "seeds": 663,
+      "delta": 0.06485671191553545,
+      "interval": [
+        0.01600150991630374,
+        0.11371191391476716
+      ]
+    },
+    "Neither vs Soothsayer": {
+      "positions": 670,
+      "seeds": 663,
+      "delta": 0.06485671191553545,
+      "interval": [
+        0.01600150991630374,
+        0.11371191391476716
+      ]
+    },
+    "Pair vs Ronin + Butcher": {
+      "positions": 2426,
+      "seeds": 2204,
+      "delta": 0.03539019963702359,
+      "interval": [
+        0.011912849238014993,
+        0.05886755003603219
+      ]
+    },
+    "Pair vs Ronin + Rice Broker": {
+      "positions": 2426,
+      "seeds": 2204,
+      "delta": 0.06412583182093165,
+      "interval": [
+        0.040404178241461794,
+        0.0878474854004015
+      ]
+    },
+    "Scoring": {
+      "positions": 6856,
+      "seeds": 4007,
+      "delta": -0.03605594970706027,
+      "interval": [
+        -0.04791387534263335,
+        -0.024198024071487193
+      ]
+    },
+    "Scoring vs Butcher": {
+      "positions": 161,
+      "seeds": 160,
+      "delta": -0.053125,
+      "interval": [
+        -0.09188521050971121,
+        -0.014364789490288778
+      ]
+    },
+    "Scoring vs Duchy": {
+      "positions": 6141,
+      "seeds": 3824,
+      "delta": -0.03161610878661088,
+      "interval": [
+        -0.04433862841462455,
+        -0.018893589158597207
+      ]
+    },
+    "Scoring vs Estate": {
+      "positions": 363,
+      "seeds": 335,
+      "delta": -0.13134328358208955,
+      "interval": [
+        -0.1681721015138054,
+        -0.09451446565037369
+      ]
+    },
+    "Scoring vs Gold": {
+      "positions": 60,
+      "seeds": 53,
+      "delta": -0.04874213836477988,
+      "interval": [
+        -0.10668199535036893,
+        0.009197718620809182
+      ]
+    },
+    "Scoring vs Plaza": {
+      "positions": 2,
+      "seeds": 2,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "Scoring vs River Shrine": {
+      "positions": 3,
+      "seeds": 3,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "Scoring vs Ronin": {
+      "positions": 14,
+      "seeds": 14,
+      "delta": 0.03571428571428571,
+      "interval": [
+        -0.142041074437805,
+        0.21346964586637646
+      ]
+    },
+    "Scoring vs Soothsayer": {
+      "positions": 112,
+      "seeds": 107,
+      "delta": -0.004672897196261682,
+      "interval": [
+        -0.04523585799990106,
+        0.0358900636073777
+      ]
+    },
+    "Soothsayer": {
+      "positions": 2426,
+      "seeds": 2204,
+      "delta": 0.024463097398669087,
+      "interval": [
+        0.00011033021850747823,
+        0.04881586457883069
+      ]
+    },
+    "Soothsayer vs River Shrine": {
+      "positions": 123,
+      "seeds": 123,
+      "delta": 0.09349593495934959,
+      "interval": [
+        -0.011451407735961108,
+        0.1984432776546603
+      ]
+    },
+    "Soothsayer vs Ronin": {
+      "positions": 2303,
+      "seeds": 2119,
+      "delta": 0.020803838288500867,
+      "interval": [
+        -0.004160019282376377,
+        0.04576769585937811
+      ]
+    }
+  }
+}

@@ -53,7 +53,7 @@ CURATED_STRATEGY_GUIDES = (
     CuratedStrategyGuide(
         filename="soothsayer-ronin-panic.html",
         display_name="Soothsayer and Ronin on the Riverboat and Panic board",
-        description="Open River Shrine and Silver. Learn when to spend $6 on Stonemason and two Plazas, and how Rice Broker and Imperial Envoy compare.",
+        description="Open River Shrine and Silver. See when to overpay at $6 or $7, when to feed Stonemason to Rice Broker and how Imperial Envoy compares.",
         kingdom_cards=("Stonemason", "Riverboat", "Plaza", "Poet", "River Shrine", "Butcher",
                        "Imperial Envoy", "Rice Broker", "Ronin", "Soothsayer"),
         source_label="Two-player search with Gold Mine set aside and 25,899 replayed $6 decisions",

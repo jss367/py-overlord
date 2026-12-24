@@ -249,3 +249,99 @@ def test_search_includes_river_shrine_cleanup_gain(monkeypatch):
     _, stats = search.game((None, None), 0, 0)
     assert player.gained_cards_last_turn == ["Estate"]
     assert stats["Estate"] == 1
+
+
+@pytest.mark.parametrize(
+    ("owned", "provinces", "gains"),
+    [
+        ([], 8, ["Stonemason", "Soothsayer", "Ronin"]),
+        (["Soothsayer"], 8, ["Stonemason", "Soothsayer", "Ronin"]),
+        (["Soothsayer", "River Shrine", "Ronin"], 8, ["Soothsayer"]),
+        (["Soothsayer"], 4, ["Duchy"]),
+    ],
+)
+def test_exact_seven_pair_when_missing_a_card(owned, provinces, gains):
+    from scripts.search_riverboat_stonemason import DOUBLE, MasonTrial
+
+    state, player = setup()
+    player.ai = GeneticAI(MasonTrial(**DOUBLE, seven="missing"))
+    player.discard = [get_card(name) for name in owned]
+    state.supply["Province"] = provinces
+    state.phase = "buy"
+    player.coins, player.coin_tokens = 5, 2
+    state.play_turn()
+    assert player.gained_cards_this_turn == gains
+
+
+@pytest.mark.parametrize(
+    ("provinces", "duchies", "trash", "gains"),
+    [(8, 8, "Stonemason", 0), (4, 8, "Gold", 2), (4, 1, "Stonemason", 0)],
+)
+def test_broker_vs_immediate_duchies(provinces, duchies, trash, gains):
+    from scripts.search_riverboat_stonemason import RICE, MasonTrial
+
+    state, player = setup()
+    player.ai = GeneticAI(MasonTrial(**RICE, broker="split"))
+    player.hand = [get_card(n) for n in ("Rice Broker", "Stonemason", "Gold")]
+    player.deck = [get_card("Silver") for _ in range(5)]
+    state.supply.update(Province=provinces, Duchy=duchies)
+    state.play_turn()
+    assert [c.name for c in state.trash] == [trash]
+    assert player.count("Duchy") == gains
+    if trash == "Stonemason":
+        assert [c.name for c in player.hand].count("Silver") == 5
+
+
+def test_river_shrine_protects_only_last_stonemason():
+    from scripts.search_riverboat_stonemason import DOUBLE, MasonTrial
+
+    state, player = setup()
+    player.ai = GeneticAI(MasonTrial(**DOUBLE, shrine="last"))
+    player.hand = [get_card(n) for n in ("River Shrine", "Stonemason", "Stonemason")]
+    state.play_turn()
+    assert [c.name for c in state.trash] == ["Stonemason"]
+    assert player.count("Stonemason") == 1
+
+
+def test_trashing_comparison_does_not_change_game_or_shuffle():
+    import random
+
+    from dominion.game.outcome import GameOutcome
+    from dominion.strategy.strategies.riverboat_panic import create_soothsayer_ronin_double_plaza
+    from scripts.compare_riverboat_trashing import Observe
+    from scripts.search_riverboat_engines import Trial, engines
+    from scripts.search_riverboat_panic import deal
+
+    def finish(observe):
+        state, _ = deal(
+            (Trial(**engines()["instead/8"]), create_soothsayer_ronin_double_plaza()), 420000, 0
+        )
+        if observe:
+            forks = []
+            for player in state.players:
+                player.ai = Observe(player.ai.strategy, forks)
+        while not state.is_game_over():
+            state.play_turn()
+        if observe:
+            assert {row[1] for row in forks} == {"Rice Broker", "River Shrine"}
+        return GameOutcome.from_state(state), random.getstate()
+
+    assert finish(False) == finish(True)
+
+
+def test_broker_pair_override_leaves_other_overpays_intact():
+    from scripts.search_riverboat_stonemason import RICE, MasonTrial
+
+    for ronin, expected in [
+        (False, ["Soothsayer", "Ronin"]),
+        (True, ["Rice Broker", "Butcher"]),
+    ]:
+        state, player = setup()
+        player.ai = GeneticAI(MasonTrial(**RICE, seven="missing"))
+        player.discard = [get_card("Soothsayer"), get_card("River Shrine")]
+        if ronin:
+            player.discard.append(get_card("Ronin"))
+        state.phase = "buy"
+        player.coins = 7
+        state.play_turn()
+        assert player.gained_cards_this_turn == ["Stonemason", *expected]

@@ -1,0 +1,125 @@
+{
+  "double": {
+    "first_seed": 460000,
+    "pairs": 1500,
+    "options": {
+      "neither and keep": {
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "single": true,
+        "seven": "neither",
+        "shrine": "always"
+      },
+      "missing and keep": {
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "single": true,
+        "seven": "missing",
+        "shrine": "always"
+      },
+      "broker and keep": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Ronin",
+          "Rice Broker",
+          "Plaza",
+          "Butcher",
+          "Plaza"
+        ],
+        "opening": "River Shrine",
+        "food": "junk",
+        "mason": 7,
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "keep": 6,
+        "shrine": "always"
+      }
+    },
+    "results": {
+      "neither and keep": {
+        "share": 0.507,
+        "interval": [
+          0.4992552793749982,
+          0.5147447206250018
+        ],
+        "truncated": 0,
+        "wins": 1505,
+        "ties": 32
+      },
+      "missing and keep": {
+        "share": 0.5048333333333334,
+        "interval": [
+          0.4940143037775935,
+          0.5156523628890732
+        ],
+        "truncated": 0,
+        "wins": 1498,
+        "ties": 33
+      },
+      "broker and keep": {
+        "share": 0.4846666666666667,
+        "interval": [
+          0.46935409509960985,
+          0.49997923823372353
+        ],
+        "truncated": 0,
+        "wins": 1437,
+        "ties": 34
+      }
+    }
+  },
+  "rice": {
+    "first_seed": 470000,
+    "pairs": 1500,
+    "options": {
+      "pair and keep": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Ronin",
+          "Rice Broker",
+          "Plaza",
+          "Butcher",
+          "Plaza"
+        ],
+        "opening": "River Shrine",
+        "food": "junk",
+        "mason": 7,
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "keep": 6,
+        "seven": "missing",
+        "shrine": "always"
+      }
+    },
+    "results": {
+      "pair and keep": {
+        "share": 0.49166666666666664,
+        "interval": [
+          0.4815005300626022,
+          0.5018328032707311
+        ],
+        "truncated": 0,
+        "wins": 1449,
+        "ties": 52
+      }
+    }
+  }
+}
