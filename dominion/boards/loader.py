@@ -24,6 +24,7 @@ class BoardConfig:
     # Flourishing Trade, whose additional unused-Actions-as-Buys rule would
     # otherwise change the scenario being simulated.
     card_cost_reduction: int = 0
+    riverboat: str | None = None
 
 
 def _normalise_entry(entry: str) -> str:
@@ -95,6 +96,8 @@ def _parse_special_line(line: str, config: BoardConfig) -> bool:
         config.landmarks.append(_parse_landmark_value(value))
     elif key == "ally":
         config.allies.append(value)
+    elif key == "riverboat":
+        config.riverboat = value
     elif key == "prophecy":
         config.prophecy = value
     elif key in {"card cost reduction", "cost reduction"}:
@@ -126,7 +129,8 @@ def load_board(path: Path | str) -> BoardConfig:
     Lines without a ``":"`` separator are treated as kingdom piles. Lines
     beginning with recognised prefixes (``Event:``, ``Project:``, ``Way:``,
     ``Landmark:``, ``Ally:``, ``Prophecy:``, ``Trait:``) populate the
-    corresponding collections. ``Card cost reduction: N`` applies a permanent
+    corresponding collections. ``Riverboat: Name`` pins its set-aside Action.
+    ``Card cost reduction: N`` applies a permanent
     scenario-level discount to every card. Comments (``#``) and blank lines
     are ignored.
     """
@@ -150,5 +154,14 @@ def load_board(path: Path | str) -> BoardConfig:
 
     if not kingdom_cards:
         raise ValueError(f"Board file {board_path} does not list any kingdom cards")
+
+    if config.riverboat:
+        from dominion.cards.registry import get_card
+        from dominion.cards.base_card import CardCost
+
+        target = get_card(config.riverboat)
+        if ("Riverboat" not in kingdom_cards or target.name in kingdom_cards
+                or not target.is_action or target.is_duration or target.cost != CardCost(5)):
+            raise ValueError("Riverboat needs a separate non-Duration Action costing exactly $5")
 
     return config

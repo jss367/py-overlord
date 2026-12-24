@@ -21,6 +21,8 @@ class Plaza(Card):
         selected = player.ai.choose_cards_to_discard(
             game_state, player, list(treasures), 1, reason="plaza"
         )
+        if not selected:
+            return
         discard_card = None
         for card in selected:
             if card in treasures:

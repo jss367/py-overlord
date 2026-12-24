@@ -51,6 +51,15 @@ class CuratedStrategyGuide:
 
 CURATED_STRATEGY_GUIDES = (
     CuratedStrategyGuide(
+        filename="soothsayer-ronin-panic.html",
+        display_name="Soothsayer and Ronin on the Riverboat and Panic board",
+        description="Open River Shrine and Silver, draw with Ronin and turn Gold into points with Butcher or a late Continue for Stonemason.",
+        kingdom_cards=("Stonemason", "Riverboat", "Plaza", "Poet", "River Shrine", "Butcher",
+                       "Imperial Envoy", "Rice Broker", "Ronin", "Soothsayer"),
+        source_label="Two-player strategy search with Gold Mine set aside and 23,000 fresh comparison games",
+        strategy_slugs=("soothsayer-ronin",),
+    ),
+    CuratedStrategyGuide(
         filename="displace-gold-or-wayfarer.html",
         display_name="When to Displace Gold or Wayfarer for a Province",
         description="Open Bounty Hunter and Supplies, buy Wayfarer for $3 and decide when to use Displace or Way of the Sheep. Includes a test of Animal Fair for extra Buys.",
