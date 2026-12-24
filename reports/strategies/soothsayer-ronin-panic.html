@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soothsayer and Ronin on the Riverboat and Panic board</title>
+<style>
+* {box-sizing:border-box}
+:root {--ink:#173735;--muted:#49625f;--paper:#f9f7ef;--green:#12594c;--line:#d2dbd0;--gold:#e9bd62}
+body {margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main {max-width:58rem;margin:auto;padding:1.25rem clamp(1rem,4vw,3rem) 3rem}
+nav,footer {display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;font-size:.88rem}
+a,summary {color:var(--green);text-underline-offset:.2em}
+a:focus-visible,summary:focus-visible {outline:3px solid #b47409;outline-offset:4px}
+header {background:#143f3c;color:#fffdf4;border-radius:1rem;margin-top:1.1rem;padding:clamp(1.2rem,4vw,2.2rem)}
+h1,h2,h3 {font-family:Georgia,serif;font-weight:normal;text-wrap:balance;line-height:1.1}
+h1 {margin:.4rem 0 .9rem;font-size:clamp(2.25rem,6vw,4rem);letter-spacing:-.04em}
+h2 {font-size:clamp(1.65rem,4vw,2.1rem);letter-spacing:-.025em;margin:1.7rem 0 .8rem}
+h3 {font-size:1.3rem;margin:0 0 .45rem}
+p {margin:.5rem 0 .85rem}
+header>p {max-width:43rem;font-size:1.1rem}
+.eyebrow {color:var(--gold);font-size:.77rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin:0}
+.open {display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;border-top:1px solid #56827c;padding-top:1.05rem;margin-top:1.2rem}
+.open b {color:var(--gold);display:block;font-size:1.22rem;line-height:1.2;margin-bottom:.4rem}
+.note,footer {font-size:.9rem;color:var(--muted)}
+.steps {padding-left:1.55rem}
+li {padding-left:.25rem;margin:.55rem 0}
+li::marker {font-weight:700;color:var(--green)}
+aside {background:#fff1cf;border-left:4px solid #ca8e26;padding:1.15rem 1.25rem;border-radius:.2rem .75rem .75rem .2rem;margin:1.2rem 0}
+aside p:last-child {margin-bottom:0}
+details {border-block-start:1px solid var(--line);padding:.95rem 0}
+summary {font-weight:650;cursor:pointer}
+table {width:100%;font-size:.93rem;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:1rem 0}
+td,th {text-align:right;border-bottom:1px solid var(--line);padding:.55rem .3rem}
+th {font-size:.82rem;color:var(--muted)}
+td:first-child,th:first-child {text-align:left;padding-left:0}
+td:not(:first-child) {white-space:nowrap}
+td:nth-child(2) {color:var(--green);font-weight:650}
+pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;background:#e7eee7;padding:1rem;border-radius:.45rem}
+footer {border-top:1px solid var(--line);padding-top:1rem}
+@media(max-width:34rem){.open{grid-template-columns:1fr}table,th{font-size:.8rem}td,th{padding:.55rem .15rem}}
+@media print {body{background:white}header{background:white;color:var(--ink);padding:0}.eyebrow,.open b{color:var(--green)}aside,tr{break-inside:avoid}nav{display:none}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Catalog"><a href="index.html">Strategy index</a><a href="../boards/riverboat-panic.html">Full board</a><a href="soothsayer-ronin.html">Runnable strategy</a></nav>
+<header>
+<p class="eyebrow">Two players · Panic · Continue · Riverboat plays Gold Mine</p>
+<h1>Soothsayer and Ronin</h1>
+<p>Get Gold flowing before Panic makes Treasures disposable. Thin with River Shrine, refill with Ronin and turn an unplayed Gold into points with Butcher.</p>
+<div class="open">
+<div><b>$4 / $3</b>Buy <strong>River Shrine and Silver</strong> in either order. Make Soothsayer your first $5.</div>
+<div><b>$5 / $2</b>Take <strong>Soothsayer and pass</strong> on $2. Pick up River Shrine at the next opportunity below $8.</div>
+</div>
+</header>
+<section>
+<h2>What to buy next</h2>
+<p><strong>Take a Province as soon as you reach $8.</strong> Below $8, work down this list, skipping copies you already own and cards you cannot afford.</p>
+<ol class="steps">
+<li><strong>Soothsayer, then River Shrine.</strong> Soothsayer adds Gold to your discard and gives your opponent a Curse and a draw while Curses last. Shrine cleans up the Curses coming back.</li>
+<li><strong>Ronin, then a second Soothsayer.</strong> Ronin can play straight from your deck. One copy is enough to make many small hands productive. A second Soothsayer keeps Gold coming after Panic.</li>
+<li><strong>Plaza, Butcher, then a second Plaza.</strong> Get Plazas earlier on $4 hands or with River Shrine. Butcher converts Gold to Provinces and supplies Coffers when you skip the upgrade.</li>
+</ol>
+<p>When no target fits, take Gold, then Silver up to five copies. With <strong>four Provinces left</strong>, take Duchy on $5–$7. With <strong>three left</strong>, take an Estate when missing both larger prizes. Check for a three-pile finish before handing over the turn.</p>
+<p class="note">The second Soothsayer is flexible. A close alternative goes from Ronin to Plaza and Butcher, plays Ronin earlier and starts looking for the Continue finish one Province sooner. The two plans split their fresh games almost evenly.</p>
+</section>
+<section>
+<h2>How to play the hand</h2>
+<p><strong>Play Plaza first.</strong> Discard a Copper for a Coffer. With an Action to spare and Ronin available, play Soothsayer or River Shrine before Ronin. Trashing two cards lets Ronin draw two more, and a reshuffle can bring the new Gold straight into hand. On the last Action, favor Butcher, then Soothsayer, River Shrine and finally Ronin.</p>
+<p><strong>Trash Curses, then early Estates.</strong> Trim Copper toward four copies while protecting a $5 hand. With three Provinces left, keep the Estates and trash only Curses with Shrine.</p>
+<aside>
+<h3>When $0 costs you a Plaza</h3>
+<p>You played River Shrine and gained a Gold with Soothsayer in your Action phase. You have $2. Pass the Buy and take a Plaza at cleanup. Even a free Copper bought here would cancel the gain. The earlier Soothsayer Gold leaves it intact.</p>
+<p>Use the free gain for a missing Plaza, then Silver. With three or fewer Provinces left, favor Estate.</p>
+</aside>
+<p><strong>When the fifth Sun token comes off, slow down on Treasures.</strong> Each one played gives two extra Buys and returns to its pile at cleanup. Unplayed Treasures survive. With more than two Provinces left, the strategy usually holds a hand worth less than $5 after Panic. Save the money for a better hand and use Shrine. Without a Shrine gain to protect, spare Buys can replace Copper if you own fewer than two.</p>
+<p><strong>Skip the Riverboat opening.</strong> Gold Mine adds a card, an Action and a Buy next turn, but taking Gold costs 4 Debt. Silver helps you reach Soothsayer immediately. In the tests, Silver also beat opening Riverboat and declining every Gold.</p>
+</section>
+<section>
+<h2>Three ways to cash in Gold</h2>
+<ol class="steps">
+<li><strong>Spend it.</strong> If Gold and the two Coffers from Butcher get you to $8, usually buy the Province and keep the deck productive. Before Panic the Gold will come back.</li>
+<li><strong>Upgrade it.</strong> If you would miss $8 after Panic, trash the Gold with Butcher and spend its two Coffers for a Province. You can still buy. If the rest of your hand makes $8, take a second Province. Late in the game, a spare $5 Action plus three Coffers works too.</li>
+<li><strong>Split it into two Duchies.</strong> With one Province left, at least two Duchies and no way to reach $8, leave a Gold in hand. If you have no Debt, buy Continue for 8 Debt. Gain and immediately play Stonemason, trash that Gold and gain two Duchies for six points. Both gains can come from the same pile.</li>
+</ol>
+<p>For example, with Gold, Silver and three dead cards, play only Silver. Continue gets the two Duchies and the $2 pays down the Debt to six. Count the score first. The Debt can cost you the next purchase if the game continues.</p>
+</section>
+<section>
+<h2>What held up in fresh games</h2>
+<p>The recommendation reached its first Province on <strong>turn 8.9 on average</strong> against the closest alternative. Panic activated in 961 of those 1,000 games. In 564, three piles emptied before the Province pile did.</p>
+<p class="note">Each row shows the recommended strategy’s share of 1,000 games, counting ties as half. The ranges are 95% intervals calculated from 500 seed pairs, swapping seats within each pair. A range crossing 50% leaves the matchup unresolved.</p>
+<table>
+<thead><tr><th scope="col">Opponent</th><th scope="col">Share</th><th scope="col">95% interval</th></tr></thead>
+<tbody>
+<tr><td>One Soothsayer and earlier Continue</td><td>50.25%</td><td>47.5%–53.0%</td></tr>
+<tr><td>Overpay Stonemason at $7</td><td>49.65%</td><td>47.4%–51.9%</td></tr>
+<tr><td>Buy filler despite River Shrine</td><td>54.65%</td><td>52.3%–57.0%</td></tr>
+<tr><td>Skip the Continue finish</td><td>55.30%</td><td>53.8%–56.8%</td></tr>
+<tr><td>Replace River Shrine with Plaza</td><td>55.65%</td><td>52.7%–58.6%</td></tr>
+<tr><td>Skip Ronin</td><td>60.90%</td><td>58.4%–63.4%</td></tr>
+<tr><td>Skip Butcher</td><td>62.55%</td><td>60.4%–64.7%</td></tr>
+<tr><td>Open Riverboat, take Gold selectively</td><td>61.85%</td><td>58.9%–64.8%</td></tr>
+</tbody></table>
+<p>The $7 Stonemason variation takes two $5 Actions by overpaying $5. It was competitive. The simpler plan leaves Stonemason for Continue. The comparison with the version that skips Continue isolates the value of the late two-Duchy option.</p>
+<details>
+<summary>All other opponents and the $5/$2 opening</summary>
+<p>These matchups used the same fresh deals. In the selective Riverboat line, Gold Mine takes Gold only through turn seven, before Panic, with less than $5 available.</p>
+<table><thead><tr><th scope="col">Opponent</th><th scope="col">Share</th><th scope="col">95% interval</th></tr></thead>
+<tbody>
+<tr><td>Open Riverboat, decline Gold</td><td>62.05%</td><td>59.1%–65.0%</td></tr>
+<tr><td>Open Riverboat, always take Gold</td><td>71.45%</td><td>68.8%–74.1%</td></tr>
+<tr><td>Plaza opening with one Soothsayer</td><td>54.45%</td><td>51.5%–57.4%</td></tr>
+<tr><td>Two Ronins with Plaza</td><td>57.55%</td><td>54.7%–60.4%</td></tr>
+<tr><td>Earlier version with more Copper</td><td>59.95%</td><td>57.4%–62.5%</td></tr>
+<tr><td>Two Soothsayers before Ronin</td><td>66.00%</td><td>63.2%–68.8%</td></tr>
+<tr><td>Rice Broker and Stonemason</td><td>83.35%</td><td>81.1%–85.6%</td></tr>
+<tr><td>Plaza and Imperial Envoy</td><td>85.50%</td><td>83.3%–87.7%</td></tr>
+<tr><td>Soothsayer with money</td><td>89.75%</td><td>87.9%–91.6%</td></tr>
+<tr><td>Two Poets to trigger Panic early</td><td>91.45%</td><td>89.7%–93.2%</td></tr>
+<tr><td>Big Money with late points</td><td>94.70%</td><td>93.3%–96.1%</td></tr>
+</tbody></table>
+<p>In a separate check, both players had $5/$2 or $2/$5. The recommended Soothsayer and pass opening was clearly ahead of adding a $2 Stonemason or prioritizing Butcher. Taking Ronin or River Shrine first was also viable.</p>
+<table><thead><tr><th scope="col">Alternative priority</th><th scope="col">Share</th><th scope="col">95% interval</th></tr></thead>
+<tbody>
+<tr><td>Soothsayer and Stonemason</td><td>69.70%</td><td>67.0%–72.4%</td></tr>
+<tr><td>Butcher first</td><td>77.30%</td><td>74.8%–79.8%</td></tr>
+<tr><td>Ronin first</td><td>48.95%</td><td>45.9%–52.0%</td></tr>
+<tr><td>River Shrine first</td><td>50.55%</td><td>47.5%–53.6%</td></tr>
+</tbody></table>
+</details>
+<details>
+<summary>Simulation setup and reproduction commands</summary>
+<p>Two players began with seven Coppers and three Estates each. The ten piles were Stonemason, Riverboat, Plaza, Poet, River Shrine, Butcher, Imperial Envoy, Rice Broker, Ronin and Soothsayer. Gold Mine was set aside outside the Supply. The Event was Continue and the Prophecy was Panic.</p>
+<p>Selection used 76,544 games. The initial 24 plans included money, Gold Mine, attacks, drawing, overpaying and accelerating Panic. Three rounds varied build order, trashing, action order and scoring together. Eight finalists played a round robin. The last 40 variations tested Shrine gains, Copper and scoring against three opponents. The highest mean share in this last round selected the strategy. One game in the first screen hit the turn limit and scored zero for both players.</p>
+<p>The 19,000 validation games used seeds 51,000–51,499 for each matchup. The 4,000 opening checks used the first 500 qualifying deals from seed 60,000. None of these games reached the turn limit. Intervals use the Student t distribution on paired shares and cover each matchup separately. These results compare specific simulated choices. They do not establish optimal play or outcomes against humans.</p>
+<p>Run from the repository root with Python 3.14. The two JSON files contain the saved settings and results.</p>
+<pre><code>export PYTHONPATH=.
+python scripts/search_riverboat_panic.py --stage screen --pairs 32
+python scripts/search_riverboat_panic.py --stage refine --pairs 28
+python scripts/search_riverboat_panic.py --stage challenge --pairs 44
+python scripts/search_riverboat_panic.py --stage tactics --pairs 64
+python scripts/search_riverboat_panic.py --stage playoff --pairs 160
+python scripts/search_riverboat_panic.py --stage panic --pairs 56
+python scripts/search_riverboat_panic.py --stage validate --pairs 500 --output scripts/data/riverboat_panic_validation.json
+python scripts/search_riverboat_panic.py --stage split --pairs 500 --output scripts/data/riverboat_panic_openings.json</code></pre>
+<p>To play the registered line against the money control, run</p>
+<pre><code>python -m dominion.simulation.strategy_battle "Soothsayer and Ronin" "Big Money Late Points" --board boards/riverboat_panic.txt --games 100 --no-report --print</code></pre>
+</details>
+</section>
+<footer><span>Publisher rules</span><a href="https://www.riograndegames.com/wp-content/uploads/2024/04/DomRisingSunRules.pdf">Rising Sun</a><a href="https://www.riograndegames.com/wp-content/uploads/2024/02/CornucopiaGuilds.pdf">Cornucopia &amp; Guilds</a></footer>
+</main>
+</body>
+</html>

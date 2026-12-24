@@ -774,6 +774,10 @@ class StrategyBattle:
             if self.board_config and self.board_config.prophecy:
                 prophecy_obj = get_prophecy(self.board_config.prophecy)
 
+            riverboat = self.board_config.riverboat if self.board_config else None
+            if self.initial_modifiers:
+                riverboat = self.initial_modifiers["riverboat"]
+
             game_state.initialize_game(
                 [ai1, ai2],
                 kingdom_cards,
@@ -784,8 +788,7 @@ class StrategyBattle:
                 landmarks=landmark_objs,
                 allies=ally_objs,
                 prophecy=prophecy_obj,
-                riverboat_set_aside=(get_card(self.initial_modifiers["riverboat"])
-                    if self.initial_modifiers and self.initial_modifiers["riverboat"] else None),
+                riverboat_set_aside=get_card(riverboat) if riverboat else None,
                 card_cost_reduction=(
                     self.board_config.card_cost_reduction if self.board_config else 0
                 ),

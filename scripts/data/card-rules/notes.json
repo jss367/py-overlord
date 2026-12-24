@@ -59,7 +59,7 @@
   "Silver Mine": "The scripted cheaper Treasure is a Silver gained to hand immediately.",
   "Siren": "With no Action to trash, gaining Siren should trash Siren itself. On play the next hand should grow to eight cards.",
   "Snowy Village": "A Buy is missing alongside the card and four Actions.",
-  "Stonemason": "Trashing the Estate and gaining two cheaper cards gives no Action.",
+  "Stonemason": "After trashing the Estate, the player can choose Copper twice from the same pile. Stonemason gives no Action.",
   "Stowaway": "Two cards are due next turn, with no immediate draw or money.",
   "Supplies": "The Horse should go onto the deck when Supplies is played. Gaining Supplies alone should give no Horse.",
   "Temple": "Trashing two cards should give the player one token and add one to the pile. Instead the card scores a point in the deck.",

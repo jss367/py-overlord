@@ -454,7 +454,7 @@
   {"card": "Stash", "set": "Promo", "types": ["treasure"], "scenario": "play", "expected": {"coins": 2}, "cost": [5, 0, 0]},
   {"card": "Steward", "set": "Intrigue", "types": ["action"], "scenario": "play", "expected": {"hand": -2, "trash": 2}, "cost": [3, 0, 0]},
   {"card": "Stockpile", "set": "Menagerie", "types": ["treasure"], "scenario": "play", "expected": {"buys": 1, "coins": 3, "exile": 1}, "cost": [3, 0, 0]},
-  {"card": "Stonemason", "set": "Guilds", "types": ["action"], "scenario": "play", "expected": {"gain": "Copper, Curse", "hand": -1, "trash": 1}, "cost": [2, 0, 0]},
+  {"card": "Stonemason", "set": "Guilds", "types": ["action"], "scenario": "play", "expected": {"gain": "Copper, Copper", "hand": -1, "trash": 1}, "cost": [2, 0, 0]},
   {"card": "Storeroom", "set": "Dark Ages", "types": ["action"], "scenario": "play", "expected": {"buys": 1, "coins": 2, "hand": -2}, "cost": [3, 0, 0]},
   {"card": "Storyteller", "set": "Adventures", "types": ["action"], "scenario": "play", "expected": {"actions": 1, "hand": 4}, "cost": [5, 0, 0]},
   {"card": "Stowaway", "set": "Plunder", "types": ["action", "duration", "reaction"], "scenario": "play", "expected": {"next_hand": 2}, "cost": [3, 0, 0]},

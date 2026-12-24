@@ -179,6 +179,10 @@ def render_board_page(item: RenderedBoard, *, index_href: str) -> str:
         f'<div class="kingdom-grid">{"".join(_pile_card(name) for name in basic)}</div></section>'
         if basic else ""
     )
+    riverboat_html = (
+        f'<p class="setup-note">Set aside <strong>{escape(config.riverboat)}</strong> for Riverboat.</p>'
+        if config.riverboat else ""
+    )
     discount_html = (
         f'<p class="setup-note"><strong>Card cost reduction: {config.card_cost_reduction} coin{ "s" if config.card_cost_reduction != 1 else ""}.</strong> '
         'Every card costs this much less, to a minimum of zero coins. Debt and potion costs are unchanged. Tiles show printed costs.</p>'
@@ -197,7 +201,7 @@ def render_board_page(item: RenderedBoard, *, index_href: str) -> str:
     <span><strong>{len(item.compatible_strategies)}</strong> compatible {"strategy" if len(item.compatible_strategies) == 1 else "strategies"}</span>
   </div>
 </header>
-{discount_html}
+{discount_html}{riverboat_html}
 <section class="section" aria-labelledby="kingdom-heading">
   <div class="section-heading"><h2 id="kingdom-heading">Kingdom Cards</h2></div>
   <p class="section-note">Printed costs and card types. In-game effects may change costs.</p>

@@ -47,6 +47,14 @@ class GeneticAI(AI):
 
         return self.strategy.choose_gain(state, state.current_player, choices)
 
+    def should_take_gold_mine_gold(self, state, player):
+        hook = getattr(self.strategy, "should_take_gold_mine_gold", None)
+        return hook(state, player) if hook else super().should_take_gold_mine_gold(state, player)
+
+    def choose_continue_target(self, state, player, choices):
+        hook = getattr(self.strategy, "choose_continue_target", None)
+        return hook(state, player, choices) if hook else super().choose_continue_target(state, player, choices)
+
     def choose_inn_actions(self, state, player, choices):
         hook = getattr(self.strategy, "choose_inn_actions", None)
         return hook(state, player, choices) if hook else choices
@@ -102,6 +110,9 @@ class GeneticAI(AI):
         return super().choose_free_gain(state, player, choices, context)
 
     def choose_butcher_trash(self, state, choices):
+        hook = getattr(self.strategy, "choose_butcher_trash", None)
+        if hook:
+            return hook(state, state.current_player, choices)
         if not policy(self.strategy, "butcher").get("preserve_purchases"):
             return self.choose_card_to_trash(state, choices)
         return tactical_defaults.province_upgrade(
