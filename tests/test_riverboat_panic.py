@@ -192,3 +192,60 @@ def test_registered_policy_matches_selection_and_saved_games():
             assert row["share"] == (counts["win"] + counts["tie"] / 2) / (2 * data["pairs"])
             if filename == "openings":
                 assert counts["opening_5_2"] == 2 * data["pairs"]
+
+
+@pytest.mark.parametrize(
+    ("owned", "provinces", "plazas", "expected"),
+    [
+        ([], 8, 10, "Soothsayer"),
+        (["Soothsayer", "River Shrine"], 8, 10, "Ronin"),
+        (["Soothsayer", "River Shrine", "Ronin"], 8, 10, "Stonemason"),
+        (["Soothsayer", "River Shrine", "Ronin"], 8, 1, "Soothsayer"),
+        (["Soothsayer", "River Shrine", "Ronin", "Stonemason"], 8, 8, "Soothsayer"),
+        (["Soothsayer", "River Shrine", "Ronin"], 4, 10, "Duchy"),
+    ],
+)
+def test_selective_double_plaza(owned, provinces, plazas, expected):
+    state, player = setup()
+    player.ai = GeneticAI(StrategyLoader().get_strategy("Soothsayer and Ronin with Double Plaza"))
+    state.supply.update(Province=provinces, Plaza=plazas)
+    player.discard = [get_card(name) for name in owned]
+    player.coins, player.coin_tokens = 4, 2
+    state.phase = "buy"
+    state.play_turn()
+    assert player.bought_this_turn == [expected]
+    if expected == "Stonemason":
+        assert player.gained_cards_this_turn == ["Stonemason", "Plaza", "Plaza"]
+        assert not player.coins and not player.coin_tokens
+
+
+def test_six_dollar_branch_leaves_original_game_and_shuffle_untouched():
+    import random
+
+    from scripts.compare_riverboat_decisions import PLAN, alternative, deal
+
+    state, ais = deal((PLAN, PLAN), 300000, 0)
+    while state.phase != "buy":
+        state.play_turn()
+    player = state.current_player
+    player.coins = 6
+    rng = random.getstate()
+    supply = state.supply.copy()
+    assert alternative(state) is not None
+    assert random.getstate() == rng
+    assert state.supply == supply and state.phase == "buy" and player.ai is ais[0]
+    state.play_turn()
+    assert player.bought_this_turn == ["Soothsayer"]
+
+
+def test_search_includes_river_shrine_cleanup_gain(monkeypatch):
+    from scripts import search_riverboat_panic as search
+
+    state, player = setup(**create_soothsayer_ronin().strategy_parameters())
+    player.in_play = [get_card("River Shrine")]
+    state.phase = "cleanup"
+    state.supply["Province"] = 0
+    monkeypatch.setattr(search, "deal", lambda *_: (state, [p.ai for p in state.players]))
+    _, stats = search.game((None, None), 0, 0)
+    assert player.gained_cards_last_turn == ["Estate"]
+    assert stats["Estate"] == 1

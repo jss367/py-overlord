@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soothsayer Ronin Double Plaza Strategy</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #f4f0e6;
+      --surface: #fffdf8;
+      --surface-raised: #ffffff;
+      --border: #d9d0bd;
+      --border-strong: #b7aa91;
+      --text: #28231d;
+      --muted: #72695d;
+      --accent: #245f73;
+      --accent-dark: #174555;
+      --shadow: 0 12px 30px rgb(64 48 28 / 8%);
+      --action: #f3ebdd;
+      --treasure: #eadca9;
+      --victory: #83b96c;
+      --curse: #9270ac;
+      --reaction: #5b8fc4;
+      --attack: #b85d55;
+      --duration: #de914a;
+      --night: #45434a;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      background:
+        radial-gradient(circle at top left, rgb(232 198 90 / 12%), transparent 28rem),
+        var(--canvas);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      margin: 0 auto;
+      max-width: 1180px;
+      min-height: 100vh;
+      padding: 28px 28px 64px;
+    }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    a:hover { color: var(--accent-dark); }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; }
+    h1 { font-size: clamp(2.15rem, 5vw, 3.45rem); letter-spacing: -.035em; line-height: 1.05; margin: 0; }
+    h2 { font-size: 1.45rem; margin: 0; }
+    p { margin: .6rem 0; }
+    nav { align-items: center; display: flex; gap: 16px; margin-bottom: 18px; }
+    nav a, .back-link { font-size: .9rem; font-weight: 700; text-decoration: none; }
+    nav a::before, .back-link::before { content: "← "; }
+    .muted, .empty { color: var(--muted); }
+    .eyebrow { color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .14em; margin-bottom: 8px; text-transform: uppercase; }
+    .hero {
+      background: linear-gradient(135deg, rgb(255 255 255 / 92%), rgb(255 253 248 / 86%));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+      overflow: hidden;
+      padding: clamp(24px, 5vw, 44px);
+      position: relative;
+    }
+    .hero::after {
+      background: linear-gradient(180deg, var(--treasure), #b98a27);
+      content: "";
+      inset: 0 0 0 auto;
+      position: absolute;
+      width: 6px;
+    }
+    .hero-description { color: #51483e; font-size: 1.05rem; margin: 14px 0 0; max-width: 760px; }
+    .hero-links { align-items: center; display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 20px; }
+    .hero-links strong { color: var(--muted); font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; }
+    .section { margin-top: 30px; }
+    .section-heading { align-items: center; display: flex; gap: 10px; margin-bottom: 10px; }
+    .section-icon {
+      align-items: center;
+      background: var(--section-color, var(--accent));
+      border-radius: 9px;
+      color: #fff;
+      display: inline-flex;
+      font-size: .9rem;
+      font-weight: 900;
+      height: 30px;
+      justify-content: center;
+      width: 30px;
+    }
+    .section-gain { --section-color: #5f9251; }
+    .section-action { --section-color: #9b815a; }
+    .section-trash { --section-color: #a65b54; }
+    .section-treasure { --section-color: #bd8c24; }
+    .section-way { --section-color: #518ea6; }
+    .section-custom { --section-color: #7b6aa8; }
+    .section-note { color: var(--muted, #666); margin: 0 0 10px; }
+    .behavior-name { font-weight: 600; }
+    .meta {
+      display: grid;
+      gap: 12px 24px;
+      grid-template-columns: minmax(120px, max-content) 1fr;
+      margin: 16px 0 0;
+    }
+    .meta dt { color: var(--muted); font-size: .75rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+    .meta dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+    .technical-details {
+      background: rgb(255 255 255 / 55%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 18px;
+      padding: 0 16px;
+    }
+    .technical-details > summary { color: var(--muted); cursor: pointer; font-size: .86rem; font-weight: 750; padding: 12px 0; }
+    .technical-details[open] > summary { border-bottom: 1px solid var(--border); }
+    .technical-details .meta { padding-bottom: 16px; }
+    table {
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-collapse: separate;
+      border-radius: 12px;
+      border-spacing: 0;
+      box-shadow: 0 4px 14px rgb(64 48 28 / 5%);
+      margin: 0;
+      overflow: hidden;
+      width: 100%;
+    }
+    th, td {
+      border-bottom: 1px solid #e8e1d4;
+      padding: 11px 14px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { background: #eee8dc; color: #675d50; font-size: .71rem; letter-spacing: .07em; position: sticky; text-transform: uppercase; top: 0; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td, table tr:not(:first-child):hover td { background: #fffcf4; }
+    td:first-child { width: 68px; }
+    .priority-number {
+      align-items: center;
+      background: #f3efe7;
+      border: 1px solid #9d9384;
+      border-radius: 50%;
+      color: #5f574c;
+      display: inline-flex;
+      font-size: .78rem;
+      font-weight: 800;
+      height: 27px;
+      justify-content: center;
+      width: 27px;
+    }
+    .chip-list { align-items: center; display: flex; flex-wrap: wrap; gap: 7px; }
+    .card-chip, .landscape-chip, .board-chip, .strategy-link-chip, .tag {
+      align-items: center;
+      border: 1px solid rgb(48 41 31 / 22%);
+      border-radius: 999px;
+      color: #28231d;
+      display: inline-flex;
+      font-size: .8rem;
+      font-weight: 750;
+      gap: 5px;
+      line-height: 1.1;
+      min-height: 27px;
+      padding: 5px 10px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .card-chip.type-action { background: var(--action); }
+    .card-chip.type-treasure { background: var(--treasure); }
+    .card-chip.type-victory { background: var(--victory); }
+    .card-chip.type-curse { background: var(--curse); color: #fff; }
+    .card-chip.type-night { background: var(--night); color: #fff; }
+    .card-chip.type-other, .card-chip.card-unknown { background: #e9e4da; }
+    .card-chip.card-copper { background: #c88758; }
+    .card-chip.card-silver { background: #d7d9da; }
+    .card-chip.card-gold { background: #e7bd42; }
+    .card-chip.card-platinum {
+      background: linear-gradient(135deg, #f4f7f7, #c6d8dd 48%, #e5eef0);
+      border-color: #91aeb5;
+    }
+    .type-marker { border: 1px solid rgb(0 0 0 / 22%); border-radius: 50%; height: 8px; width: 8px; }
+    .marker-attack { background: var(--attack); }
+    .marker-reaction { background: var(--reaction); }
+    .marker-duration { background: var(--duration); }
+    .marker-action { background: var(--action); }
+    .marker-treasure { background: var(--treasure); }
+    .marker-victory { background: var(--victory); }
+    .marker-curse { background: var(--curse); }
+    .marker-night { background: var(--night); }
+    .marker-reserve, .marker-traveller { background: #b89563; }
+    .marker-liaison { background: #8a72a7; }
+    .marker-omen { background: #6a94a2; }
+    .landscape-chip { border-radius: 7px; }
+    .landscape-event { background: #dedbd3; }
+    .landscape-project { background: #e6a99f; }
+    .landscape-way { background: #9dc8d7; }
+    .landscape-landmark { background: #8caf72; }
+    .landscape-ally { background: #ddc99a; }
+    .landscape-trait { background: #c8b08c; }
+    .landscape-prophecy { background: #a8c9cf; }
+    .board-chip { background: #e8f0ef; border-color: #b4cbc7; color: #245f73; }
+    .board-chip::before { content: "▦"; font-size: .72rem; }
+    .strategy-link-chip { background: #f0eadc; border-color: #d6c7a9; color: #6b5327; }
+    .strategy-link-chip::before { content: "♟"; font-size: .72rem; }
+    .coin-badge {
+      align-items: center;
+      background: var(--treasure);
+      border: 2px solid #9d7620;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 2px rgb(255 255 255 / 38%);
+      display: inline-flex;
+      font-size: .78rem;
+      font-weight: 900;
+      height: 29px;
+      justify-content: center;
+      width: 29px;
+    }
+    .condition {
+      background: #edf1f2;
+      border: 1px solid #d3dfe1;
+      border-radius: 999px;
+      color: #334e57;
+      display: inline-block;
+      font-size: .79rem;
+      font-weight: 650;
+      line-height: 1.25;
+      padding: 5px 9px;
+    }
+    .condition-always { background: #f2efe9; border-color: #ded7ca; color: var(--muted); }
+    .condition-detail summary { cursor: pointer; list-style-position: outside; }
+    .condition-detail summary::marker { color: #8da1a7; font-size: .72rem; }
+    .condition-detail pre { margin: 7px 0 0; max-width: 720px; }
+    .condition-detail code { background: #282b2d; border-radius: 7px; color: #f3eee4; display: block; font-size: .73rem; overflow-wrap: anywhere; padding: 8px 10px; white-space: pre-wrap; }
+    .search {
+      background: var(--surface-raised);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgb(64 48 28 / 5%);
+      color: var(--text);
+      font: inherit;
+      margin: 20px 0 22px;
+      padding: 11px 16px;
+      width: min(520px, 100%);
+    }
+    .search:focus { border-color: var(--accent); outline: 3px solid rgb(36 95 115 / 15%); }
+    .catalog-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); }
+    .strategy-card, .board-card {
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 5px 16px rgb(64 48 28 / 5%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      padding: 20px;
+      transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+    }
+    .strategy-card:hover, .board-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow); transform: translateY(-2px); }
+    .strategy-card h2, .board-card h2 { font-size: 1.22rem; line-height: 1.2; }
+    .strategy-card h2 a, .board-card h2 a { color: var(--text); text-decoration: none; }
+    .strategy-card p, .board-card p { color: #5d554a; font-size: .88rem; margin: 0; }
+    .card-footer { align-items: center; border-top: 1px solid #ece5d9; color: var(--muted); display: flex; flex-wrap: wrap; font-size: .75rem; gap: 8px 14px; margin-top: auto; padding-top: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { background: #f0ede6; border: 0; color: #655c50; font-size: .68rem; letter-spacing: .04em; min-height: 22px; padding: 4px 8px; text-transform: uppercase; }
+    .empty-state { background: rgb(255 255 255 / 55%); border: 1px dashed var(--border-strong); border-radius: 12px; color: var(--muted); padding: 18px; }
+    @media (max-width: 680px) {
+      body { padding: 18px 14px 44px; }
+      .hero { border-radius: 14px; }
+      .meta { grid-template-columns: 1fr; gap: 3px; }
+      .meta dd + dt { margin-top: 9px; }
+      .priority-table { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+      .priority-table thead { clip: rect(0 0 0 0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+      .priority-table tbody, .priority-table tr, .priority-table td { display: block; width: 100%; }
+      .priority-table tr { background: var(--surface-raised); border: 1px solid var(--border); border-radius: 11px; box-shadow: 0 3px 10px rgb(64 48 28 / 5%); margin-bottom: 10px; overflow: hidden; padding: 9px 12px; }
+      .priority-table td { border: 0; padding: 6px 0 6px 92px; position: relative; }
+      .priority-table td::before { color: var(--muted); content: attr(data-label); font-size: .68rem; font-weight: 800; left: 0; letter-spacing: .05em; position: absolute; text-transform: uppercase; top: 9px; }
+      .priority-table td[colspan] { padding-left: 0; text-align: center; }
+      .priority-table td[colspan]::before { content: none; }
+    }
+    @media print {
+      body { background: #fff; max-width: none; padding: 0; }
+      .hero, table, .strategy-card, .board-card { box-shadow: none; }
+      .search, script { display: none; }
+      .condition-detail code { color: #000; background: #eee; }
+    }
+  </style>
+</head>
+<body>
+
+<nav><a href="index.html">Strategy index</a><a href="leaderboard.html">Leaderboard</a><a href="soothsayer-ronin-panic.html">Soothsayer and Ronin on the Riverboat and Panic board</a></nav>
+<header class="hero">
+  <p class="eyebrow">Dominion strategy</p>
+  <h1>Soothsayer Ronin Double Plaza</h1>
+  <p class="hero-description">After Soothsayer, River Shrine and Ronin, spend $6 on Stonemason and two Plazas if you lack Stonemason and are still building. Save Gold for two Duchies.</p>
+
+  <div class="hero-links"><strong>Compatible boards</strong><span class="chip-list"><a class="board-chip" href="../boards/riverboat-panic.html">Riverboat Panic</a></span></div>
+  <details class="technical-details">
+    <summary>Implementation details and referenced components</summary>
+    <dl class="meta">
+      <dt>Internal name</dt><dd>Soothsayer and Ronin with Double Plaza</dd>
+      <dt>Version</dt><dd>1.0</dd>
+      <dt>Source</dt><dd>dominion/strategy/strategies/riverboat_panic.py</dd>
+      <dt>Factory</dt><dd>create_soothsayer_ronin_double_plaza</dd>
+      <dt>Kingdom Cards</dt><dd><span class="chip-list"><span class="card-chip type-action" aria-label="Butcher, Action card"><span>Butcher</span></span><span class="card-chip type-action" aria-label="Plaza, Action card"><span>Plaza</span></span><span class="card-chip type-action" aria-label="River Shrine, Action, Omen card"><span>River Shrine</span><span class="type-marker marker-omen" title="Omen" aria-hidden="true"></span></span><span class="card-chip type-action" aria-label="Ronin, Action, Shadow card"><span>Ronin</span></span><span class="card-chip type-action" aria-label="Soothsayer, Action, Attack card"><span>Soothsayer</span><span class="type-marker marker-attack" title="Attack" aria-hidden="true"></span></span><span class="card-chip type-action" aria-label="Stonemason, Action card"><span>Stonemason</span></span></span></dd><dt>Events</dt><dd><span class="chip-list"><span class="landscape-chip landscape-event">Continue</span></span></dd><dt>Projects</dt><dd><span class="empty">None</span></dd><dt>Ways</dt><dd><span class="empty">None</span></dd><dt>Landmarks</dt><dd><span class="empty">None</span></dd><dt>Allies</dt><dd><span class="empty">None</span></dd>
+    </dl>
+  </details>
+</header>
+
+<section class="section section-custom">
+  <div class="section-heading"><span class="section-icon" aria-hidden="true">ƒ</span><h2>Custom Behaviors</h2></div>
+  <p class="section-note">Decision hooks this strategy overrides in Python. They can bypass or reinterpret the priority tables below.</p>
+  <table class="priority-table">
+    <thead><tr><th>Hook</th><th>What it does</th></tr></thead>
+    <tbody><tr><td data-label="Hook"><span class="behavior-name">Choose gain</span></td><td data-label="What it does">With exactly $6, consider replacing a lower-priority buy with two Plazas.<details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def choose_gain(self, state, player, choices):
+    &quot;&quot;&quot;With exactly $6, consider replacing a lower-priority buy with two Plazas.&quot;&quot;&quot;
+    target = super().choose_gain(state, player, choices)
+    if (
+        self.params[&quot;six&quot;]
+        and target
+        and state.phase == &quot;buy&quot;
+        and player.coins + player.coin_tokens == 6
+        and state.supply.get(&quot;Plaza&quot;, 0) &gt;= 2
+        and (not self.params[&quot;single&quot;] or not player.count(&quot;Stonemason&quot;))
+    ):
+        name = target.name
+        if name == &quot;Soothsayer&quot; and player.count(&quot;Soothsayer&quot;):
+            name = &quot;Second Soothsayer&quot;
+        if name in self.params[&quot;six&quot;]:
+            return _menu(choices).get(&quot;Stonemason&quot;, target)
+    return target
+</code></pre></details></td></tr>
+<tr><td data-label="Hook"><span class="behavior-name">Choose free gain</span></td><td data-label="What it does">For a $4 overpayment, choose Plaza for each of the two gains.<details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def choose_free_gain(self, state, player, choices, context):
+    &quot;&quot;&quot;For a $4 overpayment, choose Plaza for each of the two gains.&quot;&quot;&quot;
+    if self.params[&quot;six&quot;] and context.source == &quot;Stonemason&quot; and context.sacrificed is None:
+        plaza = _menu(choices).get(&quot;Plaza&quot;)
+        if plaza:
+            return plaza
+    return super().choose_free_gain(state, player, choices, context)
+</code></pre></details></td></tr>
+<tr><td data-label="Hook"><span class="behavior-name">Choose action</span></td><td data-label="What it does">Lead with Plaza. When Ronin can refill the hand, spend a spare Action on Soothsayer or River Shrine first. On the last Action, the selected strategy favors Butcher, Soothsayer, River Shrine, then Ronin.<details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def choose_action(self, state, player, choices):
+    &quot;&quot;&quot;Lead with Plaza. When Ronin can refill the hand, spend a spare Action
+    on Soothsayer or River Shrine first. On the last Action, the selected
+    strategy favors Butcher, Soothsayer, River Shrine, then Ronin.&quot;&quot;&quot;
+    menu = _menu(choices)
+    draw = len(player.deck) + len(player.discard)
+    hand = _menu(player.hand)
+    if &quot;Plaza&quot; in menu or &quot;Poet&quot; in menu:
+        return _pick(menu, &quot;Plaza&quot;, &quot;Poet&quot;)
+    if &quot;Rice Broker&quot; in menu and self._broker(hand):
+        return menu[&quot;Rice Broker&quot;]
+    if (
+        &quot;Stonemason&quot; in menu
+        and &quot;Gold&quot; in hand
+        and state.supply.get(&quot;Duchy&quot;, 0) &gt;= 2
+        and state.supply.get(&quot;Province&quot;, 8) &lt;= self.params[&quot;duchy&quot;]
+        and _cash(player) &lt; 8
+    ):
+        return menu[&quot;Stonemason&quot;]
+    if self.params[&quot;order&quot;] != &quot;draw&quot; and &quot;Ronin&quot; in menu and draw:
+        # Soothsayer gains a Gold into the discard before Ronin can shuffle it.
+        if player.actions &gt; 1 and &quot;Soothsayer&quot; in menu:
+            return menu[&quot;Soothsayer&quot;]
+        if player.actions &gt; 1 and &quot;River Shrine&quot; in menu:
+            return menu[&quot;River Shrine&quot;]
+        if (
+            self.params[&quot;order&quot;] == &quot;race&quot;
+            and player.actions == 1
+            and state.supply.get(&quot;Province&quot;, 8) &lt;= 5
+            and &quot;Butcher&quot; not in menu
+            and 3 &lt;= _cash(player) &lt; 8
+            and len(player.hand) &lt;= 6
+        ):
+            return menu[&quot;Ronin&quot;]
+    if player.actions &gt; 1:
+        if &quot;Ronin&quot; in menu and len(player.hand) &lt;= 5 and draw:
+            return menu[&quot;Ronin&quot;]
+        if &quot;Imperial Envoy&quot; in menu and draw &gt;= 3:
+            return menu[&quot;Imperial Envoy&quot;]
+    if &quot;Soothsayer&quot; in menu and self.params[&quot;attack&quot;] and _cash(player) &lt; 6:
+        return menu[&quot;Soothsayer&quot;]
+    play = _pick(menu, &quot;Butcher&quot;, &quot;Soothsayer&quot;, &quot;River Shrine&quot;, &quot;Riverboat&quot;)
+    if play:
+        return play
+    if &quot;Ronin&quot; in menu and len(player.hand) &lt;= 7 and draw:
+        return menu[&quot;Ronin&quot;]
+    if &quot;Imperial Envoy&quot; in menu and draw &gt;= 3 and _cash(player) &lt; 8:
+        return menu[&quot;Imperial Envoy&quot;]
+    return None
+</code></pre></details></td></tr>
+<tr><td data-label="Hook"><span class="behavior-name">Choose treasure</span></td><td data-label="What it does">After Panic, preserve Treasures when they do not reach a purchase.<details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def choose_treasure(self, state, player, choices):
+    &quot;&quot;&quot;After Panic, preserve Treasures when they do not reach a purchase.&quot;&quot;&quot;
+    if self._finish(state, player):
+        return _pick(_menu(choices), &quot;Silver&quot;, &quot;Copper&quot;)
+    if self.params[&quot;conserve&quot;] and _panic(state):
+        total = _cash(player)
+        paid = player.coins + player.coin_tokens - player.debt
+        goal = next((n for n in (16, 13, 10, 8, 7, 6, 5, 4, 3, 2) if total &gt;= n), 0)
+        if paid &gt;= goal and (paid &gt;= 5 or state.supply[&quot;Province&quot;] &lt;= 2):
+            return None
+        if total &lt; 5 and state.supply[&quot;Province&quot;] &gt; 2 and not player.debt:
+            return None
+    return _pick(_menu(choices), &quot;Gold&quot;, &quot;Silver&quot;, &quot;Copper&quot;)
+</code></pre></details></td></tr>
+<tr><td data-label="Hook"><span class="behavior-name">Choose cards to discard</span></td><td data-label="What it does">Bank a Copper with Plaza. Keep Silver and Gold for spending or upgrades.<details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def choose_cards_to_discard(self, state, player, choices, count, *, reason=None):
+    &quot;&quot;&quot;Bank a Copper with Plaza. Keep Silver and Gold for spending or upgrades.&quot;&quot;&quot;
+    if reason == &quot;plaza&quot;:
+        return [c for c in choices if c.name == &quot;Copper&quot;][:1]
+    return choices[:count]
+</code></pre></details></td></tr>
+<tr><td data-label="Hook"><span class="behavior-name">Should take gold mine gold</span></td><td data-label="What it does">In the selective Riverboat opening, take Gold through turn seven only before Panic and below $5.<details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def should_take_gold_mine_gold(self, state, player):
+    &quot;&quot;&quot;In the selective Riverboat opening, take Gold through turn seven only before Panic and below $5.&quot;&quot;&quot;
+    rule = self.params[&quot;mine&quot;]
+    return rule == &quot;always&quot; or (
+        rule == &quot;early&quot; and not _panic(state) and player.turns_taken &lt;= 7 and _cash(player) &lt; 5
+    )
+</code></pre></details></td></tr>
+<tr><td data-label="Hook"><span class="behavior-name">Choose continue target</span></td><td data-label="What it does">Gain Stonemason to turn a saved Gold into two Duchies, or Plaza to play a stranded Butcher.<details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def choose_continue_target(self, state, player, choices):
+    &quot;&quot;&quot;Gain Stonemason to turn a saved Gold into two Duchies, or Plaza to play a stranded Butcher.&quot;&quot;&quot;
+    menu = _menu(choices)
+    if (
+        self.params[&quot;finish&quot;]
+        and &quot;Gold&quot; in _menu(player.hand)
+        and state.supply.get(&quot;Duchy&quot;, 0) &gt;= 2
+    ):
+        return menu.get(&quot;Stonemason&quot;)
+    return _pick(menu, &quot;Plaza&quot;, &quot;Poet&quot;, &quot;Riverboat&quot;, &quot;River Shrine&quot;)
+</code></pre></details></td></tr>
+<tr><td data-label="Hook"><span class="behavior-name">Choose trash</span></td><td data-label="What it does">Spend Gold on Stonemason. River Shrine removes Curses and early Estates. Rice Broker can consume a spare Action for draw.<details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def choose_trash(self, state, player, choices):
+    &quot;&quot;&quot;Spend Gold on Stonemason. River Shrine removes Curses and early Estates. Rice Broker can consume a spare Action for draw.&quot;&quot;&quot;
+    hand = _menu(choices)
+    if None not in choices:
+        if player.in_play and player.in_play[-1].name == &quot;Stonemason&quot;:
+            return hand.get(&quot;Gold&quot;)
+        return self._broker(hand)
+    if state.supply.get(&quot;Province&quot;, 8) &lt;= 3:
+        return hand.get(&quot;Curse&quot;)
+    trash = _pick(hand, &quot;Curse&quot;, &quot;Estate&quot;, &quot;Stonemason&quot;)
+    if trash:
+        return trash
+    if player.count(&quot;Copper&quot;) &gt; self.params[&quot;keep&quot;] and _cash(player) != 5:
+        return hand.get(&quot;Copper&quot;)
+    return None
+</code></pre></details></td></tr>
+<tr><td data-label="Hook"><span class="behavior-name">Choose butcher trash</span></td><td data-label="What it does">Check whether upgrading would consume a Province buy.<details class="condition-detail"><summary><span class="condition">Source</span></summary><pre><code>def choose_butcher_trash(self, state, player, choices):
+    &quot;&quot;&quot;Check whether upgrading would consume a Province buy.&quot;&quot;&quot;
+    rule = self.params[&quot;upgrade&quot;]
+    if rule == &quot;never&quot;:
+        return None
+    hand = _menu(choices)
+    left = state.supply.get(&quot;Province&quot;, 8)
+    money = _cash(player)
+    for name in (
+        &quot;Gold&quot;,
+        &quot;Imperial Envoy&quot;,
+        &quot;Ronin&quot;,
+        &quot;Rice Broker&quot;,
+        &quot;Soothsayer&quot;,
+        &quot;Butcher&quot;,
+        &quot;River Shrine&quot;,
+        &quot;Poet&quot;,
+        &quot;Plaza&quot;,
+        &quot;Riverboat&quot;,
+        &quot;Silver&quot;,
+        &quot;Estate&quot;,
+    ):
+        card = hand.get(name)
+        if not card:
+            continue
+        cost = 8 - card.cost.coins
+        if not left or cost &gt; player.coin_tokens:
+            continue
+        after = money - cost - card.stats.coins
+        if (
+            left &lt;= 3
+            or after &gt;= 8
+            or (
+                money &lt; 8
+                and (rule == &quot;early&quot; or _panic(state) or left &lt;= 6 or player.turns_taken &gt;= 10)
+            )
+        ):
+            return card
+    if left &lt;= self.params[&quot;duchy&quot;] and state.supply.get(&quot;Duchy&quot;):
+        for name in (
+            &quot;Imperial Envoy&quot;,
+            &quot;Ronin&quot;,
+            &quot;Rice Broker&quot;,
+            &quot;Soothsayer&quot;,
+            &quot;River Shrine&quot;,
+            &quot;Poet&quot;,
+            &quot;Riverboat&quot;,
+            &quot;Silver&quot;,
+            &quot;Estate&quot;,
+        ):
+            card = hand.get(name)
+            if card and card.cost.coins + player.coin_tokens &gt;= 5 and money &lt; 8:
+                return card
+    if rule == &quot;estate&quot; and money &lt; 8 and left &gt; 4:
+        return _pick(hand, &quot;Stonemason&quot;, &quot;Estate&quot;, &quot;Curse&quot;)
+    if rule == &quot;build&quot; and money &lt; 8 and left &gt; 4:
+        return _pick(hand, &quot;Stonemason&quot;, &quot;Estate&quot;, &quot;Riverboat&quot;, &quot;Silver&quot;)
+    return None
+</code></pre></details></td></tr></tbody>
+  </table>
+</section>
+
+<section class="section section-gain">
+  <div class="section-heading"><span class="section-icon" aria-hidden="true">↓</span><h2>Gain Decisions</h2></div>
+  <p class="section-note">Custom decision logic controls these choices. The static list alone does not describe the order or conditions used during play; it may supply references or fallback choices. See Custom Behaviors for the decision logic.</p><details class="technical-details"><summary>Static list for implementation reference</summary><p>A missing list condition does not mean this card is always chosen. The custom logic may limit, reorder, or skip it.</p>
+  <table class="priority-table">
+    <thead><tr><th>#</th><th>Card or Event</th><th>Condition</th></tr></thead>
+    <tbody><tr><td data-label="Priority"><span class="priority-number">1</span></td><td data-label="Card"><span class="card-chip type-victory" aria-label="Province, Victory card"><span>Province</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">2</span></td><td data-label="Card"><span class="card-chip type-victory" aria-label="Duchy, Victory card"><span>Duchy</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">3</span></td><td data-label="Card"><span class="card-chip type-victory" aria-label="Estate, Victory card"><span>Estate</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">4</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="Soothsayer, Action, Attack card"><span>Soothsayer</span><span class="type-marker marker-attack" title="Attack" aria-hidden="true"></span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">5</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="River Shrine, Action, Omen card"><span>River Shrine</span><span class="type-marker marker-omen" title="Omen" aria-hidden="true"></span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">6</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="Ronin, Action, Shadow card"><span>Ronin</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">7</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="Plaza, Action card"><span>Plaza</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">8</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="Butcher, Action card"><span>Butcher</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">9</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="Stonemason, Action card"><span>Stonemason</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">10</span></td><td data-label="Card"><span class="card-chip type-treasure card-gold" aria-label="Gold, Treasure card"><span>Gold</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">11</span></td><td data-label="Card"><span class="card-chip type-treasure card-silver" aria-label="Silver, Treasure card"><span>Silver</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr></tbody>
+  </table></details>
+</section>
+<section class="section section-action">
+  <div class="section-heading"><span class="section-icon" aria-hidden="true">A</span><h2>Action Decisions</h2></div>
+  <p class="section-note">Custom decision logic controls these choices. The static list alone does not describe the order or conditions used during play; it may supply references or fallback choices. See Custom Behaviors for the decision logic.</p><details class="technical-details"><summary>Static list for implementation reference</summary><p>A missing list condition does not mean this card is always chosen. The custom logic may limit, reorder, or skip it.</p>
+  <table class="priority-table">
+    <thead><tr><th>#</th><th>Card</th><th>Condition</th></tr></thead>
+    <tbody><tr><td data-label="Priority"><span class="priority-number">1</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="Soothsayer, Action, Attack card"><span>Soothsayer</span><span class="type-marker marker-attack" title="Attack" aria-hidden="true"></span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">2</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="River Shrine, Action, Omen card"><span>River Shrine</span><span class="type-marker marker-omen" title="Omen" aria-hidden="true"></span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">3</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="Ronin, Action, Shadow card"><span>Ronin</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">4</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="Plaza, Action card"><span>Plaza</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">5</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="Butcher, Action card"><span>Butcher</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr>
+<tr><td data-label="Priority"><span class="priority-number">6</span></td><td data-label="Card"><span class="card-chip type-action" aria-label="Stonemason, Action card"><span>Stonemason</span></span></td><td data-label="Condition"><span class="condition">No list condition</span></td></tr></tbody>
+  </table></details>
+</section>
+<section class="section section-trash">
+  <div class="section-heading"><span class="section-icon" aria-hidden="true">×</span><h2>Trash Decisions</h2></div>
+  <p class="section-note">Custom decision logic controls these choices. The static list alone does not describe the order or conditions used during play; it may supply references or fallback choices. See Custom Behaviors for the decision logic.</p><details class="technical-details"><summary>Static list for implementation reference</summary><p>A missing list condition does not mean this card is always chosen. The custom logic may limit, reorder, or skip it.</p>
+  <table class="priority-table">
+    <thead><tr><th>#</th><th>Card</th><th>Condition</th></tr></thead>
+    <tbody><tr><td colspan="3" class="empty">None</td></tr></tbody>
+  </table></details>
+</section>
+<section class="section section-treasure">
+  <div class="section-heading"><span class="section-icon" aria-hidden="true">$</span><h2>Treasure Decisions</h2></div>
+  <p class="section-note">Custom decision logic controls these choices. The static list alone does not describe the order or conditions used during play; it may supply references or fallback choices. See Custom Behaviors for the decision logic.</p><details class="technical-details"><summary>Static list for implementation reference</summary><p>A missing list condition does not mean this card is always chosen. The custom logic may limit, reorder, or skip it.</p>
+  <table class="priority-table">
+    <thead><tr><th>#</th><th>Card</th><th>Condition</th></tr></thead>
+    <tbody><tr><td colspan="3" class="empty">None</td></tr></tbody>
+  </table></details>
+</section>
+
+<section class="section section-way">
+  <div class="section-heading"><span class="section-icon" aria-hidden="true">W</span><h2>Way Policy</h2></div>
+  <table class="priority-table">
+    <thead><tr><th>#</th><th>Card</th><th>Way</th><th>Condition</th></tr></thead>
+    <tbody><tr><td colspan="4" class="empty">None</td></tr></tbody>
+  </table>
+</section>
+
+</body>
+</html>

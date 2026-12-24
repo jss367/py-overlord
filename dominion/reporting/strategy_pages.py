@@ -53,11 +53,11 @@ CURATED_STRATEGY_GUIDES = (
     CuratedStrategyGuide(
         filename="soothsayer-ronin-panic.html",
         display_name="Soothsayer and Ronin on the Riverboat and Panic board",
-        description="Open River Shrine and Silver, draw with Ronin and turn Gold into points with Butcher or a late Continue for Stonemason.",
+        description="Open River Shrine and Silver. Learn when to spend $6 on Stonemason and two Plazas, and how Rice Broker and Imperial Envoy compare.",
         kingdom_cards=("Stonemason", "Riverboat", "Plaza", "Poet", "River Shrine", "Butcher",
                        "Imperial Envoy", "Rice Broker", "Ronin", "Soothsayer"),
-        source_label="Two-player strategy search with Gold Mine set aside and 23,000 fresh comparison games",
-        strategy_slugs=("soothsayer-ronin",),
+        source_label="Two-player search with Gold Mine set aside and 25,899 replayed $6 decisions",
+        strategy_slugs=("soothsayer-ronin", "soothsayer-ronin-double-plaza"),
     ),
     CuratedStrategyGuide(
         filename="displace-gold-or-wayfarer.html",

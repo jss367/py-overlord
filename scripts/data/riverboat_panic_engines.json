@@ -1,0 +1,1064 @@
+{
+  "selection": {
+    "screen": {
+      "shares": {
+        "pure/0": 0.0,
+        "pure/1": 0.008928571428571428,
+        "pure/2": 0.0,
+        "pure/3": 0.0,
+        "pure/4": 0.0,
+        "pure/5": 0.0,
+        "pure/6": 0.0,
+        "pure/7": 0.008928571428571428,
+        "pure/8": 0.0,
+        "early/0": 0.08035714285714286,
+        "early/1": 0.022321428571428572,
+        "early/2": 0.07142857142857142,
+        "early/3": 0.05357142857142857,
+        "early/4": 0.03571428571428571,
+        "early/5": 0.03571428571428571,
+        "early/6": 0.08482142857142858,
+        "early/7": 0.022321428571428572,
+        "early/8": 0.017857142857142856,
+        "attack/0": 0.25,
+        "attack/1": 0.1875,
+        "attack/2": 0.1875,
+        "attack/3": 0.19642857142857142,
+        "attack/4": 0.17857142857142858,
+        "attack/5": 0.16071428571428573,
+        "attack/6": 0.21428571428571427,
+        "attack/7": 0.16071428571428573,
+        "attack/8": 0.13392857142857142,
+        "thin/0": 0.375,
+        "thin/1": 0.29464285714285715,
+        "thin/2": 0.29910714285714285,
+        "thin/3": 0.3080357142857143,
+        "thin/4": 0.28125,
+        "thin/5": 0.26785714285714285,
+        "thin/6": 0.24107142857142858,
+        "thin/7": 0.20089285714285715,
+        "thin/8": 0.24107142857142858,
+        "swap/0": 0.2544642857142857,
+        "swap/1": 0.26785714285714285,
+        "swap/2": 0.29910714285714285,
+        "swap/3": 0.23214285714285715,
+        "swap/4": 0.27232142857142855,
+        "swap/5": 0.26339285714285715,
+        "swap/6": 0.19642857142857142,
+        "swap/7": 0.20535714285714285,
+        "swap/8": 0.25892857142857145,
+        "hybrid/0": 0.3482142857142857,
+        "hybrid/1": 0.45089285714285715,
+        "hybrid/2": 0.4375,
+        "hybrid/3": 0.39285714285714285,
+        "hybrid/4": 0.45982142857142855,
+        "hybrid/5": 0.45089285714285715,
+        "hybrid/6": 0.3705357142857143,
+        "hybrid/7": 0.36607142857142855,
+        "hybrid/8": 0.3794642857142857,
+        "late/0": 0.46875,
+        "late/1": 0.45089285714285715,
+        "late/2": 0.45535714285714285,
+        "late/3": 0.48660714285714285,
+        "late/4": 0.45982142857142855,
+        "late/5": 0.49107142857142855,
+        "late/6": 0.3705357142857143,
+        "late/7": 0.3705357142857143,
+        "late/8": 0.44642857142857145,
+        "broker/0": 0.36160714285714285,
+        "broker/1": 0.47767857142857145,
+        "broker/2": 0.49107142857142855,
+        "broker/3": 0.41517857142857145,
+        "broker/4": 0.47767857142857145,
+        "broker/5": 0.5,
+        "broker/6": 0.42410714285714285,
+        "broker/7": 0.45535714285714285,
+        "broker/8": 0.4955357142857143,
+        "instead/0": 0.3392857142857143,
+        "instead/1": 0.4375,
+        "instead/2": 0.4732142857142857,
+        "instead/3": 0.46875,
+        "instead/4": 0.4732142857142857,
+        "instead/5": 0.5,
+        "instead/6": 0.4642857142857143,
+        "instead/7": 0.48214285714285715,
+        "instead/8": 0.4955357142857143,
+        "early-broker/0": 0.30357142857142855,
+        "early-broker/1": 0.39732142857142855,
+        "early-broker/2": 0.4330357142857143,
+        "early-broker/3": 0.3794642857142857,
+        "early-broker/4": 0.42857142857142855,
+        "early-broker/5": 0.4330357142857143,
+        "early-broker/6": 0.35267857142857145,
+        "early-broker/7": 0.38392857142857145,
+        "early-broker/8": 0.42410714285714285,
+        "broker-draw/0": 0.18303571428571427,
+        "broker-draw/1": 0.16071428571428573,
+        "broker-draw/2": 0.15178571428571427,
+        "broker-draw/3": 0.18303571428571427,
+        "broker-draw/4": 0.16071428571428573,
+        "broker-draw/5": 0.15178571428571427,
+        "broker-draw/6": 0.11607142857142858,
+        "broker-draw/7": 0.13392857142857142,
+        "broker-draw/8": 0.13392857142857142,
+        "both/0": 0.20089285714285715,
+        "both/1": 0.27232142857142855,
+        "both/2": 0.22767857142857142,
+        "both/3": 0.24553571428571427,
+        "both/4": 0.27232142857142855,
+        "both/5": 0.23660714285714285,
+        "both/6": 0.24107142857142858,
+        "both/7": 0.24107142857142858,
+        "both/8": 0.23214285714285715
+      },
+      "truncated": 0
+    },
+    "playoff": {
+      "shares": {
+        "pure/1": 0.005,
+        "pure/7": 0.0025,
+        "early/6": 0.0725,
+        "early/0": 0.0975,
+        "attack/0": 0.22625,
+        "attack/6": 0.2025,
+        "thin/0": 0.32,
+        "thin/3": 0.29625,
+        "swap/2": 0.30875,
+        "swap/4": 0.29,
+        "hybrid/4": 0.46125,
+        "hybrid/1": 0.47875,
+        "late/5": 0.4375,
+        "late/3": 0.385,
+        "broker/5": 0.45625,
+        "broker/8": 0.47,
+        "instead/5": 0.48875,
+        "instead/8": 0.495,
+        "early-broker/2": 0.42,
+        "early-broker/5": 0.47375,
+        "broker-draw/0": 0.205,
+        "broker-draw/3": 0.205,
+        "both/1": 0.23625,
+        "both/4": 0.3125
+      },
+      "truncated": 3
+    }
+  },
+  "decisions": {
+    "first_seed": 220000,
+    "pairs": 1000,
+    "options": {
+      "six": {
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ]
+      },
+      "six-no-split": {
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "split": false
+      },
+      "six-late": {
+        "six": [
+          "Plaza",
+          "Gold"
+        ]
+      },
+      "six-seven": {
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "mason": 7
+      },
+      "six-broker": {
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Ronin",
+          "Rice Broker",
+          "Soothsayer",
+          "Plaza",
+          "Butcher",
+          "Plaza"
+        ],
+        "food": "copper"
+      },
+      "six-envoy": {
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Ronin",
+          "Imperial Envoy",
+          "Soothsayer",
+          "Plaza",
+          "Butcher",
+          "Plaza"
+        ],
+        "draw": "careful"
+      },
+      "add-broker": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Ronin",
+          "Rice Broker",
+          "Soothsayer",
+          "Plaza",
+          "Butcher",
+          "Plaza"
+        ],
+        "food": "copper"
+      },
+      "late-broker": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Ronin",
+          "Soothsayer",
+          "Plaza",
+          "Rice Broker",
+          "Butcher",
+          "Plaza"
+        ],
+        "food": "copper"
+      }
+    },
+    "results": {
+      "six": {
+        "share": 0.512,
+        "interval": [
+          0.4978108622086497,
+          0.5261891377913503
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 0,
+          "Rice Broker": 0
+        },
+        "gains": {
+          "Plaza": 5671,
+          "Imperial Envoy": 0,
+          "Rice Broker": 0,
+          "Stonemason": 1809
+        }
+      },
+      "six-no-split": {
+        "share": 0.47475,
+        "interval": [
+          0.4602659236558789,
+          0.48923407634412114
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 0,
+          "Rice Broker": 0
+        },
+        "gains": {
+          "Plaza": 5674,
+          "Imperial Envoy": 0,
+          "Rice Broker": 0,
+          "Stonemason": 1983
+        }
+      },
+      "six-late": {
+        "share": 0.511,
+        "interval": [
+          0.5044136426339872,
+          0.5175863573660128
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 0,
+          "Rice Broker": 0
+        },
+        "gains": {
+          "Plaza": 4181,
+          "Imperial Envoy": 0,
+          "Rice Broker": 0,
+          "Stonemason": 1042
+        }
+      },
+      "six-seven": {
+        "share": 0.525,
+        "interval": [
+          0.5073437291390224,
+          0.5426562708609777
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 0,
+          "Rice Broker": 0
+        },
+        "gains": {
+          "Plaza": 5737,
+          "Imperial Envoy": 0,
+          "Rice Broker": 0,
+          "Stonemason": 2912
+        }
+      },
+      "six-broker": {
+        "share": 0.38,
+        "interval": [
+          0.3625938344891719,
+          0.39740616551082814
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 0,
+          "Rice Broker": 8338
+        },
+        "gains": {
+          "Plaza": 5127,
+          "Imperial Envoy": 0,
+          "Rice Broker": 1672,
+          "Stonemason": 1590
+        }
+      },
+      "six-envoy": {
+        "share": 0.32325,
+        "interval": [
+          0.3061683039226733,
+          0.34033169607732666
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 2761,
+          "Rice Broker": 0
+        },
+        "gains": {
+          "Plaza": 5162,
+          "Imperial Envoy": 1674,
+          "Rice Broker": 0,
+          "Stonemason": 1426
+        }
+      },
+      "add-broker": {
+        "share": 0.36875,
+        "interval": [
+          0.3515262778665541,
+          0.38597372213344594
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 0,
+          "Rice Broker": 7888
+        },
+        "gains": {
+          "Plaza": 3839,
+          "Imperial Envoy": 0,
+          "Rice Broker": 1673,
+          "Stonemason": 862
+        }
+      },
+      "late-broker": {
+        "share": 0.43975,
+        "interval": [
+          0.4245824612992734,
+          0.45491753870072654
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 0,
+          "Rice Broker": 3736
+        },
+        "gains": {
+          "Plaza": 3846,
+          "Imperial Envoy": 0,
+          "Rice Broker": 1126,
+          "Stonemason": 905
+        }
+      }
+    }
+  },
+  "engines": {
+    "first_seed": 230000,
+    "pairs": 600,
+    "options": {
+      "pure/1": {
+        "build": [
+          "Imperial Envoy",
+          "Plaza",
+          "Imperial Envoy",
+          "Plaza",
+          "Plaza",
+          "Imperial Envoy",
+          "Plaza"
+        ],
+        "opening": "Plaza",
+        "draw": "normal",
+        "mason": 6,
+        "green": 8
+      },
+      "early/0": {
+        "build": [
+          "Imperial Envoy",
+          "Plaza",
+          "Soothsayer",
+          "Plaza",
+          "Imperial Envoy",
+          "Plaza",
+          "Butcher",
+          "Plaza"
+        ],
+        "opening": "Plaza",
+        "draw": "normal"
+      },
+      "attack/0": {
+        "build": [
+          "Soothsayer",
+          "Plaza",
+          "Imperial Envoy",
+          "Plaza",
+          "Butcher",
+          "Imperial Envoy",
+          "Plaza",
+          "Soothsayer"
+        ],
+        "opening": "Plaza",
+        "draw": "normal"
+      },
+      "thin/0": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Plaza",
+          "Imperial Envoy",
+          "Plaza",
+          "Butcher",
+          "Imperial Envoy",
+          "Plaza"
+        ],
+        "opening": "River Shrine",
+        "draw": "normal"
+      },
+      "swap/2": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Imperial Envoy",
+          "Soothsayer",
+          "Plaza",
+          "Butcher",
+          "Plaza"
+        ],
+        "opening": "River Shrine",
+        "draw": "normal",
+        "mason": 7,
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ]
+      },
+      "hybrid/1": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Ronin",
+          "Imperial Envoy",
+          "Plaza",
+          "Butcher",
+          "Plaza",
+          "Soothsayer",
+          "Imperial Envoy",
+          "Plaza"
+        ],
+        "opening": "River Shrine",
+        "draw": "normal",
+        "mason": 6,
+        "green": 8
+      },
+      "late/5": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Ronin",
+          "Soothsayer",
+          "Plaza",
+          "Imperial Envoy",
+          "Butcher",
+          "Plaza"
+        ],
+        "opening": "River Shrine",
+        "draw": "careful",
+        "mason": 7,
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ]
+      },
+      "broker/8": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Ronin",
+          "Rice Broker",
+          "Soothsayer",
+          "Plaza",
+          "Butcher",
+          "Plaza"
+        ],
+        "opening": "River Shrine",
+        "food": "junk",
+        "mason": 7,
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "keep": 6
+      },
+      "instead/8": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Ronin",
+          "Rice Broker",
+          "Plaza",
+          "Butcher",
+          "Plaza"
+        ],
+        "opening": "River Shrine",
+        "food": "junk",
+        "mason": 7,
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "keep": 6
+      },
+      "early-broker/5": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Rice Broker",
+          "Ronin",
+          "Soothsayer",
+          "Plaza",
+          "Butcher",
+          "Plaza"
+        ],
+        "opening": "River Shrine",
+        "food": "copper",
+        "mason": 7,
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "keep": 6
+      },
+      "broker-draw/0": {
+        "build": [
+          "Soothsayer",
+          "Rice Broker",
+          "Plaza",
+          "Butcher",
+          "Plaza",
+          "Soothsayer",
+          "Rice Broker"
+        ],
+        "opening": "Plaza",
+        "food": "shrine"
+      },
+      "both/4": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Plaza",
+          "Imperial Envoy",
+          "Rice Broker",
+          "Plaza",
+          "Butcher",
+          "Imperial Envoy"
+        ],
+        "opening": "River Shrine",
+        "food": "copper",
+        "mason": 7
+      }
+    },
+    "results": {
+      "pure/1": {
+        "share": 0.015416666666666667,
+        "interval": [
+          0.00852945417895888,
+          0.022303879154374456
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 23813,
+          "Rice Broker": 0
+        },
+        "gains": {
+          "Plaza": 5059,
+          "Imperial Envoy": 3495,
+          "Rice Broker": 0,
+          "Stonemason": 1573
+        }
+      },
+      "early/0": {
+        "share": 0.10416666666666667,
+        "interval": [
+          0.08649031005008612,
+          0.12184302328324723
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 8996,
+          "Rice Broker": 0
+        },
+        "gains": {
+          "Plaza": 4417,
+          "Imperial Envoy": 2332,
+          "Rice Broker": 0,
+          "Stonemason": 283
+        }
+      },
+      "attack/0": {
+        "share": 0.21041666666666667,
+        "interval": [
+          0.18754419095209934,
+          0.233289142381234
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 3979,
+          "Rice Broker": 0
+        },
+        "gains": {
+          "Plaza": 3377,
+          "Imperial Envoy": 1899,
+          "Rice Broker": 0,
+          "Stonemason": 346
+        }
+      },
+      "thin/0": {
+        "share": 0.3525,
+        "interval": [
+          0.3272685265972302,
+          0.37773147340276975
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 6763,
+          "Rice Broker": 0
+        },
+        "gains": {
+          "Plaza": 3402,
+          "Imperial Envoy": 1625,
+          "Rice Broker": 0,
+          "Stonemason": 176
+        }
+      },
+      "swap/2": {
+        "share": 0.3154166666666667,
+        "interval": [
+          0.2909575921978036,
+          0.33987574113552976
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 4810,
+          "Rice Broker": 0
+        },
+        "gains": {
+          "Plaza": 3883,
+          "Imperial Envoy": 1194,
+          "Rice Broker": 0,
+          "Stonemason": 1867
+        }
+      },
+      "hybrid/1": {
+        "share": 0.49541666666666667,
+        "interval": [
+          0.4689442427112715,
+          0.5218890906220618
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 2349,
+          "Rice Broker": 0
+        },
+        "gains": {
+          "Plaza": 3707,
+          "Imperial Envoy": 1260,
+          "Rice Broker": 0,
+          "Stonemason": 1746
+        }
+      },
+      "late/5": {
+        "share": 0.4508333333333333,
+        "interval": [
+          0.427341178424802,
+          0.4743254882418646
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 889,
+          "Rice Broker": 0
+        },
+        "gains": {
+          "Plaza": 3384,
+          "Imperial Envoy": 756,
+          "Rice Broker": 0,
+          "Stonemason": 1767
+        }
+      },
+      "broker/8": {
+        "share": 0.49083333333333334,
+        "interval": [
+          0.46546858546581715,
+          0.5161980812008495
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 0,
+          "Rice Broker": 4855
+        },
+        "gains": {
+          "Plaza": 3181,
+          "Imperial Envoy": 0,
+          "Rice Broker": 1053,
+          "Stonemason": 1815
+        }
+      },
+      "instead/8": {
+        "share": 0.505,
+        "interval": [
+          0.4798668111767162,
+          0.5301331888232839
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 0,
+          "Rice Broker": 4903
+        },
+        "gains": {
+          "Plaza": 3068,
+          "Imperial Envoy": 0,
+          "Rice Broker": 1054,
+          "Stonemason": 1551
+        }
+      },
+      "early-broker/5": {
+        "share": 0.4533333333333333,
+        "interval": [
+          0.4266552719902191,
+          0.48001139467644754
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 0,
+          "Rice Broker": 6300
+        },
+        "gains": {
+          "Plaza": 3312,
+          "Imperial Envoy": 0,
+          "Rice Broker": 1183,
+          "Stonemason": 1935
+        }
+      },
+      "broker-draw/0": {
+        "share": 0.17291666666666666,
+        "interval": [
+          0.15190905553020403,
+          0.1939242778031293
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 0,
+          "Rice Broker": 4422
+        },
+        "gains": {
+          "Plaza": 2375,
+          "Imperial Envoy": 0,
+          "Rice Broker": 1707,
+          "Stonemason": 473
+        }
+      },
+      "both/4": {
+        "share": 0.2825,
+        "interval": [
+          0.2586526817662847,
+          0.30634731823371525
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 6210,
+          "Rice Broker": 5887
+        },
+        "gains": {
+          "Plaza": 2375,
+          "Imperial Envoy": 1646,
+          "Rice Broker": 1100,
+          "Stonemason": 970
+        }
+      }
+    }
+  },
+  "limit": {
+    "first_seed": 240000,
+    "pairs": 2000,
+    "options": {
+      "one-mason": {
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "single": true
+      }
+    },
+    "results": {
+      "one-mason": {
+        "share": 0.523875,
+        "interval": [
+          0.5137924436313492,
+          0.5339575563686507
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 0,
+          "Rice Broker": 0
+        },
+        "gains": {
+          "Plaza": 10800,
+          "Imperial Envoy": 0,
+          "Rice Broker": 0,
+          "Stonemason": 3403
+        }
+      }
+    }
+  },
+  "versus_double_plaza": {
+    "first_seed": 250000,
+    "pairs": 1000,
+    "options": {
+      "hybrid/1": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Ronin",
+          "Imperial Envoy",
+          "Plaza",
+          "Butcher",
+          "Plaza",
+          "Soothsayer",
+          "Imperial Envoy",
+          "Plaza"
+        ],
+        "opening": "River Shrine",
+        "draw": "normal",
+        "mason": 6,
+        "green": 8
+      },
+      "late/5": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Ronin",
+          "Soothsayer",
+          "Plaza",
+          "Imperial Envoy",
+          "Butcher",
+          "Plaza"
+        ],
+        "opening": "River Shrine",
+        "draw": "careful",
+        "mason": 7,
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ]
+      },
+      "broker/8": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Ronin",
+          "Rice Broker",
+          "Soothsayer",
+          "Plaza",
+          "Butcher",
+          "Plaza"
+        ],
+        "opening": "River Shrine",
+        "food": "junk",
+        "mason": 7,
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "keep": 6
+      },
+      "instead/8": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Ronin",
+          "Rice Broker",
+          "Plaza",
+          "Butcher",
+          "Plaza"
+        ],
+        "opening": "River Shrine",
+        "food": "junk",
+        "mason": 7,
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "keep": 6
+      },
+      "early-broker/5": {
+        "build": [
+          "Soothsayer",
+          "River Shrine",
+          "Rice Broker",
+          "Ronin",
+          "Soothsayer",
+          "Plaza",
+          "Butcher",
+          "Plaza"
+        ],
+        "opening": "River Shrine",
+        "food": "copper",
+        "mason": 7,
+        "six": [
+          "Plaza",
+          "Gold",
+          "Butcher",
+          "Second Soothsayer"
+        ],
+        "keep": 6
+      }
+    },
+    "results": {
+      "hybrid/1": {
+        "share": 0.47275,
+        "interval": [
+          0.4526012952880452,
+          0.4928987047119548
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 3751,
+          "Rice Broker": 0
+        },
+        "gains": {
+          "Plaza": 6192,
+          "Imperial Envoy": 2071,
+          "Rice Broker": 0,
+          "Stonemason": 2988
+        }
+      },
+      "late/5": {
+        "share": 0.412,
+        "interval": [
+          0.39460424586982895,
+          0.429395754130171
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 1341,
+          "Rice Broker": 0
+        },
+        "gains": {
+          "Plaza": 5420,
+          "Imperial Envoy": 1310,
+          "Rice Broker": 0,
+          "Stonemason": 2855
+        }
+      },
+      "broker/8": {
+        "share": 0.4555,
+        "interval": [
+          0.43638709490734917,
+          0.47461290509265086
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 0,
+          "Rice Broker": 7678
+        },
+        "gains": {
+          "Plaza": 5038,
+          "Imperial Envoy": 0,
+          "Rice Broker": 1747,
+          "Stonemason": 2784
+        }
+      },
+      "instead/8": {
+        "share": 0.49225,
+        "interval": [
+          0.4731893313778161,
+          0.5113106686221839
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 0,
+          "Rice Broker": 7872
+        },
+        "gains": {
+          "Plaza": 4935,
+          "Imperial Envoy": 0,
+          "Rice Broker": 1748,
+          "Stonemason": 2450
+        }
+      },
+      "early-broker/5": {
+        "share": 0.41675,
+        "interval": [
+          0.3973630453704816,
+          0.4361369546295184
+        ],
+        "truncated": 0,
+        "plays": {
+          "Imperial Envoy": 0,
+          "Rice Broker": 10335
+        },
+        "gains": {
+          "Plaza": 5344,
+          "Imperial Envoy": 0,
+          "Rice Broker": 1963,
+          "Stonemason": 3043
+        }
+      }
+    }
+  }
+}
