@@ -66,25 +66,31 @@ def price(name):
     return (cost.coins, cost.potions, cost.debt)
 
 
-def scores(boards):
-    seen = defaultdict(list)
+def scores(boards, seen=None):
+    if seen is None:
+        seen = defaultdict(list)
     hits = Counter()
-    totals = Counter()
-    selected = Counter()
     for board, href, cards, picks in boards:
         for name in sorted(set(cards)):
             chosen = name in picks
             seen[name].append((board, href, chosen))
             hits[name] += chosen
-            totals[price(name)] += 1
-            selected[price(name)] += chosen
-    for name, entries in seen.items():
-        n, k = len(entries), hits[name]
+    counts = {name: (len(entries), hits[name]) for name, entries in seen.items()}
+    return score_counts(counts)
+
+
+def score_counts(counts):
+    totals = Counter()
+    selected = Counter()
+    for name, (n, k) in counts.items():
+        totals[price(name)] += n
+        selected[price(name)] += k
+    for name, (n, k) in counts.items():
         peers = totals[price(name)] - n
         baseline = (selected[price(name)] - k) / peers if peers else None
         # Posterior mean minus prior mean, with five peer-weighted observations.
         lift = (k - n * baseline) / (n + 5) if peers >= 10 else None
-        yield name, entries, k, baseline, peers, lift
+        yield name, n, k, baseline, peers, lift
 
 
 def interval(k, n):
@@ -95,15 +101,33 @@ def interval(k, n):
 
 
 def render(boards, intro, random=False, *, card_links=False):
-    ranked = sorted(
-        scores(boards), key=lambda r: (r[-1] is None, -(r[-1] or 0), -len(r[1]), r[0])
-    )
+    evidence = defaultdict(list)
+    return _render(scores(boards, evidence), len(boards), intro, random, card_links, evidence)
+
+
+def simulation_report(snapshot):
+    counts = {
+        name: (row["Random"], row["Random selected"])
+        for name, row in snapshot["cards"].items() if row.get("Random")
+    }
+    intro = f"""<p>Updated {escape(snapshot["updated"])} · Random kingdoms only.
+    Each search tests strategies against Big Money. A selection means the final plan
+    targets the purchase, even if it never buys the card. Free gains do not count.</p>
+    <p>Each kingdom has ten eligible coin piles. Debt studies, targeted tests and
+    failed searches are excluded. Search limitations can favor some cards.
+    Follow a card name for its experimental results.</p>"""
+    return _render(score_counts(counts), snapshot["totals"]["Random"], intro, True, True, None)
+
+
+def _render(rows, total, intro, random, card_links, evidence):
+    public = evidence is None
+    ranked = sorted(rows, key=lambda r: (r[-1] is None, -(r[-1] or 0), -r[1], r[0]))
     rows = []
     prices = set()
     ranks = {}
-    for index, (name, entries, k, baseline, peers, lift) in enumerate(ranked, 1):
+    for index, (name, n, k, baseline, peers, lift) in enumerate(ranked, 1):
         rank = ranks.setdefault(lift, index) if lift is not None else "—"
-        n = len(entries)
+        entries = () if public else evidence[name]
         coins, potion, debt = price(name)
         cost = (
             f"${coins}"
@@ -112,7 +136,7 @@ def render(boards, intro, random=False, *, card_links=False):
         )
         prices.add((price(name), cost))
         low, high = interval(k, n)
-        links = [f'<a href="../cards/{card_filename(name)}">Card details and experiments</a>'] if card_links else []
+        links = [f'<a href="../cards/{card_filename(name)}">Card details and experiments</a>'] if card_links and not public else []
         for board, href, chosen in entries:
             test = REMOVALS.get((board, name))
             note = "Selected" if chosen else "Skipped"
@@ -132,9 +156,13 @@ def render(boards, intro, random=False, *, card_links=False):
             width = min(50, abs(lift) * 150)
             left = 50 if lift >= 0 else 50 - width
             bar = f'<div class="lift"><i style="left:{left:.1f}%;width:{width:.1f}%"></i></div>'
+        card = (
+            f'<a href="../cards/{card_filename(name)}">{escape(name)}</a>'
+            if public else f'<details><summary>{escape(name)}</summary>{"<br>".join(links)}</details>'
+        )
         rows.append(f"""<tr data-cost="{cost}" data-n="{n}">
 <td>{rank}</td>
-<td><details><summary>{escape(name)}</summary>{"<br>".join(links)}</details><small>{escape(_card_expansion(name))}</small></td>
+<td>{card}<small>{escape(_card_expansion(name))}</small></td>
 <td>{cost}</td><td>{k} / {n}</td><td>{k / n:.1%}<small>{low:.0%}–{high:.0%}</small></td>
 <td>{peer}<small>{peers:,} appearances</small></td><td style="color:{color}"><b>{label}</b>{bar}</td></tr>""")
     title = "Random kingdom rankings" if random else "Kingdom card rankings"
@@ -143,8 +171,16 @@ def render(boards, intro, random=False, *, card_links=False):
         if random
         else '<nav><a href="../index.html">Reports</a><a href="index.html">Strategies</a></nav>'
     )
+    if public:
+        title = "Simulation rankings"
+        nav = '<nav><a href="../index.html">Reports</a><a href="../cards/index.html">Cards</a><a href="card-rankings.html">Guide rankings</a></nav>'
+    elif card_links:
+        nav = nav.replace("</nav>", '<a href="simulation-rankings.html">Simulation rankings</a></nav>')
+    hint = "" if public else "Expand a name to inspect the boards."
+    if not random:
+        hint += " A check marks a qualifying removal test."
     options = "".join(f"<option>{c}</option>" for _, c in sorted(prices))
-    body = f"""{nav}<header class="hero"><p class="eyebrow">{len(boards):,} boards · {len(rows)} cards observed</p>
+    body = f"""{nav}<header class="hero"><p class="eyebrow">{total:,} boards · {len(rows)} cards observed</p>
 <h1>{title}</h1><p class="hero-description">Which cards earn a place more often than others at the same price?</p>
 {intro}</header>
 <details><summary>How to read the ranking</summary>
@@ -153,7 +189,7 @@ in percentage points. We multiply that difference by boards ÷ (boards + 5) to t
 For example, two selections in two boards against a 30% baseline yield +20 points.
 A dash means fewer than ten peer appearances. Cards never offered are omitted.</p>
 <p>The ranges are 95% Wilson intervals for raw selection rates. They show sample size uncertainty only.
-Board design, card interactions and search limitations can bias results. Lift measures selection frequency. It cannot predict win probability. Expand a name to inspect the boards. A check marks a qualifying removal test.</p></details>
+Board design, card interactions and search limitations can bias results. Lift measures selection frequency. It cannot predict win probability. {hint}</p></details>
 <form><input type="search" class="search" placeholder="Find card or expansion" aria-label="Card or expansion">
 <select aria-label="Price"><option value="">All prices</option>{options}</select>
 <label>Minimum boards <input type="number" min="1" value="1"></label>
@@ -167,7 +203,7 @@ const rows=[...document.querySelectorAll('tbody tr')];
 function update(){{
  let count=0;
  for(const row of rows){{
- const name=row.querySelector('summary').textContent+' '+row.querySelector('small').textContent;
+ const name=row.querySelector('td:nth-child(2) :is(summary,a)').textContent+' '+row.querySelector('small').textContent;
  row.hidden=!name.toLowerCase().includes(query.value.trim().toLowerCase()) ||
  (price.value && row.dataset.cost!==price.value) || +row.dataset.n < +min.value;
  if(!row.hidden) count++;

@@ -1,0 +1,1930 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulation rankings</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #f4f0e6;
+      --surface: #fffdf8;
+      --surface-raised: #ffffff;
+      --border: #d9d0bd;
+      --border-strong: #b7aa91;
+      --text: #28231d;
+      --muted: #72695d;
+      --accent: #245f73;
+      --accent-dark: #174555;
+      --shadow: 0 12px 30px rgb(64 48 28 / 8%);
+      --action: #f3ebdd;
+      --treasure: #eadca9;
+      --victory: #83b96c;
+      --curse: #9270ac;
+      --reaction: #5b8fc4;
+      --attack: #b85d55;
+      --duration: #de914a;
+      --night: #45434a;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      background:
+        radial-gradient(circle at top left, rgb(232 198 90 / 12%), transparent 28rem),
+        var(--canvas);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      margin: 0 auto;
+      max-width: 1180px;
+      min-height: 100vh;
+      padding: 28px 28px 64px;
+    }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    a:hover { color: var(--accent-dark); }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; }
+    h1 { font-size: clamp(2.15rem, 5vw, 3.45rem); letter-spacing: -.035em; line-height: 1.05; margin: 0; }
+    h2 { font-size: 1.45rem; margin: 0; }
+    p { margin: .6rem 0; }
+    nav { align-items: center; display: flex; gap: 16px; margin-bottom: 18px; }
+    nav a, .back-link { font-size: .9rem; font-weight: 700; text-decoration: none; }
+    nav a::before, .back-link::before { content: "← "; }
+    .muted, .empty { color: var(--muted); }
+    .eyebrow { color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .14em; margin-bottom: 8px; text-transform: uppercase; }
+    .hero {
+      background: linear-gradient(135deg, rgb(255 255 255 / 92%), rgb(255 253 248 / 86%));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+      overflow: hidden;
+      padding: clamp(24px, 5vw, 44px);
+      position: relative;
+    }
+    .hero::after {
+      background: linear-gradient(180deg, var(--treasure), #b98a27);
+      content: "";
+      inset: 0 0 0 auto;
+      position: absolute;
+      width: 6px;
+    }
+    .hero-description { color: #51483e; font-size: 1.05rem; margin: 14px 0 0; max-width: 760px; }
+    .hero-links { align-items: center; display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 20px; }
+    .hero-links strong { color: var(--muted); font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; }
+    .section { margin-top: 30px; }
+    .section-heading { align-items: center; display: flex; gap: 10px; margin-bottom: 10px; }
+    .section-icon {
+      align-items: center;
+      background: var(--section-color, var(--accent));
+      border-radius: 9px;
+      color: #fff;
+      display: inline-flex;
+      font-size: .9rem;
+      font-weight: 900;
+      height: 30px;
+      justify-content: center;
+      width: 30px;
+    }
+    .section-gain { --section-color: #5f9251; }
+    .section-action { --section-color: #9b815a; }
+    .section-trash { --section-color: #a65b54; }
+    .section-treasure { --section-color: #bd8c24; }
+    .section-way { --section-color: #518ea6; }
+    .section-custom { --section-color: #7b6aa8; }
+    .section-note { color: var(--muted, #666); margin: 0 0 10px; }
+    .behavior-name { font-weight: 600; }
+    .meta {
+      display: grid;
+      gap: 12px 24px;
+      grid-template-columns: minmax(120px, max-content) 1fr;
+      margin: 16px 0 0;
+    }
+    .meta dt { color: var(--muted); font-size: .75rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+    .meta dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+    .technical-details {
+      background: rgb(255 255 255 / 55%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 18px;
+      padding: 0 16px;
+    }
+    .technical-details > summary { color: var(--muted); cursor: pointer; font-size: .86rem; font-weight: 750; padding: 12px 0; }
+    .technical-details[open] > summary { border-bottom: 1px solid var(--border); }
+    .technical-details .meta { padding-bottom: 16px; }
+    table {
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-collapse: separate;
+      border-radius: 12px;
+      border-spacing: 0;
+      box-shadow: 0 4px 14px rgb(64 48 28 / 5%);
+      margin: 0;
+      overflow: hidden;
+      width: 100%;
+    }
+    th, td {
+      border-bottom: 1px solid #e8e1d4;
+      padding: 11px 14px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { background: #eee8dc; color: #675d50; font-size: .71rem; letter-spacing: .07em; position: sticky; text-transform: uppercase; top: 0; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td, table tr:not(:first-child):hover td { background: #fffcf4; }
+    td:first-child { width: 68px; }
+    .priority-number {
+      align-items: center;
+      background: #f3efe7;
+      border: 1px solid #9d9384;
+      border-radius: 50%;
+      color: #5f574c;
+      display: inline-flex;
+      font-size: .78rem;
+      font-weight: 800;
+      height: 27px;
+      justify-content: center;
+      width: 27px;
+    }
+    .chip-list { align-items: center; display: flex; flex-wrap: wrap; gap: 7px; }
+    .card-chip, .landscape-chip, .board-chip, .strategy-link-chip, .tag {
+      align-items: center;
+      border: 1px solid rgb(48 41 31 / 22%);
+      border-radius: 999px;
+      color: #28231d;
+      display: inline-flex;
+      font-size: .8rem;
+      font-weight: 750;
+      gap: 5px;
+      line-height: 1.1;
+      min-height: 27px;
+      padding: 5px 10px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .card-chip.type-action { background: var(--action); }
+    .card-chip.type-treasure { background: var(--treasure); }
+    .card-chip.type-victory { background: var(--victory); }
+    .card-chip.type-curse { background: var(--curse); color: #fff; }
+    .card-chip.type-night { background: var(--night); color: #fff; }
+    .card-chip.type-other, .card-chip.card-unknown { background: #e9e4da; }
+    .card-chip.card-copper { background: #c88758; }
+    .card-chip.card-silver { background: #d7d9da; }
+    .card-chip.card-gold { background: #e7bd42; }
+    .card-chip.card-platinum {
+      background: linear-gradient(135deg, #f4f7f7, #c6d8dd 48%, #e5eef0);
+      border-color: #91aeb5;
+    }
+    .type-marker { border: 1px solid rgb(0 0 0 / 22%); border-radius: 50%; height: 8px; width: 8px; }
+    .marker-attack { background: var(--attack); }
+    .marker-reaction { background: var(--reaction); }
+    .marker-duration { background: var(--duration); }
+    .marker-action { background: var(--action); }
+    .marker-treasure { background: var(--treasure); }
+    .marker-victory { background: var(--victory); }
+    .marker-curse { background: var(--curse); }
+    .marker-night { background: var(--night); }
+    .marker-reserve, .marker-traveller { background: #b89563; }
+    .marker-liaison { background: #8a72a7; }
+    .marker-omen { background: #6a94a2; }
+    .landscape-chip { border-radius: 7px; }
+    .landscape-event { background: #dedbd3; }
+    .landscape-project { background: #e6a99f; }
+    .landscape-way { background: #9dc8d7; }
+    .landscape-landmark { background: #8caf72; }
+    .landscape-ally { background: #ddc99a; }
+    .landscape-trait { background: #c8b08c; }
+    .landscape-prophecy { background: #a8c9cf; }
+    .board-chip { background: #e8f0ef; border-color: #b4cbc7; color: #245f73; }
+    .board-chip::before { content: "▦"; font-size: .72rem; }
+    .strategy-link-chip { background: #f0eadc; border-color: #d6c7a9; color: #6b5327; }
+    .strategy-link-chip::before { content: "♟"; font-size: .72rem; }
+    .coin-badge {
+      align-items: center;
+      background: var(--treasure);
+      border: 2px solid #9d7620;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 2px rgb(255 255 255 / 38%);
+      display: inline-flex;
+      font-size: .78rem;
+      font-weight: 900;
+      height: 29px;
+      justify-content: center;
+      width: 29px;
+    }
+    .condition {
+      background: #edf1f2;
+      border: 1px solid #d3dfe1;
+      border-radius: 999px;
+      color: #334e57;
+      display: inline-block;
+      font-size: .79rem;
+      font-weight: 650;
+      line-height: 1.25;
+      padding: 5px 9px;
+    }
+    .condition-always { background: #f2efe9; border-color: #ded7ca; color: var(--muted); }
+    .condition-detail summary { cursor: pointer; list-style-position: outside; }
+    .condition-detail summary::marker { color: #8da1a7; font-size: .72rem; }
+    .condition-detail pre { margin: 7px 0 0; max-width: 720px; }
+    .condition-detail code { background: #282b2d; border-radius: 7px; color: #f3eee4; display: block; font-size: .73rem; overflow-wrap: anywhere; padding: 8px 10px; white-space: pre-wrap; }
+    .search {
+      background: var(--surface-raised);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgb(64 48 28 / 5%);
+      color: var(--text);
+      font: inherit;
+      margin: 20px 0 22px;
+      padding: 11px 16px;
+      width: min(520px, 100%);
+    }
+    .search:focus { border-color: var(--accent); outline: 3px solid rgb(36 95 115 / 15%); }
+    .catalog-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); }
+    .strategy-card, .board-card {
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 5px 16px rgb(64 48 28 / 5%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      padding: 20px;
+      transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+    }
+    .strategy-card:hover, .board-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow); transform: translateY(-2px); }
+    .strategy-card h2, .board-card h2 { font-size: 1.22rem; line-height: 1.2; }
+    .strategy-card h2 a, .board-card h2 a { color: var(--text); text-decoration: none; }
+    .strategy-card p, .board-card p { color: #5d554a; font-size: .88rem; margin: 0; }
+    .card-footer { align-items: center; border-top: 1px solid #ece5d9; color: var(--muted); display: flex; flex-wrap: wrap; font-size: .75rem; gap: 8px 14px; margin-top: auto; padding-top: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { background: #f0ede6; border: 0; color: #655c50; font-size: .68rem; letter-spacing: .04em; min-height: 22px; padding: 4px 8px; text-transform: uppercase; }
+    .empty-state { background: rgb(255 255 255 / 55%); border: 1px dashed var(--border-strong); border-radius: 12px; color: var(--muted); padding: 18px; }
+    @media (max-width: 680px) {
+      body { padding: 18px 14px 44px; }
+      .hero { border-radius: 14px; }
+      .meta { grid-template-columns: 1fr; gap: 3px; }
+      .meta dd + dt { margin-top: 9px; }
+      .priority-table { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+      .priority-table thead { clip: rect(0 0 0 0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+      .priority-table tbody, .priority-table tr, .priority-table td { display: block; width: 100%; }
+      .priority-table tr { background: var(--surface-raised); border: 1px solid var(--border); border-radius: 11px; box-shadow: 0 3px 10px rgb(64 48 28 / 5%); margin-bottom: 10px; overflow: hidden; padding: 9px 12px; }
+      .priority-table td { border: 0; padding: 6px 0 6px 92px; position: relative; }
+      .priority-table td::before { color: var(--muted); content: attr(data-label); font-size: .68rem; font-weight: 800; left: 0; letter-spacing: .05em; position: absolute; text-transform: uppercase; top: 9px; }
+      .priority-table td[colspan] { padding-left: 0; text-align: center; }
+      .priority-table td[colspan]::before { content: none; }
+    }
+    @media print {
+      body { background: #fff; max-width: none; padding: 0; }
+      .hero, table, .strategy-card, .board-card { box-shadow: none; }
+      .search, script { display: none; }
+      .condition-detail code { color: #000; background: #eee; }
+    }
+
+form {display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:20px}
+form .search {margin:0;width:min(100%,310px)}
+select,button,input[type=number]{padding:9px;border-radius:8px;border:1px solid var(--border);font:inherit;background:white}
+input[type=number]{width:80px}
+small{display:block;color:var(--muted);font-size:.8rem}
+summary,button{color:var(--accent-dark);font-weight:bold;cursor:pointer}
+.scroll{overflow:auto;max-height:75vh}
+.scroll table{min-width:790px;overflow:visible;font-variant-numeric:tabular-nums}
+.scroll th{z-index:1}
+td:nth-child(2){width:28%}
+td:last-child{width:15%}
+.lift{position:relative;background:#eeeae2;height:6px;margin-top:6px;border-radius:4px}
+.lift:after{content:"";position:absolute;left:50%;top:-2px;height:10px;border-left:1px solid #998c7c}
+.lift i{position:absolute;background:currentColor;height:6px;border-radius:3px}
+td details[open]{max-height:240px;overflow:auto}
+
+  </style>
+</head>
+<body>
+<nav><a href="../index.html">Reports</a><a href="../cards/index.html">Cards</a><a href="card-rankings.html">Guide rankings</a></nav><header class="hero"><p class="eyebrow">2,000 boards · 397 cards observed</p>
+<h1>Simulation rankings</h1><p class="hero-description">Which cards earn a place more often than others at the same price?</p>
+<p>Updated 2026-12-26 · Random kingdoms only.
+    Each search tests strategies against Big Money. A selection means the final plan
+    targets the purchase, even if it never buys the card. Free gains do not count.</p>
+    <p>Each kingdom has ten eligible coin piles. Debt studies, targeted tests and
+    failed searches are excluded. Search limitations can favor some cards.
+    Follow a card name for its experimental results.</p></header>
+<details><summary>How to read the ranking</summary>
+<p>Lift is the selection rate minus the rate for all other card appearances at the same printed cost,
+in percentage points. We multiply that difference by boards ÷ (boards + 5) to temper small samples.
+For example, two selections in two boards against a 30% baseline yield +20 points.
+A dash means fewer than ten peer appearances. Cards never offered are omitted.</p>
+<p>The ranges are 95% Wilson intervals for raw selection rates. They show sample size uncertainty only.
+Board design, card interactions and search limitations can bias results. Lift measures selection frequency. It cannot predict win probability. </p></details>
+<form><input type="search" class="search" placeholder="Find card or expansion" aria-label="Card or expansion">
+<select aria-label="Price"><option value="">All prices</option><option>$1</option><option>$2</option><option>$3</option><option>$4</option><option>$5</option><option>$6</option><option>$7</option><option>$8</option></select>
+<label>Minimum boards <input type="number" min="1" value="1"></label>
+<button type="reset">Reset</button></form><p role="status"></p>
+<div class="scroll"><table><thead><tr><th>Rank</th><th>Card and evidence</th><th>Price</th>
+<th>Selected</th><th>Rate · 95% range</th><th>Peers</th><th>Lift (points)</th></tr></thead>
+<tbody><tr data-cost="$4" data-n="44">
+<td>1</td>
+<td><a href="../cards/ninja.html">Ninja</a><small>Rising Sun</small></td>
+<td>$4</td><td>42 / 44</td><td>95.5%<small>85%–99%</small></td>
+<td>15.3%<small>5,276 appearances</small></td><td style="color:#196449"><b>+72.0</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$4" data-n="63">
+<td>2</td>
+<td><a href="../cards/flag-bearer.html">Flag Bearer</a><small>Renaissance</small></td>
+<td>$4</td><td>58 / 63</td><td>92.1%<small>83%–97%</small></td>
+<td>15.1%<small>5,257 appearances</small></td><td style="color:#196449"><b>+71.3</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="42">
+<td>3</td>
+<td><a href="../cards/sea-witch.html">Sea Witch</a><small>Seaside</small></td>
+<td>$5</td><td>40 / 42</td><td>95.2%<small>84%–99%</small></td>
+<td>23.8%<small>7,894 appearances</small></td><td style="color:#196449"><b>+63.8</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="56">
+<td>4</td>
+<td><a href="../cards/highwayman.html">Highwayman</a><small>Allies</small></td>
+<td>$5</td><td>52 / 56</td><td>92.9%<small>83%–97%</small></td>
+<td>23.7%<small>7,880 appearances</small></td><td style="color:#196449"><b>+63.5</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$4" data-n="62">
+<td>5</td>
+<td><a href="../cards/landing-party.html">Landing Party</a><small>Plunder</small></td>
+<td>$4</td><td>51 / 62</td><td>82.3%<small>71%–90%</small></td>
+<td>15.2%<small>5,258 appearances</small></td><td style="color:#196449"><b>+62.1</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$3" data-n="57">
+<td>6</td>
+<td><a href="../cards/swindler.html">Swindler</a><small>Intrigue</small></td>
+<td>$3</td><td>41 / 57</td><td>71.9%<small>59%–82%</small></td>
+<td>4.6%<small>3,210 appearances</small></td><td style="color:#196449"><b>+61.9</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="53">
+<td>7</td>
+<td><a href="../cards/old-witch.html">Old Witch</a><small>Renaissance</small></td>
+<td>$5</td><td>48 / 53</td><td>90.6%<small>80%–96%</small></td>
+<td>23.7%<small>7,883 appearances</small></td><td style="color:#196449"><b>+61.1</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="46">
+<td>8</td>
+<td><a href="../cards/witch.html">Witch</a><small>Base</small></td>
+<td>$5</td><td>42 / 46</td><td>91.3%<small>80%–97%</small></td>
+<td>23.8%<small>7,890 appearances</small></td><td style="color:#196449"><b>+60.9</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="57">
+<td>9</td>
+<td><a href="../cards/quartermaster.html">Quartermaster</a><small>Plunder</small></td>
+<td>$5</td><td>49 / 57</td><td>86.0%<small>75%–93%</small></td>
+<td>23.7%<small>7,879 appearances</small></td><td style="color:#196449"><b>+57.2</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="47">
+<td>10</td>
+<td><a href="../cards/swamp-hag.html">Swamp Hag</a><small>Adventures</small></td>
+<td>$5</td><td>40 / 47</td><td>85.1%<small>72%–93%</small></td>
+<td>23.8%<small>7,889 appearances</small></td><td style="color:#196449"><b>+55.4</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$4" data-n="36">
+<td>11</td>
+<td><a href="../cards/clerk.html">Clerk</a><small>Prosperity</small></td>
+<td>$4</td><td>28 / 36</td><td>77.8%<small>62%–88%</small></td>
+<td>15.6%<small>5,284 appearances</small></td><td style="color:#196449"><b>+54.6</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="40">
+<td>12</td>
+<td><a href="../cards/treasurer.html">Treasurer</a><small>Renaissance</small></td>
+<td>$5</td><td>34 / 40</td><td>85.0%<small>71%–93%</small></td>
+<td>23.9%<small>7,896 appearances</small></td><td style="color:#196449"><b>+54.3</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$2" data-n="44">
+<td>13</td>
+<td><a href="../cards/black-cat.html">Black Cat</a><small>Menagerie</small></td>
+<td>$2</td><td>28 / 44</td><td>63.6%<small>49%–76%</small></td>
+<td>4.3%<small>2,015 appearances</small></td><td style="color:#196449"><b>+53.3</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="63">
+<td>14</td>
+<td><a href="../cards/charlatan.html">Charlatan</a><small>Prosperity</small></td>
+<td>$5</td><td>51 / 63</td><td>81.0%<small>70%–89%</small></td>
+<td>23.7%<small>7,873 appearances</small></td><td style="color:#196449"><b>+53.0</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$3" data-n="48">
+<td>15</td>
+<td><a href="../cards/dungeon.html">Dungeon</a><small>Adventures</small></td>
+<td>$3</td><td>30 / 48</td><td>62.5%<small>48%–75%</small></td>
+<td>4.9%<small>3,219 appearances</small></td><td style="color:#196449"><b>+52.2</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$4" data-n="59">
+<td>16</td>
+<td><a href="../cards/bounty-hunter.html">Bounty Hunter</a><small>Menagerie</small></td>
+<td>$4</td><td>42 / 59</td><td>71.2%<small>59%–81%</small></td>
+<td>15.4%<small>5,261 appearances</small></td><td style="color:#196449"><b>+51.5</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$2" data-n="42">
+<td>17</td>
+<td><a href="../cards/shaman.html">Shaman</a><small>Plunder</small></td>
+<td>$2</td><td>26 / 42</td><td>61.9%<small>47%–75%</small></td>
+<td>4.4%<small>2,017 appearances</small></td><td style="color:#196449"><b>+51.4</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$4" data-n="49">
+<td>18</td>
+<td><a href="../cards/skulk.html">Skulk</a><small>Nocturne</small></td>
+<td>$4</td><td>35 / 49</td><td>71.4%<small>58%–82%</small></td>
+<td>15.5%<small>5,271 appearances</small></td><td style="color:#196449"><b>+50.8</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="65">
+<td>19</td>
+<td><a href="../cards/trickster.html">Trickster</a><small>Plunder</small></td>
+<td>$5</td><td>50 / 65</td><td>76.9%<small>65%–85%</small></td>
+<td>23.7%<small>7,871 appearances</small></td><td style="color:#196449"><b>+49.4</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$4" data-n="41">
+<td>20</td>
+<td><a href="../cards/envoy.html">Envoy</a><small>Promo</small></td>
+<td>$4</td><td>28 / 41</td><td>68.3%<small>53%–80%</small></td>
+<td>15.6%<small>5,279 appearances</small></td><td style="color:#196449"><b>+47.0</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$4" data-n="38">
+<td>21</td>
+<td><a href="../cards/rope.html">Rope</a><small>Plunder</small></td>
+<td>$4</td><td>25 / 38</td><td>65.8%<small>50%–79%</small></td>
+<td>15.6%<small>5,282 appearances</small></td><td style="color:#196449"><b>+44.3</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="56">
+<td>22</td>
+<td><a href="../cards/coven.html">Coven</a><small>Menagerie</small></td>
+<td>$5</td><td>40 / 56</td><td>71.4%<small>59%–82%</small></td>
+<td>23.8%<small>7,880 appearances</small></td><td style="color:#196449"><b>+43.7</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="52">
+<td>23</td>
+<td><a href="../cards/barbarian.html">Barbarian</a><small>Allies</small></td>
+<td>$5</td><td>37 / 52</td><td>71.2%<small>58%–82%</small></td>
+<td>23.9%<small>7,884 appearances</small></td><td style="color:#196449"><b>+43.1</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="57">
+<td>24</td>
+<td><a href="../cards/soothsayer.html">Soothsayer</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$5</td><td>40 / 57</td><td>70.2%<small>57%–80%</small></td>
+<td>23.8%<small>7,879 appearances</small></td><td style="color:#196449"><b>+42.6</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="60">
+<td>25</td>
+<td><a href="../cards/footpad.html">Footpad</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$5</td><td>41 / 60</td><td>68.3%<small>56%–79%</small></td>
+<td>23.8%<small>7,876 appearances</small></td><td style="color:#196449"><b>+41.1</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="54">
+<td>26</td>
+<td><a href="../cards/ronin.html">Ronin</a><small>Rising Sun</small></td>
+<td>$5</td><td>37 / 54</td><td>68.5%<small>55%–79%</small></td>
+<td>23.9%<small>7,882 appearances</small></td><td style="color:#196449"><b>+40.9</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="49">
+<td>27</td>
+<td><a href="../cards/buried-treasure.html">Buried Treasure</a><small>Plunder</small></td>
+<td>$5</td><td>33 / 49</td><td>67.3%<small>53%–79%</small></td>
+<td>23.9%<small>7,887 appearances</small></td><td style="color:#196449"><b>+39.4</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="51">
+<td>28</td>
+<td><a href="../cards/corsair.html">Corsair</a><small>Seaside</small></td>
+<td>$5</td><td>34 / 51</td><td>66.7%<small>53%–78%</small></td>
+<td>23.9%<small>7,885 appearances</small></td><td style="color:#196449"><b>+39.0</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$4" data-n="48">
+<td>29</td>
+<td><a href="../cards/mapmaker.html">Mapmaker</a><small>Plunder</small></td>
+<td>$4</td><td>28 / 48</td><td>58.3%<small>44%–71%</small></td>
+<td>15.6%<small>5,272 appearances</small></td><td style="color:#196449"><b>+38.7</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="47">
+<td>30</td>
+<td><a href="../cards/wharf.html">Wharf</a><small>Seaside</small></td>
+<td>$5</td><td>31 / 47</td><td>66.0%<small>52%–78%</small></td>
+<td>23.9%<small>7,889 appearances</small></td><td style="color:#196449"><b>+38.0</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$4" data-n="48">
+<td>31</td>
+<td><a href="../cards/alley.html">Alley</a><small>Rising Sun</small></td>
+<td>$4</td><td>27 / 48</td><td>56.2%<small>42%–69%</small></td>
+<td>15.6%<small>5,272 appearances</small></td><td style="color:#196449"><b>+36.8</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$4" data-n="42">
+<td>32</td>
+<td><a href="../cards/monument.html">Monument</a><small>Prosperity</small></td>
+<td>$4</td><td>23 / 42</td><td>54.8%<small>40%–69%</small></td>
+<td>15.7%<small>5,278 appearances</small></td><td style="color:#196449"><b>+34.9</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$2" data-n="49">
+<td>33</td>
+<td><a href="../cards/fishmonger.html">Fishmonger</a><small>Rising Sun</small></td>
+<td>$2</td><td>21 / 49</td><td>42.9%<small>30%–57%</small></td>
+<td>4.7%<small>2,010 appearances</small></td><td style="color:#196449"><b>+34.6</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="64">
+<td>34</td>
+<td><a href="../cards/margrave.html">Margrave</a><small>Hinterlands</small></td>
+<td>$5</td><td>39 / 64</td><td>60.9%<small>49%–72%</small></td>
+<td>23.9%<small>7,872 appearances</small></td><td style="color:#196449"><b>+34.4</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="47">
+<td>35</td>
+<td><a href="../cards/rebuild.html">Rebuild</a><small>Dark Ages</small></td>
+<td>$5</td><td>29 / 47</td><td>61.7%<small>47%–74%</small></td>
+<td>23.9%<small>7,889 appearances</small></td><td style="color:#196449"><b>+34.1</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="49">
+<td>36</td>
+<td><a href="../cards/torturer.html">Torturer</a><small>Intrigue</small></td>
+<td>$5</td><td>30 / 49</td><td>61.2%<small>47%–74%</small></td>
+<td>23.9%<small>7,887 appearances</small></td><td style="color:#196449"><b>+33.8</b><div class="lift"><i style="left:50.0%;width:50.0%"></i></div></td></tr><tr data-cost="$5" data-n="54">
+<td>37</td>
+<td><a href="../cards/relic.html">Relic</a><small>Adventures</small></td>
+<td>$5</td><td>32 / 54</td><td>59.3%<small>46%–71%</small></td>
+<td>23.9%<small>7,882 appearances</small></td><td style="color:#196449"><b>+32.3</b><div class="lift"><i style="left:50.0%;width:48.5%"></i></div></td></tr><tr data-cost="$6" data-n="54">
+<td>38</td>
+<td><a href="../cards/samurai.html">Samurai</a><small>Rising Sun</small></td>
+<td>$6</td><td>23 / 54</td><td>42.6%<small>30%–56%</small></td>
+<td>7.5%<small>855 appearances</small></td><td style="color:#196449"><b>+32.1</b><div class="lift"><i style="left:50.0%;width:48.2%"></i></div></td></tr><tr data-cost="$4" data-n="48">
+<td>39</td>
+<td><a href="../cards/mill.html">Mill</a><small>Intrigue</small></td>
+<td>$4</td><td>24 / 48</td><td>50.0%<small>36%–64%</small></td>
+<td>15.7%<small>5,272 appearances</small></td><td style="color:#196449"><b>+31.1</b><div class="lift"><i style="left:50.0%;width:46.6%"></i></div></td></tr><tr data-cost="$4" data-n="45">
+<td>40</td>
+<td><a href="../cards/cabin-boy.html">Cabin Boy</a><small>Plunder</small></td>
+<td>$4</td><td>22 / 45</td><td>48.9%<small>35%–63%</small></td>
+<td>15.7%<small>5,275 appearances</small></td><td style="color:#196449"><b>+29.9</b><div class="lift"><i style="left:50.0%;width:44.8%"></i></div></td></tr><tr data-cost="$5" data-n="43">
+<td>41</td>
+<td><a href="../cards/baker.html">Baker</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$5</td><td>24 / 43</td><td>55.8%<small>41%–70%</small></td>
+<td>24.0%<small>7,893 appearances</small></td><td style="color:#196449"><b>+28.5</b><div class="lift"><i style="left:50.0%;width:42.8%"></i></div></td></tr><tr data-cost="$4" data-n="36">
+<td>42</td>
+<td><a href="../cards/marauder.html">Marauder</a><small>Dark Ages</small></td>
+<td>$4</td><td>17 / 36</td><td>47.2%<small>32%–63%</small></td>
+<td>15.8%<small>5,284 appearances</small></td><td style="color:#196449"><b>+27.6</b><div class="lift"><i style="left:50.0%;width:41.4%"></i></div></td></tr><tr data-cost="$4" data-n="64">
+<td>43</td>
+<td><a href="../cards/magpie.html">Magpie</a><small>Adventures</small></td>
+<td>$4</td><td>29 / 64</td><td>45.3%<small>34%–57%</small></td>
+<td>15.6%<small>5,256 appearances</small></td><td style="color:#196449"><b>+27.5</b><div class="lift"><i style="left:50.0%;width:41.3%"></i></div></td></tr><tr data-cost="$4" data-n="58">
+<td>44</td>
+<td><a href="../cards/jack-of-all-trades.html">Jack of All Trades</a><small>Hinterlands</small></td>
+<td>$4</td><td>26 / 58</td><td>44.8%<small>33%–58%</small></td>
+<td>15.7%<small>5,262 appearances</small></td><td style="color:#196449"><b>+26.9</b><div class="lift"><i style="left:50.0%;width:40.3%"></i></div></td></tr><tr data-cost="$4" data-n="56">
+<td>45</td>
+<td><a href="../cards/rats.html">Rats</a><small>Dark Ages</small></td>
+<td>$4</td><td>25 / 56</td><td>44.6%<small>32%–58%</small></td>
+<td>15.7%<small>5,264 appearances</small></td><td style="color:#196449"><b>+26.6</b><div class="lift"><i style="left:50.0%;width:39.9%"></i></div></td></tr><tr data-cost="$5" data-n="55">
+<td>46</td>
+<td><a href="../cards/patrol.html">Patrol</a><small>Intrigue</small></td>
+<td>$5</td><td>29 / 55</td><td>52.7%<small>40%–65%</small></td>
+<td>24.0%<small>7,881 appearances</small></td><td style="color:#196449"><b>+26.4</b><div class="lift"><i style="left:50.0%;width:39.5%"></i></div></td></tr><tr data-cost="$5" data-n="59">
+<td>47</td>
+<td><a href="../cards/spices.html">Spices</a><small>Renaissance</small></td>
+<td>$5</td><td>30 / 59</td><td>50.8%<small>38%–63%</small></td>
+<td>24.0%<small>7,877 appearances</small></td><td style="color:#196449"><b>+24.8</b><div class="lift"><i style="left:50.0%;width:37.2%"></i></div></td></tr><tr data-cost="$5" data-n="60">
+<td>48</td>
+<td><a href="../cards/swashbuckler.html">Swashbuckler</a><small>Renaissance</small></td>
+<td>$5</td><td>30 / 60</td><td>50.0%<small>38%–62%</small></td>
+<td>24.0%<small>7,876 appearances</small></td><td style="color:#196449"><b>+24.0</b><div class="lift"><i style="left:50.0%;width:36.0%"></i></div></td></tr><tr data-cost="$4" data-n="58">
+<td>49</td>
+<td><a href="../cards/fortune-hunter.html">Fortune Hunter</a><small>Plunder</small></td>
+<td>$4</td><td>24 / 58</td><td>41.4%<small>30%–54%</small></td>
+<td>15.7%<small>5,262 appearances</small></td><td style="color:#196449"><b>+23.6</b><div class="lift"><i style="left:50.0%;width:35.5%"></i></div></td></tr><tr data-cost="$5" data-n="44">
+<td>50</td>
+<td><a href="../cards/treasure-trove.html">Treasure Trove</a><small>Adventures</small></td>
+<td>$5</td><td>22 / 44</td><td>50.0%<small>36%–64%</small></td>
+<td>24.0%<small>7,892 appearances</small></td><td style="color:#196449"><b>+23.3</b><div class="lift"><i style="left:50.0%;width:35.0%"></i></div></td></tr><tr data-cost="$5" data-n="55">
+<td>51</td>
+<td><a href="../cards/cultist.html">Cultist</a><small>Dark Ages</small></td>
+<td>$5</td><td>27 / 55</td><td>49.1%<small>36%–62%</small></td>
+<td>24.0%<small>7,881 appearances</small></td><td style="color:#196449"><b>+23.0</b><div class="lift"><i style="left:50.0%;width:34.5%"></i></div></td></tr><tr data-cost="$3" data-n="49">
+<td>52</td>
+<td><a href="../cards/cargo-ship.html">Cargo Ship</a><small>Renaissance</small></td>
+<td>$3</td><td>15 / 49</td><td>30.6%<small>20%–45%</small></td>
+<td>5.4%<small>3,218 appearances</small></td><td style="color:#196449"><b>+22.9</b><div class="lift"><i style="left:50.0%;width:34.3%"></i></div></td></tr><tr data-cost="$5" data-n="51">
+<td>53</td>
+<td><a href="../cards/forum.html">Forum</a><small>Empires</small></td>
+<td>$5</td><td>25 / 51</td><td>49.0%<small>36%–62%</small></td>
+<td>24.0%<small>7,885 appearances</small></td><td style="color:#196449"><b>+22.8</b><div class="lift"><i style="left:50.0%;width:34.2%"></i></div></td></tr><tr data-cost="$5" data-n="55">
+<td>54</td>
+<td><a href="../cards/giant.html">Giant</a><small>Adventures</small></td>
+<td>$5</td><td>26 / 55</td><td>47.3%<small>35%–60%</small></td>
+<td>24.0%<small>7,881 appearances</small></td><td style="color:#196449"><b>+21.3</b><div class="lift"><i style="left:50.0%;width:32.0%"></i></div></td></tr><tr data-cost="$4" data-n="43">
+<td>55</td>
+<td><a href="../cards/change.html">Change</a><small>Rising Sun</small></td>
+<td>$4</td><td>17 / 43</td><td>39.5%<small>26%–54%</small></td>
+<td>15.8%<small>5,277 appearances</small></td><td style="color:#196449"><b>+21.3</b><div class="lift"><i style="left:50.0%;width:31.9%"></i></div></td></tr><tr data-cost="$5" data-n="44">
+<td>56</td>
+<td><a href="../cards/crew.html">Crew</a><small>Plunder</small></td>
+<td>$5</td><td>21 / 44</td><td>47.7%<small>34%–62%</small></td>
+<td>24.0%<small>7,892 appearances</small></td><td style="color:#196449"><b>+21.3</b><div class="lift"><i style="left:50.0%;width:31.9%"></i></div></td></tr><tr data-cost="$5" data-n="60">
+<td>57</td>
+<td><a href="../cards/haunted-woods.html">Haunted Woods</a><small>Adventures</small></td>
+<td>$5</td><td>28 / 60</td><td>46.7%<small>35%–59%</small></td>
+<td>24.0%<small>7,876 appearances</small></td><td style="color:#196449"><b>+20.9</b><div class="lift"><i style="left:50.0%;width:31.4%"></i></div></td></tr><tr data-cost="$4" data-n="45">
+<td>58</td>
+<td><a href="../cards/flagship.html">Flagship</a><small>Plunder</small></td>
+<td>$4</td><td>17 / 45</td><td>37.8%<small>25%–52%</small></td>
+<td>15.8%<small>5,275 appearances</small></td><td style="color:#196449"><b>+19.8</b><div class="lift"><i style="left:50.0%;width:29.7%"></i></div></td></tr><tr data-cost="$5" data-n="48">
+<td>59</td>
+<td><a href="../cards/butcher.html">Butcher</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$5</td><td>22 / 48</td><td>45.8%<small>33%–60%</small></td>
+<td>24.0%<small>7,888 appearances</small></td><td style="color:#196449"><b>+19.7</b><div class="lift"><i style="left:50.0%;width:29.6%"></i></div></td></tr><tr data-cost="$4" data-n="49">
+<td>60</td>
+<td><a href="../cards/silk-merchant.html">Silk Merchant</a><small>Renaissance</small></td>
+<td>$4</td><td>18 / 49</td><td>36.7%<small>25%–51%</small></td>
+<td>15.8%<small>5,271 appearances</small></td><td style="color:#196449"><b>+19.0</b><div class="lift"><i style="left:50.0%;width:28.5%"></i></div></td></tr><tr data-cost="$5" data-n="52">
+<td>61</td>
+<td><a href="../cards/villain.html">Villain</a><small>Renaissance</small></td>
+<td>$5</td><td>23 / 52</td><td>44.2%<small>32%–58%</small></td>
+<td>24.0%<small>7,884 appearances</small></td><td style="color:#196449"><b>+18.4</b><div class="lift"><i style="left:50.0%;width:27.6%"></i></div></td></tr><tr data-cost="$4" data-n="53">
+<td>62</td>
+<td><a href="../cards/cutpurse.html">Cutpurse</a><small>Seaside</small></td>
+<td>$4</td><td>19 / 53</td><td>35.8%<small>24%–49%</small></td>
+<td>15.8%<small>5,267 appearances</small></td><td style="color:#196449"><b>+18.3</b><div class="lift"><i style="left:50.0%;width:27.5%"></i></div></td></tr><tr data-cost="$4" data-n="62">
+<td>63</td>
+<td><a href="../cards/militia.html">Militia</a><small>Base</small></td>
+<td>$4</td><td>22 / 62</td><td>35.5%<small>25%–48%</small></td>
+<td>15.7%<small>5,258 appearances</small></td><td style="color:#196449"><b>+18.3</b><div class="lift"><i style="left:50.0%;width:27.4%"></i></div></td></tr><tr data-cost="$4" data-n="46">
+<td>64</td>
+<td><a href="../cards/courier.html">Courier</a><small>Allies</small></td>
+<td>$4</td><td>16 / 46</td><td>34.8%<small>23%–49%</small></td>
+<td>15.8%<small>5,274 appearances</small></td><td style="color:#196449"><b>+17.1</b><div class="lift"><i style="left:50.0%;width:25.7%"></i></div></td></tr><tr data-cost="$3" data-n="64">
+<td>65</td>
+<td><a href="../cards/masquerade.html">Masquerade</a><small>Intrigue</small></td>
+<td>$3</td><td>15 / 64</td><td>23.4%<small>15%–35%</small></td>
+<td>5.4%<small>3,203 appearances</small></td><td style="color:#196449"><b>+16.7</b><div class="lift"><i style="left:50.0%;width:25.1%"></i></div></td></tr><tr data-cost="$4" data-n="50">
+<td>66</td>
+<td><a href="../cards/bishop.html">Bishop</a><small>Prosperity</small></td>
+<td>$4</td><td>17 / 50</td><td>34.0%<small>22%–48%</small></td>
+<td>15.8%<small>5,270 appearances</small></td><td style="color:#196449"><b>+16.5</b><div class="lift"><i style="left:50.0%;width:24.8%"></i></div></td></tr><tr data-cost="$5" data-n="56">
+<td>67</td>
+<td><a href="../cards/sacred-grove.html">Sacred Grove</a><small>Nocturne</small></td>
+<td>$5</td><td>23 / 56</td><td>41.1%<small>29%–54%</small></td>
+<td>24.0%<small>7,880 appearances</small></td><td style="color:#196449"><b>+15.6</b><div class="lift"><i style="left:50.0%;width:23.4%"></i></div></td></tr><tr data-cost="$3" data-n="61">
+<td>68</td>
+<td><a href="../cards/gear.html">Gear</a><small>Adventures</small></td>
+<td>$3</td><td>13 / 61</td><td>21.3%<small>13%–33%</small></td>
+<td>5.5%<small>3,206 appearances</small></td><td style="color:#196449"><b>+14.7</b><div class="lift"><i style="left:50.0%;width:22.0%"></i></div></td></tr><tr data-cost="$5" data-n="51">
+<td>69</td>
+<td><a href="../cards/pirate.html">Pirate</a><small>Seaside</small></td>
+<td>$5</td><td>20 / 51</td><td>39.2%<small>27%–53%</small></td>
+<td>24.1%<small>7,885 appearances</small></td><td style="color:#196449"><b>+13.8</b><div class="lift"><i style="left:50.0%;width:20.7%"></i></div></td></tr><tr data-cost="$5" data-n="57">
+<td>70</td>
+<td><a href="../cards/witchs-hut.html">Witch&#x27;s Hut</a><small>Hinterlands</small></td>
+<td>$5</td><td>22 / 57</td><td>38.6%<small>27%–52%</small></td>
+<td>24.1%<small>7,879 appearances</small></td><td style="color:#196449"><b>+13.4</b><div class="lift"><i style="left:50.0%;width:20.0%"></i></div></td></tr><tr data-cost="$5" data-n="54">
+<td>71</td>
+<td><a href="../cards/idol.html">Idol</a><small>Nocturne</small></td>
+<td>$5</td><td>20 / 54</td><td>37.0%<small>25%–50%</small></td>
+<td>24.1%<small>7,882 appearances</small></td><td style="color:#196449"><b>+11.9</b><div class="lift"><i style="left:50.0%;width:17.8%"></i></div></td></tr><tr data-cost="$6" data-n="46">
+<td>72</td>
+<td><a href="../cards/grand-market.html">Grand Market</a><small>Prosperity</small></td>
+<td>$6</td><td>10 / 46</td><td>21.7%<small>12%–36%</small></td>
+<td>8.9%<small>863 appearances</small></td><td style="color:#196449"><b>+11.6</b><div class="lift"><i style="left:50.0%;width:17.3%"></i></div></td></tr><tr data-cost="$3" data-n="56">
+<td>73</td>
+<td><a href="../cards/fishing-village.html">Fishing Village</a><small>Seaside</small></td>
+<td>$3</td><td>10 / 56</td><td>17.9%<small>10%–30%</small></td>
+<td>5.5%<small>3,211 appearances</small></td><td style="color:#196449"><b>+11.3</b><div class="lift"><i style="left:50.0%;width:17.0%"></i></div></td></tr><tr data-cost="$5" data-n="41">
+<td>74</td>
+<td><a href="../cards/souk.html">Souk</a><small>Hinterlands</small></td>
+<td>$5</td><td>15 / 41</td><td>36.6%<small>24%–52%</small></td>
+<td>24.1%<small>7,895 appearances</small></td><td style="color:#196449"><b>+11.1</b><div class="lift"><i style="left:50.0%;width:16.7%"></i></div></td></tr><tr data-cost="$5" data-n="42">
+<td>75</td>
+<td><a href="../cards/barge.html">Barge</a><small>Menagerie</small></td>
+<td>$5</td><td>15 / 42</td><td>35.7%<small>23%–51%</small></td>
+<td>24.1%<small>7,894 appearances</small></td><td style="color:#196449"><b>+10.4</b><div class="lift"><i style="left:50.0%;width:15.6%"></i></div></td></tr><tr data-cost="$5" data-n="48">
+<td>76</td>
+<td><a href="../cards/rabble.html">Rabble</a><small>Prosperity</small></td>
+<td>$5</td><td>17 / 48</td><td>35.4%<small>23%–50%</small></td>
+<td>24.1%<small>7,888 appearances</small></td><td style="color:#196449"><b>+10.2</b><div class="lift"><i style="left:50.0%;width:15.4%"></i></div></td></tr><tr data-cost="$6" data-n="55">
+<td>77</td>
+<td><a href="../cards/wayfarer.html">Wayfarer</a><small>Menagerie</small></td>
+<td>$6</td><td>11 / 55</td><td>20.0%<small>12%–32%</small></td>
+<td>8.9%<small>854 appearances</small></td><td style="color:#196449"><b>+10.2</b><div class="lift"><i style="left:50.0%;width:15.3%"></i></div></td></tr><tr data-cost="$2" data-n="58">
+<td>78</td>
+<td><a href="../cards/lighthouse.html">Lighthouse</a><small>Seaside</small></td>
+<td>$2</td><td>9 / 58</td><td>15.5%<small>8%–27%</small></td>
+<td>5.3%<small>2,001 appearances</small></td><td style="color:#196449"><b>+9.4</b><div class="lift"><i style="left:50.0%;width:14.1%"></i></div></td></tr><tr data-cost="$2" data-n="45">
+<td>79</td>
+<td><a href="../cards/lackeys.html">Lackeys</a><small>Renaissance</small></td>
+<td>$2</td><td>7 / 45</td><td>15.6%<small>8%–29%</small></td>
+<td>5.4%<small>2,014 appearances</small></td><td style="color:#196449"><b>+9.2</b><div class="lift"><i style="left:50.0%;width:13.8%"></i></div></td></tr><tr data-cost="$5" data-n="53">
+<td>80</td>
+<td><a href="../cards/werewolf.html">Werewolf</a><small>Nocturne</small></td>
+<td>$5</td><td>18 / 53</td><td>34.0%<small>23%–47%</small></td>
+<td>24.1%<small>7,883 appearances</small></td><td style="color:#196449"><b>+9.0</b><div class="lift"><i style="left:50.0%;width:13.5%"></i></div></td></tr><tr data-cost="$4" data-n="55">
+<td>81</td>
+<td><a href="../cards/ironmonger.html">Ironmonger</a><small>Dark Ages</small></td>
+<td>$4</td><td>14 / 55</td><td>25.5%<small>16%–38%</small></td>
+<td>15.9%<small>5,265 appearances</small></td><td style="color:#196449"><b>+8.8</b><div class="lift"><i style="left:50.0%;width:13.2%"></i></div></td></tr><tr data-cost="$5" data-n="63">
+<td>82</td>
+<td><a href="../cards/frigate.html">Frigate</a><small>Plunder</small></td>
+<td>$5</td><td>21 / 63</td><td>33.3%<small>23%–46%</small></td>
+<td>24.1%<small>7,873 appearances</small></td><td style="color:#196449"><b>+8.6</b><div class="lift"><i style="left:50.0%;width:12.8%"></i></div></td></tr><tr data-cost="$5" data-n="48">
+<td>83</td>
+<td><a href="../cards/legionary.html">Legionary</a><small>Empires</small></td>
+<td>$5</td><td>16 / 48</td><td>33.3%<small>22%–47%</small></td>
+<td>24.1%<small>7,888 appearances</small></td><td style="color:#196449"><b>+8.4</b><div class="lift"><i style="left:50.0%;width:12.5%"></i></div></td></tr><tr data-cost="$5" data-n="58">
+<td>84</td>
+<td><a href="../cards/bandit.html">Bandit</a><small>Base</small></td>
+<td>$5</td><td>19 / 58</td><td>32.8%<small>22%–46%</small></td>
+<td>24.1%<small>7,878 appearances</small></td><td style="color:#196449"><b>+8.0</b><div class="lift"><i style="left:50.0%;width:12.0%"></i></div></td></tr><tr data-cost="$5" data-n="43">
+<td>85</td>
+<td><a href="../cards/wine-merchant.html">Wine Merchant</a><small>Adventures</small></td>
+<td>$5</td><td>14 / 43</td><td>32.6%<small>20%–47%</small></td>
+<td>24.1%<small>7,893 appearances</small></td><td style="color:#196449"><b>+7.6</b><div class="lift"><i style="left:50.0%;width:11.3%"></i></div></td></tr><tr data-cost="$7" data-n="52">
+<td>86</td>
+<td><a href="../cards/animal-fair.html">Animal Fair</a><small>Menagerie</small></td>
+<td>$7</td><td>6 / 52</td><td>11.5%<small>5%–23%</small></td>
+<td>3.5%<small>287 appearances</small></td><td style="color:#196449"><b>+7.3</b><div class="lift"><i style="left:50.0%;width:11.0%"></i></div></td></tr><tr data-cost="$5" data-n="50">
+<td>87</td>
+<td><a href="../cards/silver-mine.html">Silver Mine</a><small>Plunder</small></td>
+<td>$5</td><td>16 / 50</td><td>32.0%<small>21%–46%</small></td>
+<td>24.1%<small>7,886 appearances</small></td><td style="color:#196449"><b>+7.2</b><div class="lift"><i style="left:50.0%;width:10.7%"></i></div></td></tr><tr data-cost="$5" data-n="47">
+<td>88</td>
+<td><a href="../cards/cutthroat.html">Cutthroat</a><small>Plunder</small></td>
+<td>$5</td><td>15 / 47</td><td>31.9%<small>20%–46%</small></td>
+<td>24.1%<small>7,889 appearances</small></td><td style="color:#196449"><b>+7.0</b><div class="lift"><i style="left:50.0%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="44">
+<td>89</td>
+<td><a href="../cards/archive.html">Archive</a><small>Empires</small></td>
+<td>$5</td><td>14 / 44</td><td>31.8%<small>20%–47%</small></td>
+<td>24.1%<small>7,892 appearances</small></td><td style="color:#196449"><b>+6.9</b><div class="lift"><i style="left:50.0%;width:10.4%"></i></div></td></tr><tr data-cost="$3" data-n="46">
+<td>90</td>
+<td><a href="../cards/farmers-market.html">Farmers&#x27; Market</a><small>Empires</small></td>
+<td>$3</td><td>6 / 46</td><td>13.0%<small>6%–26%</small></td>
+<td>5.7%<small>3,221 appearances</small></td><td style="color:#196449"><b>+6.7</b><div class="lift"><i style="left:50.0%;width:10.0%"></i></div></td></tr><tr data-cost="$6" data-n="51">
+<td>91</td>
+<td><a href="../cards/marquis.html">Marquis</a><small>Allies</small></td>
+<td>$6</td><td>8 / 51</td><td>15.7%<small>8%–28%</small></td>
+<td>9.2%<small>858 appearances</small></td><td style="color:#196449"><b>+5.9</b><div class="lift"><i style="left:50.0%;width:8.9%"></i></div></td></tr><tr data-cost="$3" data-n="62">
+<td>92</td>
+<td><a href="../cards/warehouse.html">Warehouse</a><small>Seaside</small></td>
+<td>$3</td><td>7 / 62</td><td>11.3%<small>6%–22%</small></td>
+<td>5.6%<small>3,205 appearances</small></td><td style="color:#196449"><b>+5.2</b><div class="lift"><i style="left:50.0%;width:7.8%"></i></div></td></tr><tr data-cost="$5" data-n="44">
+<td>93</td>
+<td><a href="../cards/hunting-party.html">Hunting Party</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$5</td><td>13 / 44</td><td>29.5%<small>18%–44%</small></td>
+<td>24.1%<small>7,892 appearances</small></td><td style="color:#196449"><b>+4.9</b><div class="lift"><i style="left:50.0%;width:7.3%"></i></div></td></tr><tr data-cost="$5" data-n="58">
+<td>94</td>
+<td><a href="../cards/bridge-troll.html">Bridge Troll</a><small>Adventures</small></td>
+<td>$5</td><td>17 / 58</td><td>29.3%<small>19%–42%</small></td>
+<td>24.1%<small>7,878 appearances</small></td><td style="color:#196449"><b>+4.8</b><div class="lift"><i style="left:50.0%;width:7.2%"></i></div></td></tr><tr data-cost="$5" data-n="48">
+<td>95</td>
+<td><a href="../cards/journeyman.html">Journeyman</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$5</td><td>14 / 48</td><td>29.2%<small>18%–43%</small></td>
+<td>24.1%<small>7,888 appearances</small></td><td style="color:#196449"><b>+4.6</b><div class="lift"><i style="left:50.0%;width:6.8%"></i></div></td></tr><tr data-cost="$5" data-n="55">
+<td>96</td>
+<td><a href="../cards/merchant-ship.html">Merchant Ship</a><small>Seaside</small></td>
+<td>$5</td><td>16 / 55</td><td>29.1%<small>19%–42%</small></td>
+<td>24.1%<small>7,881 appearances</small></td><td style="color:#196449"><b>+4.5</b><div class="lift"><i style="left:50.0%;width:6.8%"></i></div></td></tr><tr data-cost="$4" data-n="49">
+<td>97</td>
+<td><a href="../cards/groom.html">Groom</a><small>Menagerie</small></td>
+<td>$4</td><td>10 / 49</td><td>20.4%<small>11%–34%</small></td>
+<td>15.9%<small>5,271 appearances</small></td><td style="color:#196449"><b>+4.1</b><div class="lift"><i style="left:50.0%;width:6.1%"></i></div></td></tr><tr data-cost="$8" data-n="48">
+<td>98</td>
+<td><a href="../cards/peddler.html">Peddler</a><small>Prosperity</small></td>
+<td>$8</td><td>2 / 48</td><td>4.2%<small>1%–14%</small></td>
+<td>0.0%<small>66 appearances</small></td><td style="color:#196449"><b>+3.8</b><div class="lift"><i style="left:50.0%;width:5.7%"></i></div></td></tr><tr data-cost="$3" data-n="44">
+<td>99</td>
+<td><a href="../cards/camel-train.html">Camel Train</a><small>Menagerie</small></td>
+<td>$3</td><td>4 / 44</td><td>9.1%<small>4%–21%</small></td>
+<td>5.7%<small>3,223 appearances</small></td><td style="color:#196449"><b>+3.0</b><div class="lift"><i style="left:50.0%;width:4.6%"></i></div></td></tr><tr data-cost="$2" data-n="46">
+<td>100</td>
+<td><a href="../cards/candlestick-maker.html">Candlestick Maker</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$2</td><td>4 / 46</td><td>8.7%<small>3%–20%</small></td>
+<td>5.5%<small>2,013 appearances</small></td><td style="color:#196449"><b>+2.9</b><div class="lift"><i style="left:50.0%;width:4.3%"></i></div></td></tr><tr data-cost="$3" data-n="48">
+<td>101</td>
+<td><a href="../cards/sentinel.html">Sentinel</a><small>Allies</small></td>
+<td>$3</td><td>4 / 48</td><td>8.3%<small>3%–20%</small></td>
+<td>5.7%<small>3,219 appearances</small></td><td style="color:#196449"><b>+2.4</b><div class="lift"><i style="left:50.0%;width:3.6%"></i></div></td></tr><tr data-cost="$3" data-n="49">
+<td>102</td>
+<td><a href="../cards/chariot-race.html">Chariot Race</a><small>Empires</small></td>
+<td>$3</td><td>4 / 49</td><td>8.2%<small>3%–19%</small></td>
+<td>5.7%<small>3,218 appearances</small></td><td style="color:#196449"><b>+2.2</b><div class="lift"><i style="left:50.0%;width:3.3%"></i></div></td></tr><tr data-cost="$3" data-n="50">
+<td>103</td>
+<td><a href="../cards/astrolabe.html">Astrolabe</a><small>Seaside</small></td>
+<td>$3</td><td>4 / 50</td><td>8.0%<small>3%–19%</small></td>
+<td>5.7%<small>3,217 appearances</small></td><td style="color:#196449"><b>+2.1</b><div class="lift"><i style="left:50.0%;width:3.1%"></i></div></td></tr><tr data-cost="$4" data-n="50">
+<td>104</td>
+<td><a href="../cards/plaza.html">Plaza</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$4</td><td>9 / 50</td><td>18.0%<small>10%–31%</small></td>
+<td>16.0%<small>5,270 appearances</small></td><td style="color:#196449"><b>+1.9</b><div class="lift"><i style="left:50.0%;width:2.8%"></i></div></td></tr><tr data-cost="$7" data-n="47">
+<td>105</td>
+<td><a href="../cards/bank.html">Bank</a><small>Prosperity</small></td>
+<td>$7</td><td>3 / 47</td><td>6.4%<small>2%–17%</small></td>
+<td>4.5%<small>292 appearances</small></td><td style="color:#196449"><b>+1.7</b><div class="lift"><i style="left:50.0%;width:2.6%"></i></div></td></tr><tr data-cost="$5" data-n="46">
+<td>106</td>
+<td><a href="../cards/joust.html">Joust</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$5</td><td>12 / 46</td><td>26.1%<small>16%–40%</small></td>
+<td>24.2%<small>7,890 appearances</small></td><td style="color:#196449"><b>+1.7</b><div class="lift"><i style="left:50.0%;width:2.6%"></i></div></td></tr><tr data-cost="$5" data-n="39">
+<td>107</td>
+<td><a href="../cards/gatekeeper.html">Gatekeeper</a><small>Menagerie</small></td>
+<td>$5</td><td>10 / 39</td><td>25.6%<small>15%–41%</small></td>
+<td>24.2%<small>7,897 appearances</small></td><td style="color:#196449"><b>+1.3</b><div class="lift"><i style="left:50.0%;width:2.0%"></i></div></td></tr><tr data-cost="$2" data-n="43">
+<td>108</td>
+<td><a href="../cards/ratcatcher.html">Ratcatcher</a><small>Adventures</small></td>
+<td>$2</td><td>3 / 43</td><td>7.0%<small>2%–19%</small></td>
+<td>5.6%<small>2,016 appearances</small></td><td style="color:#196449"><b>+1.3</b><div class="lift"><i style="left:50.0%;width:1.9%"></i></div></td></tr><tr data-cost="$6" data-n="46">
+<td>109</td>
+<td><a href="../cards/captain.html">Captain</a><small>Promo</small></td>
+<td>$6</td><td>5 / 46</td><td>10.9%<small>5%–23%</small></td>
+<td>9.5%<small>863 appearances</small></td><td style="color:#196449"><b>+1.2</b><div class="lift"><i style="left:50.0%;width:1.9%"></i></div></td></tr><tr data-cost="$5" data-n="63">
+<td>110</td>
+<td><a href="../cards/library.html">Library</a><small>Base</small></td>
+<td>$5</td><td>16 / 63</td><td>25.4%<small>16%–37%</small></td>
+<td>24.2%<small>7,873 appearances</small></td><td style="color:#196449"><b>+1.1</b><div class="lift"><i style="left:50.0%;width:1.7%"></i></div></td></tr><tr data-cost="$3" data-n="43">
+<td>111</td>
+<td><a href="../cards/infirmary.html">Infirmary</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$3</td><td>3 / 43</td><td>7.0%<small>2%–19%</small></td>
+<td>5.7%<small>3,224 appearances</small></td><td style="color:#196449"><b>+1.1</b><div class="lift"><i style="left:50.0%;width:1.7%"></i></div></td></tr><tr data-cost="$4" data-n="47">
+<td>112</td>
+<td><a href="../cards/smithy.html">Smithy</a><small>Base</small></td>
+<td>$4</td><td>8 / 47</td><td>17.0%<small>9%–30%</small></td>
+<td>16.0%<small>5,273 appearances</small></td><td style="color:#196449"><b>+1.0</b><div class="lift"><i style="left:50.0%;width:1.4%"></i></div></td></tr><tr data-cost="$6" data-n="38">
+<td>113</td>
+<td><a href="../cards/nobles.html">Nobles</a><small>Intrigue</small></td>
+<td>$6</td><td>4 / 38</td><td>10.5%<small>4%–24%</small></td>
+<td>9.5%<small>871 appearances</small></td><td style="color:#196449"><b>+0.9</b><div class="lift"><i style="left:50.0%;width:1.3%"></i></div></td></tr><tr data-cost="$2" data-n="46">
+<td>114</td>
+<td><a href="../cards/moat.html">Moat</a><small>Base</small></td>
+<td>$2</td><td>3 / 46</td><td>6.5%<small>2%–18%</small></td>
+<td>5.6%<small>2,013 appearances</small></td><td style="color:#196449"><b>+0.9</b><div class="lift"><i style="left:50.0%;width:1.3%"></i></div></td></tr><tr data-cost="$5" data-n="60">
+<td>115</td>
+<td><a href="../cards/imperial-envoy.html">Imperial Envoy</a><small>Rising Sun</small></td>
+<td>$5</td><td>15 / 60</td><td>25.0%<small>16%–37%</small></td>
+<td>24.2%<small>7,876 appearances</small></td><td style="color:#196449"><b>+0.8</b><div class="lift"><i style="left:50.0%;width:1.2%"></i></div></td></tr><tr data-cost="$5" data-n="56">
+<td>116</td>
+<td><a href="../cards/sentry.html">Sentry</a><small>Base</small></td>
+<td>$5</td><td>14 / 56</td><td>25.0%<small>16%–38%</small></td>
+<td>24.2%<small>7,880 appearances</small></td><td style="color:#196449"><b>+0.8</b><div class="lift"><i style="left:50.0%;width:1.2%"></i></div></td></tr><tr data-cost="$3" data-n="48">
+<td>117</td>
+<td><a href="../cards/enchantress.html">Enchantress</a><small>Empires</small></td>
+<td>$3</td><td>3 / 48</td><td>6.2%<small>2%–17%</small></td>
+<td>5.7%<small>3,219 appearances</small></td><td style="color:#196449"><b>+0.5</b><div class="lift"><i style="left:50.0%;width:0.7%"></i></div></td></tr><tr data-cost="$6" data-n="51">
+<td>118</td>
+<td><a href="../cards/hireling.html">Hireling</a><small>Adventures</small></td>
+<td>$6</td><td>5 / 51</td><td>9.8%<small>4%–21%</small></td>
+<td>9.6%<small>858 appearances</small></td><td style="color:#196449"><b>+0.2</b><div class="lift"><i style="left:50.0%;width:0.3%"></i></div></td></tr><tr data-cost="$5" data-n="29">
+<td>119</td>
+<td><a href="../cards/pilgrim.html">Pilgrim</a><small>Plunder</small></td>
+<td>$5</td><td>7 / 29</td><td>24.1%<small>12%–42%</small></td>
+<td>24.2%<small>7,907 appearances</small></td><td style="color:#863f2e"><b>-0.0</b><div class="lift"><i style="left:50.0%;width:0.0%"></i></div></td></tr><tr data-cost="$5" data-n="54">
+<td>120</td>
+<td><a href="../cards/council-room.html">Council Room</a><small>Base</small></td>
+<td>$5</td><td>13 / 54</td><td>24.1%<small>15%–37%</small></td>
+<td>24.2%<small>7,882 appearances</small></td><td style="color:#863f2e"><b>-0.1</b><div class="lift"><i style="left:49.9%;width:0.1%"></i></div></td></tr><tr data-cost="$5" data-n="50">
+<td>121</td>
+<td><a href="../cards/tragic-hero.html">Tragic Hero</a><small>Nocturne</small></td>
+<td>$5</td><td>12 / 50</td><td>24.0%<small>14%–37%</small></td>
+<td>24.2%<small>7,886 appearances</small></td><td style="color:#863f2e"><b>-0.2</b><div class="lift"><i style="left:49.8%;width:0.2%"></i></div></td></tr><tr data-cost="$6" data-n="54">
+<td>122</td>
+<td><a href="../cards/sack-of-loot.html">Sack of Loot</a><small>Plunder</small></td>
+<td>$6</td><td>5 / 54</td><td>9.3%<small>4%–20%</small></td>
+<td>9.6%<small>855 appearances</small></td><td style="color:#863f2e"><b>-0.3</b><div class="lift"><i style="left:49.5%;width:0.5%"></i></div></td></tr><tr data-cost="$4" data-n="45">
+<td>123</td>
+<td><a href="../cards/poacher.html">Poacher</a><small>Base</small></td>
+<td>$4</td><td>7 / 45</td><td>15.6%<small>8%–29%</small></td>
+<td>16.0%<small>5,275 appearances</small></td><td style="color:#863f2e"><b>-0.4</b><div class="lift"><i style="left:49.4%;width:0.6%"></i></div></td></tr><tr data-cost="$2" data-n="58">
+<td>124</td>
+<td><a href="../cards/beggar.html">Beggar</a><small>Dark Ages</small></td>
+<td>$2</td><td>3 / 58</td><td>5.2%<small>2%–14%</small></td>
+<td>5.6%<small>2,001 appearances</small></td><td style="color:#863f2e"><b>-0.4</b><div class="lift"><i style="left:49.4%;width:0.6%"></i></div></td></tr><tr data-cost="$2" data-n="59">
+<td>125</td>
+<td><a href="../cards/ducat.html">Ducat</a><small>Renaissance</small></td>
+<td>$2</td><td>3 / 59</td><td>5.1%<small>2%–14%</small></td>
+<td>5.6%<small>2,000 appearances</small></td><td style="color:#863f2e"><b>-0.5</b><div class="lift"><i style="left:49.3%;width:0.7%"></i></div></td></tr><tr data-cost="$5" data-n="55">
+<td>126</td>
+<td><a href="../cards/sanctuary.html">Sanctuary</a><small>Menagerie</small></td>
+<td>$5</td><td>13 / 55</td><td>23.6%<small>14%–36%</small></td>
+<td>24.2%<small>7,881 appearances</small></td><td style="color:#863f2e"><b>-0.5</b><div class="lift"><i style="left:49.3%;width:0.7%"></i></div></td></tr><tr data-cost="$3" data-n="41">
+<td>127</td>
+<td><a href="../cards/secluded-shrine.html">Secluded Shrine</a><small>Plunder</small></td>
+<td>$3</td><td>2 / 41</td><td>4.9%<small>1%–16%</small></td>
+<td>5.8%<small>3,226 appearances</small></td><td style="color:#863f2e"><b>-0.8</b><div class="lift"><i style="left:48.8%;width:1.2%"></i></div></td></tr><tr data-cost="$3" data-n="41">
+<td>127</td>
+<td><a href="../cards/snowy-village.html">Snowy Village</a><small>Menagerie</small></td>
+<td>$3</td><td>2 / 41</td><td>4.9%<small>1%–16%</small></td>
+<td>5.8%<small>3,226 appearances</small></td><td style="color:#863f2e"><b>-0.8</b><div class="lift"><i style="left:48.8%;width:1.2%"></i></div></td></tr><tr data-cost="$4" data-n="53">
+<td>129</td>
+<td><a href="../cards/island.html">Island</a><small>Seaside</small></td>
+<td>$4</td><td>8 / 53</td><td>15.1%<small>8%–27%</small></td>
+<td>16.0%<small>5,267 appearances</small></td><td style="color:#863f2e"><b>-0.8</b><div class="lift"><i style="left:48.8%;width:1.2%"></i></div></td></tr><tr data-cost="$7" data-n="52">
+<td>130</td>
+<td><a href="../cards/forge.html">Forge</a><small>Prosperity</small></td>
+<td>$7</td><td>2 / 52</td><td>3.8%<small>1%–13%</small></td>
+<td>4.9%<small>287 appearances</small></td><td style="color:#863f2e"><b>-0.9</b><div class="lift"><i style="left:48.6%;width:1.4%"></i></div></td></tr><tr data-cost="$7" data-n="52">
+<td>130</td>
+<td><a href="../cards/kings-court.html">King&#x27;s Court</a><small>Prosperity</small></td>
+<td>$7</td><td>2 / 52</td><td>3.8%<small>1%–13%</small></td>
+<td>4.9%<small>287 appearances</small></td><td style="color:#863f2e"><b>-0.9</b><div class="lift"><i style="left:48.6%;width:1.4%"></i></div></td></tr><tr data-cost="$5" data-n="48">
+<td>132</td>
+<td><a href="../cards/distant-lands.html">Distant Lands</a><small>Adventures</small></td>
+<td>$5</td><td>11 / 48</td><td>22.9%<small>13%–37%</small></td>
+<td>24.2%<small>7,888 appearances</small></td><td style="color:#863f2e"><b>-1.1</b><div class="lift"><i style="left:48.3%;width:1.7%"></i></div></td></tr><tr data-cost="$5" data-n="48">
+<td>132</td>
+<td><a href="../cards/fisherman.html">Fisherman</a><small>Menagerie</small></td>
+<td>$5</td><td>11 / 48</td><td>22.9%<small>13%–37%</small></td>
+<td>24.2%<small>7,888 appearances</small></td><td style="color:#863f2e"><b>-1.1</b><div class="lift"><i style="left:48.3%;width:1.7%"></i></div></td></tr><tr data-cost="$6" data-n="48">
+<td>134</td>
+<td><a href="../cards/destrier.html">Destrier</a><small>Menagerie</small></td>
+<td>$6</td><td>4 / 48</td><td>8.3%<small>3%–20%</small></td>
+<td>9.6%<small>861 appearances</small></td><td style="color:#863f2e"><b>-1.2</b><div class="lift"><i style="left:48.2%;width:1.8%"></i></div></td></tr><tr data-cost="$3" data-n="45">
+<td>135</td>
+<td><a href="../cards/hermit.html">Hermit</a><small>Dark Ages</small></td>
+<td>$3</td><td>2 / 45</td><td>4.4%<small>1%–15%</small></td>
+<td>5.8%<small>3,222 appearances</small></td><td style="color:#863f2e"><b>-1.2</b><div class="lift"><i style="left:48.2%;width:1.8%"></i></div></td></tr><tr data-cost="$3" data-n="45">
+<td>135</td>
+<td><a href="../cards/smugglers.html">Smugglers</a><small>Seaside</small></td>
+<td>$3</td><td>2 / 45</td><td>4.4%<small>1%–15%</small></td>
+<td>5.8%<small>3,222 appearances</small></td><td style="color:#863f2e"><b>-1.2</b><div class="lift"><i style="left:48.2%;width:1.8%"></i></div></td></tr><tr data-cost="$3" data-n="46">
+<td>137</td>
+<td><a href="../cards/experiment.html">Experiment</a><small>Renaissance</small></td>
+<td>$3</td><td>2 / 46</td><td>4.3%<small>1%–15%</small></td>
+<td>5.8%<small>3,221 appearances</small></td><td style="color:#863f2e"><b>-1.3</b><div class="lift"><i style="left:48.1%;width:1.9%"></i></div></td></tr><tr data-cost="$5" data-n="44">
+<td>138</td>
+<td><a href="../cards/collection.html">Collection</a><small>Prosperity</small></td>
+<td>$5</td><td>10 / 44</td><td>22.7%<small>13%–37%</small></td>
+<td>24.2%<small>7,892 appearances</small></td><td style="color:#863f2e"><b>-1.3</b><div class="lift"><i style="left:48.0%;width:2.0%"></i></div></td></tr><tr data-cost="$3" data-n="49">
+<td>139</td>
+<td><a href="../cards/stockpile.html">Stockpile</a><small>Menagerie</small></td>
+<td>$3</td><td>2 / 49</td><td>4.1%<small>1%–14%</small></td>
+<td>5.8%<small>3,218 appearances</small></td><td style="color:#863f2e"><b>-1.5</b><div class="lift"><i style="left:47.7%;width:2.3%"></i></div></td></tr><tr data-cost="$2" data-n="52">
+<td>140</td>
+<td><a href="../cards/supplies.html">Supplies</a><small>Menagerie</small></td>
+<td>$2</td><td>2 / 52</td><td>3.8%<small>1%–13%</small></td>
+<td>5.6%<small>2,007 appearances</small></td><td style="color:#863f2e"><b>-1.6</b><div class="lift"><i style="left:47.6%;width:2.4%"></i></div></td></tr><tr data-cost="$3" data-n="52">
+<td>141</td>
+<td><a href="../cards/shanty-town.html">Shanty Town</a><small>Intrigue</small></td>
+<td>$3</td><td>2 / 52</td><td>3.8%<small>1%–13%</small></td>
+<td>5.8%<small>3,215 appearances</small></td><td style="color:#863f2e"><b>-1.8</b><div class="lift"><i style="left:47.3%;width:2.7%"></i></div></td></tr><tr data-cost="$3" data-n="59">
+<td>142</td>
+<td><a href="../cards/wishing-well.html">Wishing Well</a><small>Intrigue</small></td>
+<td>$3</td><td>2 / 59</td><td>3.4%<small>1%–12%</small></td>
+<td>5.8%<small>3,208 appearances</small></td><td style="color:#863f2e"><b>-2.2</b><div class="lift"><i style="left:46.7%;width:3.3%"></i></div></td></tr><tr data-cost="$3" data-n="60">
+<td>143</td>
+<td><a href="../cards/urchin.html">Urchin</a><small>Dark Ages</small></td>
+<td>$3</td><td>2 / 60</td><td>3.3%<small>1%–11%</small></td>
+<td>5.8%<small>3,207 appearances</small></td><td style="color:#863f2e"><b>-2.3</b><div class="lift"><i style="left:46.6%;width:3.4%"></i></div></td></tr><tr data-cost="$4" data-n="30">
+<td>144</td>
+<td><a href="../cards/mountain-village.html">Mountain Village</a><small>Renaissance</small></td>
+<td>$4</td><td>4 / 30</td><td>13.3%<small>5%–30%</small></td>
+<td>16.0%<small>5,290 appearances</small></td><td style="color:#863f2e"><b>-2.3</b><div class="lift"><i style="left:46.6%;width:3.4%"></i></div></td></tr><tr data-cost="$7" data-n="41">
+<td>145</td>
+<td><a href="../cards/rice.html">Rice</a><small>Rising Sun</small></td>
+<td>$7</td><td>1 / 41</td><td>2.4%<small>0%–13%</small></td>
+<td>5.0%<small>298 appearances</small></td><td style="color:#863f2e"><b>-2.3</b><div class="lift"><i style="left:46.5%;width:3.5%"></i></div></td></tr><tr data-cost="$3" data-n="61">
+<td>146</td>
+<td><a href="../cards/leprechaun.html">Leprechaun</a><small>Nocturne</small></td>
+<td>$3</td><td>2 / 61</td><td>3.3%<small>1%–11%</small></td>
+<td>5.8%<small>3,206 appearances</small></td><td style="color:#863f2e"><b>-2.3</b><div class="lift"><i style="left:46.5%;width:3.5%"></i></div></td></tr><tr data-cost="$7" data-n="42">
+<td>147</td>
+<td><a href="../cards/kings-cache.html">King&#x27;s Cache</a><small>Plunder</small></td>
+<td>$7</td><td>1 / 42</td><td>2.4%<small>0%–12%</small></td>
+<td>5.1%<small>297 appearances</small></td><td style="color:#863f2e"><b>-2.4</b><div class="lift"><i style="left:46.4%;width:3.6%"></i></div></td></tr><tr data-cost="$4" data-n="67">
+<td>148</td>
+<td><a href="../cards/bard.html">Bard</a><small>Nocturne</small></td>
+<td>$4</td><td>9 / 67</td><td>13.4%<small>7%–24%</small></td>
+<td>16.0%<small>5,253 appearances</small></td><td style="color:#863f2e"><b>-2.4</b><div class="lift"><i style="left:46.4%;width:3.6%"></i></div></td></tr><tr data-cost="$2" data-n="38">
+<td>149</td>
+<td><a href="../cards/herbalist.html">Herbalist</a><small>Alchemy</small></td>
+<td>$2</td><td>1 / 38</td><td>2.6%<small>0%–13%</small></td>
+<td>5.6%<small>2,021 appearances</small></td><td style="color:#863f2e"><b>-2.7</b><div class="lift"><i style="left:46.0%;width:4.0%"></i></div></td></tr><tr data-cost="$2" data-n="38">
+<td>149</td>
+<td><a href="../cards/squire.html">Squire</a><small>Dark Ages</small></td>
+<td>$2</td><td>1 / 38</td><td>2.6%<small>0%–13%</small></td>
+<td>5.6%<small>2,021 appearances</small></td><td style="color:#863f2e"><b>-2.7</b><div class="lift"><i style="left:46.0%;width:4.0%"></i></div></td></tr><tr data-cost="$3" data-n="39">
+<td>151</td>
+<td><a href="../cards/caravan-guard.html">Caravan Guard</a><small>Adventures</small></td>
+<td>$3</td><td>1 / 39</td><td>2.6%<small>0%–13%</small></td>
+<td>5.8%<small>3,228 appearances</small></td><td style="color:#863f2e"><b>-2.9</b><div class="lift"><i style="left:45.7%;width:4.3%"></i></div></td></tr><tr data-cost="$7" data-n="53">
+<td>152</td>
+<td><a href="../cards/expand.html">Expand</a><small>Prosperity</small></td>
+<td>$7</td><td>1 / 53</td><td>1.9%<small>0%–10%</small></td>
+<td>5.2%<small>286 appearances</small></td><td style="color:#863f2e"><b>-3.1</b><div class="lift"><i style="left:45.4%;width:4.6%"></i></div></td></tr><tr data-cost="$4" data-n="40">
+<td>153</td>
+<td><a href="../cards/baron.html">Baron</a><small>Intrigue</small></td>
+<td>$4</td><td>5 / 40</td><td>12.5%<small>5%–26%</small></td>
+<td>16.0%<small>5,280 appearances</small></td><td style="color:#863f2e"><b>-3.1</b><div class="lift"><i style="left:45.3%;width:4.7%"></i></div></td></tr><tr data-cost="$5" data-n="53">
+<td>154</td>
+<td><a href="../cards/mining-road.html">Mining Road</a><small>Plunder</small></td>
+<td>$5</td><td>11 / 53</td><td>20.8%<small>12%–33%</small></td>
+<td>24.2%<small>7,883 appearances</small></td><td style="color:#863f2e"><b>-3.1</b><div class="lift"><i style="left:45.3%;width:4.7%"></i></div></td></tr><tr data-cost="$2" data-n="46">
+<td>155</td>
+<td><a href="../cards/haven.html">Haven</a><small>Seaside</small></td>
+<td>$2</td><td>1 / 46</td><td>2.2%<small>0%–11%</small></td>
+<td>5.7%<small>2,013 appearances</small></td><td style="color:#863f2e"><b>-3.1</b><div class="lift"><i style="left:45.3%;width:4.7%"></i></div></td></tr><tr data-cost="$3" data-n="44">
+<td>156</td>
+<td><a href="../cards/guard-dog.html">Guard Dog</a><small>Hinterlands</small></td>
+<td>$3</td><td>1 / 44</td><td>2.3%<small>0%–12%</small></td>
+<td>5.8%<small>3,223 appearances</small></td><td style="color:#863f2e"><b>-3.2</b><div class="lift"><i style="left:45.2%;width:4.8%"></i></div></td></tr><tr data-cost="$3" data-n="45">
+<td>157</td>
+<td><a href="../cards/village.html">Village</a><small>Base</small></td>
+<td>$3</td><td>1 / 45</td><td>2.2%<small>0%–12%</small></td>
+<td>5.8%<small>3,222 appearances</small></td><td style="color:#863f2e"><b>-3.2</b><div class="lift"><i style="left:45.2%;width:4.8%"></i></div></td></tr><tr data-cost="$3" data-n="45">
+<td>157</td>
+<td><a href="../cards/workshop.html">Workshop</a><small>Base</small></td>
+<td>$3</td><td>1 / 45</td><td>2.2%<small>0%–12%</small></td>
+<td>5.8%<small>3,222 appearances</small></td><td style="color:#863f2e"><b>-3.2</b><div class="lift"><i style="left:45.2%;width:4.8%"></i></div></td></tr><tr data-cost="$3" data-n="46">
+<td>159</td>
+<td><a href="../cards/sheepdog.html">Sheepdog</a><small>Menagerie</small></td>
+<td>$3</td><td>1 / 46</td><td>2.2%<small>0%–11%</small></td>
+<td>5.8%<small>3,221 appearances</small></td><td style="color:#863f2e"><b>-3.3</b><div class="lift"><i style="left:45.1%;width:4.9%"></i></div></td></tr><tr data-cost="$2" data-n="49">
+<td>160</td>
+<td><a href="../cards/page.html">Page</a><small>Adventures</small></td>
+<td>$2</td><td>1 / 49</td><td>2.0%<small>0%–11%</small></td>
+<td>5.7%<small>2,010 appearances</small></td><td style="color:#863f2e"><b>-3.3</b><div class="lift"><i style="left:45.1%;width:4.9%"></i></div></td></tr><tr data-cost="$5" data-n="44">
+<td>161</td>
+<td><a href="../cards/berserker.html">Berserker</a><small>Hinterlands</small></td>
+<td>$5</td><td>9 / 44</td><td>20.5%<small>11%–35%</small></td>
+<td>24.2%<small>7,892 appearances</small></td><td style="color:#863f2e"><b>-3.4</b><div class="lift"><i style="left:45.0%;width:5.0%"></i></div></td></tr><tr data-cost="$3" data-n="49">
+<td>162</td>
+<td><a href="../cards/forager.html">Forager</a><small>Dark Ages</small></td>
+<td>$3</td><td>1 / 49</td><td>2.0%<small>0%–11%</small></td>
+<td>5.8%<small>3,218 appearances</small></td><td style="color:#863f2e"><b>-3.4</b><div class="lift"><i style="left:44.9%;width:5.1%"></i></div></td></tr><tr data-cost="$5" data-n="49">
+<td>163</td>
+<td><a href="../cards/bandit-camp.html">Bandit Camp</a><small>Dark Ages</small></td>
+<td>$5</td><td>10 / 49</td><td>20.4%<small>11%–34%</small></td>
+<td>24.2%<small>7,887 appearances</small></td><td style="color:#863f2e"><b>-3.4</b><div class="lift"><i style="left:44.9%;width:5.1%"></i></div></td></tr><tr data-cost="$3" data-n="51">
+<td>164</td>
+<td><a href="../cards/oasis.html">Oasis</a><small>Hinterlands</small></td>
+<td>$3</td><td>1 / 51</td><td>2.0%<small>0%–10%</small></td>
+<td>5.8%<small>3,216 appearances</small></td><td style="color:#863f2e"><b>-3.5</b><div class="lift"><i style="left:44.7%;width:5.3%"></i></div></td></tr><tr data-cost="$2" data-n="57">
+<td>165</td>
+<td><a href="../cards/chapel.html">Chapel</a><small>Base</small></td>
+<td>$2</td><td>1 / 57</td><td>1.8%<small>0%–9%</small></td>
+<td>5.7%<small>2,002 appearances</small></td><td style="color:#863f2e"><b>-3.6</b><div class="lift"><i style="left:44.6%;width:5.4%"></i></div></td></tr><tr data-cost="$4" data-n="50">
+<td>166</td>
+<td><a href="../cards/port.html">Port</a><small>Adventures</small></td>
+<td>$4</td><td>6 / 50</td><td>12.0%<small>6%–24%</small></td>
+<td>16.0%<small>5,270 appearances</small></td><td style="color:#863f2e"><b>-3.7</b><div class="lift"><i style="left:44.5%;width:5.5%"></i></div></td></tr><tr data-cost="$3" data-n="55">
+<td>167</td>
+<td><a href="../cards/vassal.html">Vassal</a><small>Base</small></td>
+<td>$3</td><td>1 / 55</td><td>1.8%<small>0%–10%</small></td>
+<td>5.8%<small>3,212 appearances</small></td><td style="color:#863f2e"><b>-3.7</b><div class="lift"><i style="left:44.5%;width:5.5%"></i></div></td></tr><tr data-cost="$5" data-n="40">
+<td>168</td>
+<td><a href="../cards/sculptor.html">Sculptor</a><small>Renaissance</small></td>
+<td>$5</td><td>8 / 40</td><td>20.0%<small>10%–35%</small></td>
+<td>24.2%<small>7,896 appearances</small></td><td style="color:#863f2e"><b>-3.7</b><div class="lift"><i style="left:44.4%;width:5.6%"></i></div></td></tr><tr data-cost="$3" data-n="57">
+<td>169</td>
+<td><a href="../cards/sage.html">Sage</a><small>Dark Ages</small></td>
+<td>$3</td><td>1 / 57</td><td>1.8%<small>0%–9%</small></td>
+<td>5.8%<small>3,210 appearances</small></td><td style="color:#863f2e"><b>-3.7</b><div class="lift"><i style="left:44.4%;width:5.6%"></i></div></td></tr><tr data-cost="$2" data-n="63">
+<td>170</td>
+<td><a href="../cards/fools-gold.html">Fool&#x27;s Gold</a><small>Hinterlands</small></td>
+<td>$2</td><td>1 / 63</td><td>1.6%<small>0%–8%</small></td>
+<td>5.7%<small>1,996 appearances</small></td><td style="color:#863f2e"><b>-3.8</b><div class="lift"><i style="left:44.3%;width:5.7%"></i></div></td></tr><tr data-cost="$8" data-n="66">
+<td>171</td>
+<td><a href="../cards/prince.html">Prince</a><small>Promo</small></td>
+<td>$8</td><td>0 / 66</td><td>0.0%<small>0%–6%</small></td>
+<td>4.2%<small>48 appearances</small></td><td style="color:#863f2e"><b>-3.9</b><div class="lift"><i style="left:44.2%;width:5.8%"></i></div></td></tr><tr data-cost="$5" data-n="51">
+<td>172</td>
+<td><a href="../cards/merchant-guild.html">Merchant Guild</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$5</td><td>10 / 51</td><td>19.6%<small>11%–32%</small></td>
+<td>24.2%<small>7,885 appearances</small></td><td style="color:#863f2e"><b>-4.2</b><div class="lift"><i style="left:43.7%;width:6.3%"></i></div></td></tr><tr data-cost="$5" data-n="51">
+<td>172</td>
+<td><a href="../cards/rogue.html">Rogue</a><small>Dark Ages</small></td>
+<td>$5</td><td>10 / 51</td><td>19.6%<small>11%–32%</small></td>
+<td>24.2%<small>7,885 appearances</small></td><td style="color:#863f2e"><b>-4.2</b><div class="lift"><i style="left:43.7%;width:6.3%"></i></div></td></tr><tr data-cost="$6" data-n="58">
+<td>174</td>
+<td><a href="../cards/farm.html">Farm</a><small>Intrigue</small></td>
+<td>$6</td><td>3 / 58</td><td>5.2%<small>2%–14%</small></td>
+<td>9.9%<small>851 appearances</small></td><td style="color:#863f2e"><b>-4.3</b><div class="lift"><i style="left:43.5%;width:6.5%"></i></div></td></tr><tr data-cost="$4" data-n="62">
+<td>175</td>
+<td><a href="../cards/sailor.html">Sailor</a><small>Seaside</small></td>
+<td>$4</td><td>7 / 62</td><td>11.3%<small>6%–22%</small></td>
+<td>16.0%<small>5,258 appearances</small></td><td style="color:#863f2e"><b>-4.4</b><div class="lift"><i style="left:43.4%;width:6.6%"></i></div></td></tr><tr data-cost="$6" data-n="59">
+<td>176</td>
+<td><a href="../cards/hunting-grounds.html">Hunting Grounds</a><small>Dark Ages</small></td>
+<td>$6</td><td>3 / 59</td><td>5.1%<small>2%–14%</small></td>
+<td>9.9%<small>850 appearances</small></td><td style="color:#863f2e"><b>-4.4</b><div class="lift"><i style="left:43.4%;width:6.6%"></i></div></td></tr><tr data-cost="$2" data-n="39">
+<td>177</td>
+<td><a href="../cards/guardian.html">Guardian</a><small>Nocturne</small></td>
+<td>$2</td><td>0 / 39</td><td>0.0%<small>0%–9%</small></td>
+<td>5.7%<small>2,020 appearances</small></td><td style="color:#863f2e"><b>-5.0</b><div class="lift"><i style="left:42.4%;width:7.6%"></i></div></td></tr><tr data-cost="$2" data-n="40">
+<td>178</td>
+<td><a href="../cards/faithful-hound.html">Faithful Hound</a><small>Nocturne</small></td>
+<td>$2</td><td>0 / 40</td><td>0.0%<small>0%–9%</small></td>
+<td>5.7%<small>2,019 appearances</small></td><td style="color:#863f2e"><b>-5.1</b><div class="lift"><i style="left:42.4%;width:7.6%"></i></div></td></tr><tr data-cost="$4" data-n="48">
+<td>179</td>
+<td><a href="../cards/caravan.html">Caravan</a><small>Seaside</small></td>
+<td>$4</td><td>5 / 48</td><td>10.4%<small>5%–22%</small></td>
+<td>16.0%<small>5,272 appearances</small></td><td style="color:#863f2e"><b>-5.1</b><div class="lift"><i style="left:42.4%;width:7.6%"></i></div></td></tr><tr data-cost="$4" data-n="48">
+<td>179</td>
+<td><a href="../cards/scavenger.html">Scavenger</a><small>Dark Ages</small></td>
+<td>$4</td><td>5 / 48</td><td>10.4%<small>5%–22%</small></td>
+<td>16.0%<small>5,272 appearances</small></td><td style="color:#863f2e"><b>-5.1</b><div class="lift"><i style="left:42.4%;width:7.6%"></i></div></td></tr><tr data-cost="$2" data-n="42">
+<td>181</td>
+<td><a href="../cards/farrier.html">Farrier</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$2</td><td>0 / 42</td><td>0.0%<small>0%–8%</small></td>
+<td>5.7%<small>2,017 appearances</small></td><td style="color:#863f2e"><b>-5.1</b><div class="lift"><i style="left:42.4%;width:7.6%"></i></div></td></tr><tr data-cost="$3" data-n="36">
+<td>182</td>
+<td><a href="../cards/scrap.html">Scrap</a><small>Menagerie</small></td>
+<td>$3</td><td>0 / 36</td><td>0.0%<small>0%–10%</small></td>
+<td>5.8%<small>3,231 appearances</small></td><td style="color:#863f2e"><b>-5.1</b><div class="lift"><i style="left:42.3%;width:7.7%"></i></div></td></tr><tr data-cost="$2" data-n="43">
+<td>183</td>
+<td><a href="../cards/peasant.html">Peasant</a><small>Adventures</small></td>
+<td>$2</td><td>0 / 43</td><td>0.0%<small>0%–8%</small></td>
+<td>5.7%<small>2,016 appearances</small></td><td style="color:#863f2e"><b>-5.1</b><div class="lift"><i style="left:42.3%;width:7.7%"></i></div></td></tr><tr data-cost="$2" data-n="44">
+<td>184</td>
+<td><a href="../cards/border-guard.html">Border Guard</a><small>Renaissance</small></td>
+<td>$2</td><td>0 / 44</td><td>0.0%<small>0%–8%</small></td>
+<td>5.7%<small>2,015 appearances</small></td><td style="color:#863f2e"><b>-5.1</b><div class="lift"><i style="left:42.3%;width:7.7%"></i></div></td></tr><tr data-cost="$2" data-n="44">
+<td>184</td>
+<td><a href="../cards/druid.html">Druid</a><small>Nocturne</small></td>
+<td>$2</td><td>0 / 44</td><td>0.0%<small>0%–8%</small></td>
+<td>5.7%<small>2,015 appearances</small></td><td style="color:#863f2e"><b>-5.1</b><div class="lift"><i style="left:42.3%;width:7.7%"></i></div></td></tr><tr data-cost="$2" data-n="47">
+<td>186</td>
+<td><a href="../cards/lurker.html">Lurker</a><small>Intrigue</small></td>
+<td>$2</td><td>0 / 47</td><td>0.0%<small>0%–8%</small></td>
+<td>5.7%<small>2,012 appearances</small></td><td style="color:#863f2e"><b>-5.2</b><div class="lift"><i style="left:42.3%;width:7.7%"></i></div></td></tr><tr data-cost="$2" data-n="47">
+<td>186</td>
+<td><a href="../cards/pawn.html">Pawn</a><small>Intrigue</small></td>
+<td>$2</td><td>0 / 47</td><td>0.0%<small>0%–8%</small></td>
+<td>5.7%<small>2,012 appearances</small></td><td style="color:#863f2e"><b>-5.2</b><div class="lift"><i style="left:42.3%;width:7.7%"></i></div></td></tr><tr data-cost="$2" data-n="47">
+<td>186</td>
+<td><a href="../cards/sleigh.html">Sleigh</a><small>Menagerie</small></td>
+<td>$2</td><td>0 / 47</td><td>0.0%<small>0%–8%</small></td>
+<td>5.7%<small>2,012 appearances</small></td><td style="color:#863f2e"><b>-5.2</b><div class="lift"><i style="left:42.3%;width:7.7%"></i></div></td></tr><tr data-cost="$2" data-n="47">
+<td>186</td>
+<td><a href="../cards/snake-witch.html">Snake Witch</a><small>Rising Sun</small></td>
+<td>$2</td><td>0 / 47</td><td>0.0%<small>0%–8%</small></td>
+<td>5.7%<small>2,012 appearances</small></td><td style="color:#863f2e"><b>-5.2</b><div class="lift"><i style="left:42.3%;width:7.7%"></i></div></td></tr><tr data-cost="$2" data-n="48">
+<td>190</td>
+<td><a href="../cards/search.html">Search</a><small>Plunder</small></td>
+<td>$2</td><td>0 / 48</td><td>0.0%<small>0%–7%</small></td>
+<td>5.7%<small>2,011 appearances</small></td><td style="color:#863f2e"><b>-5.2</b><div class="lift"><i style="left:42.2%;width:7.8%"></i></div></td></tr><tr data-cost="$3" data-n="41">
+<td>191</td>
+<td><a href="../cards/lookout.html">Lookout</a><small>Seaside</small></td>
+<td>$3</td><td>0 / 41</td><td>0.0%<small>0%–9%</small></td>
+<td>5.8%<small>3,226 appearances</small></td><td style="color:#863f2e"><b>-5.2</b><div class="lift"><i style="left:42.2%;width:7.8%"></i></div></td></tr><tr data-cost="$2" data-n="50">
+<td>192</td>
+<td><a href="../cards/cellar.html">Cellar</a><small>Base</small></td>
+<td>$2</td><td>0 / 50</td><td>0.0%<small>0%–7%</small></td>
+<td>5.7%<small>2,009 appearances</small></td><td style="color:#863f2e"><b>-5.2</b><div class="lift"><i style="left:42.2%;width:7.8%"></i></div></td></tr><tr data-cost="$2" data-n="50">
+<td>192</td>
+<td><a href="../cards/coin-of-the-realm.html">Coin of the Realm</a><small>Adventures</small></td>
+<td>$2</td><td>0 / 50</td><td>0.0%<small>0%–7%</small></td>
+<td>5.7%<small>2,009 appearances</small></td><td style="color:#863f2e"><b>-5.2</b><div class="lift"><i style="left:42.2%;width:7.8%"></i></div></td></tr><tr data-cost="$3" data-n="43">
+<td>194</td>
+<td><a href="../cards/harbinger.html">Harbinger</a><small>Base</small></td>
+<td>$3</td><td>0 / 43</td><td>0.0%<small>0%–8%</small></td>
+<td>5.8%<small>3,224 appearances</small></td><td style="color:#863f2e"><b>-5.2</b><div class="lift"><i style="left:42.2%;width:7.8%"></i></div></td></tr><tr data-cost="$3" data-n="43">
+<td>194</td>
+<td><a href="../cards/monkey.html">Monkey</a><small>Seaside</small></td>
+<td>$3</td><td>0 / 43</td><td>0.0%<small>0%–8%</small></td>
+<td>5.8%<small>3,224 appearances</small></td><td style="color:#863f2e"><b>-5.2</b><div class="lift"><i style="left:42.2%;width:7.8%"></i></div></td></tr><tr data-cost="$2" data-n="52">
+<td>196</td>
+<td><a href="../cards/courtyard.html">Courtyard</a><small>Intrigue</small></td>
+<td>$2</td><td>0 / 52</td><td>0.0%<small>0%–7%</small></td>
+<td>5.7%<small>2,007 appearances</small></td><td style="color:#863f2e"><b>-5.2</b><div class="lift"><i style="left:42.2%;width:7.8%"></i></div></td></tr><tr data-cost="$2" data-n="54">
+<td>197</td>
+<td><a href="../cards/raze.html">Raze</a><small>Adventures</small></td>
+<td>$2</td><td>0 / 54</td><td>0.0%<small>0%–7%</small></td>
+<td>5.7%<small>2,005 appearances</small></td><td style="color:#863f2e"><b>-5.2</b><div class="lift"><i style="left:42.1%;width:7.9%"></i></div></td></tr><tr data-cost="$2" data-n="55">
+<td>198</td>
+<td><a href="../cards/crossroads.html">Crossroads</a><small>Hinterlands</small></td>
+<td>$2</td><td>0 / 55</td><td>0.0%<small>0%–7%</small></td>
+<td>5.7%<small>2,004 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.1%;width:7.9%"></i></div></td></tr><tr data-cost="$2" data-n="55">
+<td>198</td>
+<td><a href="../cards/grotto.html">Grotto</a><small>Plunder</small></td>
+<td>$2</td><td>0 / 55</td><td>0.0%<small>0%–7%</small></td>
+<td>5.7%<small>2,004 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.1%;width:7.9%"></i></div></td></tr><tr data-cost="$2" data-n="55">
+<td>198</td>
+<td><a href="../cards/vagrant.html">Vagrant</a><small>Dark Ages</small></td>
+<td>$2</td><td>0 / 55</td><td>0.0%<small>0%–7%</small></td>
+<td>5.7%<small>2,004 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.1%;width:7.9%"></i></div></td></tr><tr data-cost="$3" data-n="46">
+<td>201</td>
+<td><a href="../cards/anvil.html">Anvil</a><small>Prosperity</small></td>
+<td>$3</td><td>0 / 46</td><td>0.0%<small>0%–8%</small></td>
+<td>5.8%<small>3,221 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.1%;width:7.9%"></i></div></td></tr><tr data-cost="$3" data-n="46">
+<td>201</td>
+<td><a href="../cards/watchtower.html">Watchtower</a><small>Prosperity</small></td>
+<td>$3</td><td>0 / 46</td><td>0.0%<small>0%–8%</small></td>
+<td>5.8%<small>3,221 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.1%;width:7.9%"></i></div></td></tr><tr data-cost="$2" data-n="56">
+<td>203</td>
+<td><a href="../cards/hamlet.html">Hamlet</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$2</td><td>0 / 56</td><td>0.0%<small>0%–6%</small></td>
+<td>5.7%<small>2,003 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.1%;width:7.9%"></i></div></td></tr><tr data-cost="$3" data-n="47">
+<td>204</td>
+<td><a href="../cards/amulet.html">Amulet</a><small>Adventures</small></td>
+<td>$3</td><td>0 / 47</td><td>0.0%<small>0%–8%</small></td>
+<td>5.8%<small>3,220 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.1%;width:7.9%"></i></div></td></tr><tr data-cost="$3" data-n="47">
+<td>204</td>
+<td><a href="../cards/siren.html">Siren</a><small>Plunder</small></td>
+<td>$3</td><td>0 / 47</td><td>0.0%<small>0%–8%</small></td>
+<td>5.8%<small>3,220 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.1%;width:7.9%"></i></div></td></tr><tr data-cost="$3" data-n="47">
+<td>204</td>
+<td><a href="../cards/storeroom.html">Storeroom</a><small>Dark Ages</small></td>
+<td>$3</td><td>0 / 47</td><td>0.0%<small>0%–8%</small></td>
+<td>5.8%<small>3,220 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.1%;width:7.9%"></i></div></td></tr><tr data-cost="$3" data-n="48">
+<td>207</td>
+<td><a href="../cards/acting-troupe.html">Acting Troupe</a><small>Renaissance</small></td>
+<td>$3</td><td>0 / 48</td><td>0.0%<small>0%–7%</small></td>
+<td>5.8%<small>3,219 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.1%;width:7.9%"></i></div></td></tr><tr data-cost="$3" data-n="48">
+<td>207</td>
+<td><a href="../cards/craftsman.html">Craftsman</a><small>Rising Sun</small></td>
+<td>$3</td><td>0 / 48</td><td>0.0%<small>0%–7%</small></td>
+<td>5.8%<small>3,219 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.1%;width:7.9%"></i></div></td></tr><tr data-cost="$3" data-n="48">
+<td>207</td>
+<td><a href="../cards/merchant.html">Merchant</a><small>Base</small></td>
+<td>$3</td><td>0 / 48</td><td>0.0%<small>0%–7%</small></td>
+<td>5.8%<small>3,219 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.1%;width:7.9%"></i></div></td></tr><tr data-cost="$3" data-n="48">
+<td>207</td>
+<td><a href="../cards/stowaway.html">Stowaway</a><small>Plunder</small></td>
+<td>$3</td><td>0 / 48</td><td>0.0%<small>0%–7%</small></td>
+<td>5.8%<small>3,219 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.1%;width:7.9%"></i></div></td></tr><tr data-cost="$2" data-n="58">
+<td>211</td>
+<td><a href="../cards/stonemason.html">Stonemason</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$2</td><td>0 / 58</td><td>0.0%<small>0%–6%</small></td>
+<td>5.7%<small>2,001 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.1%;width:7.9%"></i></div></td></tr><tr data-cost="$5" data-n="49">
+<td>212</td>
+<td><a href="../cards/treasury.html">Treasury</a><small>Seaside</small></td>
+<td>$5</td><td>9 / 49</td><td>18.4%<small>10%–31%</small></td>
+<td>24.2%<small>7,887 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.1%;width:7.9%"></i></div></td></tr><tr data-cost="$3" data-n="49">
+<td>213</td>
+<td><a href="../cards/changeling.html">Changeling</a><small>Nocturne</small></td>
+<td>$3</td><td>0 / 49</td><td>0.0%<small>0%–7%</small></td>
+<td>5.8%<small>3,218 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$3" data-n="49">
+<td>213</td>
+<td><a href="../cards/church.html">Church</a><small>Promo</small></td>
+<td>$3</td><td>0 / 49</td><td>0.0%<small>0%–7%</small></td>
+<td>5.8%<small>3,218 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$3" data-n="49">
+<td>213</td>
+<td><a href="../cards/scheme.html">Scheme</a><small>Hinterlands</small></td>
+<td>$3</td><td>0 / 49</td><td>0.0%<small>0%–7%</small></td>
+<td>5.8%<small>3,218 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$3" data-n="49">
+<td>213</td>
+<td><a href="../cards/sea-chart.html">Sea Chart</a><small>Seaside</small></td>
+<td>$3</td><td>0 / 49</td><td>0.0%<small>0%–7%</small></td>
+<td>5.8%<small>3,218 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$3" data-n="50">
+<td>217</td>
+<td><a href="../cards/develop.html">Develop</a><small>Hinterlands</small></td>
+<td>$3</td><td>0 / 50</td><td>0.0%<small>0%–7%</small></td>
+<td>5.8%<small>3,217 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$3" data-n="50">
+<td>217</td>
+<td><a href="../cards/ghost-town.html">Ghost Town</a><small>Nocturne</small></td>
+<td>$3</td><td>0 / 50</td><td>0.0%<small>0%–7%</small></td>
+<td>5.8%<small>3,217 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$3" data-n="50">
+<td>217</td>
+<td><a href="../cards/guide.html">Guide</a><small>Adventures</small></td>
+<td>$3</td><td>0 / 50</td><td>0.0%<small>0%–7%</small></td>
+<td>5.8%<small>3,217 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$3" data-n="50">
+<td>217</td>
+<td><a href="../cards/steward.html">Steward</a><small>Intrigue</small></td>
+<td>$3</td><td>0 / 50</td><td>0.0%<small>0%–7%</small></td>
+<td>5.8%<small>3,217 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$2" data-n="61">
+<td>221</td>
+<td><a href="../cards/cage.html">Cage</a><small>Plunder</small></td>
+<td>$2</td><td>0 / 61</td><td>0.0%<small>0%–6%</small></td>
+<td>5.8%<small>1,998 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$3" data-n="51">
+<td>222</td>
+<td><a href="../cards/merchant-camp.html">Merchant Camp</a><small>Allies</small></td>
+<td>$3</td><td>0 / 51</td><td>0.0%<small>0%–7%</small></td>
+<td>5.8%<small>3,216 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$2" data-n="62">
+<td>223</td>
+<td><a href="../cards/native-village.html">Native Village</a><small>Seaside</small></td>
+<td>$2</td><td>0 / 62</td><td>0.0%<small>0%–6%</small></td>
+<td>5.8%<small>1,997 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$3" data-n="52">
+<td>224</td>
+<td><a href="../cards/improve.html">Improve</a><small>Renaissance</small></td>
+<td>$3</td><td>0 / 52</td><td>0.0%<small>0%–7%</small></td>
+<td>5.8%<small>3,215 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$3" data-n="53">
+<td>225</td>
+<td><a href="../cards/market-square.html">Market Square</a><small>Dark Ages</small></td>
+<td>$3</td><td>0 / 53</td><td>0.0%<small>0%–7%</small></td>
+<td>5.8%<small>3,214 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$2" data-n="64">
+<td>226</td>
+<td><a href="../cards/monastery.html">Monastery</a><small>Nocturne</small></td>
+<td>$2</td><td>0 / 64</td><td>0.0%<small>0%–6%</small></td>
+<td>5.8%<small>1,995 appearances</small></td><td style="color:#863f2e"><b>-5.3</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$3" data-n="54">
+<td>227</td>
+<td><a href="../cards/taskmaster.html">Taskmaster</a><small>Plunder</small></td>
+<td>$3</td><td>0 / 54</td><td>0.0%<small>0%–7%</small></td>
+<td>5.9%<small>3,213 appearances</small></td><td style="color:#863f2e"><b>-5.4</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$3" data-n="54">
+<td>227</td>
+<td><a href="../cards/tunnel.html">Tunnel</a><small>Hinterlands</small></td>
+<td>$3</td><td>0 / 54</td><td>0.0%<small>0%–7%</small></td>
+<td>5.9%<small>3,213 appearances</small></td><td style="color:#863f2e"><b>-5.4</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$6" data-n="50">
+<td>229</td>
+<td><a href="../cards/border-village.html">Border Village</a><small>Hinterlands</small></td>
+<td>$6</td><td>2 / 50</td><td>4.0%<small>1%–13%</small></td>
+<td>9.9%<small>859 appearances</small></td><td style="color:#863f2e"><b>-5.4</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$6" data-n="50">
+<td>229</td>
+<td><a href="../cards/hoard.html">Hoard</a><small>Prosperity</small></td>
+<td>$6</td><td>2 / 50</td><td>4.0%<small>1%–13%</small></td>
+<td>9.9%<small>859 appearances</small></td><td style="color:#863f2e"><b>-5.4</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$2" data-n="66">
+<td>231</td>
+<td><a href="../cards/jewelled-egg.html">Jewelled Egg</a><small>Plunder</small></td>
+<td>$2</td><td>0 / 66</td><td>0.0%<small>0%–6%</small></td>
+<td>5.8%<small>1,993 appearances</small></td><td style="color:#863f2e"><b>-5.4</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$3" data-n="55">
+<td>232</td>
+<td><a href="../cards/aristocrat.html">Aristocrat</a><small>Rising Sun</small></td>
+<td>$3</td><td>0 / 55</td><td>0.0%<small>0%–7%</small></td>
+<td>5.9%<small>3,212 appearances</small></td><td style="color:#863f2e"><b>-5.4</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$3" data-n="55">
+<td>232</td>
+<td><a href="../cards/root-cellar.html">Root Cellar</a><small>Rising Sun</small></td>
+<td>$3</td><td>0 / 55</td><td>0.0%<small>0%–7%</small></td>
+<td>5.9%<small>3,212 appearances</small></td><td style="color:#863f2e"><b>-5.4</b><div class="lift"><i style="left:42.0%;width:8.0%"></i></div></td></tr><tr data-cost="$3" data-n="56">
+<td>234</td>
+<td><a href="../cards/goatherd.html">Goatherd</a><small>Menagerie</small></td>
+<td>$3</td><td>0 / 56</td><td>0.0%<small>0%–6%</small></td>
+<td>5.9%<small>3,211 appearances</small></td><td style="color:#863f2e"><b>-5.4</b><div class="lift"><i style="left:41.9%;width:8.1%"></i></div></td></tr><tr data-cost="$3" data-n="64">
+<td>235</td>
+<td><a href="../cards/menagerie.html">Menagerie</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$3</td><td>0 / 64</td><td>0.0%<small>0%–6%</small></td>
+<td>5.9%<small>3,203 appearances</small></td><td style="color:#863f2e"><b>-5.4</b><div class="lift"><i style="left:41.8%;width:8.2%"></i></div></td></tr><tr data-cost="$3" data-n="64">
+<td>235</td>
+<td><a href="../cards/shop.html">Shop</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$3</td><td>0 / 64</td><td>0.0%<small>0%–6%</small></td>
+<td>5.9%<small>3,203 appearances</small></td><td style="color:#863f2e"><b>-5.4</b><div class="lift"><i style="left:41.8%;width:8.2%"></i></div></td></tr><tr data-cost="$3" data-n="70">
+<td>237</td>
+<td><a href="../cards/night-watchman.html">Night Watchman</a><small>Nocturne</small></td>
+<td>$3</td><td>0 / 70</td><td>0.0%<small>0%–5%</small></td>
+<td>5.9%<small>3,197 appearances</small></td><td style="color:#863f2e"><b>-5.5</b><div class="lift"><i style="left:41.8%;width:8.2%"></i></div></td></tr><tr data-cost="$4" data-n="41">
+<td>238</td>
+<td><a href="../cards/bureaucrat.html">Bureaucrat</a><small>Base</small></td>
+<td>$4</td><td>4 / 41</td><td>9.8%<small>4%–23%</small></td>
+<td>16.0%<small>5,279 appearances</small></td><td style="color:#863f2e"><b>-5.6</b><div class="lift"><i style="left:41.6%;width:8.4%"></i></div></td></tr><tr data-cost="$4" data-n="41">
+<td>238</td>
+<td><a href="../cards/patron.html">Patron</a><small>Renaissance</small></td>
+<td>$4</td><td>4 / 41</td><td>9.8%<small>4%–23%</small></td>
+<td>16.0%<small>5,279 appearances</small></td><td style="color:#863f2e"><b>-5.6</b><div class="lift"><i style="left:41.6%;width:8.4%"></i></div></td></tr><tr data-cost="$4" data-n="51">
+<td>240</td>
+<td><a href="../cards/sacrifice.html">Sacrifice</a><small>Empires</small></td>
+<td>$4</td><td>5 / 51</td><td>9.8%<small>4%–21%</small></td>
+<td>16.0%<small>5,269 appearances</small></td><td style="color:#863f2e"><b>-5.7</b><div class="lift"><i style="left:41.5%;width:8.5%"></i></div></td></tr><tr data-cost="$4" data-n="42">
+<td>241</td>
+<td><a href="../cards/bridge.html">Bridge</a><small>Intrigue</small></td>
+<td>$4</td><td>4 / 42</td><td>9.5%<small>4%–22%</small></td>
+<td>16.0%<small>5,278 appearances</small></td><td style="color:#863f2e"><b>-5.8</b><div class="lift"><i style="left:41.3%;width:8.7%"></i></div></td></tr><tr data-cost="$5" data-n="56">
+<td>242</td>
+<td><a href="../cards/bazaar.html">Bazaar</a><small>Seaside</small></td>
+<td>$5</td><td>10 / 56</td><td>17.9%<small>10%–30%</small></td>
+<td>24.2%<small>7,880 appearances</small></td><td style="color:#863f2e"><b>-5.8</b><div class="lift"><i style="left:41.2%;width:8.8%"></i></div></td></tr><tr data-cost="$5" data-n="56">
+<td>242</td>
+<td><a href="../cards/market.html">Market</a><small>Base</small></td>
+<td>$5</td><td>10 / 56</td><td>17.9%<small>10%–30%</small></td>
+<td>24.2%<small>7,880 appearances</small></td><td style="color:#863f2e"><b>-5.8</b><div class="lift"><i style="left:41.2%;width:8.8%"></i></div></td></tr><tr data-cost="$5" data-n="47">
+<td>244</td>
+<td><a href="../cards/courtier.html">Courtier</a><small>Intrigue</small></td>
+<td>$5</td><td>8 / 47</td><td>17.0%<small>9%–30%</small></td>
+<td>24.2%<small>7,889 appearances</small></td><td style="color:#863f2e"><b>-6.5</b><div class="lift"><i style="left:40.3%;width:9.7%"></i></div></td></tr><tr data-cost="$4" data-n="57">
+<td>245</td>
+<td><a href="../cards/investment.html">Investment</a><small>Prosperity</small></td>
+<td>$4</td><td>5 / 57</td><td>8.8%<small>4%–19%</small></td>
+<td>16.1%<small>5,263 appearances</small></td><td style="color:#863f2e"><b>-6.7</b><div class="lift"><i style="left:40.0%;width:10.0%"></i></div></td></tr><tr data-cost="$6" data-n="48">
+<td>246</td>
+<td><a href="../cards/altar.html">Altar</a><small>Dark Ages</small></td>
+<td>$6</td><td>1 / 48</td><td>2.1%<small>0%–11%</small></td>
+<td>10.0%<small>861 appearances</small></td><td style="color:#863f2e"><b>-7.2</b><div class="lift"><i style="left:39.3%;width:10.7%"></i></div></td></tr><tr data-cost="$6" data-n="53">
+<td>247</td>
+<td><a href="../cards/artisan.html">Artisan</a><small>Base</small></td>
+<td>$6</td><td>1 / 53</td><td>1.9%<small>0%–10%</small></td>
+<td>10.0%<small>856 appearances</small></td><td style="color:#863f2e"><b>-7.5</b><div class="lift"><i style="left:38.8%;width:11.2%"></i></div></td></tr><tr data-cost="$5" data-n="56">
+<td>248</td>
+<td><a href="../cards/carnival.html">Carnival</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$5</td><td>9 / 56</td><td>16.1%<small>9%–28%</small></td>
+<td>24.2%<small>7,880 appearances</small></td><td style="color:#863f2e"><b>-7.5</b><div class="lift"><i style="left:38.8%;width:11.2%"></i></div></td></tr><tr data-cost="$5" data-n="51">
+<td>249</td>
+<td><a href="../cards/stables.html">Stables</a><small>Hinterlands</small></td>
+<td>$5</td><td>8 / 51</td><td>15.7%<small>8%–28%</small></td>
+<td>24.2%<small>7,885 appearances</small></td><td style="color:#863f2e"><b>-7.8</b><div class="lift"><i style="left:38.3%;width:11.7%"></i></div></td></tr><tr data-cost="$4" data-n="53">
+<td>250</td>
+<td><a href="../cards/blockade.html">Blockade</a><small>Seaside</small></td>
+<td>$4</td><td>4 / 53</td><td>7.5%<small>3%–18%</small></td>
+<td>16.1%<small>5,267 appearances</small></td><td style="color:#863f2e"><b>-7.8</b><div class="lift"><i style="left:38.3%;width:11.7%"></i></div></td></tr><tr data-cost="$5" data-n="46">
+<td>251</td>
+<td><a href="../cards/paddock.html">Paddock</a><small>Menagerie</small></td>
+<td>$5</td><td>7 / 46</td><td>15.2%<small>8%–28%</small></td>
+<td>24.2%<small>7,890 appearances</small></td><td style="color:#863f2e"><b>-8.1</b><div class="lift"><i style="left:37.8%;width:12.2%"></i></div></td></tr><tr data-cost="$4" data-n="45">
+<td>252</td>
+<td><a href="../cards/cardinal.html">Cardinal</a><small>Menagerie</small></td>
+<td>$4</td><td>3 / 45</td><td>6.7%<small>2%–18%</small></td>
+<td>16.1%<small>5,275 appearances</small></td><td style="color:#863f2e"><b>-8.5</b><div class="lift"><i style="left:37.3%;width:12.7%"></i></div></td></tr><tr data-cost="$4" data-n="48">
+<td>253</td>
+<td><a href="../cards/wandering-minstrel.html">Wandering Minstrel</a><small>Dark Ages</small></td>
+<td>$4</td><td>3 / 48</td><td>6.2%<small>2%–17%</small></td>
+<td>16.1%<small>5,272 appearances</small></td><td style="color:#863f2e"><b>-8.9</b><div class="lift"><i style="left:36.7%;width:13.3%"></i></div></td></tr><tr data-cost="$6" data-n="45">
+<td>254</td>
+<td><a href="../cards/fairgrounds.html">Fairgrounds</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$6</td><td>0 / 45</td><td>0.0%<small>0%–8%</small></td>
+<td>10.1%<small>864 appearances</small></td><td style="color:#863f2e"><b>-9.1</b><div class="lift"><i style="left:36.4%;width:13.6%"></i></div></td></tr><tr data-cost="$6" data-n="45">
+<td>254</td>
+<td><a href="../cards/raider.html">Raider</a><small>Nocturne</small></td>
+<td>$6</td><td>0 / 45</td><td>0.0%<small>0%–8%</small></td>
+<td>10.1%<small>864 appearances</small></td><td style="color:#863f2e"><b>-9.1</b><div class="lift"><i style="left:36.4%;width:13.6%"></i></div></td></tr><tr data-cost="$4" data-n="51">
+<td>256</td>
+<td><a href="../cards/inventor.html">Inventor</a><small>Renaissance</small></td>
+<td>$4</td><td>3 / 51</td><td>5.9%<small>2%–16%</small></td>
+<td>16.1%<small>5,269 appearances</small></td><td style="color:#863f2e"><b>-9.3</b><div class="lift"><i style="left:36.1%;width:13.9%"></i></div></td></tr><tr data-cost="$5" data-n="57">
+<td>257</td>
+<td><a href="../cards/skirmisher.html">Skirmisher</a><small>Allies</small></td>
+<td>$5</td><td>8 / 57</td><td>14.0%<small>7%–25%</small></td>
+<td>24.2%<small>7,879 appearances</small></td><td style="color:#863f2e"><b>-9.4</b><div class="lift"><i style="left:35.9%;width:14.1%"></i></div></td></tr><tr data-cost="$6" data-n="58">
+<td>258</td>
+<td><a href="../cards/farmland.html">Farmland</a><small>Hinterlands</small></td>
+<td>$6</td><td>0 / 58</td><td>0.0%<small>0%–6%</small></td>
+<td>10.2%<small>851 appearances</small></td><td style="color:#863f2e"><b>-9.4</b><div class="lift"><i style="left:35.9%;width:14.1%"></i></div></td></tr><tr data-cost="$5" data-n="44">
+<td>259</td>
+<td><a href="../cards/cauldron.html">Cauldron</a><small>Hinterlands</small></td>
+<td>$5</td><td>6 / 44</td><td>13.6%<small>6%–27%</small></td>
+<td>24.2%<small>7,892 appearances</small></td><td style="color:#863f2e"><b>-9.5</b><div class="lift"><i style="left:35.7%;width:14.3%"></i></div></td></tr><tr data-cost="$5" data-n="45">
+<td>260</td>
+<td><a href="../cards/catacombs.html">Catacombs</a><small>Dark Ages</small></td>
+<td>$5</td><td>6 / 45</td><td>13.3%<small>6%–26%</small></td>
+<td>24.2%<small>7,891 appearances</small></td><td style="color:#863f2e"><b>-9.8</b><div class="lift"><i style="left:35.3%;width:14.7%"></i></div></td></tr><tr data-cost="$5" data-n="45">
+<td>260</td>
+<td><a href="../cards/junk-dealer.html">Junk Dealer</a><small>Dark Ages</small></td>
+<td>$5</td><td>6 / 45</td><td>13.3%<small>6%–26%</small></td>
+<td>24.2%<small>7,891 appearances</small></td><td style="color:#863f2e"><b>-9.8</b><div class="lift"><i style="left:35.3%;width:14.7%"></i></div></td></tr><tr data-cost="$5" data-n="52">
+<td>262</td>
+<td><a href="../cards/marchland.html">Marchland</a><small>Promo</small></td>
+<td>$5</td><td>7 / 52</td><td>13.5%<small>7%–25%</small></td>
+<td>24.2%<small>7,884 appearances</small></td><td style="color:#863f2e"><b>-9.8</b><div class="lift"><i style="left:35.3%;width:14.7%"></i></div></td></tr><tr data-cost="$5" data-n="59">
+<td>263</td>
+<td><a href="../cards/galleria.html">Galleria</a><small>Allies</small></td>
+<td>$5</td><td>8 / 59</td><td>13.6%<small>7%–25%</small></td>
+<td>24.2%<small>7,877 appearances</small></td><td style="color:#863f2e"><b>-9.9</b><div class="lift"><i style="left:35.2%;width:14.8%"></i></div></td></tr><tr data-cost="$4" data-n="42">
+<td>264</td>
+<td><a href="../cards/maroon.html">Maroon</a><small>Plunder</small></td>
+<td>$4</td><td>2 / 42</td><td>4.8%<small>1%–16%</small></td>
+<td>16.1%<small>5,278 appearances</small></td><td style="color:#863f2e"><b>-10.1</b><div class="lift"><i style="left:34.8%;width:15.2%"></i></div></td></tr><tr data-cost="$5" data-n="61">
+<td>265</td>
+<td><a href="../cards/haggler.html">Haggler</a><small>Hinterlands</small></td>
+<td>$5</td><td>8 / 61</td><td>13.1%<small>7%–24%</small></td>
+<td>24.3%<small>7,875 appearances</small></td><td style="color:#863f2e"><b>-10.3</b><div class="lift"><i style="left:34.6%;width:15.4%"></i></div></td></tr><tr data-cost="$5" data-n="54">
+<td>266</td>
+<td><a href="../cards/minion.html">Minion</a><small>Intrigue</small></td>
+<td>$5</td><td>7 / 54</td><td>13.0%<small>6%–24%</small></td>
+<td>24.2%<small>7,882 appearances</small></td><td style="color:#863f2e"><b>-10.3</b><div class="lift"><i style="left:34.5%;width:15.5%"></i></div></td></tr><tr data-cost="$4" data-n="45">
+<td>267</td>
+<td><a href="../cards/mining-village.html">Mining Village</a><small>Intrigue</small></td>
+<td>$4</td><td>2 / 45</td><td>4.4%<small>1%–15%</small></td>
+<td>16.1%<small>5,275 appearances</small></td><td style="color:#863f2e"><b>-10.5</b><div class="lift"><i style="left:34.3%;width:15.7%"></i></div></td></tr><tr data-cost="$4" data-n="45">
+<td>267</td>
+<td><a href="../cards/ranger.html">Ranger</a><small>Adventures</small></td>
+<td>$4</td><td>2 / 45</td><td>4.4%<small>1%–15%</small></td>
+<td>16.1%<small>5,275 appearances</small></td><td style="color:#863f2e"><b>-10.5</b><div class="lift"><i style="left:34.3%;width:15.7%"></i></div></td></tr><tr data-cost="$5" data-n="56">
+<td>269</td>
+<td><a href="../cards/livery.html">Livery</a><small>Menagerie</small></td>
+<td>$5</td><td>7 / 56</td><td>12.5%<small>6%–24%</small></td>
+<td>24.3%<small>7,880 appearances</small></td><td style="color:#863f2e"><b>-10.8</b><div class="lift"><i style="left:33.8%;width:16.2%"></i></div></td></tr><tr data-cost="$5" data-n="49">
+<td>270</td>
+<td><a href="../cards/hunter.html">Hunter</a><small>Allies</small></td>
+<td>$5</td><td>6 / 49</td><td>12.2%<small>6%–24%</small></td>
+<td>24.2%<small>7,887 appearances</small></td><td style="color:#863f2e"><b>-10.9</b><div class="lift"><i style="left:33.7%;width:16.3%"></i></div></td></tr><tr data-cost="$4" data-n="51">
+<td>271</td>
+<td><a href="../cards/spice-merchant.html">Spice Merchant</a><small>Hinterlands</small></td>
+<td>$4</td><td>2 / 51</td><td>3.9%<small>1%–13%</small></td>
+<td>16.1%<small>5,269 appearances</small></td><td style="color:#863f2e"><b>-11.1</b><div class="lift"><i style="left:33.4%;width:16.6%"></i></div></td></tr><tr data-cost="$4" data-n="51">
+<td>271</td>
+<td><a href="../cards/transmogrify.html">Transmogrify</a><small>Adventures</small></td>
+<td>$4</td><td>2 / 51</td><td>3.9%<small>1%–13%</small></td>
+<td>16.1%<small>5,269 appearances</small></td><td style="color:#863f2e"><b>-11.1</b><div class="lift"><i style="left:33.4%;width:16.6%"></i></div></td></tr><tr data-cost="$4" data-n="52">
+<td>273</td>
+<td><a href="../cards/harbor-village.html">Harbor Village</a><small>Plunder</small></td>
+<td>$4</td><td>2 / 52</td><td>3.8%<small>1%–13%</small></td>
+<td>16.1%<small>5,268 appearances</small></td><td style="color:#863f2e"><b>-11.2</b><div class="lift"><i style="left:33.2%;width:16.8%"></i></div></td></tr><tr data-cost="$5" data-n="51">
+<td>274</td>
+<td><a href="../cards/figurine.html">Figurine</a><small>Plunder</small></td>
+<td>$5</td><td>6 / 51</td><td>11.8%<small>6%–23%</small></td>
+<td>24.2%<small>7,885 appearances</small></td><td style="color:#863f2e"><b>-11.4</b><div class="lift"><i style="left:32.9%;width:17.1%"></i></div></td></tr><tr data-cost="$4" data-n="55">
+<td>275</td>
+<td><a href="../cards/ironworks.html">Ironworks</a><small>Intrigue</small></td>
+<td>$4</td><td>2 / 55</td><td>3.6%<small>1%–12%</small></td>
+<td>16.1%<small>5,265 appearances</small></td><td style="color:#863f2e"><b>-11.4</b><div class="lift"><i style="left:32.9%;width:17.1%"></i></div></td></tr><tr data-cost="$4" data-n="56">
+<td>276</td>
+<td><a href="../cards/innkeeper.html">Innkeeper</a><small>Allies</small></td>
+<td>$4</td><td>2 / 56</td><td>3.6%<small>1%–12%</small></td>
+<td>16.1%<small>5,264 appearances</small></td><td style="color:#863f2e"><b>-11.5</b><div class="lift"><i style="left:32.7%;width:17.3%"></i></div></td></tr><tr data-cost="$4" data-n="57">
+<td>277</td>
+<td><a href="../cards/blessed-village.html">Blessed Village</a><small>Nocturne</small></td>
+<td>$4</td><td>2 / 57</td><td>3.5%<small>1%–12%</small></td>
+<td>16.1%<small>5,263 appearances</small></td><td style="color:#863f2e"><b>-11.6</b><div class="lift"><i style="left:32.6%;width:17.4%"></i></div></td></tr><tr data-cost="$4" data-n="37">
+<td>278</td>
+<td><a href="../cards/nomads.html">Nomads</a><small>Hinterlands</small></td>
+<td>$4</td><td>1 / 37</td><td>2.7%<small>0%–14%</small></td>
+<td>16.1%<small>5,283 appearances</small></td><td style="color:#863f2e"><b>-11.8</b><div class="lift"><i style="left:32.3%;width:17.7%"></i></div></td></tr><tr data-cost="$5" data-n="53">
+<td>279</td>
+<td><a href="../cards/artificer.html">Artificer</a><small>Adventures</small></td>
+<td>$5</td><td>6 / 53</td><td>11.3%<small>5%–23%</small></td>
+<td>24.3%<small>7,883 appearances</small></td><td style="color:#863f2e"><b>-11.8</b><div class="lift"><i style="left:32.3%;width:17.7%"></i></div></td></tr><tr data-cost="$5" data-n="53">
+<td>279</td>
+<td><a href="../cards/laboratory.html">Laboratory</a><small>Base</small></td>
+<td>$5</td><td>6 / 53</td><td>11.3%<small>5%–23%</small></td>
+<td>24.3%<small>7,883 appearances</small></td><td style="color:#863f2e"><b>-11.8</b><div class="lift"><i style="left:32.3%;width:17.7%"></i></div></td></tr><tr data-cost="$4" data-n="62">
+<td>281</td>
+<td><a href="../cards/workers-village.html">Workers&#x27; Village</a><small>Prosperity</small></td>
+<td>$4</td><td>2 / 62</td><td>3.2%<small>1%–11%</small></td>
+<td>16.1%<small>5,258 appearances</small></td><td style="color:#863f2e"><b>-11.9</b><div class="lift"><i style="left:32.1%;width:17.9%"></i></div></td></tr><tr data-cost="$5" data-n="54">
+<td>282</td>
+<td><a href="../cards/mystic.html">Mystic</a><small>Dark Ages</small></td>
+<td>$5</td><td>6 / 54</td><td>11.1%<small>5%–22%</small></td>
+<td>24.3%<small>7,882 appearances</small></td><td style="color:#863f2e"><b>-12.0</b><div class="lift"><i style="left:32.0%;width:18.0%"></i></div></td></tr><tr data-cost="$4" data-n="41">
+<td>283</td>
+<td><a href="../cards/gardens.html">Gardens</a><small>Base</small></td>
+<td>$4</td><td>1 / 41</td><td>2.4%<small>0%–13%</small></td>
+<td>16.1%<small>5,279 appearances</small></td><td style="color:#863f2e"><b>-12.2</b><div class="lift"><i style="left:31.8%;width:18.2%"></i></div></td></tr><tr data-cost="$4" data-n="43">
+<td>284</td>
+<td><a href="../cards/research.html">Research</a><small>Renaissance</small></td>
+<td>$4</td><td>1 / 43</td><td>2.3%<small>0%–12%</small></td>
+<td>16.1%<small>5,277 appearances</small></td><td style="color:#863f2e"><b>-12.3</b><div class="lift"><i style="left:31.5%;width:18.5%"></i></div></td></tr><tr data-cost="$5" data-n="64">
+<td>285</td>
+<td><a href="../cards/magnate.html">Magnate</a><small>Prosperity</small></td>
+<td>$5</td><td>7 / 64</td><td>10.9%<small>5%–21%</small></td>
+<td>24.3%<small>7,872 appearances</small></td><td style="color:#863f2e"><b>-12.4</b><div class="lift"><i style="left:31.4%;width:18.6%"></i></div></td></tr><tr data-cost="$4" data-n="44">
+<td>286</td>
+<td><a href="../cards/moneylender.html">Moneylender</a><small>Base</small></td>
+<td>$4</td><td>1 / 44</td><td>2.3%<small>0%–12%</small></td>
+<td>16.1%<small>5,276 appearances</small></td><td style="color:#863f2e"><b>-12.4</b><div class="lift"><i style="left:31.4%;width:18.6%"></i></div></td></tr><tr data-cost="$4" data-n="48">
+<td>287</td>
+<td><a href="../cards/abundance.html">Abundance</a><small>Plunder</small></td>
+<td>$4</td><td>1 / 48</td><td>2.1%<small>0%–11%</small></td>
+<td>16.1%<small>5,272 appearances</small></td><td style="color:#863f2e"><b>-12.7</b><div class="lift"><i style="left:31.0%;width:19.0%"></i></div></td></tr><tr data-cost="$4" data-n="48">
+<td>287</td>
+<td><a href="../cards/hideout.html">Hideout</a><small>Renaissance</small></td>
+<td>$4</td><td>1 / 48</td><td>2.1%<small>0%–11%</small></td>
+<td>16.1%<small>5,272 appearances</small></td><td style="color:#863f2e"><b>-12.7</b><div class="lift"><i style="left:31.0%;width:19.0%"></i></div></td></tr><tr data-cost="$4" data-n="49">
+<td>289</td>
+<td><a href="../cards/tide-pools.html">Tide Pools</a><small>Seaside</small></td>
+<td>$4</td><td>1 / 49</td><td>2.0%<small>0%–11%</small></td>
+<td>16.1%<small>5,271 appearances</small></td><td style="color:#863f2e"><b>-12.8</b><div class="lift"><i style="left:30.9%;width:19.1%"></i></div></td></tr><tr data-cost="$4" data-n="50">
+<td>290</td>
+<td><a href="../cards/duplicate.html">Duplicate</a><small>Adventures</small></td>
+<td>$4</td><td>1 / 50</td><td>2.0%<small>0%–10%</small></td>
+<td>16.1%<small>5,270 appearances</small></td><td style="color:#863f2e"><b>-12.8</b><div class="lift"><i style="left:30.8%;width:19.2%"></i></div></td></tr><tr data-cost="$4" data-n="50">
+<td>290</td>
+<td><a href="../cards/trail.html">Trail</a><small>Hinterlands</small></td>
+<td>$4</td><td>1 / 50</td><td>2.0%<small>0%–10%</small></td>
+<td>16.1%<small>5,270 appearances</small></td><td style="color:#863f2e"><b>-12.8</b><div class="lift"><i style="left:30.8%;width:19.2%"></i></div></td></tr><tr data-cost="$4" data-n="51">
+<td>292</td>
+<td><a href="../cards/conspirator.html">Conspirator</a><small>Intrigue</small></td>
+<td>$4</td><td>1 / 51</td><td>2.0%<small>0%–10%</small></td>
+<td>16.1%<small>5,269 appearances</small></td><td style="color:#863f2e"><b>-12.9</b><div class="lift"><i style="left:30.7%;width:19.3%"></i></div></td></tr><tr data-cost="$4" data-n="53">
+<td>293</td>
+<td><a href="../cards/advisor.html">Advisor</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$4</td><td>1 / 53</td><td>1.9%<small>0%–10%</small></td>
+<td>16.1%<small>5,267 appearances</small></td><td style="color:#863f2e"><b>-13.0</b><div class="lift"><i style="left:30.5%;width:19.5%"></i></div></td></tr><tr data-cost="$4" data-n="54">
+<td>294</td>
+<td><a href="../cards/farmhands.html">Farmhands</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$4</td><td>1 / 54</td><td>1.9%<small>0%–10%</small></td>
+<td>16.1%<small>5,266 appearances</small></td><td style="color:#863f2e"><b>-13.1</b><div class="lift"><i style="left:30.4%;width:19.6%"></i></div></td></tr><tr data-cost="$4" data-n="55">
+<td>295</td>
+<td><a href="../cards/fortress.html">Fortress</a><small>Dark Ages</small></td>
+<td>$4</td><td>1 / 55</td><td>1.8%<small>0%–10%</small></td>
+<td>16.1%<small>5,265 appearances</small></td><td style="color:#863f2e"><b>-13.1</b><div class="lift"><i style="left:30.3%;width:19.7%"></i></div></td></tr><tr data-cost="$5" data-n="51">
+<td>296</td>
+<td><a href="../cards/wild-hunt.html">Wild Hunt</a><small>Empires</small></td>
+<td>$5</td><td>5 / 51</td><td>9.8%<small>4%–21%</small></td>
+<td>24.3%<small>7,885 appearances</small></td><td style="color:#863f2e"><b>-13.2</b><div class="lift"><i style="left:30.3%;width:19.7%"></i></div></td></tr><tr data-cost="$4" data-n="57">
+<td>297</td>
+<td><a href="../cards/salvager.html">Salvager</a><small>Seaside</small></td>
+<td>$4</td><td>1 / 57</td><td>1.8%<small>0%–9%</small></td>
+<td>16.1%<small>5,263 appearances</small></td><td style="color:#863f2e"><b>-13.2</b><div class="lift"><i style="left:30.2%;width:19.8%"></i></div></td></tr><tr data-cost="$5" data-n="52">
+<td>298</td>
+<td><a href="../cards/tanuki.html">Tanuki</a><small>Rising Sun</small></td>
+<td>$5</td><td>5 / 52</td><td>9.6%<small>4%–21%</small></td>
+<td>24.3%<small>7,884 appearances</small></td><td style="color:#863f2e"><b>-13.4</b><div class="lift"><i style="left:30.0%;width:20.0%"></i></div></td></tr><tr data-cost="$5" data-n="43">
+<td>299</td>
+<td><a href="../cards/capital-city.html">Capital City</a><small>Allies</small></td>
+<td>$5</td><td>4 / 43</td><td>9.3%<small>4%–22%</small></td>
+<td>24.2%<small>7,893 appearances</small></td><td style="color:#863f2e"><b>-13.4</b><div class="lift"><i style="left:29.9%;width:20.1%"></i></div></td></tr><tr data-cost="$4" data-n="61">
+<td>300</td>
+<td><a href="../cards/priest.html">Priest</a><small>Renaissance</small></td>
+<td>$4</td><td>1 / 61</td><td>1.6%<small>0%–9%</small></td>
+<td>16.1%<small>5,259 appearances</small></td><td style="color:#863f2e"><b>-13.4</b><div class="lift"><i style="left:29.9%;width:20.1%"></i></div></td></tr><tr data-cost="$4" data-n="62">
+<td>301</td>
+<td><a href="../cards/messenger.html">Messenger</a><small>Adventures</small></td>
+<td>$4</td><td>1 / 62</td><td>1.6%<small>0%–9%</small></td>
+<td>16.1%<small>5,258 appearances</small></td><td style="color:#863f2e"><b>-13.4</b><div class="lift"><i style="left:29.8%;width:20.2%"></i></div></td></tr><tr data-cost="$4" data-n="63">
+<td>302</td>
+<td><a href="../cards/villa.html">Villa</a><small>Empires</small></td>
+<td>$4</td><td>1 / 63</td><td>1.6%<small>0%–8%</small></td>
+<td>16.1%<small>5,257 appearances</small></td><td style="color:#863f2e"><b>-13.5</b><div class="lift"><i style="left:29.8%;width:20.2%"></i></div></td></tr><tr data-cost="$4" data-n="64">
+<td>303</td>
+<td><a href="../cards/trader.html">Trader</a><small>Hinterlands</small></td>
+<td>$4</td><td>1 / 64</td><td>1.6%<small>0%–8%</small></td>
+<td>16.2%<small>5,256 appearances</small></td><td style="color:#863f2e"><b>-13.5</b><div class="lift"><i style="left:29.7%;width:20.3%"></i></div></td></tr><tr data-cost="$5" data-n="46">
+<td>304</td>
+<td><a href="../cards/seer.html">Seer</a><small>Renaissance</small></td>
+<td>$5</td><td>4 / 46</td><td>8.7%<small>3%–20%</small></td>
+<td>24.3%<small>7,890 appearances</small></td><td style="color:#863f2e"><b>-14.0</b><div class="lift"><i style="left:28.9%;width:21.1%"></i></div></td></tr><tr data-cost="$4" data-n="36">
+<td>305</td>
+<td><a href="../cards/miser.html">Miser</a><small>Adventures</small></td>
+<td>$4</td><td>0 / 36</td><td>0.0%<small>0%–10%</small></td>
+<td>16.1%<small>5,284 appearances</small></td><td style="color:#863f2e"><b>-14.1</b><div class="lift"><i style="left:28.8%;width:21.2%"></i></div></td></tr><tr data-cost="$4" data-n="37">
+<td>306</td>
+<td><a href="../cards/walled-village.html">Walled Village</a><small>Promo</small></td>
+<td>$4</td><td>0 / 37</td><td>0.0%<small>0%–9%</small></td>
+<td>16.1%<small>5,283 appearances</small></td><td style="color:#863f2e"><b>-14.2</b><div class="lift"><i style="left:28.7%;width:21.3%"></i></div></td></tr><tr data-cost="$5" data-n="67">
+<td>307</td>
+<td><a href="../cards/lost-city.html">Lost City</a><small>Adventures</small></td>
+<td>$5</td><td>6 / 67</td><td>9.0%<small>4%–18%</small></td>
+<td>24.3%<small>7,869 appearances</small></td><td style="color:#863f2e"><b>-14.3</b><div class="lift"><i style="left:28.6%;width:21.4%"></i></div></td></tr><tr data-cost="$4" data-n="40">
+<td>308</td>
+<td><a href="../cards/tools.html">Tools</a><small>Plunder</small></td>
+<td>$4</td><td>0 / 40</td><td>0.0%<small>0%–9%</small></td>
+<td>16.1%<small>5,280 appearances</small></td><td style="color:#863f2e"><b>-14.3</b><div class="lift"><i style="left:28.5%;width:21.5%"></i></div></td></tr><tr data-cost="$4" data-n="40">
+<td>308</td>
+<td><a href="../cards/town.html">Town</a><small>Allies</small></td>
+<td>$4</td><td>0 / 40</td><td>0.0%<small>0%–9%</small></td>
+<td>16.1%<small>5,280 appearances</small></td><td style="color:#863f2e"><b>-14.3</b><div class="lift"><i style="left:28.5%;width:21.5%"></i></div></td></tr><tr data-cost="$4" data-n="42">
+<td>310</td>
+<td><a href="../cards/royal-galley.html">Royal Galley</a><small>Allies</small></td>
+<td>$4</td><td>0 / 42</td><td>0.0%<small>0%–8%</small></td>
+<td>16.1%<small>5,278 appearances</small></td><td style="color:#863f2e"><b>-14.4</b><div class="lift"><i style="left:28.4%;width:21.6%"></i></div></td></tr><tr data-cost="$5" data-n="58">
+<td>311</td>
+<td><a href="../cards/inn.html">Inn</a><small>Hinterlands</small></td>
+<td>$5</td><td>5 / 58</td><td>8.6%<small>4%–19%</small></td>
+<td>24.3%<small>7,878 appearances</small></td><td style="color:#863f2e"><b>-14.4</b><div class="lift"><i style="left:28.4%;width:21.6%"></i></div></td></tr><tr data-cost="$5" data-n="48">
+<td>312</td>
+<td><a href="../cards/pillage.html">Pillage</a><small>Dark Ages</small></td>
+<td>$5</td><td>4 / 48</td><td>8.3%<small>3%–20%</small></td>
+<td>24.3%<small>7,888 appearances</small></td><td style="color:#863f2e"><b>-14.4</b><div class="lift"><i style="left:28.4%;width:21.6%"></i></div></td></tr><tr data-cost="$4" data-n="43">
+<td>313</td>
+<td><a href="../cards/feodum.html">Feodum</a><small>Dark Ages</small></td>
+<td>$4</td><td>0 / 43</td><td>0.0%<small>0%–8%</small></td>
+<td>16.1%<small>5,277 appearances</small></td><td style="color:#863f2e"><b>-14.4</b><div class="lift"><i style="left:28.4%;width:21.6%"></i></div></td></tr><tr data-cost="$4" data-n="43">
+<td>313</td>
+<td><a href="../cards/swamp-shacks.html">Swamp Shacks</a><small>Plunder</small></td>
+<td>$4</td><td>0 / 43</td><td>0.0%<small>0%–8%</small></td>
+<td>16.1%<small>5,277 appearances</small></td><td style="color:#863f2e"><b>-14.4</b><div class="lift"><i style="left:28.4%;width:21.6%"></i></div></td></tr><tr data-cost="$4" data-n="44">
+<td>315</td>
+<td><a href="../cards/cavalry.html">Cavalry</a><small>Menagerie</small></td>
+<td>$4</td><td>0 / 44</td><td>0.0%<small>0%–8%</small></td>
+<td>16.1%<small>5,276 appearances</small></td><td style="color:#863f2e"><b>-14.5</b><div class="lift"><i style="left:28.3%;width:21.7%"></i></div></td></tr><tr data-cost="$4" data-n="44">
+<td>315</td>
+<td><a href="../cards/throne-room.html">Throne Room</a><small>Base</small></td>
+<td>$4</td><td>0 / 44</td><td>0.0%<small>0%–8%</small></td>
+<td>16.1%<small>5,276 appearances</small></td><td style="color:#863f2e"><b>-14.5</b><div class="lift"><i style="left:28.3%;width:21.7%"></i></div></td></tr><tr data-cost="$4" data-n="45">
+<td>317</td>
+<td><a href="../cards/conclave.html">Conclave</a><small>Nocturne</small></td>
+<td>$4</td><td>0 / 45</td><td>0.0%<small>0%–8%</small></td>
+<td>16.1%<small>5,275 appearances</small></td><td style="color:#863f2e"><b>-14.5</b><div class="lift"><i style="left:28.2%;width:21.8%"></i></div></td></tr><tr data-cost="$4" data-n="45">
+<td>317</td>
+<td><a href="../cards/devils-workshop.html">Devil&#x27;s Workshop</a><small>Nocturne</small></td>
+<td>$4</td><td>0 / 45</td><td>0.0%<small>0%–8%</small></td>
+<td>16.1%<small>5,275 appearances</small></td><td style="color:#863f2e"><b>-14.5</b><div class="lift"><i style="left:28.2%;width:21.8%"></i></div></td></tr><tr data-cost="$4" data-n="45">
+<td>317</td>
+<td><a href="../cards/hostelry.html">Hostelry</a><small>Menagerie</small></td>
+<td>$4</td><td>0 / 45</td><td>0.0%<small>0%–8%</small></td>
+<td>16.1%<small>5,275 appearances</small></td><td style="color:#863f2e"><b>-14.5</b><div class="lift"><i style="left:28.2%;width:21.8%"></i></div></td></tr><tr data-cost="$4" data-n="45">
+<td>317</td>
+<td><a href="../cards/secret-passage.html">Secret Passage</a><small>Intrigue</small></td>
+<td>$4</td><td>0 / 45</td><td>0.0%<small>0%–8%</small></td>
+<td>16.1%<small>5,275 appearances</small></td><td style="color:#863f2e"><b>-14.5</b><div class="lift"><i style="left:28.2%;width:21.8%"></i></div></td></tr><tr data-cost="$4" data-n="46">
+<td>321</td>
+<td><a href="../cards/crucible.html">Crucible</a><small>Plunder</small></td>
+<td>$4</td><td>0 / 46</td><td>0.0%<small>0%–8%</small></td>
+<td>16.1%<small>5,274 appearances</small></td><td style="color:#863f2e"><b>-14.5</b><div class="lift"><i style="left:28.2%;width:21.8%"></i></div></td></tr><tr data-cost="$4" data-n="47">
+<td>322</td>
+<td><a href="../cards/armory.html">Armory</a><small>Dark Ages</small></td>
+<td>$4</td><td>0 / 47</td><td>0.0%<small>0%–8%</small></td>
+<td>16.1%<small>5,273 appearances</small></td><td style="color:#863f2e"><b>-14.6</b><div class="lift"><i style="left:28.1%;width:21.9%"></i></div></td></tr><tr data-cost="$4" data-n="47">
+<td>322</td>
+<td><a href="../cards/diplomat.html">Diplomat</a><small>Intrigue</small></td>
+<td>$4</td><td>0 / 47</td><td>0.0%<small>0%–8%</small></td>
+<td>16.1%<small>5,273 appearances</small></td><td style="color:#863f2e"><b>-14.6</b><div class="lift"><i style="left:28.1%;width:21.9%"></i></div></td></tr><tr data-cost="$4" data-n="48">
+<td>324</td>
+<td><a href="../cards/exorcist.html">Exorcist</a><small>Nocturne</small></td>
+<td>$4</td><td>0 / 48</td><td>0.0%<small>0%–7%</small></td>
+<td>16.1%<small>5,272 appearances</small></td><td style="color:#863f2e"><b>-14.6</b><div class="lift"><i style="left:28.1%;width:21.9%"></i></div></td></tr><tr data-cost="$4" data-n="49">
+<td>325</td>
+<td><a href="../cards/dismantle.html">Dismantle</a><small>Promo</small></td>
+<td>$4</td><td>0 / 49</td><td>0.0%<small>0%–7%</small></td>
+<td>16.1%<small>5,271 appearances</small></td><td style="color:#863f2e"><b>-14.6</b><div class="lift"><i style="left:28.1%;width:21.9%"></i></div></td></tr><tr data-cost="$4" data-n="49">
+<td>325</td>
+<td><a href="../cards/quarry.html">Quarry</a><small>Prosperity</small></td>
+<td>$4</td><td>0 / 49</td><td>0.0%<small>0%–7%</small></td>
+<td>16.1%<small>5,271 appearances</small></td><td style="color:#863f2e"><b>-14.6</b><div class="lift"><i style="left:28.1%;width:21.9%"></i></div></td></tr><tr data-cost="$4" data-n="49">
+<td>325</td>
+<td><a href="../cards/remodel.html">Remodel</a><small>Base</small></td>
+<td>$4</td><td>0 / 49</td><td>0.0%<small>0%–7%</small></td>
+<td>16.1%<small>5,271 appearances</small></td><td style="color:#863f2e"><b>-14.6</b><div class="lift"><i style="left:28.1%;width:21.9%"></i></div></td></tr><tr data-cost="$4" data-n="51">
+<td>328</td>
+<td><a href="../cards/village-green.html">Village Green</a><small>Menagerie</small></td>
+<td>$4</td><td>0 / 51</td><td>0.0%<small>0%–7%</small></td>
+<td>16.1%<small>5,269 appearances</small></td><td style="color:#863f2e"><b>-14.7</b><div class="lift"><i style="left:28.0%;width:22.0%"></i></div></td></tr><tr data-cost="$4" data-n="52">
+<td>329</td>
+<td><a href="../cards/gondola.html">Gondola</a><small>Plunder</small></td>
+<td>$4</td><td>0 / 52</td><td>0.0%<small>0%–7%</small></td>
+<td>16.1%<small>5,268 appearances</small></td><td style="color:#863f2e"><b>-14.7</b><div class="lift"><i style="left:27.9%;width:22.1%"></i></div></td></tr><tr data-cost="$4" data-n="52">
+<td>329</td>
+<td><a href="../cards/herald.html">Herald</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$4</td><td>0 / 52</td><td>0.0%<small>0%–7%</small></td>
+<td>16.1%<small>5,268 appearances</small></td><td style="color:#863f2e"><b>-14.7</b><div class="lift"><i style="left:27.9%;width:22.1%"></i></div></td></tr><tr data-cost="$4" data-n="52">
+<td>329</td>
+<td><a href="../cards/temple.html">Temple</a><small>Empires</small></td>
+<td>$4</td><td>0 / 52</td><td>0.0%<small>0%–7%</small></td>
+<td>16.1%<small>5,268 appearances</small></td><td style="color:#863f2e"><b>-14.7</b><div class="lift"><i style="left:27.9%;width:22.1%"></i></div></td></tr><tr data-cost="$4" data-n="52">
+<td>329</td>
+<td><a href="../cards/tiara.html">Tiara</a><small>Prosperity</small></td>
+<td>$4</td><td>0 / 52</td><td>0.0%<small>0%–7%</small></td>
+<td>16.1%<small>5,268 appearances</small></td><td style="color:#863f2e"><b>-14.7</b><div class="lift"><i style="left:27.9%;width:22.1%"></i></div></td></tr><tr data-cost="$4" data-n="53">
+<td>333</td>
+<td><a href="../cards/necromancer.html">Necromancer</a><small>Nocturne</small></td>
+<td>$4</td><td>0 / 53</td><td>0.0%<small>0%–7%</small></td>
+<td>16.1%<small>5,267 appearances</small></td><td style="color:#863f2e"><b>-14.7</b><div class="lift"><i style="left:27.9%;width:22.1%"></i></div></td></tr><tr data-cost="$4" data-n="53">
+<td>333</td>
+<td><a href="../cards/procession.html">Procession</a><small>Dark Ages</small></td>
+<td>$4</td><td>0 / 53</td><td>0.0%<small>0%–7%</small></td>
+<td>16.1%<small>5,267 appearances</small></td><td style="color:#863f2e"><b>-14.7</b><div class="lift"><i style="left:27.9%;width:22.1%"></i></div></td></tr><tr data-cost="$4" data-n="54">
+<td>335</td>
+<td><a href="../cards/death-cart.html">Death Cart</a><small>Dark Ages</small></td>
+<td>$4</td><td>0 / 54</td><td>0.0%<small>0%–7%</small></td>
+<td>16.1%<small>5,266 appearances</small></td><td style="color:#863f2e"><b>-14.8</b><div class="lift"><i style="left:27.8%;width:22.2%"></i></div></td></tr><tr data-cost="$4" data-n="54">
+<td>335</td>
+<td><a href="../cards/weaver.html">Weaver</a><small>Hinterlands</small></td>
+<td>$4</td><td>0 / 54</td><td>0.0%<small>0%–7%</small></td>
+<td>16.1%<small>5,266 appearances</small></td><td style="color:#863f2e"><b>-14.8</b><div class="lift"><i style="left:27.8%;width:22.2%"></i></div></td></tr><tr data-cost="$4" data-n="60">
+<td>337</td>
+<td><a href="../cards/carpenter.html">Carpenter</a><small>Allies</small></td>
+<td>$4</td><td>0 / 60</td><td>0.0%<small>0%–6%</small></td>
+<td>16.2%<small>5,260 appearances</small></td><td style="color:#863f2e"><b>-14.9</b><div class="lift"><i style="left:27.6%;width:22.4%"></i></div></td></tr><tr data-cost="$4" data-n="62">
+<td>338</td>
+<td><a href="../cards/treasure-map.html">Treasure Map</a><small>Seaside</small></td>
+<td>$4</td><td>0 / 62</td><td>0.0%<small>0%–6%</small></td>
+<td>16.2%<small>5,258 appearances</small></td><td style="color:#863f2e"><b>-15.0</b><div class="lift"><i style="left:27.6%;width:22.4%"></i></div></td></tr><tr data-cost="$5" data-n="52">
+<td>339</td>
+<td><a href="../cards/festival.html">Festival</a><small>Base</small></td>
+<td>$5</td><td>4 / 52</td><td>7.7%<small>3%–18%</small></td>
+<td>24.3%<small>7,884 appearances</small></td><td style="color:#863f2e"><b>-15.1</b><div class="lift"><i style="left:27.3%;width:22.7%"></i></div></td></tr><tr data-cost="$4" data-n="79">
+<td>340</td>
+<td><a href="../cards/remake.html">Remake</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$4</td><td>0 / 79</td><td>0.0%<small>0%–5%</small></td>
+<td>16.2%<small>5,241 appearances</small></td><td style="color:#863f2e"><b>-15.3</b><div class="lift"><i style="left:27.1%;width:22.9%"></i></div></td></tr><tr data-cost="$5" data-n="55">
+<td>341</td>
+<td><a href="../cards/counterfeit.html">Counterfeit</a><small>Dark Ages</small></td>
+<td>$5</td><td>4 / 55</td><td>7.3%<small>3%–17%</small></td>
+<td>24.3%<small>7,881 appearances</small></td><td style="color:#863f2e"><b>-15.6</b><div class="lift"><i style="left:26.6%;width:23.4%"></i></div></td></tr><tr data-cost="$5" data-n="45">
+<td>342</td>
+<td><a href="../cards/band-of-misfits.html">Band of Misfits</a><small>Dark Ages</small></td>
+<td>$5</td><td>3 / 45</td><td>6.7%<small>2%–18%</small></td>
+<td>24.3%<small>7,891 appearances</small></td><td style="color:#863f2e"><b>-15.8</b><div class="lift"><i style="left:26.2%;width:23.8%"></i></div></td></tr><tr data-cost="$5" data-n="59">
+<td>343</td>
+<td><a href="../cards/kiln.html">Kiln</a><small>Menagerie</small></td>
+<td>$5</td><td>4 / 59</td><td>6.8%<small>3%–16%</small></td>
+<td>24.3%<small>7,877 appearances</small></td><td style="color:#863f2e"><b>-16.2</b><div class="lift"><i style="left:25.8%;width:24.2%"></i></div></td></tr><tr data-cost="$5" data-n="60">
+<td>344</td>
+<td><a href="../cards/capital.html">Capital</a><small>Empires</small></td>
+<td>$5</td><td>4 / 60</td><td>6.7%<small>3%–16%</small></td>
+<td>24.3%<small>7,876 appearances</small></td><td style="color:#863f2e"><b>-16.3</b><div class="lift"><i style="left:25.6%;width:24.4%"></i></div></td></tr><tr data-cost="$5" data-n="49">
+<td>345</td>
+<td><a href="../cards/scholar.html">Scholar</a><small>Renaissance</small></td>
+<td>$5</td><td>3 / 49</td><td>6.1%<small>2%–17%</small></td>
+<td>24.3%<small>7,887 appearances</small></td><td style="color:#863f2e"><b>-16.5</b><div class="lift"><i style="left:25.3%;width:24.7%"></i></div></td></tr><tr data-cost="$5" data-n="50">
+<td>346</td>
+<td><a href="../cards/recruiter.html">Recruiter</a><small>Renaissance</small></td>
+<td>$5</td><td>3 / 50</td><td>6.0%<small>2%–16%</small></td>
+<td>24.3%<small>7,886 appearances</small></td><td style="color:#863f2e"><b>-16.6</b><div class="lift"><i style="left:25.1%;width:24.9%"></i></div></td></tr><tr data-cost="$5" data-n="40">
+<td>347</td>
+<td><a href="../cards/longship.html">Longship</a><small>Plunder</small></td>
+<td>$5</td><td>2 / 40</td><td>5.0%<small>1%–17%</small></td>
+<td>24.3%<small>7,896 appearances</small></td><td style="color:#863f2e"><b>-17.1</b><div class="lift"><i style="left:24.3%;width:25.7%"></i></div></td></tr><tr data-cost="$5" data-n="41">
+<td>348</td>
+<td><a href="../cards/storyteller.html">Storyteller</a><small>Adventures</small></td>
+<td>$5</td><td>2 / 41</td><td>4.9%<small>1%–16%</small></td>
+<td>24.3%<small>7,895 appearances</small></td><td style="color:#863f2e"><b>-17.3</b><div class="lift"><i style="left:24.1%;width:25.9%"></i></div></td></tr><tr data-cost="$5" data-n="56">
+<td>349</td>
+<td><a href="../cards/litter.html">Litter</a><small>Rising Sun</small></td>
+<td>$5</td><td>3 / 56</td><td>5.4%<small>2%–15%</small></td>
+<td>24.3%<small>7,880 appearances</small></td><td style="color:#863f2e"><b>-17.4</b><div class="lift"><i style="left:23.9%;width:26.1%"></i></div></td></tr><tr data-cost="$5" data-n="42">
+<td>350</td>
+<td><a href="../cards/falconer.html">Falconer</a><small>Menagerie</small></td>
+<td>$5</td><td>2 / 42</td><td>4.8%<small>1%–16%</small></td>
+<td>24.3%<small>7,894 appearances</small></td><td style="color:#863f2e"><b>-17.4</b><div class="lift"><i style="left:23.8%;width:26.2%"></i></div></td></tr><tr data-cost="$5" data-n="59">
+<td>351</td>
+<td><a href="../cards/rice-broker.html">Rice Broker</a><small>Rising Sun</small></td>
+<td>$5</td><td>3 / 59</td><td>5.1%<small>2%–14%</small></td>
+<td>24.3%<small>7,877 appearances</small></td><td style="color:#863f2e"><b>-17.7</b><div class="lift"><i style="left:23.4%;width:26.6%"></i></div></td></tr><tr data-cost="$5" data-n="46">
+<td>352</td>
+<td><a href="../cards/stash.html">Stash</a><small>Promo</small></td>
+<td>$5</td><td>2 / 46</td><td>4.3%<small>1%–15%</small></td>
+<td>24.3%<small>7,890 appearances</small></td><td style="color:#863f2e"><b>-18.0</b><div class="lift"><i style="left:23.0%;width:27.0%"></i></div></td></tr><tr data-cost="$5" data-n="63">
+<td>353</td>
+<td><a href="../cards/wealthy-village.html">Wealthy Village</a><small>Plunder</small></td>
+<td>$5</td><td>3 / 63</td><td>4.8%<small>2%–13%</small></td>
+<td>24.3%<small>7,873 appearances</small></td><td style="color:#863f2e"><b>-18.1</b><div class="lift"><i style="left:22.8%;width:27.2%"></i></div></td></tr><tr data-cost="$5" data-n="48">
+<td>354</td>
+<td><a href="../cards/scepter.html">Scepter</a><small>Renaissance</small></td>
+<td>$5</td><td>2 / 48</td><td>4.2%<small>1%–14%</small></td>
+<td>24.3%<small>7,888 appearances</small></td><td style="color:#863f2e"><b>-18.2</b><div class="lift"><i style="left:22.7%;width:27.3%"></i></div></td></tr><tr data-cost="$5" data-n="53">
+<td>355</td>
+<td><a href="../cards/highway.html">Highway</a><small>Hinterlands</small></td>
+<td>$5</td><td>2 / 53</td><td>3.8%<small>1%–13%</small></td>
+<td>24.3%<small>7,883 appearances</small></td><td style="color:#863f2e"><b>-18.8</b><div class="lift"><i style="left:21.9%;width:28.1%"></i></div></td></tr><tr data-cost="$5" data-n="59">
+<td>356</td>
+<td><a href="../cards/cursed-village.html">Cursed Village</a><small>Nocturne</small></td>
+<td>$5</td><td>2 / 59</td><td>3.4%<small>1%–12%</small></td>
+<td>24.3%<small>7,877 appearances</small></td><td style="color:#863f2e"><b>-19.3</b><div class="lift"><i style="left:21.1%;width:28.9%"></i></div></td></tr><tr data-cost="$5" data-n="59">
+<td>356</td>
+<td><a href="../cards/hunting-lodge.html">Hunting Lodge</a><small>Menagerie</small></td>
+<td>$5</td><td>2 / 59</td><td>3.4%<small>1%–12%</small></td>
+<td>24.3%<small>7,877 appearances</small></td><td style="color:#863f2e"><b>-19.3</b><div class="lift"><i style="left:21.1%;width:28.9%"></i></div></td></tr><tr data-cost="$5" data-n="42">
+<td>358</td>
+<td><a href="../cards/jester.html">Jester</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$5</td><td>1 / 42</td><td>2.4%<small>0%–12%</small></td>
+<td>24.3%<small>7,894 appearances</small></td><td style="color:#863f2e"><b>-19.6</b><div class="lift"><i style="left:20.6%;width:29.4%"></i></div></td></tr><tr data-cost="$5" data-n="43">
+<td>359</td>
+<td><a href="../cards/crystal-ball.html">Crystal Ball</a><small>Prosperity</small></td>
+<td>$5</td><td>1 / 43</td><td>2.3%<small>0%–12%</small></td>
+<td>24.3%<small>7,893 appearances</small></td><td style="color:#863f2e"><b>-19.7</b><div class="lift"><i style="left:20.5%;width:29.5%"></i></div></td></tr><tr data-cost="$5" data-n="44">
+<td>360</td>
+<td><a href="../cards/replace.html">Replace</a><small>Intrigue</small></td>
+<td>$5</td><td>1 / 44</td><td>2.3%<small>0%–12%</small></td>
+<td>24.3%<small>7,892 appearances</small></td><td style="color:#863f2e"><b>-19.8</b><div class="lift"><i style="left:20.3%;width:29.7%"></i></div></td></tr><tr data-cost="$5" data-n="44">
+<td>360</td>
+<td><a href="../cards/tactician.html">Tactician</a><small>Seaside</small></td>
+<td>$5</td><td>1 / 44</td><td>2.3%<small>0%–12%</small></td>
+<td>24.3%<small>7,892 appearances</small></td><td style="color:#863f2e"><b>-19.8</b><div class="lift"><i style="left:20.3%;width:29.7%"></i></div></td></tr><tr data-cost="$5" data-n="44">
+<td>360</td>
+<td><a href="../cards/tormentor.html">Tormentor</a><small>Nocturne</small></td>
+<td>$5</td><td>1 / 44</td><td>2.3%<small>0%–12%</small></td>
+<td>24.3%<small>7,892 appearances</small></td><td style="color:#863f2e"><b>-19.8</b><div class="lift"><i style="left:20.3%;width:29.7%"></i></div></td></tr><tr data-cost="$5" data-n="46">
+<td>363</td>
+<td><a href="../cards/charm.html">Charm</a><small>Empires</small></td>
+<td>$5</td><td>1 / 46</td><td>2.2%<small>0%–11%</small></td>
+<td>24.3%<small>7,890 appearances</small></td><td style="color:#863f2e"><b>-20.0</b><div class="lift"><i style="left:20.1%;width:29.9%"></i></div></td></tr><tr data-cost="$5" data-n="47">
+<td>364</td>
+<td><a href="../cards/crown.html">Crown</a><small>Empires</small></td>
+<td>$5</td><td>1 / 47</td><td>2.1%<small>0%–11%</small></td>
+<td>24.3%<small>7,889 appearances</small></td><td style="color:#863f2e"><b>-20.0</b><div class="lift"><i style="left:19.9%;width:30.1%"></i></div></td></tr><tr data-cost="$5" data-n="48">
+<td>365</td>
+<td><a href="../cards/groundskeeper.html">Groundskeeper</a><small>Empires</small></td>
+<td>$5</td><td>1 / 48</td><td>2.1%<small>0%–11%</small></td>
+<td>24.3%<small>7,888 appearances</small></td><td style="color:#863f2e"><b>-20.1</b><div class="lift"><i style="left:19.8%;width:30.2%"></i></div></td></tr><tr data-cost="$5" data-n="48">
+<td>365</td>
+<td><a href="../cards/vault.html">Vault</a><small>Prosperity</small></td>
+<td>$5</td><td>1 / 48</td><td>2.1%<small>0%–11%</small></td>
+<td>24.3%<small>7,888 appearances</small></td><td style="color:#863f2e"><b>-20.1</b><div class="lift"><i style="left:19.8%;width:30.2%"></i></div></td></tr><tr data-cost="$5" data-n="50">
+<td>367</td>
+<td><a href="../cards/pickaxe.html">Pickaxe</a><small>Plunder</small></td>
+<td>$5</td><td>1 / 50</td><td>2.0%<small>0%–10%</small></td>
+<td>24.3%<small>7,886 appearances</small></td><td style="color:#863f2e"><b>-20.3</b><div class="lift"><i style="left:19.6%;width:30.4%"></i></div></td></tr><tr data-cost="$5" data-n="58">
+<td>368</td>
+<td><a href="../cards/royal-carriage.html">Royal Carriage</a><small>Adventures</small></td>
+<td>$5</td><td>1 / 58</td><td>1.7%<small>0%–9%</small></td>
+<td>24.3%<small>7,878 appearances</small></td><td style="color:#863f2e"><b>-20.8</b><div class="lift"><i style="left:18.8%;width:31.2%"></i></div></td></tr><tr data-cost="$5" data-n="37">
+<td>369</td>
+<td><a href="../cards/pendant.html">Pendant</a><small>Plunder</small></td>
+<td>$5</td><td>0 / 37</td><td>0.0%<small>0%–9%</small></td>
+<td>24.3%<small>7,899 appearances</small></td><td style="color:#863f2e"><b>-21.4</b><div class="lift"><i style="left:17.9%;width:32.1%"></i></div></td></tr><tr data-cost="$5" data-n="39">
+<td>370</td>
+<td><a href="../cards/cartographer.html">Cartographer</a><small>Hinterlands</small></td>
+<td>$5</td><td>0 / 39</td><td>0.0%<small>0%–9%</small></td>
+<td>24.3%<small>7,897 appearances</small></td><td style="color:#863f2e"><b>-21.5</b><div class="lift"><i style="left:17.7%;width:32.3%"></i></div></td></tr><tr data-cost="$5" data-n="40">
+<td>371</td>
+<td><a href="../cards/graverobber.html">Graverobber</a><small>Dark Ages</small></td>
+<td>$5</td><td>0 / 40</td><td>0.0%<small>0%–9%</small></td>
+<td>24.3%<small>7,896 appearances</small></td><td style="color:#863f2e"><b>-21.6</b><div class="lift"><i style="left:17.6%;width:32.4%"></i></div></td></tr><tr data-cost="$5" data-n="42">
+<td>372</td>
+<td><a href="../cards/horn-of-plenty.html">Horn of Plenty</a><small>Cornucopia &amp; Guilds</small></td>
+<td>$5</td><td>0 / 42</td><td>0.0%<small>0%–8%</small></td>
+<td>24.3%<small>7,894 appearances</small></td><td style="color:#863f2e"><b>-21.7</b><div class="lift"><i style="left:17.4%;width:32.6%"></i></div></td></tr><tr data-cost="$5" data-n="44">
+<td>373</td>
+<td><a href="../cards/cobbler.html">Cobbler</a><small>Nocturne</small></td>
+<td>$5</td><td>0 / 44</td><td>0.0%<small>0%–8%</small></td>
+<td>24.3%<small>7,892 appearances</small></td><td style="color:#863f2e"><b>-21.8</b><div class="lift"><i style="left:17.3%;width:32.7%"></i></div></td></tr><tr data-cost="$5" data-n="44">
+<td>373</td>
+<td><a href="../cards/crypt.html">Crypt</a><small>Nocturne</small></td>
+<td>$5</td><td>0 / 44</td><td>0.0%<small>0%–8%</small></td>
+<td>24.3%<small>7,892 appearances</small></td><td style="color:#863f2e"><b>-21.8</b><div class="lift"><i style="left:17.3%;width:32.7%"></i></div></td></tr><tr data-cost="$5" data-n="45">
+<td>375</td>
+<td><a href="../cards/city.html">City</a><small>Prosperity</small></td>
+<td>$5</td><td>0 / 45</td><td>0.0%<small>0%–8%</small></td>
+<td>24.3%<small>7,891 appearances</small></td><td style="color:#863f2e"><b>-21.9</b><div class="lift"><i style="left:17.2%;width:32.8%"></i></div></td></tr><tr data-cost="$5" data-n="46">
+<td>376</td>
+<td><a href="../cards/displace.html">Displace</a><small>Menagerie</small></td>
+<td>$5</td><td>0 / 46</td><td>0.0%<small>0%–8%</small></td>
+<td>24.3%<small>7,890 appearances</small></td><td style="color:#863f2e"><b>-21.9</b><div class="lift"><i style="left:17.1%;width:32.9%"></i></div></td></tr><tr data-cost="$5" data-n="47">
+<td>377</td>
+<td><a href="../cards/apprentice.html">Apprentice</a><small>Alchemy</small></td>
+<td>$5</td><td>0 / 47</td><td>0.0%<small>0%–8%</small></td>
+<td>24.3%<small>7,889 appearances</small></td><td style="color:#863f2e"><b>-22.0</b><div class="lift"><i style="left:17.0%;width:33.0%"></i></div></td></tr><tr data-cost="$5" data-n="47">
+<td>377</td>
+<td><a href="../cards/enlarge.html">Enlarge</a><small>Plunder</small></td>
+<td>$5</td><td>0 / 47</td><td>0.0%<small>0%–8%</small></td>
+<td>24.3%<small>7,889 appearances</small></td><td style="color:#863f2e"><b>-22.0</b><div class="lift"><i style="left:17.0%;width:33.0%"></i></div></td></tr><tr data-cost="$5" data-n="47">
+<td>377</td>
+<td><a href="../cards/governor.html">Governor</a><small>Promo</small></td>
+<td>$5</td><td>0 / 47</td><td>0.0%<small>0%–8%</small></td>
+<td>24.3%<small>7,889 appearances</small></td><td style="color:#863f2e"><b>-22.0</b><div class="lift"><i style="left:17.0%;width:33.0%"></i></div></td></tr><tr data-cost="$5" data-n="47">
+<td>377</td>
+<td><a href="../cards/outpost.html">Outpost</a><small>Seaside</small></td>
+<td>$5</td><td>0 / 47</td><td>0.0%<small>0%–8%</small></td>
+<td>24.3%<small>7,889 appearances</small></td><td style="color:#863f2e"><b>-22.0</b><div class="lift"><i style="left:17.0%;width:33.0%"></i></div></td></tr><tr data-cost="$5" data-n="47">
+<td>377</td>
+<td><a href="../cards/trading-post.html">Trading Post</a><small>Intrigue</small></td>
+<td>$5</td><td>0 / 47</td><td>0.0%<small>0%–8%</small></td>
+<td>24.3%<small>7,889 appearances</small></td><td style="color:#863f2e"><b>-22.0</b><div class="lift"><i style="left:17.0%;width:33.0%"></i></div></td></tr><tr data-cost="$5" data-n="47">
+<td>377</td>
+<td><a href="../cards/war-chest.html">War Chest</a><small>Prosperity</small></td>
+<td>$5</td><td>0 / 47</td><td>0.0%<small>0%–8%</small></td>
+<td>24.3%<small>7,889 appearances</small></td><td style="color:#863f2e"><b>-22.0</b><div class="lift"><i style="left:17.0%;width:33.0%"></i></div></td></tr><tr data-cost="$5" data-n="48">
+<td>383</td>
+<td><a href="../cards/mine.html">Mine</a><small>Base</small></td>
+<td>$5</td><td>0 / 48</td><td>0.0%<small>0%–7%</small></td>
+<td>24.3%<small>7,888 appearances</small></td><td style="color:#863f2e"><b>-22.0</b><div class="lift"><i style="left:17.0%;width:33.0%"></i></div></td></tr><tr data-cost="$5" data-n="48">
+<td>383</td>
+<td><a href="../cards/modify.html">Modify</a><small>Allies</small></td>
+<td>$5</td><td>0 / 48</td><td>0.0%<small>0%–7%</small></td>
+<td>24.3%<small>7,888 appearances</small></td><td style="color:#863f2e"><b>-22.0</b><div class="lift"><i style="left:17.0%;width:33.0%"></i></div></td></tr><tr data-cost="$5" data-n="49">
+<td>385</td>
+<td><a href="../cards/count.html">Count</a><small>Dark Ages</small></td>
+<td>$5</td><td>0 / 49</td><td>0.0%<small>0%–7%</small></td>
+<td>24.3%<small>7,887 appearances</small></td><td style="color:#863f2e"><b>-22.1</b><div class="lift"><i style="left:16.9%;width:33.1%"></i></div></td></tr><tr data-cost="$5" data-n="50">
+<td>386</td>
+<td><a href="../cards/duke.html">Duke</a><small>Intrigue</small></td>
+<td>$5</td><td>0 / 50</td><td>0.0%<small>0%–7%</small></td>
+<td>24.3%<small>7,886 appearances</small></td><td style="color:#863f2e"><b>-22.1</b><div class="lift"><i style="left:16.8%;width:33.2%"></i></div></td></tr><tr data-cost="$5" data-n="51">
+<td>387</td>
+<td><a href="../cards/first-mate.html">First Mate</a><small>Plunder</small></td>
+<td>$5</td><td>0 / 51</td><td>0.0%<small>0%–7%</small></td>
+<td>24.3%<small>7,885 appearances</small></td><td style="color:#863f2e"><b>-22.2</b><div class="lift"><i style="left:16.8%;width:33.2%"></i></div></td></tr><tr data-cost="$5" data-n="51">
+<td>387</td>
+<td><a href="../cards/mint.html">Mint</a><small>Prosperity</small></td>
+<td>$5</td><td>0 / 51</td><td>0.0%<small>0%–7%</small></td>
+<td>24.3%<small>7,885 appearances</small></td><td style="color:#863f2e"><b>-22.2</b><div class="lift"><i style="left:16.8%;width:33.2%"></i></div></td></tr><tr data-cost="$5" data-n="55">
+<td>389</td>
+<td><a href="../cards/upgrade.html">Upgrade</a><small>Intrigue</small></td>
+<td>$5</td><td>0 / 55</td><td>0.0%<small>0%–7%</small></td>
+<td>24.3%<small>7,881 appearances</small></td><td style="color:#863f2e"><b>-22.3</b><div class="lift"><i style="left:16.5%;width:33.5%"></i></div></td></tr><tr data-cost="$5" data-n="55">
+<td>389</td>
+<td><a href="../cards/vampire.html">Vampire</a><small>Nocturne</small></td>
+<td>$5</td><td>0 / 55</td><td>0.0%<small>0%–7%</small></td>
+<td>24.3%<small>7,881 appearances</small></td><td style="color:#863f2e"><b>-22.3</b><div class="lift"><i style="left:16.5%;width:33.5%"></i></div></td></tr><tr data-cost="$5" data-n="56">
+<td>391</td>
+<td><a href="../cards/wheelwright.html">Wheelwright</a><small>Hinterlands</small></td>
+<td>$5</td><td>0 / 56</td><td>0.0%<small>0%–6%</small></td>
+<td>24.3%<small>7,880 appearances</small></td><td style="color:#863f2e"><b>-22.3</b><div class="lift"><i style="left:16.5%;width:33.5%"></i></div></td></tr><tr data-cost="$5" data-n="59">
+<td>392</td>
+<td><a href="../cards/den-of-sin.html">Den of Sin</a><small>Nocturne</small></td>
+<td>$5</td><td>0 / 59</td><td>0.0%<small>0%–6%</small></td>
+<td>24.3%<small>7,877 appearances</small></td><td style="color:#863f2e"><b>-22.4</b><div class="lift"><i style="left:16.3%;width:33.7%"></i></div></td></tr><tr data-cost="$5" data-n="59">
+<td>392</td>
+<td><a href="../cards/swap.html">Swap</a><small>Allies</small></td>
+<td>$5</td><td>0 / 59</td><td>0.0%<small>0%–6%</small></td>
+<td>24.3%<small>7,877 appearances</small></td><td style="color:#863f2e"><b>-22.4</b><div class="lift"><i style="left:16.3%;width:33.7%"></i></div></td></tr><tr data-cost="$5" data-n="60">
+<td>394</td>
+<td><a href="../cards/gold-mine.html">Gold Mine</a><small>Rising Sun</small></td>
+<td>$5</td><td>0 / 60</td><td>0.0%<small>0%–6%</small></td>
+<td>24.4%<small>7,876 appearances</small></td><td style="color:#863f2e"><b>-22.5</b><div class="lift"><i style="left:16.3%;width:33.7%"></i></div></td></tr><tr data-cost="$5" data-n="62">
+<td>395</td>
+<td><a href="../cards/specialist.html">Specialist</a><small>Allies</small></td>
+<td>$5</td><td>0 / 62</td><td>0.0%<small>0%–6%</small></td>
+<td>24.4%<small>7,874 appearances</small></td><td style="color:#863f2e"><b>-22.5</b><div class="lift"><i style="left:16.2%;width:33.8%"></i></div></td></tr><tr data-cost="$5" data-n="66">
+<td>396</td>
+<td><a href="../cards/mastermind.html">Mastermind</a><small>Menagerie</small></td>
+<td>$5</td><td>0 / 66</td><td>0.0%<small>0%–6%</small></td>
+<td>24.4%<small>7,870 appearances</small></td><td style="color:#863f2e"><b>-22.7</b><div class="lift"><i style="left:16.0%;width:34.0%"></i></div></td></tr><tr data-cost="$1" data-n="56">
+<td>—</td>
+<td><a href="../cards/poor-house.html">Poor House</a><small>Dark Ages</small></td>
+<td>$1</td><td>0 / 56</td><td>0.0%<small>0%–6%</small></td>
+<td>—<small>0 appearances</small></td><td style="color:inherit"><b>—</b></td></tr></tbody></table></div>
+<script>
+const form=document.querySelector('form'), [query,price,min]=form.elements;
+const rows=[...document.querySelectorAll('tbody tr')];
+function update(){
+ let count=0;
+ for(const row of rows){
+ const name=row.querySelector('td:nth-child(2) :is(summary,a)').textContent+' '+row.querySelector('small').textContent;
+ row.hidden=!name.toLowerCase().includes(query.value.trim().toLowerCase()) ||
+ (price.value && row.dataset.cost!==price.value) || +row.dataset.n < +min.value;
+ if(!row.hidden) count++;
+ }
+ document.querySelector('[role=status]').textContent=count+' cards shown · ranked by adjusted lift';
+ document.querySelector('.scroll').scrollTop=0;
+}
+form.oninput=update; form.onreset=()=>requestAnimationFrame(update); form.onsubmit=e=>e.preventDefault(); update();
+</script>
+</body>
+</html>

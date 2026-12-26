@@ -2,6 +2,7 @@
 
 from dataclasses import replace
 from html import escape
+import json
 import os
 from pathlib import Path
 from typing import Iterable
@@ -19,7 +20,7 @@ from dominion.reporting.board_pages import (
     render_board_index,
     render_board_page,
 )
-from dominion.reporting.card_rankings import catalog_report
+from dominion.reporting.card_rankings import catalog_report, simulation_report
 from dominion.reporting.optimal_coverage import render_coverage
 from dominion.reporting.strategy_links import PageLink
 from dominion.reporting.strategy_pages import (
@@ -190,7 +191,7 @@ def render_catalog_home(
         (
             "strategies/card-rankings.html",
             "Kingdom card rankings",
-            "Compare how often each card is recommended with other cards at its price.",
+            "Compare recommendations in written guides with other cards at the same price.",
             "Cost-adjusted selection rates",
         ),
         (
@@ -202,6 +203,9 @@ def render_catalog_home(
     ]
     card_nav = ""
     if card_count:
+        sections.insert(-1, ("strategies/simulation-rankings.html", "Simulation rankings",
+                             "Compare purchase priorities across randomly sampled kingdoms.",
+                             "Cost-adjusted selection rates"))
         card_nav = '<a href="cards/index.html">Cards</a>'
         sections.insert(1, ("cards/index.html", "Cards",
                            "Browse costs, types, strategy guides and experimental results by Kingdom card.",
@@ -264,7 +268,7 @@ def render_catalog_pages(
     card_count = 0
     if full:
         from dominion.reporting.optimal_coverage import kingdom_cards
-        from dominion.reporting.card_pages import render_cards
+        from dominion.reporting.card_pages import SNAPSHOT, render_cards
         card_count = len(kingdom_cards())
         written.extend(render_cards(output_dir / "cards", boards))
 
@@ -311,6 +315,10 @@ def render_catalog_pages(
     ranking = strategy_dir / "card-rankings.html"
     ranking.write_text(catalog_report(available, card_links=full), encoding="utf-8")
     written.append(ranking)
+    if full:
+        simulation = strategy_dir / "simulation-rankings.html"
+        simulation.write_text(simulation_report(json.loads(SNAPSHOT.read_text())), encoding="utf-8")
+        written.append(simulation)
 
     leaderboard = strategy_dir / "leaderboard.html"
     leaderboard.write_text(

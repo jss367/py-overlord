@@ -18,6 +18,11 @@ SNAPSHOT = Path("scripts/data/card_results.json")
 
 def aggregate(rows):
     """Construct a fresh document with public card names and fixed fields only."""
+    # The notebook also contains smoke tests from its own validation runs.
+    rows = [
+        row for row in rows
+        if not any(part.startswith("notebook-validation-") for part in Path(row.get("path", "")).parts)
+    ]
     names = kingdom_cards()
     counts = defaultdict(Counter)
     studies = defaultdict(list)

@@ -489,6 +489,13 @@ For older runs use their original revision and manifest.
 
 ### Public card results
 
+The [simulation rankings](reports/strategies/simulation-rankings.html) compare
+purchase priorities on random kingdoms using the same cost adjustment as the
+[guide rankings](reports/strategies/card-rankings.html). They use only the
+random sample. Debt boards and targeted comparisons appear separately on
+card pages. Keep notebook smoke tests in directories named
+`notebook-validation-*` so the exporter excludes them.
+
 The [Cards section](reports/cards/index.html) includes one page per Kingdom
 card. Catalog builds read the reviewed aggregate snapshot in
 `scripts/data/card_results.json`. They never open a private notebook.
