@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="name">
+  <title id="name">PyOverlord crowned raven</title>
+  <defs>
+    <linearGradient id="sky" x2=".3" y2="1">
+      <stop stop-color="#d3f6de"/>
+      <stop offset="1" stop-color="#53bca9"/>
+    </linearGradient>
+    <linearGradient id="plumage" x2=".45" y2="1">
+      <stop stop-color="#293151"/>
+      <stop offset=".7" stop-color="#10162d"/>
+      <stop offset="1" stop-color="#090e20"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".3" y2="1">
+      <stop stop-color="#fff5a0"/>
+      <stop offset=".5" stop-color="#ffcc45"/>
+      <stop offset="1" stop-color="#ec8b17"/>
+    </linearGradient>
+    <clipPath id="tile"><rect width="512" height="512" rx="110"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <path fill="url(#sky)" d="M0 0H512V512H0Z"/>
+    <!-- Mantle and ruffled throat -->
+    <path fill="url(#plumage)" d="M-24 514Q5 446 80 382L43 393Q102 337 125 235C139 170 190 137 253 140Q315 141 358 207C420 216 472 251 480 318Q440 297 363 298L324 329L345 321Q340 363 310 397L332 389Q326 440 294 475L316 469L301 524H-10Z"/>
+    <path fill="#414a7b" d="M75 354C145 271 99 161 230 145Q310 136 356 207Q271 159 195 224Q163 252 144 309L142 282Q127 314 75 354Z"/>
+    <path fill="#27355b" d="M7 515Q32 432 154 350L120 399Q173 376 221 317Q187 401 91 464L135 454L86 515Z"/>
+    <path fill="#36496b" d="M202 292Q189 360 138 387Q172 351 202 292Z"/>
+    <!-- Heavy bill, with a narrow line between mandibles -->
+    <path fill="#080e1b" d="M357 207Q469 226 480 318Q444 302 382 302L307 330L344 275Z"/>
+    <path fill="#394465" d="M357 207Q442 220 469 280Q418 239 345 244Z"/>
+    <path fill="#7585a0" d="M361 213Q421 223 450 255Q404 230 355 229Z"/>
+    <path fill="#8498af" d="M323 292Q390 264 462 297Q387 277 323 292Z"/>
+    <path fill="#0b1227" d="M335 212Q315 255 295 274Q258 275 233 226Z"/>
+    <circle cx="286" cy="235" r="28" fill="#ffcb48"/>
+    <circle cx="290" cy="234" r="15" fill="#0a1022"/>
+    <circle cx="297" cy="227" r="5" fill="#fffbe3"/>
+    <path fill="#161c34" d="M221 212Q272 185 342 197L307 224Q264 205 221 212Z"/>
+    <!-- Three-point crown and inset jewel -->
+    <g transform="rotate(-12 216 143)">
+      <path fill="url(#gold)" stroke="#11182f" stroke-width="14" stroke-linejoin="round" d="M132 170L104 48L171 93L216 22L261 93L328 48L300 170Q216 147 132 170Z"/>
+      <path fill="#fff5ae" d="M117 65L171 102L216 36L211 66L173 120Z"/>
+      <path fill="#11182f" d="M128 135Q216 109 304 135L301 146Q216 123 131 146Z"/>
+      <path fill="#138a81" stroke="#11182f" stroke-width="8" stroke-linejoin="round" d="M216 83L236 107L216 131L196 107Z"/>
+    </g>
+  </g>
+</svg>

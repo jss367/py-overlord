@@ -9,6 +9,7 @@ import subprocess
 from urllib.parse import quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+ICONS = ("assets/crowned-raven.svg", "assets/apple-touch-icon.png")
 LINK = re.compile(r"""(\b(?:href|src)\s*=\s*)(["'])(.*?)\2""", re.IGNORECASE)
 
 
@@ -33,6 +34,11 @@ def build(output: Path, revision: str = "HEAD") -> int:
     if any(output.iterdir()):
         raise ValueError("Use an empty output directory")
 
+    for icon in ICONS:
+        dest = output / icon
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(git("show", f"{sha}:{icon}"))
+
     def rewrite(match):
         attr, delimiter, value = match.groups()
         url = urlsplit(unescape(value))
@@ -43,6 +49,8 @@ def build(output: Path, revision: str = "HEAD") -> int:
         )
         if path not in files:
             raise ValueError(f"Broken link in {page}: {value}")
+        if path in ICONS:
+            return f"{attr}{delimiter}{prefix}{path}{delimiter}"
         if path in pages:
             return match[0]
         # Keep code, downloads and supporting evidence on GitHub at this exact revision.
@@ -60,7 +68,13 @@ def build(output: Path, revision: str = "HEAD") -> int:
         dest = output / page.removeprefix("reports/")
         dest.parent.mkdir(parents=True, exist_ok=True)
         html = git("show", f"{sha}:{page}").decode()
-        dest.write_text(LINK.sub(rewrite, html), encoding="utf-8")
+        prefix = "../" * (len(dest.relative_to(output).parts) - 1)
+        html = LINK.sub(rewrite, html)
+        icons = (
+            f'<link rel="icon" type="image/svg+xml" href="{prefix}{ICONS[0]}">\n'
+            f'<link rel="apple-touch-icon" href="{prefix}{ICONS[1]}">\n'
+        )
+        dest.write_text(html.replace("</head>", icons + "</head>", 1), encoding="utf-8")
     (output / ".nojekyll").touch()
     return len(pages)
 

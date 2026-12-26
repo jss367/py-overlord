@@ -19,10 +19,15 @@ def test_pages_publish_only_committed_catalog_and_link_evidence(tmp_path, monkey
         path.write_text(contents)
 
     git("init", "-q")
-    write("reports/index.html", '<a href="boards/sample.html">Board</a>')
+    write("assets/crowned-raven.svg", "<svg/>")
+    write("assets/apple-touch-icon.png", "icon")
+    write(
+        "reports/index.html",
+        '<head></head><img src="../assets/crowned-raven.svg"><a href="boards/sample.html">Board</a>',
+    )
     write(
         "reports/boards/sample.html",
-        """<a href="../strategies/demo.html#buy">Plan</a>
+        """<head></head><a href="../strategies/demo.html#buy">Plan</a>
 <a href="../../boards/my%20board.txt">Download</a>
 <a href='../../README.md#notes'>Notes</a>
 <a href="https://example.org/">External</a>""",
@@ -52,6 +57,8 @@ def test_pages_publish_only_committed_catalog_and_link_evidence(tmp_path, monkey
     assert build_pages.build(site) == 6
     assert {f.relative_to(site).as_posix() for f in site.rglob("*") if f.is_file()} == {
         ".nojekyll",
+        "assets/crowned-raven.svg",
+        "assets/apple-touch-icon.png",
         "cards/cards.css",
         "cards/index.html",
         "cards/witch.html",
@@ -61,6 +68,11 @@ def test_pages_publish_only_committed_catalog_and_link_evidence(tmp_path, monkey
     }
     assert "uncommitted" not in (site / "index.html").read_text()
     board = (site / "boards/sample.html").read_text()
+    home = (site / "index.html").read_text()
+    assert '<img src="assets/crowned-raven.svg">' in home
+    assert 'href="assets/crowned-raven.svg"' in home
+    assert 'href="../assets/crowned-raven.svg"' in board
+    assert 'href="../assets/apple-touch-icon.png"' in board
     assert "../strategies/demo.html#buy" in board
     assert (
         f"raw.githubusercontent.com/jss367/py-overlord/{sha}/boards/my%20board.txt"
