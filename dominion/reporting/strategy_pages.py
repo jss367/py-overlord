@@ -2713,6 +2713,7 @@ def render_strategy_index(
     items: list[RenderedStrategy],
     *,
     curated_guides: Iterable[CuratedStrategyGuide] = (),
+    coverage_href: str | None = None,
     card_usage_href: str | None = None,
     board_index_href: str | None = None,
     leaderboard_href: str | None = None,
@@ -2760,12 +2761,13 @@ def render_strategy_index(
         if leaderboard_href
         else ""
     )
+    coverage_nav = f'<a href="{escape(coverage_href)}">Optimal strategy coverage</a>' if coverage_href else ""
     card_nav = f'<a href="{escape(card_usage_href)}">Card strategy usage</a>' if card_usage_href else ""
     home_nav = f'<a href="{escape(home_href)}">Home</a>' if home_href else ""
     archive_nav = f'<a href="{escape(archive_href)}">Archived strategies</a>' if archive_href else ""
     navigation = (
-        f"<nav>{home_nav}{board_nav}{leaderboard_nav}{card_nav}{archive_nav}</nav>"
-        if home_nav or board_nav or leaderboard_nav or card_nav or archive_nav
+        f"<nav>{home_nav}{board_nav}{leaderboard_nav}{card_nav}{coverage_nav}{archive_nav}</nav>"
+        if home_nav or board_nav or leaderboard_nav or card_nav or coverage_nav or archive_nav
         else ""
     )
     body = f"""

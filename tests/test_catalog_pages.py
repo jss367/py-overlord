@@ -239,6 +239,7 @@ def test_catalog_pages_link_compatible_boards_and_strategies_both_ways(tmp_path)
         "strategies/supply-action-selection-evaluation.html",
         "strategies/index.html",
         "strategies/card-strategy-usage.html",
+        "strategies/optimal-strategy-coverage.html",
         "strategies/leaderboard.html",
         "strategies/village-smithy-lab.html",
     }
@@ -276,6 +277,7 @@ def test_catalog_indexes_link_to_each_other(tmp_path):
     leaderboard = (output / "strategies" / "leaderboard.html").read_text()
     board_index = (output / "boards" / "index.html").read_text()
     assert 'href="../boards/index.html">Board index</a>' in strategy_index
+    assert 'href="optimal-strategy-coverage.html"' in strategy_index
     assert 'href="leaderboard.html">Leaderboard</a>' in strategy_index
     assert 'href="leaderboard.html">Leaderboard</a>' in strategy_page
     assert "No tournament results yet" in leaderboard
@@ -305,6 +307,7 @@ def test_catalog_home_page_links_every_section(tmp_path):
     assert 'href="boards/index.html">Board library</a>' in html
     assert 'href="strategies/leaderboard.html">Leaderboard</a>' in html
     assert 'href="strategies/card-strategy-usage.html">Card strategy usage</a>' in html
+    assert 'href="strategies/optimal-strategy-coverage.html"' in html
     assert "1 strategy · " in html
     assert "1 board<" in html
 
