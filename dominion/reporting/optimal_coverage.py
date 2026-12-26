@@ -5,12 +5,12 @@ from html import escape
 from math import log, sqrt
 
 from dominion.cards.base_card import CardType
+from dominion.cards.editions import SECOND_EDITION_REMOVED_CARDS
 from dominion.cards.registry import get_all_card_names, get_card
 from dominion.reporting.board_pages import RenderedBoard
 from dominion.reporting.card_metadata import (
     REPORT_BASIC_CARDS,
     _card_expansion,
-    _SECOND_EDITION_REMOVED_CARDS,
 )
 from dominion.reporting.strategy_pages import (
     CURATED_STRATEGY_GUIDES,
@@ -32,6 +32,12 @@ class Study:
 
 
 STUDIES = (
+    Study(
+        "baron-crossroads",
+        "baron-crossroads-guide.html",
+        "baron-and-crossroads",
+        ("Baron", "Crossroads", "Laboratory"),
+    ),
     Study(
         "albuquerque",
         "albuquerque-strategy-guide.html",
@@ -301,6 +307,10 @@ class RemovalTest:
 # scripts/data/jerusalem_ablation_summary.json includes two additional
 # comparisons beyond the seven single-card omissions.
 REMOVALS = {
+    # Four blind comparisons and three omissions on separate fresh seed ranges.
+    ("baron-crossroads", "Baron"): RemovalTest(1000, 1380, 0, 7),
+    ("baron-crossroads", "Crossroads"): RemovalTest(1000, 1161, 0, 7),
+    ("baron-crossroads", "Laboratory"): RemovalTest(1000, 1238, 0, 7),
     ("groundskeeper-margrave", "Monument"): RemovalTest(150, 214, 0, 7),
     ("kimberley", "Mine"): RemovalTest(500, 905, 0, 28),
     ("kimberley", "Priest"): RemovalTest(500, 759, 0, 28),
@@ -507,19 +517,20 @@ def render_coverage(
             choices = options[0]
         else:
             choices = f"<details><summary>{len(options)} boards</summary>{'<br>'.join(options)}</details>"
-        counts[status] += 1
-        retired = name in _SECOND_EDITION_REMOVED_CARDS
+        retired = name in SECOND_EDITION_REMOVED_CARDS
+        if not retired:
+            counts[status] += 1
         rows.append(
             (
                 list(counts).index(status),
                 f"""
-<tr data-status="{status}" data-set="{escape(expansion)}" data-retired="{int(retired)}" data-boards="{len(options)}">
+<tr data-status="{status}"{" hidden" if retired else ""} data-set="{escape(expansion)}" data-retired="{int(retired)}" data-boards="{len(options)}">
 <td>{_card_chip(name)}<small>{escape(expansion)}{" · First edition only" if retired else ""}</small></td>
 <td><span class="badge">{status}</span></td>
 <td>{"".join(evidence) or "No purchase study logged"}</td><td>{choices}</td></tr>""",
             )
         )
-    total = len(cards)
+    total = sum(counts.values())
     done = counts["Covered"]
     sets = "".join(f"<option>{escape(s)}</option>" for s in sorted(expansions))
     body = f"""
@@ -529,7 +540,7 @@ def render_coverage(
 <p class="eyebrow">Kingdom card research</p>
 <h1>Optimal Strategy Coverage</h1>
 <p class="hero-description">Find a board for every Kingdom card where buying it improves the best strategy we know.</p>
-<h2>{done} of {total} covered · {done / total:.1%}</h2>
+<h2>{done} of {total} current cards covered · {done / total:.1%}</h2>
 <progress value="{done}" max="{total}" aria-label="Overall coverage"></progress>
 <p>{counts["Candidate"]} candidates · {counts["Open"]} open</p>
 </header>
@@ -547,7 +558,7 @@ The 95% guarantee applies within each study, not across the entire catalog.</p><
 <strong>Open</strong> means no recommendation has been logged here. The tracker links purchase recommendations for {len({study.board for study in STUDIES})} boards.
 Tests of earlier versions stay pending until the revised plan is tested.</p>
 <details><summary>Which cards count?</summary>
-<p>Each registered Kingdom card counts once, including first editions and individual cards in shared piles.
+<p>Each registered Kingdom card counts once, including individual cards in shared piles. The overall goal excludes retired cards. You can show them for historical research.
 Basic and starting cards, auxiliary piles, Loot and other non-supply cards are excluded.
 Free gains and strategy references alone do not qualify. Board links show where to test a card.</p></details>
 {_review_summary()}
@@ -556,7 +567,7 @@ Free gains and strategy references alone do not qualify. Board links show where 
 <select class="search" aria-label="Expansion"><option value="">All expansions</option>{sets}</select>
 <select class="search" aria-label="Progress"><option value="">All statuses</option>
 <option>Covered</option><option>Candidate</option><option>Open</option><option>Uncovered</option></select>
-<label><input type="checkbox"> Hide retired cards</label>
+<label><input type="checkbox" checked> Hide retired cards</label>
 <label><input type="checkbox"> Only cards without a board</label>
 <button type="reset">Reset</button>
 </form>

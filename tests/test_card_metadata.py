@@ -1,4 +1,5 @@
-from dominion.reporting.card_metadata import _card_expansion, _SECOND_EDITION_REMOVED_CARDS
+from dominion.cards.editions import SECOND_EDITION_REMOVED_CARDS
+from dominion.reporting.card_metadata import _card_expansion
 
 
 def test_printed_expansions():
@@ -17,7 +18,7 @@ def test_printed_expansions():
 
 
 def test_retired_cards_exclude_retained_and_renamed_cards():
-    retired = _SECOND_EDITION_REMOVED_CARDS
+    retired = SECOND_EDITION_REMOVED_CARDS
     assert len(retired) == 51
     assert {"Adventurer", "Scout", "Sea Hag", "Goons", "Cache", "Doctor", "Tournament", "Princess"} <= retired
     assert not {"Farm", "Fairgrounds", "Joust", "Coronet", "Village", "Colony"} & retired

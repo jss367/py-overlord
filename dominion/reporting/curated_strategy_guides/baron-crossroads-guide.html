@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When to Buy Baron on the Crossroads Board</title>
+<style>
+body{margin:0;background:#f8f5ed;color:#203733;font:17px/1.55 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:28px 5% 60px}nav{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}
+a{color:#186353}header{background:#153c36;color:#fff9e9;padding:clamp(22px,5vw,48px);border-radius:18px;margin:26px 0}
+h1,h2{font-family:Georgia,serif;line-height:1.1}h1{font-size:clamp(2.3rem,6vw,4rem);margin:12px 0}h2{font-size:2rem;margin-top:40px}
+header strong{color:#f1ce83}header p:last-child{margin-bottom:0}.scroll,pre{overflow:auto}table{border-collapse:collapse;width:100%;background:white}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #dad9cc}td{font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody th{font-weight:400}thead,tr:first-child td,tbody tr:first-child{background:#d9ebdf}pre{background:#eee9dc;padding:16px;font-size:.88rem}li{margin-bottom:10px}
+</style></head><body><main>
+<nav><a href="index.html">Strategy catalog</a><a href="../boards/baron-crossroads.html">Board</a>
+<a href="baron-and-crossroads.html">Runnable strategy</a><a href="optimal-strategy-coverage.html">Coverage tracker</a></nav>
+<header><strong>Two players · Standard starting decks</strong>
+<h1>Give Baron the Estate after Crossroads draws</h1>
+<p>Buy up to two Barons. That plan scored <strong>70.5%</strong> against the same plan skipping Baron. Distant Lands with one Smithy was equally competitive. Baron earns a place in a leading plan, though other plans can skip it.</p></header>
+<p><b>Kingdom</b> · Baron, Crossroads, Laboratory, Village, Smithy, Moat, Gardens, Distant Lands, Vassal and Merchant. Use eight Provinces, no Colony or Platinum, and no landscapes.</p>
+<h2>How to play</h2>
+<ol>
+<li><b>Open Baron and Silver</b> on a $4/$3 split. On $5/$2 buy Laboratory and Crossroads. Either order works.</li>
+<li><b>Play Laboratory, then Crossroads, then Baron.</b> Recheck that order after drawing. Crossroads counts Victory cards still in hand. With Crossroads, Baron, an Estate and two Coppers, reveal the Estate to draw a card and add three Actions. Then discard it to Baron. You have $6 and two Buys even before counting the new card.</li>
+<li><b>Take a Province at $8.</b> When four or fewer Provinces remain, take Duchy next. With two or fewer, Estate comes next. For everything else buy Gold, Laboratory, up to two Barons, Silver, then up to three Crossroads, in that order. Repeat for each Buy. For example, at $10 early on, buy Province and Crossroads.</li>
+<li><b>Play Baron even if you miss.</b> If you have no Estate, gain one. It can feed a later Crossroads or Baron. There is no trashing here, and Baron is the only source of extra Buys.</li>
+</ol>
+<section id="near-ties">
+<h2>A second chance for Crossroads</h2>
+<p><strong>Both blind runs now chose Baron, Laboratory and Crossroads.</strong> Seed 502 previously picked two Smithies. The difference came down to a 31–31 tie between the Baron deck with Crossroads and the same deck without it.</p>
+<p>The search now gives the best complete result from 48% through 50% a rematch when fewer than two variations won. Winners get priority. Only an outright winner can generate further variations. A rematch still takes more than 50% to earn a place in the final.</p>
+<p>On seed 502 no variation won outright. Crossroads got the full 400-game retest, won 206 games (51.5%) and then won the six-deck final. Those games came from the existing 10,000-game budget. The earlier 2,000-game diagnostic played no part in selection.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Blind search</th><th scope="col">Strict retests vs. Big Money</th><th scope="col">Near-tie retests vs. Big Money</th></tr></thead><tbody>
+<tr><th scope="row">Baron · 501</th><td>77.7%</td><td>77.7%</td></tr>
+<tr><th scope="row">Baron · 502</th><td>70.7%</td><td>73.2%</td></tr>
+<tr><th scope="row">First Game · 503</th><td>85.4%</td><td>85.4%</td></tr>
+<tr><th scope="row">Butcher and Sentry · 504</th><td>94.6%</td><td>94.6%</td></tr>
+</tbody></table></div>
+<p><strong>Against the previous two-Smithy winner, the new seed 502 deck won 553 of 1,000 fresh games</strong> (55.3%, 95% interval 52.3%–58.3%). Each deck played both seats on 500 shuffles. The new plan buys up to two Barons before two Laboratories, then Silver, then up to three Crossroads. Seed 501 still buys Laboratory before Baron.</p>
+<p>These four runs test a rule prompted by seed 502. The other three runs had no qualifying near-tie with an open slot and produced identical results. More boards and new seeds would be needed to measure how often the rule helps.</p>
+<details><summary>Reproduce the near-tie comparison</summary>
+<pre>PY_OVERLORD_RECORD=0 PYTHONPATH=. python scripts/compare_refinement_parents.py --near-ties</pre>
+<p>Use <code>--strict-retests</code> with <code>python -m dominion.search</code> to require a first-round win. Each Baron search used 10,000 selection games and 2,000 validation games. First Game and Butcher and Sentry each used 3,000 selection games and 500 validation games. Both rules used the same shuffles for validation against Big Money Late Points. <a href="../../scripts/data/refinement_near_ties.json">Trial, validation and matchup records</a></p></details>
+</section>
+<section id="parent-selection">
+<h2>Earlier experiment with three decks and strict retests</h2>
+<p><strong>Baron and Laboratory reached refinement in both runs, up from one of two.</strong> Both runs tried Crossroads. Only seed 501 chose it. All four searches on three boards kept their previous winners.</p>
+<p>On seed 502, Smithy scored 58.04%, Smithy with Distant Lands 57.53%, and Baron with Laboratory 57.11% before refinement. The old rule spent all eight experiments on the two Smithy decks. The new rule gave Baron and Laboratory three trials, including a test of Crossroads after Silver.</p>
+<p><strong>How selection works.</strong> Start with the leader. For each open spot, consider decks within two percentage points of the best remaining score. Compare their Kingdom purchases and planned free gains, ignoring basic cards and copy counts. Favor the deck that shares the smallest fraction of cards with its closest selected deck, counting each different card in either deck once. Break ties by rank. Three distinct decks get three, three and two trials. Two decks get five and three. Spare trials go to decks that still have variations.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Board and seed</th><th scope="col">Winner under both rules</th><th scope="col">New rule vs. previous rule</th></tr></thead>
+<tbody>
+<tr><th scope="row">Baron · 501</th><td>Laboratory, Baron and Crossroads</td><td>50.0%</td></tr>
+<tr><th scope="row">Baron · 502</th><td>Two Smithies</td><td>50.0%</td></tr>
+<tr><th scope="row">First Game · 503</th><td>Militia and Market</td><td>50.0%</td></tr>
+<tr><th scope="row">Butcher and Sentry · 504</th><td>Laboratory engine with Butcher</td><td>50.0%</td></tr>
+</tbody></table></div>
+<p>Each rule used 10,000 selection games on each Baron run and 3,000 on each other board. Both rules used identical opening rounds through rival evaluation. Each final comparison used 500 fresh shuffles played in both seats, counting ties as half a win. Winning plans were fixed before these comparisons.</p>
+<p><strong>A tie stopped Crossroads on seed 502.</strong> The trial scored exactly 50% over 62 games. At that point only variations above 50% got a retest. A separate check of that same purchase order on 2,000 fresh games scored 55.45% for Crossroads (95% interval 53.7%–57.2%). This check did not change the search result. Seed 502 buys Baron before Laboratory when both are affordable. Seed 501 buys Laboratory first.</p>
+<details><summary>Reproduce the parent comparison</summary>
+<pre>export PY_OVERLORD_RECORD=0 PYTHONPATH=.
+python scripts/compare_refinement_parents.py
+python scripts/retest_crossroads_tie.py</pre>
+<p>Use <code>--two-parents</code> with <code>python -m dominion.search</code> to replay the previous rule.
+<a href="../../scripts/data/refinement_parents.json">Search and matchup records</a> ·
+<a href="../../scripts/data/crossroads_tie.json">Separate retest</a></p></details>
+</section>
+<section id="spare-buys">
+<h2>How the earlier two-deck search found Crossroads</h2>
+<p><strong>Buy up to three Crossroads after Silver.</strong> The revised blind search chose this rule on its own, playing Laboratory before Crossroads and Baron afterward. It capped Laboratory and Baron at two each. On a $5/$2 opening it bought Laboratory and Crossroads.</p>
+<p>With the same seed and 10,000 selection games, the two searches produced identical results through the first three rounds. The new search tried spending spare coins on cheap cards when the deck had an extra Buy. Crossroads scored 65.6% over 64 games against the original plan, then 54.5% over 134 new games. It won the six-deck final.</p>
+<p>The new winner scored <strong>56.2% against the old winner</strong> in 2,000 fresh games (95% interval 54.4%–58.0%). Against Big Money Late Points it scored 77.7%, up from 73.0% on the same 1,000 validation pairs.</p>
+<p><strong>A repeat with seed 502 chose two Smithies.</strong> It scored 70.7% against Big Money in 2,000 validation games. A Baron and Laboratory plan reached the finals, but the two decks selected for adaptive refinement both built around Smithy. Neither had an extra Buy, so neither tested Crossroads as a spare purchase. The new rule makes the combination discoverable without guaranteeing it will be tried on every run.</p>
+<details><summary>Reproduce the revised search and direct comparison</summary>
+<pre>export PY_OVERLORD_RECORD=0 PYTHONPATH=.
+python -m dominion.search --board boards/baron_crossroads.txt --blind \
+  --search-games 10000 --validation-pairs 1000 --seed 501 --workers 12 \
+  --two-parents --output-dir .context/baron-spare-buys
+python -m dominion.search --board boards/baron_crossroads.txt --blind \
+  --search-games 10000 --validation-pairs 1000 --seed 502 --workers 12 \
+  --two-parents --output-dir .context/baron-spare-repeat
+python scripts/compare_spare_buys.py</pre>
+<p><a href="../../scripts/data/baron_spare_buys.json">Refinement, validation and head-to-head results</a></p></details>
+</section>
+<section id="blind-search">
+<h2>What the original search found</h2>
+<p><strong>The original search bought two Barons and skipped Crossroads.</strong> Starting from this board alone, the search used 10,000 games to choose a plan. It saw no library strategies. The winner beat all four other finalists head-to-head and scored 73.0% against Big Money Late Points in 2,000 fresh games (95% interval 71.1%–74.9%).</p>
+<p>The <a href="../../scripts/data/baron_blind_strategy.py">blind winner</a> buys Province, Duchy with four or fewer Provinces left, Estate with two or fewer, Gold, up to two Laboratories, up to two Barons, then Silver. It plays Laboratory before Baron. On a $5/$2 opening it buys Laboratory and passes at $2.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Opponent</th><th scope="col">Blind winner’s share</th><th scope="col">95% interval</th></tr></thead><tbody>
+<tr><th scope="row">Blind plan skipping Baron</th><td>66.1%</td><td>64.1%–68.1%</td></tr>
+<tr><th scope="row">Blind plan adding up to three Crossroads after Silver</th><td>42.6%</td><td>40.8%–44.4%</td></tr>
+<tr><th scope="row">Recommended Baron and Crossroads plan</th><td>41.5%</td><td>39.7%–43.3%</td></tr>
+<tr><th scope="row">Distant Lands and one Smithy</th><td>39.15%</td><td>37.1%–41.2%</td></tr>
+</tbody></table></div>
+<p>Each matchup used the same 1,000 fresh shuffle pairs, reversing seats. Ties count as half. The intervals describe individual comparisons. The earlier plan remains the recommendation.</p>
+<p><strong>When you buy Crossroads matters.</strong> During refinement the search tried one Crossroads ahead of Gold. That version scored 38.7% in just 62 games against its parent and did not advance. A late purchase has a different cost. With $4 you still buy Baron, and at $2 you can use a spare Buy that would otherwise go unused. The test adding Crossroads after Silver kept the two-Laboratory cap, so the advantage survives without buying more Laboratories.</p>
+<details><summary>Reproduce the blind search and follow-up tests</summary>
+<pre>export PY_OVERLORD_RECORD=0 PYTHONPATH=.
+python -m dominion.search --board boards/baron_crossroads.txt --blind \
+  --search-games 10000 --validation-pairs 1000 --seed 501 --workers 12 \
+  --no-spare-buys --output-dir .context/baron-blind
+python scripts/compare_baron_blind.py</pre>
+<p><a href="../../scripts/data/baron_blind_search.json">Search rounds and validation</a> · <a href="../../scripts/data/baron_blind.json">Independent comparisons and removal tests</a></p></details>
+</section>
+<h2>Which purchases qualify for coverage?</h2>
+<p>We also tested the recommended Baron and Crossroads plan on a separate 1,000 fresh shuffle pairs per card. It scored <strong>69.0% without Baron on the opposing side</strong> (1,380 wins), 58.05% against the version skipping Crossroads (1,161 wins), and 61.9% against the version skipping Laboratory (1,238 wins). No games tied or reached the turn limit. All three clear the tracker’s 50% lower-bound requirement after correcting for seven follow-up comparisons.</p>
+<h2>Earlier comparisons on this board</h2>
+<p>We carried the two-Baron plan over from an earlier kingdom and fixed its purchase order before testing the new board. Each row shows its share of 1,000 games, counting ties as half. Except where noted, replacement plans keep Gold and Laboratory ahead of the $4 cards, then Silver and up to two Crossroads.</p>
+
+<div class="scroll"><table><thead><tr><th scope="col">Opponent</th><th scope="col">Plan’s share</th><th scope="col">Approx. 95% interval</th></tr></thead>
+<tbody>
+<tr><th scope="row">Skip Baron, keep three Crossroads</th><td>70.5%</td><td>67.7%–73.3%</td></tr>
+<tr><th scope="row">Two Smithies</th><td>58.5%</td><td>55.5%–61.5%</td></tr>
+<tr><th scope="row">One Smithy, three Crossroads</th><td>56.0%</td><td>53.0%–59.0%</td></tr>
+<tr><th scope="row">Distant Lands before Laboratory</th><td>61.3%</td><td>58.4%–64.2%</td></tr>
+<tr><th scope="row">Distant Lands and one Smithy, no Laboratory</th><td>48.55%</td><td>45.5%–51.6%</td></tr>
+<tr><th scope="row">Keep both Barons, skip Crossroads</th><td>56.5%</td><td>54.0%–59.0%</td></tr>
+<tr><th scope="row">One Baron, three Crossroads</th><td>54.5%</td><td>51.7%–57.3%</td></tr>
+<tr><th scope="row">Three Barons, three Crossroads</th><td>48.4%</td><td>46.2%–50.6%</td></tr>
+<tr><th scope="row">Three Smithies and three Villages</th><td>73.0%</td><td>70.3%–75.7%</td></tr>
+<tr><th scope="row">Two Merchants</th><td>77.5%</td><td>75.0%–80.0%</td></tr></tbody></table></div><p>The two-Baron player bought at least one Baron in 991 of the 1,000 games against the version skipping Baron, and made multiple purchases in a turn in 817 of those games. Only Baron supplies the extra Buy. Skipping Crossroads also hurt.</p>
+<details><summary>Ten more alternatives · 500 games each</summary><p>Only the two-Baron Merchant plan buys Baron here. The late thresholds in the last row mean Duchy at three Provinces left and Estate at one.</p><div class="scroll"><table><thead><tr><th scope="col">Opponent</th><th scope="col">Plan’s share</th><th scope="col">Approx. 95% interval</th></tr></thead>
+<tbody>
+<tr><th scope="row">Two Distant Lands before Laboratory</th><td>64.6%</td><td>60.5%–68.7%</td></tr>
+<tr><th scope="row">Three Laboratories before Distant Lands</th><td>68.0%</td><td>64.0%–72.0%</td></tr>
+<tr><th scope="row">Laboratory, one Smithy, Distant Lands</th><td>57.6%</td><td>53.3%–61.9%</td></tr>
+<tr><th scope="row">Gardens with Crossroads and Copper</th><td>87.8%</td><td>85.1%–90.5%</td></tr>
+<tr><th scope="row">Two Smithies and money</th><td>59.4%</td><td>55.1%–63.7%</td></tr>
+<tr><th scope="row">Two Moats</th><td>85.0%</td><td>81.9%–88.1%</td></tr>
+<tr><th scope="row">One Vassal</th><td>71.0%</td><td>67.3%–74.7%</td></tr>
+<tr><th scope="row">Two Merchants and one Smithy</th><td>80.6%</td><td>77.1%–84.1%</td></tr>
+<tr><th scope="row">Two Barons, two Merchants, three Crossroads</th><td>55.4%</td><td>51.0%–59.8%</td></tr>
+<tr><th scope="row">Two Smithies, three Crossroads, later scoring</th><td>59.4%</td><td>55.1%–63.7%</td></tr></tbody></table></div></details><h2>Is there another way to win?</h2>
+<p><b>Yes. Distant Lands with one Smithy kept pace.</b> The two-Baron plan scored 48.55% against it in the first 1,000 games and 50.5% in a fresh 1,000 (approximate 95% interval 47.3%–53.7%). That is 49.5% across both sets. The removal test shows that Baron matters within the Laboratory plan. It cannot establish that every optimal strategy buys Baron.</p>
+<p>In the rematch a third Baron scored 50.4% against Distant Lands with Smithy and 50.1% against two Barons. Replacing Laboratory with Distant Lands and capping Crossroads at two scored 45.7% against Distant Lands with Smithy and 46.4% against the two-Baron Laboratory plan. Each matchup used 500 new seed pairs starting at 893000.</p>
+<h2>Why we changed the kingdom</h2>
+<p>The original search used Bureaucrat, Chancellor and Counting House in the slots now occupied by Distant Lands, Vassal and Merchant. The published board uses current editions only. Baron looked strong in a removal test, but the follow-up against Bureaucrat plus Smithy exposed a stronger opponent. All results below refer to that earlier kingdom.</p>
+<p>Each row gives the two-Baron plan’s share of 1,600 games against one alternative. A tie earns half a win. The first row removes Baron while leaving every other purchase priority unchanged.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Opponent</th><th scope="col">Plan’s share</th><th scope="col">Approx. 95% interval</th></tr></thead>
+<tbody>
+<tr><th scope="row">Skip Baron</th><td>69.9%</td><td>67.8%–72.1%</td></tr>
+<tr><th scope="row">Bureaucrat instead of Baron, two Crossroads</th><td>49.8%</td><td>47.4%–52.3%</td></tr>
+<tr><th scope="row">Two Smithies instead of Baron, two Crossroads</th><td>58.4%</td><td>56.0%–60.7%</td></tr>
+<tr><th scope="row">One Baron</th><td>57.6%</td><td>55.5%–59.6%</td></tr>
+<tr><th scope="row">Three Barons</th><td>50.9%</td><td>49.2%–52.5%</td></tr>
+<tr><th scope="row">Skip Crossroads</th><td>57.8%</td><td>55.7%–59.8%</td></tr>
+<tr><th scope="row">Three Barons and one Smithy</th><td>51.5%</td><td>49.9%–53.1%</td></tr>
+<tr><th scope="row">Two Crossroads</th><td>50.4%</td><td>49.6%–51.1%</td></tr>
+</tbody></table></div>
+<p>The recommended side bought Baron in 1,575 of the 1,600 omission games and bought multiple cards in one turn at least once in 1,315. Only Baron can provide that second Buy here. The second copy helped, while the third showed no clear advantage. Skipping Crossroads also hurt. The Bureaucrat comparison leaves open the possibility that a different plan can do just as well without Baron.</p>
+<h3>Can Bureaucrat replace Baron?</h3>
+<p>We tested buying both. Taking one Bureaucrat before two Barons scored 50.2% against the same purchase order skipping Baron and 51.6% against the recommended plan. Taking both Barons before Bureaucrat scored 45.2% and 47.4%, respectively. Each comparison used 1,000 games with up to two Crossroads on the mixed plan.</p>
+<p>The recommended plan and the one-Bureaucrat alternative averaged 55.0% and 54.3% against six shared opponents, with 500 games per matchup. The group included plain money, two Smithies, two Barons with two Smithies, and three Bureaucrat builds. The small average gap leaves the ranking uncertain.</p>
+<p>Two opponents held Baron below 50% in that screen. In 2,400 fresh games apiece, the Baron plan scored <b>48.9%</b> (46.9%–50.8%) against two Bureaucrats and <b>46.4%</b> (44.5%–48.4%) against one Bureaucrat plus one Smithy. Both used up to two Crossroads. These comparisons test whether a different $4 purchase can take Baron's place.</p>
+<h2>How the plan was chosen</h2>
+<p>The screen compared 72 purchase orders against three benchmarks, with 60 games per matchup. It included treasure-only play, Smithy and Village engines, Gardens, attacks, and early Baron purchases. A second round tested 33 variants against two benchmarks in 120 games per matchup. Identical opponents count as 50% without simulation. The two-Baron plan tied for the highest average at 55.4%. We chose it before validation because it required fewer terminal Actions than the other leaders.</p>
+<p>The first kingdom’s validation used 800 new seeds per matchup starting at 875000, each played in both seats. The current-edition retest reused the same seeds as the earlier Distant Lands board, with 500 pairs per main comparison from seed 890000 and 250 per additional opponent from 892000. Intervals use the standard error of the paired scores. They describe individual comparisons. The search tested fixed priority lists and a small range of endgame thresholds. A player who adapts to the opponent or uses different action timing could improve on these results.</p>
+<details><summary>Reproduce the comparisons</summary>
+<pre>export PYTHONPATH=. PY_OVERLORD_RECORD=0
+python scripts/search_baron.py final
+python scripts/search_baron.py alternatives
+python scripts/search_baron.py rematch
+
+# Historical first-edition comparisons only
+python scripts/search_baron.py screen --include-retired
+python scripts/search_baron.py refine --include-retired
+python scripts/search_baron.py validate --include-retired
+python scripts/search_baron.py combine --include-retired
+python scripts/search_baron.py challenge --include-retired
+python scripts/search_baron.py confirm --include-retired</pre>
+<p>See the <a href="../../scripts/search_baron.py">search script</a> for purchase orders and the <a href="../../scripts/data/baron_crossroads_validation.json">validation results</a> for exact shares and purchase counts.</p></details>
+</main></body></html>

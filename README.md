@@ -52,11 +52,25 @@ After the first two rounds the search keeps up to 14 contenders, reserving
 room for different builds and free-gain orders. It plays them against two
 leaders from the same search. Five decks advance to the finals.
 
-Adaptive refinement uses the results against those rivals to choose up to
-two different approaches. It tries up to eight changes head-to-head against
-their original decks. Up to two winners get a retest. The stronger one can
-also spawn two more variations. One version that beats the original on fresh
-shuffles can join the finals. All five original decks keep their seats.
+Adaptive refinement keeps the leader and chooses up to two more finalists.
+Decks with the same Kingdom purchases and planned free gains count once.
+Within two percentage points of the best remaining score, prefer the deck
+with the least overlap with its closest selected deck. Ties keep score order.
+The eight trials split 3/3/2 across three decks or 5/3 across two. Unused
+trials go to decks with more variations. Use `--two-parents` to replay the
+earlier selection and allocation. See the [comparison on three boards](reports/strategies/baron-crossroads-guide.html#parent-selection).
+
+Each change plays head-to-head against its original deck. Up to two winners
+get a retest. If a slot remains, the best complete result from 48% through
+50% gets one rematch. Only an outright first-round winner can generate two
+more variations. A deck must beat its original on fresh shuffles to join
+the finals. All five original decks keep their seats. Use `--strict-retests`
+to replay the previous rule. See the [near-tie experiment](reports/strategies/baron-crossroads-guide.html#near-ties).
+
+For simple decks with Silver and an extra Buy, refinement can spend up to two
+of those trials on Kingdom cards costing less than Silver. It puts them after
+Silver so they can use leftover coins. Use `--no-spare-buys` to replay the
+earlier search. See the [Baron and Crossroads comparison](reports/strategies/baron-crossroads-guide.html#spare-buys).
 
 The finalists face Big Money and one another on new shuffles. Half of each
 score comes from the average over all opponents and half from the average
@@ -393,6 +407,11 @@ by board, card, or landscape name.
 Each strategy links to every board that
 contains all of its referenced cards and landscapes, and each board links
 back to those compatible strategies.
+
+New kingdoms use current-edition cards unless the user explicitly requests
+retired cards. Historical boards remain available to reproduce past results.
+The coverage goal excludes retired cards. Clear **Hide retired cards** to
+inspect historical entries.
 
 The [Kingdom card rankings](reports/strategies/card-rankings.html) compare purchase
 recommendations with other cards at the same printed cost. Expand a card to see

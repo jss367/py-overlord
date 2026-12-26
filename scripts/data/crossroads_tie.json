@@ -1,0 +1,15 @@
+{
+  "parent": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2",
+  "child": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+  "first_seed": 5037950000,
+  "games": 2000,
+  "win_share": 0.5545,
+  "mean_margin": 1.335,
+  "ties": 0,
+  "capped": 0,
+  "status": "improved",
+  "interval": [
+    0.5371293307623717,
+    0.5718706692376283
+  ]
+}

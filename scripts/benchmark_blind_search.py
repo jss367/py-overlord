@@ -46,6 +46,7 @@ def train(root, method, workers, seed, games, pairs, *, cases=CASES):
             original_plans=method == "rivals",
             chained_draw=method in ("draw", "scoring"),
             scoring=method == "scoring",
+            spare_buys=False,  # Keep the historical scoring comparison isolated.
             fixed_refinement=method == "expanded",
             seed=seed + i,
             search_games=games,

@@ -90,7 +90,7 @@ def test_no_seat_without_a_complete_followup_win(monkeypatch, first):
 
     winner, report = adaptive.refine_finalists(None, [parent], [parent], play, 1, None)
     assert winner is None and report["advanced"] is None
-    assert stages == (["Explore"] if first == 0.5 else ["Explore", "Develop"])
+    assert stages == ["Explore", "Develop"]
     assert adaptive.refine_finalists(
         None, [parent], [parent, _candidate(2)], None, 1, None
     ) == (None, None)
@@ -190,3 +190,157 @@ def test_adaptive_seat_keeps_original_field_budget_and_independent_validation(
     assert "This variation won the final round" in page
     assert "Retest" in page
     assert "How the search refined" not in (tmp_path / "old/index.html").read_text()
+
+
+def test_spare_buy_can_win_a_seat_without_displacing_silver(tmp_path):
+    from dominion.analysis.challengers import _money
+
+    board = load_board("boards/baron_crossroads.txt")
+    parent = _money(board, "Laboratory", 2, False, support="Baron")
+    original = genome_signature(parent.player)
+    explored = []
+
+    def stage(name, matches, pairs):
+        if name == "Explore":
+            explored.extend(c.label for c, _ in matches)
+        return [
+            _match(0.75 if "3 Crossroads after Silver" in c.label else 0.4)
+            for c, _ in matches
+        ]
+
+    winner, _ = adaptive.refine_finalists(
+        board, [parent], [parent], stage, 10, random.Random(1)
+    )
+    assert len(explored) == 8
+    assert genome_signature(parent.player) == original
+    player = search.save_strategy_as_python(
+        winner.player, tmp_path / "spare.py", clean_for_publication=False
+    )
+    assert [r.card for r in player.action_priority] == [
+        "Laboratory",
+        "Crossroads",
+        "Baron",
+    ]
+    assert [r.card for r in player.free_gain_priority] == [
+        r.card for r in parent.player.free_gain_priority
+    ]
+    state, me = make_state(player, board.kingdom_cards + ["Province"])
+    crossroads, silver, baron = map(get_card, ("Crossroads", "Silver", "Baron"))
+    assert player.choose_gain(state, me, [crossroads, silver, baron]) is baron
+    assert player.choose_gain(state, me, [crossroads, silver]) is silver
+    assert player.choose_gain(state, me, [crossroads]) is crossroads
+    me.hand = [get_card("Crossroads") for _ in range(3)]
+    assert player.choose_gain(state, me, [crossroads]) is None
+
+    explored.clear()
+    adaptive.refine_finalists(
+        board, [parent], [parent], stage, 10, random.Random(1), spare_buys=False
+    )
+    assert not any("after Silver" in label for label in explored)
+
+
+def test_spare_support_requires_an_extra_buy_and_works_on_other_boards():
+    from dominion.analysis.challengers import _money
+
+    board = BoardConfig(
+        ["Market", "Smithy", "Moat", "Village", "Engineer", "University"]
+    )
+    for focus, expected in (("Market", ["Moat"]), ("Smithy", [])):
+        parent = _money(board, focus, 1, False)
+        proposals = adaptive._support_variants(board, parent, spare=True)
+        assert [c.player.gain_priority[-1].card for c in proposals] == expected
+
+
+@pytest.mark.parametrize(
+    "available, expected",
+    [
+        ((10, 10, 10), [3, 3, 2]),
+        ((1, 10, 10), [1, 5, 2]),
+        ((10, 10, 0), [5, 3, 0]),
+    ],
+)
+def test_three_parent_quotas_and_redistribution(monkeypatch, available, expected):
+    parents = [_candidate(i) for i in (1, 2, 3)]
+
+    def propose(board, parent, rng):
+        n = int(parent.label)
+        for i in range(available[n - 1]):
+            yield _candidate(n * 10 + i)
+
+    def play(name, matches, pairs):
+        assert name == "Explore"
+        assert [sum(p is parent for _, p in matches) for parent in parents] == expected
+        return [_match(0.4)] * len(matches)
+
+    monkeypatch.setattr(adaptive, "variants", propose)
+    winner, report = adaptive.refine_finalists(
+        BoardConfig([]), parents, parents, play, 2, random.Random(0)
+    )
+    assert winner is None and report["parents"] == ["1", "2", "3"]
+
+
+def test_near_ties_favor_distinct_kingdom_targets():
+    from dominion.analysis.blind_playoff import refinement_parents
+    from dominion.analysis.challengers import _money
+
+    board = load_board("boards/baron_crossroads.txt")
+    smithy = _money(board, "Smithy", 2, False)
+    similar = _money(board, "Smithy", 2, False, support="Distant Lands")
+    cap_change = _money(board, "Smithy", 1, True)
+    other = _money(board, "Baron", 2, False, support="Laboratory")
+    ranked = [(smithy, 0.5804), (similar, 0.5753), (cap_change, 0.574), (other, 0.5711)]
+    assert refinement_parents(ranked) == [smithy, other, similar]
+    assert refinement_parents(ranked[:-1] + [(other, 0.55)]) == [smithy, similar, other]
+    assert refinement_parents([]) == []
+
+
+@pytest.mark.parametrize(
+    "share, capped, enabled, retry",
+    [
+        (0.48, 0, True, True),
+        (0.479, 0, True, False),
+        (0.5, 1, True, False),
+        (0.5, 0, False, False),
+    ],
+)
+def test_only_best_complete_near_tie_can_earn_a_seat(
+    monkeypatch, share, capped, enabled, retry
+):
+    parent = _candidate(1)
+
+    def propose(board, root, rng):
+        assert root is parent
+        yield _candidate(2)
+        yield _candidate(3)
+
+    def play(name, matches, pairs):
+        if name == "Explore":
+            return [_match(share, capped), _match(0.47)]
+        assert [(c.label, p.label) for c, p in matches] == [("2", "1")]
+        return [_match(0.55)]
+
+    monkeypatch.setattr(adaptive, "variants", propose)
+    winner, report = adaptive.refine_finalists(
+        None, [parent], [parent], play, 2, None, near_ties=enabled
+    )
+    assert (winner is not None) == retry
+    assert report.get("near_tie") == ("2" if retry else None)
+    assert report["descendants"] == []
+
+
+def test_near_tie_fills_only_one_open_retest_slot(monkeypatch):
+    parent = _candidate(1)
+
+    def propose(board, root, rng):
+        if root is parent:
+            yield from map(_candidate, (2, 3, 4))
+
+    def play(name, matches, pairs):
+        if name == "Explore":
+            return [_match(0.49), _match(0.5), _match(0.6)]
+        assert [c.label for c, _ in matches] == ["4", "3"]
+        return [_match(0.5), _match(0.6)]
+
+    monkeypatch.setattr(adaptive, "variants", propose)
+    winner, report = adaptive.refine_finalists(None, [parent], [parent], play, 2, None)
+    assert winner.label == report["near_tie"] == "3"

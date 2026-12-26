@@ -12,7 +12,7 @@ import random
 from statistics import fmean
 
 from dominion.analysis.adaptive_refinement import refine_finalists
-from dominion.analysis.blind_playoff import select_with_rivals
+from dominion.analysis.blind_playoff import refinement_parents, select_with_rivals
 from dominion.analysis.challenge_matches import compare_control, play_matches, verdict
 from dominion.analysis.challengers import (
     Candidate,
@@ -76,6 +76,9 @@ class Search:
         original_plans=False,
         chained_draw=True,
         scoring=True,
+        spare_buys=True,
+        diverse_parents=True,
+        near_ties=True,
         fixed_refinement=False,
         search_games=None,
     ):
@@ -94,6 +97,9 @@ class Search:
         self.chained_draw = self.expanded and chained_draw
         self.adaptive = self.expanded and not fixed_refinement
         self.scoring = self.adaptive and self.chained_draw and scoring
+        self.spare_buys = self.scoring and spare_buys
+        self.diverse_parents = self.spare_buys and diverse_parents
+        self.near_ties = self.diverse_parents and near_ties
         self.refinement = None
         self.playoff = None
         self.budget = None
@@ -242,9 +248,12 @@ class Search:
 
         def adapt(parents):
             previous = [reference, *(c for c, _ in screened), *(c for c, _ in ranked)]
+            if not self.diverse_parents:
+                parents = parents[:2]
             extra, self.refinement = refine_finalists(
                 self.board, parents, previous, self.stage, self.pairs, self.rng,
-                scoring=self.scoring,
+                scoring=self.scoring, spare_buys=self.spare_buys,
+                near_ties=self.near_ties,
             )
             return extra
 
@@ -265,6 +274,7 @@ class Search:
                 self.stage,
                 self.pairs,
                 adapt=adapt if self.adaptive else None,
+                diverse=self.diverse_parents,
             )
             return winner
         survivors = diverse_leaders([c for c, _ in ranked], 10)
@@ -272,9 +282,9 @@ class Search:
         finalists = self.rank("Shortlist", survivors, reference, 6)[:count]
         field = [c for c, _ in finalists]
         if self.adaptive:
-            parents = diverse_leaders(
-                [c for c, score in finalists if not score.capped], 2
-            )
+            complete = [(c, score.share) for c, score in finalists if not score.capped]
+            parents = (refinement_parents(complete) if self.diverse_parents
+                       else diverse_leaders([c for c, _ in complete], 2))
             if (extra := adapt(parents)) is not None:
                 field.append(extra)
         final = self.rank("Final", field, reference, 12)
@@ -311,6 +321,9 @@ def run(
     original_plans=False,
     chained_draw=True,
     scoring=True,
+    spare_buys=True,
+    diverse_parents=True,
+    near_ties=True,
     fixed_refinement=False,
     search_games=None,
 ):
@@ -335,6 +348,9 @@ def run(
             original_plans=original_plans,
             chained_draw=chained_draw,
             scoring=scoring,
+            spare_buys=spare_buys,
+            diverse_parents=diverse_parents,
+            near_ties=near_ties,
             fixed_refinement=fixed_refinement,
             search_games=search_games,
         )
@@ -362,6 +378,9 @@ def run(
             expanded=search.expanded,
             chained_draw=search.chained_draw,
             scoring=search.scoring,
+            spare_buys=search.spare_buys,
+            diverse_parents=search.diverse_parents,
+            near_ties=search.near_ties,
             adaptive=search.adaptive,
             refinement=search.refinement,
             playoff=search.playoff,
@@ -481,6 +500,18 @@ def main():
         help="Replay refinement before testing extra purchases and Province upgrades",
     )
     parser.add_argument(
+        "--no-spare-buys", action="store_false", dest="spare_buys",
+        help="Replay refinement before trying cheap support after Silver",
+    )
+    parser.add_argument(
+        "--strict-retests", action="store_false", dest="near_ties",
+        help="Replay refinement that retests only outright winners",
+    )
+    parser.add_argument(
+        "--two-parents", action="store_false", dest="diverse_parents",
+        help="Replay the previous two-parent refinement and 5/3 trial split",
+    )
+    parser.add_argument(
         "--search-games",
         type=int,
         help="Fixed blind selection budget in games, overriding --pairs",
@@ -499,6 +530,9 @@ def main():
         + ("original-" if args.original_plans else "")
         + ("" if args.chained_draw else "previous-")
         + ("" if args.scoring else "no-scoring-")
+        + ("" if args.spare_buys else "no-spare-")
+        + ("" if args.diverse_parents else "two-parents-")
+        + ("" if args.near_ties else "strict-")
         + ("fixed-" if args.fixed_refinement else "")
         + f"seed-{args.seed}"
     )
@@ -516,6 +550,9 @@ def main():
         original_plans=args.original_plans,
         chained_draw=args.chained_draw,
         scoring=args.scoring,
+        spare_buys=args.spare_buys,
+        diverse_parents=args.diverse_parents,
+        near_ties=args.near_ties,
         fixed_refinement=args.fixed_refinement,
         search_games=args.search_games,
     )

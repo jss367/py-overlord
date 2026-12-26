@@ -129,10 +129,14 @@ def test_blind_search_cannot_touch_library_and_spends_exact_budget(
     assert record["pairs"] is None
     assert "skipped the strategy library" in (tmp_path / "index.html").read_text()
     assert seeds.pop(record["validation_seed"]) == [100]
-    # Tied probes cannot trigger the second adaptive round.
-    assert len(seeds) == (5 if classic else 6)
+    # Tied probes get one fresh rematch but cannot advance on another tie.
+    assert len(seeds) == (5 if classic else 7)
     if not classic:
         assert record["stages"][3]["stage"] == "Explore"
+        rematch = record["stages"][4]
+        assert rematch["stage"] == "Develop"
+        assert len(rematch["matches"]) == 1
+        assert rematch["matches"][0]["left"] == record["refinement"]["near_tie"]
         assert record["refinement"]["advanced"] is None
     assert sum(sum(group) for group in seeds.values()) * 2 == budget
     assert all(max(group) - min(group) <= 1 for group in seeds.values())
