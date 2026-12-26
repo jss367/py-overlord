@@ -176,6 +176,9 @@ battle_logs/*
 # /optimal_strategy_logs
 /reports/*
 !/reports/index.html
+!/reports/cards/
+!/reports/cards/*.html
+!/reports/cards/cards.css
 !/reports/boards/
 !/reports/boards/**
 !/reports/strategies/

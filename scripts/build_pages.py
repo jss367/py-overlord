@@ -22,9 +22,9 @@ def build(output: Path, revision: str = "HEAD") -> int:
     pages = {
         f
         for f in files
-        if f == "reports/index.html"
+        if f in {"reports/index.html", "reports/cards/cards.css"}
         or (
-            f.startswith(("reports/boards/", "reports/strategies/"))
+            f.startswith(("reports/boards/", "reports/strategies/", "reports/cards/"))
             and f.endswith(".html")
         )
     }

@@ -45,3 +45,7 @@ def board_page_path(path: Path, *, boards_root: Path = Path("boards")) -> Path:
 
     filename = strategy_slug(board_display_name(relative)) + ".html"
     return relative.parent / filename
+
+
+def card_filename(name: str) -> str:
+    return strategy_slug(name.replace("'", "")) + ".html"

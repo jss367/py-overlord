@@ -6,6 +6,7 @@ from html import escape
 from math import sqrt
 
 from dominion.cards.registry import get_card
+from dominion.reporting.strategy_links import card_filename
 from dominion.reporting.card_metadata import _card_expansion
 from dominion.reporting.optimal_coverage import STUDIES, REMOVALS, kingdom_cards
 from dominion.reporting.strategy_pages import _page_shell
@@ -42,7 +43,7 @@ def random_report(results, total, failures=()):
     )
 
 
-def catalog_report(available):
+def catalog_report(available, *, card_links=False):
     kingdom = kingdom_cards()
     boards = [
         (s.board, s.guide, available[s.board] & kingdom, s.purchases)
@@ -55,6 +56,7 @@ def catalog_report(available):
     the card. The kingdoms were hand-picked, sometimes to favor a particular card.
     Shared piles count each member, even if it rarely becomes available.
     See <a href="optimal-strategy-coverage.html">coverage</a> for removal tests.</p>""",
+        card_links=card_links,
     )
 
 
@@ -92,7 +94,7 @@ def interval(k, n):
     return max(0, (center - span) / (n + z * z)), min(1, (center + span) / (n + z * z))
 
 
-def render(boards, intro, random=False):
+def render(boards, intro, random=False, *, card_links=False):
     ranked = sorted(
         scores(boards), key=lambda r: (r[-1] is None, -(r[-1] or 0), -len(r[1]), r[0])
     )
@@ -110,7 +112,7 @@ def render(boards, intro, random=False):
         )
         prices.add((price(name), cost))
         low, high = interval(k, n)
-        links = []
+        links = [f'<a href="../cards/{card_filename(name)}">Card details and experiments</a>'] if card_links else []
         for board, href, chosen in entries:
             test = REMOVALS.get((board, name))
             note = "Selected" if chosen else "Skipped"

@@ -1,0 +1,2485 @@
+{
+  "cards": {
+    "Abundance": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 33,
+      "Random selected": 0
+    },
+    "Acting Troupe": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 31,
+      "Random selected": 0
+    },
+    "Advisor": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 1
+    },
+    "Alley": {
+      "Debt": 7,
+      "Debt selected": 6,
+      "Random": 35,
+      "Random selected": 20
+    },
+    "Altar": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 32,
+      "Random selected": 1
+    },
+    "Amulet": {
+      "Debt": 7,
+      "Debt selected": 0,
+      "Random": 28,
+      "Random selected": 0
+    },
+    "Animal Fair": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 40,
+      "Random selected": 6
+    },
+    "Anvil": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 30,
+      "Random selected": 0
+    },
+    "Apprentice": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 0
+    },
+    "Archive": {
+      "Debt": 5,
+      "Debt selected": 2,
+      "Random": 30,
+      "Random selected": 9
+    },
+    "Aristocrat": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 40,
+      "Random selected": 0
+    },
+    "Armory": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 0
+    },
+    "Artificer": {
+      "Debt": 1,
+      "Debt selected": 0,
+      "Random": 34,
+      "Random selected": 4
+    },
+    "Artisan": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 38,
+      "Random selected": 1
+    },
+    "Artist": {
+      "Debt": 32,
+      "Debt selected": 0
+    },
+    "Astrolabe": {
+      "Debt": 7,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 3
+    },
+    "Baker": {
+      "Debt": 3,
+      "Debt selected": 2,
+      "Random": 31,
+      "Random selected": 20
+    },
+    "Band of Misfits": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 29,
+      "Random selected": 2
+    },
+    "Bandit": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 44,
+      "Random selected": 11
+    },
+    "Bandit Camp": {
+      "Debt": 8,
+      "Debt selected": 0,
+      "Random": 36,
+      "Random selected": 8
+    },
+    "Bank": {
+      "Debt": 1,
+      "Debt selected": 0,
+      "Random": 33,
+      "Random selected": 1
+    },
+    "Barbarian": {
+      "Debt": 5,
+      "Debt selected": 5,
+      "Random": 36,
+      "Random selected": 27
+    },
+    "Bard": {
+      "Debt": 6,
+      "Debt selected": 1,
+      "Random": 41,
+      "Random selected": 7
+    },
+    "Barge": {
+      "Debt": 3,
+      "Debt selected": 1,
+      "Random": 23,
+      "Random selected": 8
+    },
+    "Baron": {
+      "Debt": 9,
+      "Debt selected": 3,
+      "Random": 26,
+      "Random selected": 1
+    },
+    "Bazaar": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 38,
+      "Random selected": 8
+    },
+    "Beggar": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 37,
+      "Random selected": 3
+    },
+    "Berserker": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 32,
+      "Random selected": 5
+    },
+    "Bishop": {
+      "Debt": 5,
+      "Debt selected": 2,
+      "Random": 34,
+      "Random selected": 17
+    },
+    "Black Cat": {
+      "Random": 28,
+      "Random selected": 19
+    },
+    "Blessed Village": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 42,
+      "Random selected": 2
+    },
+    "Blockade": {
+      "Debt": 6,
+      "Debt selected": 1,
+      "Random": 40,
+      "Random selected": 4
+    },
+    "Border Guard": {
+      "Debt": 7,
+      "Debt selected": 0,
+      "Random": 34,
+      "Random selected": 0
+    },
+    "Border Village": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 38,
+      "Random selected": 1
+    },
+    "Bounty Hunter": {
+      "Debt": 2,
+      "Debt selected": 2,
+      "Random": 39,
+      "Random selected": 27
+    },
+    "Bridge": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 34,
+      "Random selected": 4
+    },
+    "Bridge Troll": {
+      "Debt": 4,
+      "Debt selected": 3,
+      "Random": 37,
+      "Random selected": 12
+    },
+    "Bureaucrat": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 28,
+      "Random selected": 3
+    },
+    "Buried Treasure": {
+      "Debt": 4,
+      "Debt selected": 2,
+      "Random": 41,
+      "Random selected": 25
+    },
+    "Butcher": {
+      "Debt": 3,
+      "Debt selected": 1,
+      "Random": 34,
+      "Random selected": 19
+    },
+    "Cabin Boy": {
+      "Debt": 5,
+      "Debt selected": 2,
+      "Random": 30,
+      "Random selected": 12
+    },
+    "Cage": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 42,
+      "Random selected": 0
+    },
+    "Camel Train": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 34,
+      "Random selected": 4
+    },
+    "Candlestick Maker": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 25,
+      "Random selected": 2
+    },
+    "Capital": {
+      "Debt": 1,
+      "Debt selected": 0,
+      "Random": 39,
+      "Random selected": 3
+    },
+    "Capital City": {
+      "Debt": 4,
+      "Debt selected": 2,
+      "Random": 29,
+      "Random selected": 2
+    },
+    "Captain": {
+      "Debt": 5,
+      "Debt selected": 1,
+      "Random": 36,
+      "Random selected": 4
+    },
+    "Caravan": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 30,
+      "Random selected": 4
+    },
+    "Caravan Guard": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 27,
+      "Random selected": 1
+    },
+    "Cardinal": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 28,
+      "Random selected": 2
+    },
+    "Cargo Ship": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 32,
+      "Random selected": 8
+    },
+    "Carnival": {
+      "Debt": 6,
+      "Debt selected": 1,
+      "Random": 41,
+      "Random selected": 5
+    },
+    "Carpenter": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 44,
+      "Random selected": 0
+    },
+    "Cartographer": {
+      "Debt": 1,
+      "Debt selected": 0,
+      "Random": 25,
+      "Random selected": 0
+    },
+    "Catacombs": {
+      "Debt": 11,
+      "Debt selected": 4,
+      "Random": 30,
+      "Random selected": 4
+    },
+    "Cauldron": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 26,
+      "Random selected": 5
+    },
+    "Cavalry": {
+      "Debt": 1,
+      "Debt selected": 0,
+      "Random": 34,
+      "Random selected": 0
+    },
+    "Cellar": {
+      "Debt": 8,
+      "Debt selected": 0,
+      "Random": 32,
+      "Random selected": 0
+    },
+    "Change": {
+      "Debt": 4,
+      "Debt selected": 2,
+      "Random": 33,
+      "Random selected": 15
+    },
+    "Changeling": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 33,
+      "Random selected": 0
+    },
+    "Chapel": {
+      "Debt": 8,
+      "Debt selected": 0,
+      "Random": 41,
+      "Random selected": 1,
+      "screens": {
+        "Play Chapel only when a card in hand meets the plan\u2019s trash rules.": {
+          "Random": {
+            "boards": 1,
+            "high": 1,
+            "low": 0,
+            "score": 0.875,
+            "status": "Preliminary"
+          }
+        }
+      },
+      "targeted": {
+        "alternative": 0.21921875,
+        "bought": 6400,
+        "games": 6400,
+        "omission": 0.344375,
+        "runs": 32
+      }
+    },
+    "Chariot Race": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 38,
+      "Random selected": 2
+    },
+    "Charlatan": {
+      "Debt": 4,
+      "Debt selected": 1,
+      "Random": 40,
+      "Random selected": 32
+    },
+    "Charm": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 31,
+      "Random selected": 0
+    },
+    "Church": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 30,
+      "Random selected": 0
+    },
+    "City": {
+      "Debt": 7,
+      "Debt selected": 0,
+      "Random": 34,
+      "Random selected": 0
+    },
+    "City Quarter": {
+      "Debt": 32,
+      "Debt selected": 0,
+      "targeted": {
+        "alternative": 0.016875,
+        "bought": 6400,
+        "games": 6400,
+        "omission": 0.06328125,
+        "runs": 32
+      }
+    },
+    "Clerk": {
+      "Debt": 5,
+      "Debt selected": 4,
+      "Random": 24,
+      "Random selected": 16
+    },
+    "Cobbler": {
+      "Debt": 1,
+      "Debt selected": 0,
+      "Random": 31,
+      "Random selected": 0
+    },
+    "Coin of the Realm": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 33,
+      "Random selected": 0
+    },
+    "Collection": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 33,
+      "Random selected": 6
+    },
+    "Conclave": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 0
+    },
+    "Conspirator": {
+      "Debt": 9,
+      "Debt selected": 1,
+      "Random": 36,
+      "Random selected": 0
+    },
+    "Corsair": {
+      "Debt": 6,
+      "Debt selected": 3,
+      "Random": 32,
+      "Random selected": 22
+    },
+    "Council Room": {
+      "Debt": 7,
+      "Debt selected": 2,
+      "Random": 33,
+      "Random selected": 10
+    },
+    "Count": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 27,
+      "Random selected": 0
+    },
+    "Counterfeit": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 40,
+      "Random selected": 3
+    },
+    "Courier": {
+      "Debt": 5,
+      "Debt selected": 2,
+      "Random": 30,
+      "Random selected": 14
+    },
+    "Courtier": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 30,
+      "Random selected": 7
+    },
+    "Courtyard": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 40,
+      "Random selected": 0
+    },
+    "Coven": {
+      "Debt": 2,
+      "Debt selected": 1,
+      "Random": 34,
+      "Random selected": 27
+    },
+    "Craftsman": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 31,
+      "Random selected": 0
+    },
+    "Crew": {
+      "Debt": 3,
+      "Debt selected": 1,
+      "Random": 29,
+      "Random selected": 15
+    },
+    "Crossroads": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 0
+    },
+    "Crown": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 36,
+      "Random selected": 1
+    },
+    "Crucible": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 30,
+      "Random selected": 0
+    },
+    "Crypt": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 29,
+      "Random selected": 0
+    },
+    "Crystal Ball": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 31,
+      "Random selected": 1
+    },
+    "Cultist": {
+      "Debt": 8,
+      "Debt selected": 5,
+      "Random": 31,
+      "Random selected": 15
+    },
+    "Cursed Village": {
+      "Debt": 3,
+      "Debt selected": 1,
+      "Random": 38,
+      "Random selected": 1
+    },
+    "Cutpurse": {
+      "Debt": 6,
+      "Debt selected": 1,
+      "Random": 37,
+      "Random selected": 10
+    },
+    "Cutthroat": {
+      "Debt": 5,
+      "Debt selected": 1,
+      "Random": 34,
+      "Random selected": 9
+    },
+    "Daimyo": {
+      "Debt": 32,
+      "Debt selected": 1,
+      "targeted": {
+        "alternative": 0.19984375000000001,
+        "bought": 6266,
+        "games": 6400,
+        "omission": 0.32609375,
+        "runs": 32
+      }
+    },
+    "Death Cart": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 36,
+      "Random selected": 0
+    },
+    "Den of Sin": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 40,
+      "Random selected": 0
+    },
+    "Destrier": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 32,
+      "Random selected": 4
+    },
+    "Develop": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 37,
+      "Random selected": 0
+    },
+    "Devil's Workshop": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 29,
+      "Random selected": 0
+    },
+    "Diplomat": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 34,
+      "Random selected": 0
+    },
+    "Dismantle": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 31,
+      "Random selected": 0
+    },
+    "Displace": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 0
+    },
+    "Distant Lands": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 33,
+      "Random selected": 9
+    },
+    "Druid": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 32,
+      "Random selected": 0
+    },
+    "Ducat": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 40,
+      "Random selected": 0
+    },
+    "Duke": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 0
+    },
+    "Dungeon": {
+      "Debt": 5,
+      "Debt selected": 1,
+      "Random": 35,
+      "Random selected": 20
+    },
+    "Duplicate": {
+      "Debt": 7,
+      "Debt selected": 0,
+      "Random": 34,
+      "Random selected": 1
+    },
+    "Enchantress": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 2
+    },
+    "Engineer": {
+      "Debt": 32,
+      "Debt selected": 0
+    },
+    "Enlarge": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 27,
+      "Random selected": 0
+    },
+    "Envoy": {
+      "Debt": 1,
+      "Debt selected": 0,
+      "Random": 29,
+      "Random selected": 20
+    },
+    "Exorcist": {
+      "Debt": 9,
+      "Debt selected": 0,
+      "Random": 31,
+      "Random selected": 0
+    },
+    "Expand": {
+      "Debt": 7,
+      "Debt selected": 1,
+      "Random": 39,
+      "Random selected": 1
+    },
+    "Experiment": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 27,
+      "Random selected": 0
+    },
+    "Fairgrounds": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 31,
+      "Random selected": 0
+    },
+    "Faithful Hound": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 27,
+      "Random selected": 0
+    },
+    "Falconer": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 27,
+      "Random selected": 2
+    },
+    "Farm": {
+      "Debt": 4,
+      "Debt selected": 1,
+      "Random": 38,
+      "Random selected": 3
+    },
+    "Farmers' Market": {
+      "Debt": 6,
+      "Debt selected": 2,
+      "Random": 27,
+      "Random selected": 4
+    },
+    "Farmhands": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 41,
+      "Random selected": 1
+    },
+    "Farmland": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 37,
+      "Random selected": 0
+    },
+    "Farrier": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 28,
+      "Random selected": 0
+    },
+    "Feodum": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 28,
+      "Random selected": 0
+    },
+    "Festival": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 41,
+      "Random selected": 3
+    },
+    "Figurine": {
+      "Debt": 7,
+      "Debt selected": 1,
+      "Random": 42,
+      "Random selected": 6
+    },
+    "First Mate": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 30,
+      "Random selected": 0
+    },
+    "Fisherman": {
+      "Debt": 5,
+      "Debt selected": 1,
+      "Random": 35,
+      "Random selected": 8
+    },
+    "Fishing Village": {
+      "Debt": 6,
+      "Debt selected": 2,
+      "Random": 40,
+      "Random selected": 7
+    },
+    "Fishmonger": {
+      "Debt": 4,
+      "Debt selected": 1,
+      "Random": 36,
+      "Random selected": 15
+    },
+    "Flag Bearer": {
+      "Debt": 6,
+      "Debt selected": 6,
+      "Random": 45,
+      "Random selected": 41
+    },
+    "Flagship": {
+      "Debt": 7,
+      "Debt selected": 2,
+      "Random": 37,
+      "Random selected": 14
+    },
+    "Fool's Gold": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 47,
+      "Random selected": 1
+    },
+    "Footpad": {
+      "Debt": 10,
+      "Debt selected": 5,
+      "Random": 42,
+      "Random selected": 30
+    },
+    "Forager": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 33,
+      "Random selected": 0
+    },
+    "Forge": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 34,
+      "Random selected": 2
+    },
+    "Fortress": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 0
+    },
+    "Fortune Hunter": {
+      "Debt": 5,
+      "Debt selected": 2,
+      "Random": 48,
+      "Random selected": 17
+    },
+    "Forum": {
+      "Debt": 3,
+      "Debt selected": 1,
+      "Random": 36,
+      "Random selected": 17
+    },
+    "Frigate": {
+      "Debt": 3,
+      "Debt selected": 2,
+      "Random": 42,
+      "Random selected": 12
+    },
+    "Galleria": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 42,
+      "Random selected": 5
+    },
+    "Gardens": {
+      "Debt": 1,
+      "Debt selected": 0,
+      "Random": 30,
+      "Random selected": 1
+    },
+    "Gatekeeper": {
+      "Debt": 4,
+      "Debt selected": 1,
+      "Random": 25,
+      "Random selected": 9
+    },
+    "Gear": {
+      "Debt": 5,
+      "Debt selected": 2,
+      "Random": 39,
+      "Random selected": 10
+    },
+    "Ghost Town": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 38,
+      "Random selected": 0
+    },
+    "Giant": {
+      "Debt": 3,
+      "Debt selected": 2,
+      "Random": 37,
+      "Random selected": 19
+    },
+    "Goatherd": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 0
+    },
+    "Gold Mine": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 43,
+      "Random selected": 0
+    },
+    "Gondola": {
+      "Debt": 1,
+      "Debt selected": 0,
+      "Random": 39,
+      "Random selected": 0
+    },
+    "Governor": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 32,
+      "Random selected": 0
+    },
+    "Grand Market": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 7
+    },
+    "Graverobber": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 25,
+      "Random selected": 0
+    },
+    "Groom": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 31,
+      "Random selected": 5
+    },
+    "Grotto": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 37,
+      "Random selected": 0
+    },
+    "Groundskeeper": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 37,
+      "Random selected": 0
+    },
+    "Guard Dog": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 30,
+      "Random selected": 0
+    },
+    "Guardian": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 26,
+      "Random selected": 0
+    },
+    "Guide": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 37,
+      "Random selected": 0
+    },
+    "Haggler": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 40,
+      "Random selected": 3,
+      "targeted": {
+        "alternative": 0.42671875,
+        "bought": 5570,
+        "games": 6400,
+        "omission": 0.558515625,
+        "runs": 32
+      }
+    },
+    "Hamlet": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 38,
+      "Random selected": 0
+    },
+    "Harbinger": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 32,
+      "Random selected": 0
+    },
+    "Harbor Village": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 36,
+      "Random selected": 1
+    },
+    "Haunted Woods": {
+      "Debt": 4,
+      "Debt selected": 1,
+      "Random": 41,
+      "Random selected": 20
+    },
+    "Haven": {
+      "Debt": 1,
+      "Debt selected": 0,
+      "Random": 25,
+      "Random selected": 1
+    },
+    "Herald": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 37,
+      "Random selected": 0
+    },
+    "Herbalist": {
+      "Debt": 1,
+      "Debt selected": 0,
+      "Random": 25,
+      "Random selected": 1
+    },
+    "Hermit": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 34,
+      "Random selected": 2
+    },
+    "Hideout": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 31,
+      "Random selected": 0
+    },
+    "Highway": {
+      "Debt": 7,
+      "Debt selected": 0,
+      "Random": 38,
+      "Random selected": 1,
+      "targeted": {
+        "alternative": 0.39390625,
+        "bought": 5182,
+        "games": 6400,
+        "omission": 0.484375,
+        "runs": 32
+      }
+    },
+    "Highwayman": {
+      "Debt": 9,
+      "Debt selected": 9,
+      "Random": 42,
+      "Random selected": 40
+    },
+    "Hireling": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 3
+    },
+    "Hoard": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 33,
+      "Random selected": 2
+    },
+    "Horn of Plenty": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 25,
+      "Random selected": 0
+    },
+    "Hostelry": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 33,
+      "Random selected": 0
+    },
+    "Hunter": {
+      "Debt": 3,
+      "Debt selected": 1,
+      "Random": 34,
+      "Random selected": 5
+    },
+    "Hunting Grounds": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 42,
+      "Random selected": 2
+    },
+    "Hunting Lodge": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 41,
+      "Random selected": 1
+    },
+    "Hunting Party": {
+      "Debt": 5,
+      "Debt selected": 1,
+      "Random": 29,
+      "Random selected": 6
+    },
+    "Idol": {
+      "Debt": 5,
+      "Debt selected": 2,
+      "Random": 39,
+      "Random selected": 18
+    },
+    "Imperial Envoy": {
+      "Debt": 4,
+      "Debt selected": 2,
+      "Random": 45,
+      "Random selected": 11
+    },
+    "Improve": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 31,
+      "Random selected": 0
+    },
+    "Infirmary": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 31,
+      "Random selected": 2
+    },
+    "Inn": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 45,
+      "Random selected": 5
+    },
+    "Innkeeper": {
+      "Debt": 6,
+      "Debt selected": 1,
+      "Random": 42,
+      "Random selected": 2
+    },
+    "Inventor": {
+      "Debt": 6,
+      "Debt selected": 1,
+      "Random": 34,
+      "Random selected": 2
+    },
+    "Investment": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 43,
+      "Random selected": 4
+    },
+    "Ironmonger": {
+      "Debt": 7,
+      "Debt selected": 0,
+      "Random": 38,
+      "Random selected": 9
+    },
+    "Ironworks": {
+      "Debt": 8,
+      "Debt selected": 0,
+      "Random": 38,
+      "Random selected": 2
+    },
+    "Island": {
+      "Debt": 3,
+      "Debt selected": 2,
+      "Random": 32,
+      "Random selected": 5
+    },
+    "Jack of All Trades": {
+      "Debt": 3,
+      "Debt selected": 2,
+      "Random": 31,
+      "Random selected": 13
+    },
+    "Jester": {
+      "Debt": 7,
+      "Debt selected": 0,
+      "Random": 27,
+      "Random selected": 1
+    },
+    "Jewelled Egg": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 43,
+      "Random selected": 0
+    },
+    "Journeyman": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 34,
+      "Random selected": 12
+    },
+    "Joust": {
+      "Debt": 7,
+      "Debt selected": 0,
+      "Random": 30,
+      "Random selected": 9
+    },
+    "Junk Dealer": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 32,
+      "Random selected": 4
+    },
+    "Kiln": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 44,
+      "Random selected": 4
+    },
+    "King's Cache": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 25,
+      "Random selected": 1
+    },
+    "King's Court": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 37,
+      "Random selected": 2,
+      "screens": {
+        "Buy two copies of a promising Action before buying King\u2019s Court.": {
+          "Random": {
+            "boards": 1,
+            "high": 1,
+            "low": 0,
+            "score": 0.3333333333333333,
+            "status": "Preliminary"
+          }
+        }
+      },
+      "targeted": {
+        "alternative": 0.273671875,
+        "bought": 5190,
+        "games": 6400,
+        "omission": 0.42125,
+        "runs": 32
+      }
+    },
+    "Laboratory": {
+      "Debt": 3,
+      "Debt selected": 1,
+      "Random": 32,
+      "Random selected": 3
+    },
+    "Lackeys": {
+      "Debt": 7,
+      "Debt selected": 0,
+      "Random": 26,
+      "Random selected": 5
+    },
+    "Landing Party": {
+      "Debt": 6,
+      "Debt selected": 6,
+      "Random": 39,
+      "Random selected": 32
+    },
+    "Legionary": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 33,
+      "Random selected": 10
+    },
+    "Leprechaun": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 39,
+      "Random selected": 0
+    },
+    "Library": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 48,
+      "Random selected": 11
+    },
+    "Lighthouse": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 33,
+      "Random selected": 3
+    },
+    "Litter": {
+      "Debt": 8,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 3
+    },
+    "Livery": {
+      "Debt": 6,
+      "Debt selected": 2,
+      "Random": 37,
+      "Random selected": 5
+    },
+    "Longship": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 29,
+      "Random selected": 2
+    },
+    "Lookout": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 30,
+      "Random selected": 0
+    },
+    "Lost City": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 46,
+      "Random selected": 5
+    },
+    "Lurker": {
+      "Debt": 7,
+      "Debt selected": 0,
+      "Random": 29,
+      "Random selected": 0
+    },
+    "Magnate": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 48,
+      "Random selected": 5
+    },
+    "Magpie": {
+      "Debt": 4,
+      "Debt selected": 2,
+      "Random": 39,
+      "Random selected": 17
+    },
+    "Mapmaker": {
+      "Debt": 7,
+      "Debt selected": 3,
+      "Random": 32,
+      "Random selected": 19
+    },
+    "Marauder": {
+      "Debt": 3,
+      "Debt selected": 3,
+      "Random": 27,
+      "Random selected": 16
+    },
+    "Marchland": {
+      "Debt": 4,
+      "Debt selected": 1,
+      "Random": 35,
+      "Random selected": 3
+    },
+    "Margrave": {
+      "Debt": 5,
+      "Debt selected": 5,
+      "Random": 42,
+      "Random selected": 28
+    },
+    "Market": {
+      "Debt": 6,
+      "Debt selected": 2,
+      "Random": 30,
+      "Random selected": 4
+    },
+    "Market Square": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 34,
+      "Random selected": 0
+    },
+    "Maroon": {
+      "Debt": 7,
+      "Debt selected": 0,
+      "Random": 29,
+      "Random selected": 1
+    },
+    "Marquis": {
+      "Debt": 5,
+      "Debt selected": 2,
+      "Random": 40,
+      "Random selected": 6
+    },
+    "Masquerade": {
+      "Debt": 5,
+      "Debt selected": 1,
+      "Random": 49,
+      "Random selected": 10
+    },
+    "Mastermind": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 46,
+      "Random selected": 0,
+      "targeted": {
+        "alternative": 0.34171875,
+        "bought": 4320,
+        "games": 6400,
+        "omission": 0.38703125,
+        "runs": 32
+      }
+    },
+    "Menagerie": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 52,
+      "Random selected": 0
+    },
+    "Merchant": {
+      "Debt": 7,
+      "Debt selected": 0,
+      "Random": 28,
+      "Random selected": 0
+    },
+    "Merchant Camp": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 0
+    },
+    "Merchant Guild": {
+      "Random": 36,
+      "Random selected": 7
+    },
+    "Merchant Ship": {
+      "Debt": 4,
+      "Debt selected": 2,
+      "Random": 34,
+      "Random selected": 10
+    },
+    "Messenger": {
+      "Debt": 7,
+      "Debt selected": 1,
+      "Random": 41,
+      "Random selected": 1
+    },
+    "Militia": {
+      "Debt": 4,
+      "Debt selected": 4,
+      "Random": 44,
+      "Random selected": 15
+    },
+    "Mill": {
+      "Debt": 8,
+      "Debt selected": 3,
+      "Random": 35,
+      "Random selected": 20
+    },
+    "Mine": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 34,
+      "Random selected": 0
+    },
+    "Mining Road": {
+      "Debt": 6,
+      "Debt selected": 1,
+      "Random": 42,
+      "Random selected": 10
+    },
+    "Mining Village": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 36,
+      "Random selected": 1
+    },
+    "Minion": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 33,
+      "Random selected": 3
+    },
+    "Mint": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 33,
+      "Random selected": 0
+    },
+    "Miser": {
+      "Debt": 1,
+      "Debt selected": 0,
+      "Random": 27,
+      "Random selected": 0
+    },
+    "Moat": {
+      "Debt": 4,
+      "Debt selected": 1,
+      "Random": 29,
+      "Random selected": 2
+    },
+    "Modify": {
+      "Debt": 8,
+      "Debt selected": 0,
+      "Random": 34,
+      "Random selected": 0
+    },
+    "Monastery": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 41,
+      "Random selected": 0
+    },
+    "Moneylender": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 30,
+      "Random selected": 1
+    },
+    "Monkey": {
+      "Debt": 7,
+      "Debt selected": 0,
+      "Random": 28,
+      "Random selected": 0
+    },
+    "Monument": {
+      "Debt": 4,
+      "Debt selected": 2,
+      "Random": 27,
+      "Random selected": 16
+    },
+    "Mountain Village": {
+      "Debt": 4,
+      "Debt selected": 1,
+      "Random": 21,
+      "Random selected": 3
+    },
+    "Mystic": {
+      "Debt": 5,
+      "Debt selected": 2,
+      "Random": 37,
+      "Random selected": 5
+    },
+    "Native Village": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 42,
+      "Random selected": 0
+    },
+    "Necromancer": {
+      "Debt": 1,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 0
+    },
+    "Night Watchman": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 52,
+      "Random selected": 0
+    },
+    "Ninja": {
+      "Debt": 1,
+      "Debt selected": 1,
+      "Random": 30,
+      "Random selected": 28
+    },
+    "Nobles": {
+      "Debt": 3,
+      "Debt selected": 1,
+      "Random": 25,
+      "Random selected": 4
+    },
+    "Nomads": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 29,
+      "Random selected": 0
+    },
+    "Oasis": {
+      "Debt": 2,
+      "Debt selected": 1,
+      "Random": 35,
+      "Random selected": 0
+    },
+    "Old Witch": {
+      "Debt": 6,
+      "Debt selected": 5,
+      "Random": 28,
+      "Random selected": 26
+    },
+    "Outpost": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 26,
+      "Random selected": 0
+    },
+    "Overlord": {
+      "Debt": 32,
+      "Debt selected": 11
+    },
+    "Paddock": {
+      "Debt": 8,
+      "Debt selected": 3,
+      "Random": 33,
+      "Random selected": 6
+    },
+    "Page": {
+      "Debt": 5,
+      "Debt selected": 1,
+      "Random": 33,
+      "Random selected": 1
+    },
+    "Patrol": {
+      "Debt": 2,
+      "Debt selected": 1,
+      "Random": 33,
+      "Random selected": 19
+    },
+    "Patron": {
+      "Debt": 5,
+      "Debt selected": 1,
+      "Random": 30,
+      "Random selected": 2
+    },
+    "Pawn": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 33,
+      "Random selected": 0
+    },
+    "Peasant": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 27,
+      "Random selected": 0
+    },
+    "Peddler": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 36,
+      "Random selected": 2,
+      "targeted": {
+        "alternative": 0.296953125,
+        "bought": 1949,
+        "games": 6400,
+        "omission": 0.51109375,
+        "runs": 32
+      }
+    },
+    "Pendant": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 25,
+      "Random selected": 0
+    },
+    "Pickaxe": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 37,
+      "Random selected": 1
+    },
+    "Pilgrim": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 24,
+      "Random selected": 5
+    },
+    "Pillage": {
+      "Debt": 4,
+      "Debt selected": 1,
+      "Random": 34,
+      "Random selected": 4
+    },
+    "Pirate": {
+      "Debt": 1,
+      "Debt selected": 0,
+      "Random": 30,
+      "Random selected": 8
+    },
+    "Plaza": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 36,
+      "Random selected": 7
+    },
+    "Poacher": {
+      "Debt": 3,
+      "Debt selected": 1,
+      "Random": 28,
+      "Random selected": 2
+    },
+    "Poor House": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 36,
+      "Random selected": 0
+    },
+    "Port": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 4
+    },
+    "Priest": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 39,
+      "Random selected": 1
+    },
+    "Prince": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 48,
+      "Random selected": 0
+    },
+    "Procession": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 29,
+      "Random selected": 0
+    },
+    "Quarry": {
+      "Debt": 9,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 0
+    },
+    "Quartermaster": {
+      "Debt": 7,
+      "Debt selected": 7,
+      "Random": 34,
+      "Random selected": 29
+    },
+    "Rabble": {
+      "Debt": 2,
+      "Debt selected": 1,
+      "Random": 31,
+      "Random selected": 9
+    },
+    "Raider": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 0
+    },
+    "Ranger": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 28,
+      "Random selected": 1
+    },
+    "Ratcatcher": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 29,
+      "Random selected": 2
+    },
+    "Rats": {
+      "Debt": 7,
+      "Debt selected": 3,
+      "Random": 39,
+      "Random selected": 15
+    },
+    "Raze": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 0
+    },
+    "Rebuild": {
+      "Debt": 1,
+      "Debt selected": 1,
+      "Random": 35,
+      "Random selected": 22
+    },
+    "Recruiter": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 37,
+      "Random selected": 3
+    },
+    "Relic": {
+      "Debt": 5,
+      "Debt selected": 1,
+      "Random": 33,
+      "Random selected": 17
+    },
+    "Remake": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 54,
+      "Random selected": 0
+    },
+    "Remodel": {
+      "Debt": 10,
+      "Debt selected": 0,
+      "Random": 34,
+      "Random selected": 0
+    },
+    "Replace": {
+      "Random": 34,
+      "Random selected": 1
+    },
+    "Research": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 31,
+      "Random selected": 1
+    },
+    "Rice": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 26,
+      "Random selected": 1
+    },
+    "Rice Broker": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 45,
+      "Random selected": 2
+    },
+    "Rogue": {
+      "Debt": 6,
+      "Debt selected": 3,
+      "Random": 39,
+      "Random selected": 7
+    },
+    "Ronin": {
+      "Debt": 3,
+      "Debt selected": 3,
+      "Random": 36,
+      "Random selected": 24
+    },
+    "Root Cellar": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 44,
+      "Random selected": 0
+    },
+    "Rope": {
+      "Debt": 5,
+      "Debt selected": 2,
+      "Random": 24,
+      "Random selected": 17
+    },
+    "Royal Blacksmith": {
+      "Debt": 32,
+      "Debt selected": 0
+    },
+    "Royal Carriage": {
+      "Debt": 1,
+      "Debt selected": 0,
+      "Random": 42,
+      "Random selected": 1
+    },
+    "Royal Galley": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 29,
+      "Random selected": 0
+    },
+    "Sack of Loot": {
+      "Debt": 7,
+      "Debt selected": 1,
+      "Random": 38,
+      "Random selected": 3
+    },
+    "Sacred Grove": {
+      "Debt": 1,
+      "Debt selected": 0,
+      "Random": 39,
+      "Random selected": 17
+    },
+    "Sacrifice": {
+      "Debt": 5,
+      "Debt selected": 1,
+      "Random": 29,
+      "Random selected": 3
+    },
+    "Sage": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 41,
+      "Random selected": 1
+    },
+    "Sailor": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 42,
+      "Random selected": 5
+    },
+    "Salvager": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 40,
+      "Random selected": 0
+    },
+    "Samurai": {
+      "Debt": 2,
+      "Debt selected": 1,
+      "Random": 35,
+      "Random selected": 11
+    },
+    "Sanctuary": {
+      "Debt": 10,
+      "Debt selected": 2,
+      "Random": 34,
+      "Random selected": 7
+    },
+    "Scavenger": {
+      "Debt": 2,
+      "Debt selected": 1,
+      "Random": 36,
+      "Random selected": 5
+    },
+    "Scepter": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 33,
+      "Random selected": 1
+    },
+    "Scheme": {
+      "Debt": 1,
+      "Debt selected": 0,
+      "Random": 32,
+      "Random selected": 0
+    },
+    "Scholar": {
+      "Debt": 6,
+      "Debt selected": 2,
+      "Random": 34,
+      "Random selected": 1
+    },
+    "Scrap": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 22,
+      "Random selected": 0
+    },
+    "Sculptor": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 23,
+      "Random selected": 6
+    },
+    "Sea Chart": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 38,
+      "Random selected": 0
+    },
+    "Sea Witch": {
+      "Debt": 7,
+      "Debt selected": 6,
+      "Random": 31,
+      "Random selected": 30
+    },
+    "Search": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 38,
+      "Random selected": 0
+    },
+    "Secluded Shrine": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 33,
+      "Random selected": 2
+    },
+    "Secret Passage": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 29,
+      "Random selected": 0
+    },
+    "Seer": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 34,
+      "Random selected": 2
+    },
+    "Sentinel": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 29,
+      "Random selected": 2
+    },
+    "Sentry": {
+      "Debt": 3,
+      "Debt selected": 2,
+      "Random": 41,
+      "Random selected": 10
+    },
+    "Shaman": {
+      "Debt": 5,
+      "Debt selected": 4,
+      "Random": 33,
+      "Random selected": 22
+    },
+    "Shanty Town": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 36,
+      "Random selected": 1
+    },
+    "Sheepdog": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 36,
+      "Random selected": 1
+    },
+    "Shop": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 41,
+      "Random selected": 0
+    },
+    "Silk Merchant": {
+      "Debt": 4,
+      "Debt selected": 1,
+      "Random": 37,
+      "Random selected": 14
+    },
+    "Silver Mine": {
+      "Debt": 6,
+      "Debt selected": 4,
+      "Random": 41,
+      "Random selected": 15
+    },
+    "Siren": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 36,
+      "Random selected": 0
+    },
+    "Skirmisher": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 41,
+      "Random selected": 5
+    },
+    "Skulk": {
+      "Debt": 5,
+      "Debt selected": 3,
+      "Random": 34,
+      "Random selected": 26
+    },
+    "Sleigh": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 31,
+      "Random selected": 0
+    },
+    "Smithy": {
+      "Debt": 3,
+      "Debt selected": 1,
+      "Random": 25,
+      "Random selected": 5
+    },
+    "Smugglers": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 33,
+      "Random selected": 1
+    },
+    "Snake Witch": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 31,
+      "Random selected": 0
+    },
+    "Snowy Village": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 25,
+      "Random selected": 2
+    },
+    "Soothsayer": {
+      "Debt": 4,
+      "Debt selected": 3,
+      "Random": 37,
+      "Random selected": 23
+    },
+    "Souk": {
+      "Debt": 6,
+      "Debt selected": 1,
+      "Random": 27,
+      "Random selected": 12
+    },
+    "Specialist": {
+      "Debt": 8,
+      "Debt selected": 0,
+      "Random": 41,
+      "Random selected": 0
+    },
+    "Spice Merchant": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 1
+    },
+    "Spices": {
+      "Debt": 7,
+      "Debt selected": 3,
+      "Random": 44,
+      "Random selected": 23
+    },
+    "Squire": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 23,
+      "Random selected": 1
+    },
+    "Stables": {
+      "Debt": 6,
+      "Debt selected": 3,
+      "Random": 40,
+      "Random selected": 6
+    },
+    "Stash": {
+      "Debt": 6,
+      "Debt selected": 1,
+      "Random": 34,
+      "Random selected": 2
+    },
+    "Steward": {
+      "Debt": 8,
+      "Debt selected": 0,
+      "Random": 37,
+      "Random selected": 0
+    },
+    "Stockpile": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 28,
+      "Random selected": 0
+    },
+    "Stonemason": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 42,
+      "Random selected": 0
+    },
+    "Storeroom": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 28,
+      "Random selected": 0
+    },
+    "Storyteller": {
+      "Debt": 8,
+      "Debt selected": 0,
+      "Random": 26,
+      "Random selected": 1
+    },
+    "Stowaway": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 29,
+      "Random selected": 0
+    },
+    "Supplies": {
+      "Debt": 6,
+      "Debt selected": 1,
+      "Random": 35,
+      "Random selected": 2
+    },
+    "Swamp Hag": {
+      "Debt": 6,
+      "Debt selected": 5,
+      "Random": 31,
+      "Random selected": 26
+    },
+    "Swamp Shacks": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 27,
+      "Random selected": 0
+    },
+    "Swap": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 43,
+      "Random selected": 0
+    },
+    "Swashbuckler": {
+      "Debt": 1,
+      "Debt selected": 1,
+      "Random": 40,
+      "Random selected": 21
+    },
+    "Swindler": {
+      "Debt": 7,
+      "Debt selected": 5,
+      "Random": 40,
+      "Random selected": 29
+    },
+    "Tactician": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 26,
+      "Random selected": 1
+    },
+    "Tanuki": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 29,
+      "Random selected": 4
+    },
+    "Taskmaster": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 37,
+      "Random selected": 0
+    },
+    "Temple": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 37,
+      "Random selected": 0
+    },
+    "Throne Room": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 30,
+      "Random selected": 0
+    },
+    "Tiara": {
+      "Debt": 8,
+      "Debt selected": 0,
+      "Random": 37,
+      "Random selected": 0
+    },
+    "Tide Pools": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 37,
+      "Random selected": 0
+    },
+    "Tools": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 26,
+      "Random selected": 0
+    },
+    "Tormentor": {
+      "Debt": 1,
+      "Debt selected": 0,
+      "Random": 30,
+      "Random selected": 0
+    },
+    "Torturer": {
+      "Debt": 4,
+      "Debt selected": 3,
+      "Random": 33,
+      "Random selected": 22
+    },
+    "Town": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 30,
+      "Random selected": 0
+    },
+    "Trader": {
+      "Debt": 1,
+      "Debt selected": 0,
+      "Random": 44,
+      "Random selected": 1
+    },
+    "Trading Post": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 30,
+      "Random selected": 0
+    },
+    "Tragic Hero": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 35,
+      "Random selected": 9
+    },
+    "Trail": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 39,
+      "Random selected": 1
+    },
+    "Transmogrify": {
+      "Debt": 6,
+      "Debt selected": 2,
+      "Random": 35,
+      "Random selected": 2
+    },
+    "Treasure Map": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 39,
+      "Random selected": 0
+    },
+    "Treasure Trove": {
+      "Debt": 5,
+      "Debt selected": 2,
+      "Random": 30,
+      "Random selected": 12
+    },
+    "Treasurer": {
+      "Debt": 1,
+      "Debt selected": 1,
+      "Random": 24,
+      "Random selected": 20
+    },
+    "Treasury": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 32,
+      "Random selected": 6
+    },
+    "Trickster": {
+      "Debt": 4,
+      "Debt selected": 2,
+      "Random": 39,
+      "Random selected": 27
+    },
+    "Tunnel": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 36,
+      "Random selected": 0
+    },
+    "Upgrade": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 43,
+      "Random selected": 0
+    },
+    "Urchin": {
+      "Debt": 8,
+      "Debt selected": 0,
+      "Random": 46,
+      "Random selected": 2
+    },
+    "Vagrant": {
+      "Debt": 3,
+      "Debt selected": 0,
+      "Random": 32,
+      "Random selected": 0
+    },
+    "Vampire": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 30,
+      "Random selected": 0
+    },
+    "Vassal": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 37,
+      "Random selected": 0
+    },
+    "Vault": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 37,
+      "Random selected": 1
+    },
+    "Villa": {
+      "Debt": 2,
+      "Debt selected": 0,
+      "Random": 38,
+      "Random selected": 1
+    },
+    "Village": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 32,
+      "Random selected": 1
+    },
+    "Village Green": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 34,
+      "Random selected": 0
+    },
+    "Villain": {
+      "Random": 40,
+      "Random selected": 17
+    },
+    "Walled Village": {
+      "Debt": 9,
+      "Debt selected": 1,
+      "Random": 24,
+      "Random selected": 0
+    },
+    "Wandering Minstrel": {
+      "Debt": 8,
+      "Debt selected": 1,
+      "Random": 34,
+      "Random selected": 2
+    },
+    "War Chest": {
+      "Debt": 7,
+      "Debt selected": 0,
+      "Random": 33,
+      "Random selected": 0
+    },
+    "Warehouse": {
+      "Debt": 5,
+      "Debt selected": 1,
+      "Random": 37,
+      "Random selected": 3
+    },
+    "Watchtower": {
+      "Debt": 6,
+      "Debt selected": 0,
+      "Random": 33,
+      "Random selected": 0
+    },
+    "Wayfarer": {
+      "Debt": 5,
+      "Debt selected": 1,
+      "Random": 35,
+      "Random selected": 7
+    },
+    "Wealthy Village": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 50,
+      "Random selected": 2
+    },
+    "Weaver": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 36,
+      "Random selected": 0
+    },
+    "Werewolf": {
+      "Debt": 4,
+      "Debt selected": 1,
+      "Random": 36,
+      "Random selected": 10
+    },
+    "Wharf": {
+      "Debt": 5,
+      "Debt selected": 3,
+      "Random": 34,
+      "Random selected": 23
+    },
+    "Wheelwright": {
+      "Debt": 7,
+      "Debt selected": 0,
+      "Random": 45,
+      "Random selected": 0
+    },
+    "Wild Hunt": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 33,
+      "Random selected": 3
+    },
+    "Wine Merchant": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 23,
+      "Random selected": 10
+    },
+    "Wishing Well": {
+      "Debt": 4,
+      "Debt selected": 0,
+      "Random": 40,
+      "Random selected": 2
+    },
+    "Witch": {
+      "Debt": 5,
+      "Debt selected": 4,
+      "Random": 34,
+      "Random selected": 31
+    },
+    "Witch's Hut": {
+      "Debt": 5,
+      "Debt selected": 3,
+      "Random": 42,
+      "Random selected": 15
+    },
+    "Workers' Village": {
+      "Debt": 5,
+      "Debt selected": 0,
+      "Random": 40,
+      "Random selected": 0
+    },
+    "Workshop": {
+      "Random": 31,
+      "Random selected": 0
+    }
+  },
+  "totals": {
+    "Debt": 192,
+    "Random": 1370,
+    "Targeted": 256
+  },
+  "updated": "2026-12-26",
+  "version": 2
+}
