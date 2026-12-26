@@ -135,9 +135,12 @@ def render_cards(folder, boards):
         paths.append(path)
 
     write("cards.css", Path(__file__).with_name("cards.css").read_text())
+    # Imported here because catalog_pages imports this module lazily.
+    from dominion.reporting.catalog_pages import _available_board_cards
+
     directory = defaultdict(list)
     for board in boards:
-        for name in set(board.config.kingdom_cards):
+        for name in sorted(_available_board_cards(board)):
             directory[name].append(
                 ("../boards/" + board.page_path.as_posix(), board.display_name)
             )

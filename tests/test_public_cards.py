@@ -5,6 +5,7 @@ import sqlite3
 import pytest
 
 from dominion.analysis.card_knowledge import KNOWLEDGE_VERSION
+from dominion.reporting.board_pages import collect_rendered_boards
 from dominion.reporting.card_pages import render_cards
 from dominion.reporting.optimal_coverage import kingdom_cards
 from dominion.reporting.strategy_links import card_filename
@@ -86,3 +87,12 @@ def test_card_navigation_and_privacy(tmp_path):
         in (tmp_path / "chapel.html").read_text()
     )
     assert "cards/index.html" in Path("reports/index.html").read_text()
+
+
+def test_card_pages_list_boards_with_shared_pile_members(tmp_path):
+    boards = collect_rendered_boards(paths=[Path("boards/kolkata.txt")])
+    assert "Knights" in boards[0].config.kingdom_cards
+    render_cards(tmp_path, boards)
+    link = 'href="../boards/' + boards[0].page_path.as_posix() + '"'
+    for page in ("dame-anna.html", "sir-martin.html"):
+        assert link in (tmp_path / page).read_text()

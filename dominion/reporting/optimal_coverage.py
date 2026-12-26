@@ -409,6 +409,7 @@ OTHER_GUIDES = {
     "These studies test decisions, rules or search methods without selecting an additional purchase plan": (
         "barge-sleigh-and-torturer-policy-evaluation.html",
         "blind-strategy-search.html",
+        "refinement-benchmark.html",
         "capitalism-and-inheritance-rules-and-policy-compatibility.html",
         "card-reactions-investment-and-exile-evaluation.html",
         "city-quarter-and-chapel.html",
