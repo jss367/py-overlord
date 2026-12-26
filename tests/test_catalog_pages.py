@@ -239,6 +239,7 @@ def test_catalog_pages_link_compatible_boards_and_strategies_both_ways(tmp_path)
         "strategies/supply-action-selection-evaluation.html",
         "strategies/index.html",
         "strategies/optimal-strategy-coverage.html",
+        "strategies/card-rankings.html",
         "strategies/leaderboard.html",
         "strategies/village-smithy-lab.html",
     }

@@ -523,7 +523,7 @@ def render_coverage(
     done = counts["Covered"]
     sets = "".join(f"<option>{escape(s)}</option>" for s in sorted(expansions))
     body = f"""
-<nav><a href="../index.html">Reports</a><a href="index.html">Strategies</a>
+<nav><a href="../index.html">Reports</a><a href="card-rankings.html">Card rankings</a><a href="index.html">Strategies</a>
 <a href="../boards/index.html">Boards</a></nav>
 <header class="hero">
 <p class="eyebrow">Kingdom card research</p>

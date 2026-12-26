@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kingdom card rankings</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #f4f0e6;
+      --surface: #fffdf8;
+      --surface-raised: #ffffff;
+      --border: #d9d0bd;
+      --border-strong: #b7aa91;
+      --text: #28231d;
+      --muted: #72695d;
+      --accent: #245f73;
+      --accent-dark: #174555;
+      --shadow: 0 12px 30px rgb(64 48 28 / 8%);
+      --action: #f3ebdd;
+      --treasure: #eadca9;
+      --victory: #83b96c;
+      --curse: #9270ac;
+      --reaction: #5b8fc4;
+      --attack: #b85d55;
+      --duration: #de914a;
+      --night: #45434a;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      background:
+        radial-gradient(circle at top left, rgb(232 198 90 / 12%), transparent 28rem),
+        var(--canvas);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      margin: 0 auto;
+      max-width: 1180px;
+      min-height: 100vh;
+      padding: 28px 28px 64px;
+    }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    a:hover { color: var(--accent-dark); }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; }
+    h1 { font-size: clamp(2.15rem, 5vw, 3.45rem); letter-spacing: -.035em; line-height: 1.05; margin: 0; }
+    h2 { font-size: 1.45rem; margin: 0; }
+    p { margin: .6rem 0; }
+    nav { align-items: center; display: flex; gap: 16px; margin-bottom: 18px; }
+    nav a, .back-link { font-size: .9rem; font-weight: 700; text-decoration: none; }
+    nav a::before, .back-link::before { content: "← "; }
+    .muted, .empty { color: var(--muted); }
+    .eyebrow { color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .14em; margin-bottom: 8px; text-transform: uppercase; }
+    .hero {
+      background: linear-gradient(135deg, rgb(255 255 255 / 92%), rgb(255 253 248 / 86%));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+      overflow: hidden;
+      padding: clamp(24px, 5vw, 44px);
+      position: relative;
+    }
+    .hero::after {
+      background: linear-gradient(180deg, var(--treasure), #b98a27);
+      content: "";
+      inset: 0 0 0 auto;
+      position: absolute;
+      width: 6px;
+    }
+    .hero-description { color: #51483e; font-size: 1.05rem; margin: 14px 0 0; max-width: 760px; }
+    .hero-links { align-items: center; display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 20px; }
+    .hero-links strong { color: var(--muted); font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; }
+    .section { margin-top: 30px; }
+    .section-heading { align-items: center; display: flex; gap: 10px; margin-bottom: 10px; }
+    .section-icon {
+      align-items: center;
+      background: var(--section-color, var(--accent));
+      border-radius: 9px;
+      color: #fff;
+      display: inline-flex;
+      font-size: .9rem;
+      font-weight: 900;
+      height: 30px;
+      justify-content: center;
+      width: 30px;
+    }
+    .section-gain { --section-color: #5f9251; }
+    .section-action { --section-color: #9b815a; }
+    .section-trash { --section-color: #a65b54; }
+    .section-treasure { --section-color: #bd8c24; }
+    .section-way { --section-color: #518ea6; }
+    .section-custom { --section-color: #7b6aa8; }
+    .section-note { color: var(--muted, #666); margin: 0 0 10px; }
+    .behavior-name { font-weight: 600; }
+    .meta {
+      display: grid;
+      gap: 12px 24px;
+      grid-template-columns: minmax(120px, max-content) 1fr;
+      margin: 16px 0 0;
+    }
+    .meta dt { color: var(--muted); font-size: .75rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+    .meta dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+    .technical-details {
+      background: rgb(255 255 255 / 55%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 18px;
+      padding: 0 16px;
+    }
+    .technical-details > summary { color: var(--muted); cursor: pointer; font-size: .86rem; font-weight: 750; padding: 12px 0; }
+    .technical-details[open] > summary { border-bottom: 1px solid var(--border); }
+    .technical-details .meta { padding-bottom: 16px; }
+    table {
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-collapse: separate;
+      border-radius: 12px;
+      border-spacing: 0;
+      box-shadow: 0 4px 14px rgb(64 48 28 / 5%);
+      margin: 0;
+      overflow: hidden;
+      width: 100%;
+    }
+    th, td {
+      border-bottom: 1px solid #e8e1d4;
+      padding: 11px 14px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { background: #eee8dc; color: #675d50; font-size: .71rem; letter-spacing: .07em; position: sticky; text-transform: uppercase; top: 0; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td, table tr:not(:first-child):hover td { background: #fffcf4; }
+    td:first-child { width: 68px; }
+    .priority-number {
+      align-items: center;
+      background: #f3efe7;
+      border: 1px solid #9d9384;
+      border-radius: 50%;
+      color: #5f574c;
+      display: inline-flex;
+      font-size: .78rem;
+      font-weight: 800;
+      height: 27px;
+      justify-content: center;
+      width: 27px;
+    }
+    .chip-list { align-items: center; display: flex; flex-wrap: wrap; gap: 7px; }
+    .card-chip, .landscape-chip, .board-chip, .strategy-link-chip, .tag {
+      align-items: center;
+      border: 1px solid rgb(48 41 31 / 22%);
+      border-radius: 999px;
+      color: #28231d;
+      display: inline-flex;
+      font-size: .8rem;
+      font-weight: 750;
+      gap: 5px;
+      line-height: 1.1;
+      min-height: 27px;
+      padding: 5px 10px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .card-chip.type-action { background: var(--action); }
+    .card-chip.type-treasure { background: var(--treasure); }
+    .card-chip.type-victory { background: var(--victory); }
+    .card-chip.type-curse { background: var(--curse); color: #fff; }
+    .card-chip.type-night { background: var(--night); color: #fff; }
+    .card-chip.type-other, .card-chip.card-unknown { background: #e9e4da; }
+    .card-chip.card-copper { background: #c88758; }
+    .card-chip.card-silver { background: #d7d9da; }
+    .card-chip.card-gold { background: #e7bd42; }
+    .card-chip.card-platinum {
+      background: linear-gradient(135deg, #f4f7f7, #c6d8dd 48%, #e5eef0);
+      border-color: #91aeb5;
+    }
+    .type-marker { border: 1px solid rgb(0 0 0 / 22%); border-radius: 50%; height: 8px; width: 8px; }
+    .marker-attack { background: var(--attack); }
+    .marker-reaction { background: var(--reaction); }
+    .marker-duration { background: var(--duration); }
+    .marker-action { background: var(--action); }
+    .marker-treasure { background: var(--treasure); }
+    .marker-victory { background: var(--victory); }
+    .marker-curse { background: var(--curse); }
+    .marker-night { background: var(--night); }
+    .marker-reserve, .marker-traveller { background: #b89563; }
+    .marker-liaison { background: #8a72a7; }
+    .marker-omen { background: #6a94a2; }
+    .landscape-chip { border-radius: 7px; }
+    .landscape-event { background: #dedbd3; }
+    .landscape-project { background: #e6a99f; }
+    .landscape-way { background: #9dc8d7; }
+    .landscape-landmark { background: #8caf72; }
+    .landscape-ally { background: #ddc99a; }
+    .landscape-trait { background: #c8b08c; }
+    .landscape-prophecy { background: #a8c9cf; }
+    .board-chip { background: #e8f0ef; border-color: #b4cbc7; color: #245f73; }
+    .board-chip::before { content: "▦"; font-size: .72rem; }
+    .strategy-link-chip { background: #f0eadc; border-color: #d6c7a9; color: #6b5327; }
+    .strategy-link-chip::before { content: "♟"; font-size: .72rem; }
+    .coin-badge {
+      align-items: center;
+      background: var(--treasure);
+      border: 2px solid #9d7620;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 2px rgb(255 255 255 / 38%);
+      display: inline-flex;
+      font-size: .78rem;
+      font-weight: 900;
+      height: 29px;
+      justify-content: center;
+      width: 29px;
+    }
+    .condition {
+      background: #edf1f2;
+      border: 1px solid #d3dfe1;
+      border-radius: 999px;
+      color: #334e57;
+      display: inline-block;
+      font-size: .79rem;
+      font-weight: 650;
+      line-height: 1.25;
+      padding: 5px 9px;
+    }
+    .condition-always { background: #f2efe9; border-color: #ded7ca; color: var(--muted); }
+    .condition-detail summary { cursor: pointer; list-style-position: outside; }
+    .condition-detail summary::marker { color: #8da1a7; font-size: .72rem; }
+    .condition-detail pre { margin: 7px 0 0; max-width: 720px; }
+    .condition-detail code { background: #282b2d; border-radius: 7px; color: #f3eee4; display: block; font-size: .73rem; overflow-wrap: anywhere; padding: 8px 10px; white-space: pre-wrap; }
+    .search {
+      background: var(--surface-raised);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgb(64 48 28 / 5%);
+      color: var(--text);
+      font: inherit;
+      margin: 20px 0 22px;
+      padding: 11px 16px;
+      width: min(520px, 100%);
+    }
+    .search:focus { border-color: var(--accent); outline: 3px solid rgb(36 95 115 / 15%); }
+    .catalog-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); }
+    .strategy-card, .board-card {
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 5px 16px rgb(64 48 28 / 5%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      padding: 20px;
+      transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+    }
+    .strategy-card:hover, .board-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow); transform: translateY(-2px); }
+    .strategy-card h2, .board-card h2 { font-size: 1.22rem; line-height: 1.2; }
+    .strategy-card h2 a, .board-card h2 a { color: var(--text); text-decoration: none; }
+    .strategy-card p, .board-card p { color: #5d554a; font-size: .88rem; margin: 0; }
+    .card-footer { align-items: center; border-top: 1px solid #ece5d9; color: var(--muted); display: flex; flex-wrap: wrap; font-size: .75rem; gap: 8px 14px; margin-top: auto; padding-top: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { background: #f0ede6; border: 0; color: #655c50; font-size: .68rem; letter-spacing: .04em; min-height: 22px; padding: 4px 8px; text-transform: uppercase; }
+    .empty-state { background: rgb(255 255 255 / 55%); border: 1px dashed var(--border-strong); border-radius: 12px; color: var(--muted); padding: 18px; }
+    @media (max-width: 680px) {
+      body { padding: 18px 14px 44px; }
+      .hero { border-radius: 14px; }
+      .meta { grid-template-columns: 1fr; gap: 3px; }
+      .meta dd + dt { margin-top: 9px; }
+      .priority-table { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+      .priority-table thead { clip: rect(0 0 0 0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+      .priority-table tbody, .priority-table tr, .priority-table td { display: block; width: 100%; }
+      .priority-table tr { background: var(--surface-raised); border: 1px solid var(--border); border-radius: 11px; box-shadow: 0 3px 10px rgb(64 48 28 / 5%); margin-bottom: 10px; overflow: hidden; padding: 9px 12px; }
+      .priority-table td { border: 0; padding: 6px 0 6px 92px; position: relative; }
+      .priority-table td::before { color: var(--muted); content: attr(data-label); font-size: .68rem; font-weight: 800; left: 0; letter-spacing: .05em; position: absolute; text-transform: uppercase; top: 9px; }
+      .priority-table td[colspan] { padding-left: 0; text-align: center; }
+      .priority-table td[colspan]::before { content: none; }
+    }
+    @media print {
+      body { background: #fff; max-width: none; padding: 0; }
+      .hero, table, .strategy-card, .board-card { box-shadow: none; }
+      .search, script { display: none; }
+      .condition-detail code { color: #000; background: #eee; }
+    }
+
+form {display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:20px}
+form .search {margin:0;width:min(100%,310px)}
+select,button,input[type=number]{padding:9px;border-radius:8px;border:1px solid var(--border);font:inherit;background:white}
+input[type=number]{width:80px}
+small{display:block;color:var(--muted);font-size:.8rem}
+summary,button{color:var(--accent-dark);font-weight:bold;cursor:pointer}
+.scroll{overflow:auto;max-height:75vh}
+.scroll table{min-width:790px;overflow:visible;font-variant-numeric:tabular-nums}
+.scroll th{z-index:1}
+td:nth-child(2){width:28%}
+td:last-child{width:15%}
+.lift{position:relative;background:#eeeae2;height:6px;margin-top:6px;border-radius:4px}
+.lift:after{content:"";position:absolute;left:50%;top:-2px;height:10px;border-left:1px solid #998c7c}
+.lift i{position:absolute;background:currentColor;height:6px;border-radius:3px}
+td details[open]{max-height:240px;overflow:auto}
+
+  </style>
+</head>
+<body>
+<nav><a href="../index.html">Reports</a><a href="index.html">Strategies</a></nav><header class="hero"><p class="eyebrow">32 boards · 236 cards observed</p>
+<h1>Kingdom card rankings</h1><p class="hero-description">Which cards earn a place more often than others at the same price?</p>
+<p>Each reviewed board counts once. A selection means the guide recommends buying
+    the card. The kingdoms were hand-picked, sometimes to favor a particular card.
+    Shared piles count each member, even if it rarely becomes available.
+    See <a href="optimal-strategy-coverage.html">coverage</a> for removal tests.</p></header>
+<details><summary>How to read the ranking</summary>
+<p>Lift is the selection rate minus the rate for all other card appearances at the same printed cost,
+in percentage points. We multiply that difference by boards ÷ (boards + 5) to temper small samples.
+For example, two selections in two boards against a 30% baseline yield +20 points.
+A dash means fewer than ten peer appearances. Cards never offered are omitted.</p>
+<p>The ranges are 95% Wilson intervals for raw selection rates. They show sample size uncertainty only.
+Board design, card interactions and search limitations can bias results. Lift measures selection frequency. It cannot predict win probability. Expand a name to inspect the boards. A check marks a qualifying removal test.</p></details>
+<form><input type="search" class="search" placeholder="Find card or expansion" aria-label="Card or expansion">
+<select aria-label="Price"><option value="">All prices</option><option>$0 + 4 Debt</option><option>$0 + 6 Debt</option><option>$0 + 8 Debt</option><option>$2</option><option>$2 + Potion</option><option>$3</option><option>$4</option><option>$5</option><option>$6</option><option>$7</option><option>$8</option></select>
+<label>Minimum boards <input type="number" min="1" value="1"></label>
+<button type="reset">Reset</button></form><p role="status"></p>
+<div class="scroll"><table><thead><tr><th>Rank</th><th>Card and evidence</th><th>Price</th>
+<th>Selected</th><th>Rate · 95% range</th><th>Peers</th><th>Lift (points)</th></tr></thead>
+<tbody><tr data-cost="$5" data-n="3">
+<td>1</td>
+<td><details><summary>Laboratory</summary><a href="kimberley-mine-engine-strategy-guide.html">Kimberley</a> · Selected<br><a href="sentry-artisan-strategy-guide.html">Butcher Sentry</a> · Selected<br><a href="challenger-search-results.html">Suzhou</a> · Selected</details><small>Base</small></td>
+<td>$5</td><td>3 / 3</td><td>100.0%<small>44%–100%</small></td>
+<td>40.5%<small>116 appearances</small></td><td style="color:#196449"><b>+22.3</b><div class="lift"><i style="left:50.0%;width:33.5%"></i></div></td></tr><tr data-cost="$2" data-n="2">
+<td>2</td>
+<td><details><summary>Candlestick Maker</summary><a href="sentry-artisan-strategy-guide.html">Butcher Sentry</a> · Selected<br><a href="adaptive-refinement.html">Sentry Hunting Party</a> · Selected</details><small>Cornucopia &amp; Guilds</small></td>
+<td>$2</td><td>2 / 2</td><td>100.0%<small>34%–100%</small></td>
+<td>32.4%<small>34 appearances</small></td><td style="color:#196449"><b>+19.3</b><div class="lift"><i style="left:50.0%;width:29.0%"></i></div></td></tr><tr data-cost="$4" data-n="2">
+<td>3</td>
+<td><details><summary>Bridge</summary><a href="albuquerque-strategy-guide.html">Albuquerque</a> · Selected<br><a href="challenger-search-results.html">Suzhou</a> · Selected</details><small>Intrigue</small></td>
+<td>$4</td><td>2 / 2</td><td>100.0%<small>34%–100%</small></td>
+<td>36.0%<small>89 appearances</small></td><td style="color:#196449"><b>+18.3</b><div class="lift"><i style="left:50.0%;width:27.4%"></i></div></td></tr><tr data-cost="$4" data-n="2">
+<td>3</td>
+<td><details><summary>Shepherd</summary><a href="random-unused-card-kingdom-guide.html">Random Unused Card Kingdom</a> · Selected<br><a href="cobbler-shepherd-strategy-comparison.html">Shepherd Tragic Hero</a> · Selected</details><small>Nocturne</small></td>
+<td>$4</td><td>2 / 2</td><td>100.0%<small>34%–100%</small></td>
+<td>36.0%<small>89 appearances</small></td><td style="color:#196449"><b>+18.3</b><div class="lift"><i style="left:50.0%;width:27.4%"></i></div></td></tr><tr data-cost="$5" data-n="2">
+<td>5</td>
+<td><details><summary>Margrave</summary><a href="groundskeeper-margrave-strategy-guide.html">Groundskeeper Margrave</a> · Selected<br><a href="challenger-search-results.html">Stables Highway</a> · Selected</details><small>Hinterlands</small></td>
+<td>$5</td><td>2 / 2</td><td>100.0%<small>34%–100%</small></td>
+<td>41.0%<small>117 appearances</small></td><td style="color:#196449"><b>+16.8</b><div class="lift"><i style="left:50.0%;width:25.3%"></i></div></td></tr><tr data-cost="$5" data-n="2">
+<td>5</td>
+<td><details><summary>Market</summary><a href="challenger-search-results.html">Suzhou</a> · Selected<br><a href="first-game-strategy-guide.html">First Game</a> · Selected</details><small>Base</small></td>
+<td>$5</td><td>2 / 2</td><td>100.0%<small>34%–100%</small></td>
+<td>41.0%<small>117 appearances</small></td><td style="color:#196449"><b>+16.8</b><div class="lift"><i style="left:50.0%;width:25.3%"></i></div></td></tr><tr data-cost="$5" data-n="2">
+<td>5</td>
+<td><details><summary>Sentry</summary><a href="sentry-artisan-strategy-guide.html">Butcher Sentry</a> · Selected<br><a href="adaptive-refinement.html">Sentry Hunting Party</a> · Selected</details><small>Base</small></td>
+<td>$5</td><td>2 / 2</td><td>100.0%<small>34%–100%</small></td>
+<td>41.0%<small>117 appearances</small></td><td style="color:#196449"><b>+16.8</b><div class="lift"><i style="left:50.0%;width:25.3%"></i></div></td></tr><tr data-cost="$5" data-n="2">
+<td>5</td>
+<td><details><summary>Soothsayer</summary><a href="old-witch-rabble-strategy-guide.html">Old Witch Rabble</a> · Selected<br><a href="soothsayer-ronin-panic.html">Riverboat Panic</a> · Selected</details><small>Cornucopia &amp; Guilds</small></td>
+<td>$5</td><td>2 / 2</td><td>100.0%<small>34%–100%</small></td>
+<td>41.0%<small>117 appearances</small></td><td style="color:#196449"><b>+16.8</b><div class="lift"><i style="left:50.0%;width:25.3%"></i></div></td></tr><tr data-cost="$5" data-n="2">
+<td>5</td>
+<td><details><summary>Wharf</summary><a href="albuquerque-strategy-guide.html">Albuquerque</a> · Selected<br><a href="challenger-search-results.html">Wharf Big Money</a> · Selected</details><small>Seaside</small></td>
+<td>$5</td><td>2 / 2</td><td>100.0%<small>34%–100%</small></td>
+<td>41.0%<small>117 appearances</small></td><td style="color:#196449"><b>+16.8</b><div class="lift"><i style="left:50.0%;width:25.3%"></i></div></td></tr><tr data-cost="$4" data-n="3">
+<td>10</td>
+<td><details><summary>Gardens</summary><a href="lisbon-strategy-guide.html">Lisbon</a> · Selected<br><a href="sentry-artisan-strategy-guide.html">Butcher Sentry</a> · Skipped<br><a href="challenger-search-results.html">Gardens Workshop</a> · Selected</details><small>Base</small></td>
+<td>$4</td><td>2 / 3</td><td>66.7%<small>21%–94%</small></td>
+<td>36.4%<small>88 appearances</small></td><td style="color:#196449"><b>+11.4</b><div class="lift"><i style="left:50.0%;width:17.0%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>11</td>
+<td><details><summary>Ambassador</summary><a href="jerusalem-strategy-guide.html#ablations">Jerusalem</a> · Selected · 90.7% vs omission ✓</details><small>Seaside</small></td>
+<td>$3</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>32.1%<small>56 appearances</small></td><td style="color:#196449"><b>+11.3</b><div class="lift"><i style="left:50.0%;width:17.0%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>11</td>
+<td><details><summary>Camel Train</summary><a href="displace-gold-or-wayfarer.html">Displace Animal Fair</a> · Selected</details><small>Menagerie</small></td>
+<td>$3</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>32.1%<small>56 appearances</small></td><td style="color:#196449"><b>+11.3</b><div class="lift"><i style="left:50.0%;width:17.0%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>11</td>
+<td><details><summary>Experiment</summary><a href="cursed-band-biding-time-strategy-guide.html">Cursed Band Biding Time</a> · Selected</details><small>Renaissance</small></td>
+<td>$3</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>32.1%<small>56 appearances</small></td><td style="color:#196449"><b>+11.3</b><div class="lift"><i style="left:50.0%;width:17.0%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>11</td>
+<td><details><summary>Fishing Village</summary><a href="groundskeeper-margrave-strategy-guide.html">Groundskeeper Margrave</a> · Selected</details><small>Seaside</small></td>
+<td>$3</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>32.1%<small>56 appearances</small></td><td style="color:#196449"><b>+11.3</b><div class="lift"><i style="left:50.0%;width:17.0%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>11</td>
+<td><details><summary>Great Hall</summary><a href="challenger-search-results.html">Suzhou</a> · Selected</details><small>Intrigue</small></td>
+<td>$3</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>32.1%<small>56 appearances</small></td><td style="color:#196449"><b>+11.3</b><div class="lift"><i style="left:50.0%;width:17.0%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>11</td>
+<td><details><summary>Market Square</summary><a href="kimberley-mine-engine-strategy-guide.html">Kimberley</a> · Selected · 51.8% vs omission (uncertain)</details><small>Dark Ages</small></td>
+<td>$3</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>32.1%<small>56 appearances</small></td><td style="color:#196449"><b>+11.3</b><div class="lift"><i style="left:50.0%;width:17.0%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>11</td>
+<td><details><summary>Masquerade</summary><a href="albuquerque-strategy-guide.html">Albuquerque</a> · Selected</details><small>Intrigue</small></td>
+<td>$3</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>32.1%<small>56 appearances</small></td><td style="color:#196449"><b>+11.3</b><div class="lift"><i style="left:50.0%;width:17.0%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>11</td>
+<td><details><summary>Stockpile</summary><a href="hyderabad-strategy-guide.html">Hyderabad</a> · Selected</details><small>Menagerie</small></td>
+<td>$3</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>32.1%<small>56 appearances</small></td><td style="color:#196449"><b>+11.3</b><div class="lift"><i style="left:50.0%;width:17.0%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>11</td>
+<td><details><summary>Swindler</summary><a href="collection-swindler-strategy-guide.html">Collection Imperial Envoy</a> · Selected</details><small>Intrigue</small></td>
+<td>$3</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>32.1%<small>56 appearances</small></td><td style="color:#196449"><b>+11.3</b><div class="lift"><i style="left:50.0%;width:17.0%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>11</td>
+<td><details><summary>Taskmaster</summary><a href="strategy-retirement-review.html">Torture Campaign</a> · Selected</details><small>Plunder</small></td>
+<td>$3</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>32.1%<small>56 appearances</small></td><td style="color:#196449"><b>+11.3</b><div class="lift"><i style="left:50.0%;width:17.0%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>11</td>
+<td><details><summary>Warehouse</summary><a href="old-witch-rabble-strategy-guide.html">Old Witch Rabble</a> · Selected</details><small>Seaside</small></td>
+<td>$3</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>32.1%<small>56 appearances</small></td><td style="color:#196449"><b>+11.3</b><div class="lift"><i style="left:50.0%;width:17.0%"></i></div></td></tr><tr data-cost="$2" data-n="1">
+<td>22</td>
+<td><details><summary>Bauble</summary><a href="random-unused-card-kingdom-guide.html">Random Unused Card Kingdom</a> · Selected</details><small>Allies</small></td>
+<td>$2</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>34.3%<small>35 appearances</small></td><td style="color:#196449"><b>+11.0</b><div class="lift"><i style="left:50.0%;width:16.4%"></i></div></td></tr><tr data-cost="$2" data-n="1">
+<td>22</td>
+<td><details><summary>Courtyard</summary><a href="recruiter-kitsune-strategy-guide.html">Recruiter Kitsune</a> · Selected</details><small>Intrigue</small></td>
+<td>$2</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>34.3%<small>35 appearances</small></td><td style="color:#196449"><b>+11.0</b><div class="lift"><i style="left:50.0%;width:16.4%"></i></div></td></tr><tr data-cost="$2" data-n="1">
+<td>22</td>
+<td><details><summary>Crossroads</summary><a href="challenger-search-results.html">Suzhou</a> · Selected</details><small>Hinterlands</small></td>
+<td>$2</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>34.3%<small>35 appearances</small></td><td style="color:#196449"><b>+11.0</b><div class="lift"><i style="left:50.0%;width:16.4%"></i></div></td></tr><tr data-cost="$2" data-n="1">
+<td>22</td>
+<td><details><summary>Ducat</summary><a href="hyderabad-strategy-guide.html">Hyderabad</a> · Selected</details><small>Renaissance</small></td>
+<td>$2</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>34.3%<small>35 appearances</small></td><td style="color:#196449"><b>+11.0</b><div class="lift"><i style="left:50.0%;width:16.4%"></i></div></td></tr><tr data-cost="$2" data-n="1">
+<td>22</td>
+<td><details><summary>Fool&#x27;s Gold</summary><a href="bilbao-strategy-guide.html">Bilbao</a> · Selected</details><small>Hinterlands</small></td>
+<td>$2</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>34.3%<small>35 appearances</small></td><td style="color:#196449"><b>+11.0</b><div class="lift"><i style="left:50.0%;width:16.4%"></i></div></td></tr><tr data-cost="$2" data-n="1">
+<td>22</td>
+<td><details><summary>Patrician</summary><a href="strategy-retirement-review.html">Torture Campaign</a> · Selected</details><small>Empires</small></td>
+<td>$2</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>34.3%<small>35 appearances</small></td><td style="color:#196449"><b>+11.0</b><div class="lift"><i style="left:50.0%;width:16.4%"></i></div></td></tr><tr data-cost="$2" data-n="1">
+<td>22</td>
+<td><details><summary>Raze</summary><a href="hunting-grounds-ghost-ship-strategy-guide.html">Hunting Grounds Ghost Ship</a> · Selected</details><small>Adventures</small></td>
+<td>$2</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>34.3%<small>35 appearances</small></td><td style="color:#196449"><b>+11.0</b><div class="lift"><i style="left:50.0%;width:16.4%"></i></div></td></tr><tr data-cost="$2" data-n="1">
+<td>22</td>
+<td><details><summary>Sleigh</summary><a href="collection-swindler-strategy-guide.html">Collection Imperial Envoy</a> · Selected</details><small>Menagerie</small></td>
+<td>$2</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>34.3%<small>35 appearances</small></td><td style="color:#196449"><b>+11.0</b><div class="lift"><i style="left:50.0%;width:16.4%"></i></div></td></tr><tr data-cost="$2" data-n="1">
+<td>22</td>
+<td><details><summary>Stonemason</summary><a href="soothsayer-ronin-panic.html">Riverboat Panic</a> · Selected</details><small>Cornucopia &amp; Guilds</small></td>
+<td>$2</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>34.3%<small>35 appearances</small></td><td style="color:#196449"><b>+11.0</b><div class="lift"><i style="left:50.0%;width:16.4%"></i></div></td></tr><tr data-cost="$2" data-n="1">
+<td>22</td>
+<td><details><summary>Supplies</summary><a href="displace-gold-or-wayfarer.html">Displace Animal Fair</a> · Selected</details><small>Menagerie</small></td>
+<td>$2</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>34.3%<small>35 appearances</small></td><td style="color:#196449"><b>+11.0</b><div class="lift"><i style="left:50.0%;width:16.4%"></i></div></td></tr><tr data-cost="$6" data-n="1">
+<td>32</td>
+<td><details><summary>Altar</summary><a href="cursed-band-biding-time-strategy-guide.html">Cursed Band Biding Time</a> · Selected</details><small>Dark Ages</small></td>
+<td>$6</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>35.3%<small>17 appearances</small></td><td style="color:#196449"><b>+10.8</b><div class="lift"><i style="left:50.0%;width:16.2%"></i></div></td></tr><tr data-cost="$6" data-n="1">
+<td>32</td>
+<td><details><summary>Border Village</summary><a href="groundskeeper-margrave-strategy-guide.html">Groundskeeper Margrave</a> · Selected</details><small>Hinterlands</small></td>
+<td>$6</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>35.3%<small>17 appearances</small></td><td style="color:#196449"><b>+10.8</b><div class="lift"><i style="left:50.0%;width:16.2%"></i></div></td></tr><tr data-cost="$6" data-n="1">
+<td>32</td>
+<td><details><summary>Goons</summary><a href="jerusalem-strategy-guide.html#ablations">Jerusalem</a> · Selected · 71.0% vs omission ✓</details><small>Prosperity</small></td>
+<td>$6</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>35.3%<small>17 appearances</small></td><td style="color:#196449"><b>+10.8</b><div class="lift"><i style="left:50.0%;width:16.2%"></i></div></td></tr><tr data-cost="$6" data-n="1">
+<td>32</td>
+<td><details><summary>Grand Market</summary><a href="engine-generation.html">Oslo</a> · Selected</details><small>Prosperity</small></td>
+<td>$6</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>35.3%<small>17 appearances</small></td><td style="color:#196449"><b>+10.8</b><div class="lift"><i style="left:50.0%;width:16.2%"></i></div></td></tr><tr data-cost="$6" data-n="1">
+<td>32</td>
+<td><details><summary>Hunting Grounds</summary><a href="hunting-grounds-ghost-ship-strategy-guide.html">Hunting Grounds Ghost Ship</a> · Selected</details><small>Dark Ages</small></td>
+<td>$6</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>35.3%<small>17 appearances</small></td><td style="color:#196449"><b>+10.8</b><div class="lift"><i style="left:50.0%;width:16.2%"></i></div></td></tr><tr data-cost="$6" data-n="1">
+<td>32</td>
+<td><details><summary>Wayfarer</summary><a href="displace-gold-or-wayfarer.html">Displace Animal Fair</a> · Selected</details><small>Menagerie</small></td>
+<td>$6</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>35.3%<small>17 appearances</small></td><td style="color:#196449"><b>+10.8</b><div class="lift"><i style="left:50.0%;width:16.2%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>38</td>
+<td><details><summary>Bard</summary><a href="kolkata-strategy-guide.html">Kolkata</a> · Selected</details><small>Nocturne</small></td>
+<td>$4</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>36.7%<small>90 appearances</small></td><td style="color:#196449"><b>+10.6</b><div class="lift"><i style="left:50.0%;width:15.8%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>38</td>
+<td><details><summary>Bounty Hunter</summary><a href="displace-gold-or-wayfarer.html">Displace Animal Fair</a> · Selected</details><small>Menagerie</small></td>
+<td>$4</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>36.7%<small>90 appearances</small></td><td style="color:#196449"><b>+10.6</b><div class="lift"><i style="left:50.0%;width:15.8%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>38</td>
+<td><details><summary>Caravan</summary><a href="old-witch-rabble-strategy-guide.html">Old Witch Rabble</a> · Selected</details><small>Seaside</small></td>
+<td>$4</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>36.7%<small>90 appearances</small></td><td style="color:#196449"><b>+10.6</b><div class="lift"><i style="left:50.0%;width:15.8%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>38</td>
+<td><details><summary>Clerk</summary><a href="lisbon-strategy-guide.html">Lisbon</a> · Selected</details><small>Prosperity</small></td>
+<td>$4</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>36.7%<small>90 appearances</small></td><td style="color:#196449"><b>+10.6</b><div class="lift"><i style="left:50.0%;width:15.8%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>38</td>
+<td><details><summary>Farming Village</summary><a href="hunting-grounds-ghost-ship-strategy-guide.html">Hunting Grounds Ghost Ship</a> · Selected</details><small>Cornucopia &amp; Guilds</small></td>
+<td>$4</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>36.7%<small>90 appearances</small></td><td style="color:#196449"><b>+10.6</b><div class="lift"><i style="left:50.0%;width:15.8%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>38</td>
+<td><details><summary>Feodum</summary><a href="bilbao-strategy-guide.html">Bilbao</a> · Selected</details><small>Dark Ages</small></td>
+<td>$4</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>36.7%<small>90 appearances</small></td><td style="color:#196449"><b>+10.6</b><div class="lift"><i style="left:50.0%;width:15.8%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>38</td>
+<td><details><summary>Fortress</summary><a href="jerusalem-strategy-guide.html#ablations">Jerusalem</a> · Selected · 95.0% vs omission ✓</details><small>Dark Ages</small></td>
+<td>$4</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>36.7%<small>90 appearances</small></td><td style="color:#196449"><b>+10.6</b><div class="lift"><i style="left:50.0%;width:15.8%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>38</td>
+<td><details><summary>Fortune Hunter</summary><a href="tea-house-kind-emperor-strategy-guide.html">Tea House Kind Emperor</a> · Selected</details><small>Plunder</small></td>
+<td>$4</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>36.7%<small>90 appearances</small></td><td style="color:#196449"><b>+10.6</b><div class="lift"><i style="left:50.0%;width:15.8%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>38</td>
+<td><details><summary>Inventor</summary><a href="recruiter-kitsune-strategy-guide.html">Recruiter Kitsune</a> · Selected · 54.7% vs omission (uncertain)</details><small>Renaissance</small></td>
+<td>$4</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>36.7%<small>90 appearances</small></td><td style="color:#196449"><b>+10.6</b><div class="lift"><i style="left:50.0%;width:15.8%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>38</td>
+<td><details><summary>Ironworks</summary><a href="challenger-search-results.html">Suzhou</a> · Selected</details><small>Intrigue</small></td>
+<td>$4</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>36.7%<small>90 appearances</small></td><td style="color:#196449"><b>+10.6</b><div class="lift"><i style="left:50.0%;width:15.8%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>38</td>
+<td><details><summary>Messenger</summary><a href="port-moresby-strategy-guide.html">Port Moresby</a> · Selected</details><small>Adventures</small></td>
+<td>$4</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>36.7%<small>90 appearances</small></td><td style="color:#196449"><b>+10.6</b><div class="lift"><i style="left:50.0%;width:15.8%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>38</td>
+<td><details><summary>Militia</summary><a href="first-game-strategy-guide.html">First Game</a> · Selected</details><small>Base</small></td>
+<td>$4</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>36.7%<small>90 appearances</small></td><td style="color:#196449"><b>+10.6</b><div class="lift"><i style="left:50.0%;width:15.8%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>38</td>
+<td><details><summary>Mill</summary><a href="challenger-search-results.html">Suzhou</a> · Selected</details><small>Intrigue</small></td>
+<td>$4</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>36.7%<small>90 appearances</small></td><td style="color:#196449"><b>+10.6</b><div class="lift"><i style="left:50.0%;width:15.8%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>38</td>
+<td><details><summary>Mining Village</summary><a href="kimberley-mine-engine-strategy-guide.html">Kimberley</a> · Selected</details><small>Intrigue</small></td>
+<td>$4</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>36.7%<small>90 appearances</small></td><td style="color:#196449"><b>+10.6</b><div class="lift"><i style="left:50.0%;width:15.8%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>38</td>
+<td><details><summary>Ninja</summary><a href="ninja-watchtower-figurine-strategy-guide.html">Stables Ninja Museum</a> · Selected</details><small>Rising Sun</small></td>
+<td>$4</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>36.7%<small>90 appearances</small></td><td style="color:#196449"><b>+10.6</b><div class="lift"><i style="left:50.0%;width:15.8%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>38</td>
+<td><details><summary>Plaza</summary><a href="soothsayer-ronin-panic.html">Riverboat Panic</a> · Selected</details><small>Cornucopia &amp; Guilds</small></td>
+<td>$4</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>36.7%<small>90 appearances</small></td><td style="color:#196449"><b>+10.6</b><div class="lift"><i style="left:50.0%;width:15.8%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>38</td>
+<td><details><summary>Sea Hag</summary><a href="jerusalem-strategy-guide.html#ablations">Jerusalem</a> · Selected · 50.2% vs omission (uncertain)</details><small>Seaside</small></td>
+<td>$4</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>36.7%<small>90 appearances</small></td><td style="color:#196449"><b>+10.6</b><div class="lift"><i style="left:50.0%;width:15.8%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>38</td>
+<td><details><summary>Villa</summary><a href="recruiter-kitsune-strategy-guide.html">Recruiter Kitsune</a> · Selected</details><small>Empires</small></td>
+<td>$4</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>36.7%<small>90 appearances</small></td><td style="color:#196449"><b>+10.6</b><div class="lift"><i style="left:50.0%;width:15.8%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Band of Misfits</summary><a href="cursed-band-biding-time-strategy-guide.html">Cursed Band Biding Time</a> · Selected</details><small>Dark Ages</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Bandit Camp</summary><a href="kolkata-strategy-guide.html">Kolkata</a> · Selected</details><small>Dark Ages</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Barbarian</summary><a href="port-moresby-strategy-guide.html">Port Moresby</a> · Selected</details><small>Allies</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Bazaar</summary><a href="adaptive-refinement.html">Sentry Hunting Party</a> · Selected</details><small>Seaside</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Bridge Troll</summary><a href="jerusalem-strategy-guide.html#ablations">Jerusalem</a> · Selected · 57.0% vs omission (uncertain)</details><small>Adventures</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>City</summary><a href="lisbon-strategy-guide.html">Lisbon</a> · Selected</details><small>Prosperity</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Cobbler</summary><a href="cobbler-shepherd-strategy-comparison.html">Shepherd Tragic Hero</a> · Selected</details><small>Nocturne</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Courtier</summary><a href="challenger-search-results.html">Minion Courtier</a> · Selected</details><small>Intrigue</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Displace</summary><a href="displace-gold-or-wayfarer.html">Displace Animal Fair</a> · Selected</details><small>Menagerie</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Embassy</summary><a href="random-unused-card-kingdom-guide.html">Random Unused Card Kingdom</a> · Selected</details><small>Hinterlands</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Figurine</summary><a href="ninja-watchtower-figurine-strategy-guide.html">Stables Ninja Museum</a> · Selected</details><small>Plunder</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Ghost Ship</summary><a href="hunting-grounds-ghost-ship-strategy-guide.html">Hunting Grounds Ghost Ship</a> · Selected</details><small>Seaside</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Hunting Party</summary><a href="adaptive-refinement.html">Sentry Hunting Party</a> · Selected</details><small>Cornucopia &amp; Guilds</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Junk Dealer</summary><a href="groundskeeper-margrave-strategy-guide.html">Groundskeeper Margrave</a> · Selected</details><small>Dark Ages</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Kitsune</summary><a href="recruiter-kitsune-strategy-guide.html">Recruiter Kitsune</a> · Selected · 92.3% vs omission ✓</details><small>Rising Sun</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Library</summary><a href="groundskeeper-margrave-strategy-guide.html">Groundskeeper Margrave</a> · Selected</details><small>Base</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Magnate</summary><a href="engine-generation.html">Oslo</a> · Selected</details><small>Prosperity</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Patrol</summary><a href="strategy-retirement-review.html">Torture Campaign</a> · Selected</details><small>Intrigue</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Pendant</summary><a href="ninja-watchtower-figurine-strategy-guide.html">Stables Ninja Museum</a> · Selected</details><small>Plunder</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Quartermaster</summary><a href="port-moresby-strategy-guide.html">Port Moresby</a> · Selected</details><small>Plunder</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Ronin</summary><a href="soothsayer-ronin-panic.html">Riverboat Panic</a> · Selected</details><small>Rising Sun</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Scholar</summary><a href="hyderabad-strategy-guide.html">Hyderabad</a> · Selected</details><small>Renaissance</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Spices</summary><a href="old-witch-rabble-strategy-guide.html">Old Witch Rabble</a> · Selected</details><small>Renaissance</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Tea House</summary><a href="tea-house-kind-emperor-strategy-guide.html">Tea House Kind Emperor</a> · Selected</details><small>Rising Sun</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Torturer</summary><a href="strategy-retirement-review.html">Torture Campaign</a> · Selected</details><small>Intrigue</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Tragic Hero</summary><a href="cobbler-shepherd-strategy-comparison.html">Shepherd Tragic Hero</a> · Selected</details><small>Nocturne</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Treasurer</summary><a href="recruiter-kitsune-strategy-guide.html">Recruiter Kitsune</a> · Selected</details><small>Renaissance</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>56</td>
+<td><details><summary>Witch</summary><a href="challenger-search-results.html">Chapel Witch</a> · Selected</details><small>Base</small></td>
+<td>$5</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>41.5%<small>118 appearances</small></td><td style="color:#196449"><b>+9.7</b><div class="lift"><i style="left:50.0%;width:14.6%"></i></div></td></tr><tr data-cost="$3" data-n="4">
+<td>84</td>
+<td><details><summary>Anvil</summary><a href="bilbao-strategy-guide.html">Bilbao</a> · Selected<br><a href="recruiter-kitsune-strategy-guide.html">Recruiter Kitsune</a> · Skipped<br><a href="tea-house-kind-emperor-strategy-guide.html">Tea House Kind Emperor</a> · Skipped<br><a href="engine-generation.html">Oslo</a> · Selected</details><small>Prosperity</small></td>
+<td>$3</td><td>2 / 4</td><td>50.0%<small>15%–85%</small></td>
+<td>32.1%<small>53 appearances</small></td><td style="color:#196449"><b>+8.0</b><div class="lift"><i style="left:50.0%;width:11.9%"></i></div></td></tr><tr data-cost="$3" data-n="4">
+<td>84</td>
+<td><details><summary>Village</summary><a href="collection-swindler-strategy-guide.html">Collection Imperial Envoy</a> · Selected<br><a href="recruiter-kitsune-strategy-guide.html">Recruiter Kitsune</a> · Skipped<br><a href="challenger-search-results.html">Suzhou</a> · Selected<br><a href="first-game-strategy-guide.html">First Game</a> · Skipped</details><small>Base</small></td>
+<td>$3</td><td>2 / 4</td><td>50.0%<small>15%–85%</small></td>
+<td>32.1%<small>53 appearances</small></td><td style="color:#196449"><b>+8.0</b><div class="lift"><i style="left:50.0%;width:11.9%"></i></div></td></tr><tr data-cost="$3" data-n="2">
+<td>86</td>
+<td><details><summary>Tent</summary><a href="collection-swindler-strategy-guide.html">Collection Imperial Envoy</a> · Selected<br><a href="random-unused-card-kingdom-guide.html">Random Unused Card Kingdom</a> · Skipped</details><small>Allies</small></td>
+<td>$3</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>32.7%<small>55 appearances</small></td><td style="color:#196449"><b>+4.9</b><div class="lift"><i style="left:50.0%;width:7.4%"></i></div></td></tr><tr data-cost="$3" data-n="2">
+<td>86</td>
+<td><details><summary>Vassal</summary><a href="sentry-artisan-strategy-guide.html">Butcher Sentry</a> · Skipped<br><a href="adaptive-refinement.html">Sentry Hunting Party</a> · Selected</details><small>Base</small></td>
+<td>$3</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>32.7%<small>55 appearances</small></td><td style="color:#196449"><b>+4.9</b><div class="lift"><i style="left:50.0%;width:7.4%"></i></div></td></tr><tr data-cost="$3" data-n="2">
+<td>86</td>
+<td><details><summary>Workshop</summary><a href="challenger-search-results.html">Gardens Workshop</a> · Selected<br><a href="first-game-strategy-guide.html">First Game</a> · Skipped</details><small>Base</small></td>
+<td>$3</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>32.7%<small>55 appearances</small></td><td style="color:#196449"><b>+4.9</b><div class="lift"><i style="left:50.0%;width:7.4%"></i></div></td></tr><tr data-cost="$2" data-n="2">
+<td>89</td>
+<td><details><summary>Fishmonger</summary><a href="collection-swindler-strategy-guide.html">Collection Imperial Envoy</a> · Selected<br><a href="random-unused-card-kingdom-guide.html">Random Unused Card Kingdom</a> · Skipped</details><small>Rising Sun</small></td>
+<td>$2</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>35.3%<small>34 appearances</small></td><td style="color:#196449"><b>+4.2</b><div class="lift"><i style="left:50.0%;width:6.3%"></i></div></td></tr><tr data-cost="$4" data-n="2">
+<td>90</td>
+<td><details><summary>Monument</summary><a href="groundskeeper-margrave-strategy-guide.html">Groundskeeper Margrave</a> · Selected · 71.3% vs omission ✓<br><a href="engine-generation.html">Oslo</a> · Skipped</details><small>Prosperity</small></td>
+<td>$4</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>37.1%<small>89 appearances</small></td><td style="color:#196449"><b>+3.7</b><div class="lift"><i style="left:50.0%;width:5.5%"></i></div></td></tr><tr data-cost="$4" data-n="2">
+<td>90</td>
+<td><details><summary>Poet</summary><a href="cursed-band-biding-time-strategy-guide.html">Cursed Band Biding Time</a> · Selected<br><a href="soothsayer-ronin-panic.html">Riverboat Panic</a> · Skipped</details><small>Rising Sun</small></td>
+<td>$4</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>37.1%<small>89 appearances</small></td><td style="color:#196449"><b>+3.7</b><div class="lift"><i style="left:50.0%;width:5.5%"></i></div></td></tr><tr data-cost="$4" data-n="2">
+<td>90</td>
+<td><details><summary>Priest</summary><a href="hyderabad-strategy-guide.html">Hyderabad</a> · Skipped<br><a href="kimberley-mine-engine-strategy-guide.html">Kimberley</a> · Selected · 75.9% vs omission ✓</details><small>Renaissance</small></td>
+<td>$4</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>37.1%<small>89 appearances</small></td><td style="color:#196449"><b>+3.7</b><div class="lift"><i style="left:50.0%;width:5.5%"></i></div></td></tr><tr data-cost="$4" data-n="2">
+<td>90</td>
+<td><details><summary>River Shrine</summary><a href="hyderabad-strategy-guide.html">Hyderabad</a> · Skipped<br><a href="soothsayer-ronin-panic.html">Riverboat Panic</a> · Selected</details><small>Rising Sun</small></td>
+<td>$4</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>37.1%<small>89 appearances</small></td><td style="color:#196449"><b>+3.7</b><div class="lift"><i style="left:50.0%;width:5.5%"></i></div></td></tr><tr data-cost="$4" data-n="2">
+<td>90</td>
+<td><details><summary>Silk Merchant</summary><a href="old-witch-rabble-strategy-guide.html">Old Witch Rabble</a> · Skipped<br><a href="ninja-watchtower-figurine-strategy-guide.html">Stables Ninja Museum</a> · Selected</details><small>Renaissance</small></td>
+<td>$4</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>37.1%<small>89 appearances</small></td><td style="color:#196449"><b>+3.7</b><div class="lift"><i style="left:50.0%;width:5.5%"></i></div></td></tr><tr data-cost="$4" data-n="2">
+<td>90</td>
+<td><details><summary>Throne Room</summary><a href="kimberley-mine-engine-strategy-guide.html">Kimberley</a> · Skipped<br><a href="sentry-artisan-strategy-guide.html">Butcher Sentry</a> · Selected</details><small>Base</small></td>
+<td>$4</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>37.1%<small>89 appearances</small></td><td style="color:#196449"><b>+3.7</b><div class="lift"><i style="left:50.0%;width:5.5%"></i></div></td></tr><tr data-cost="$4" data-n="2">
+<td>90</td>
+<td><details><summary>Trail</summary><a href="port-moresby-strategy-guide.html">Port Moresby</a> · Selected<br><a href="strategy-retirement-review.html">Torture Campaign</a> · Skipped</details><small>Hinterlands</small></td>
+<td>$4</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>37.1%<small>89 appearances</small></td><td style="color:#196449"><b>+3.7</b><div class="lift"><i style="left:50.0%;width:5.5%"></i></div></td></tr><tr data-cost="$4" data-n="2">
+<td>90</td>
+<td><details><summary>Wandering Minstrel</summary><a href="albuquerque-strategy-guide.html">Albuquerque</a> · Selected<br><a href="bilbao-strategy-guide.html">Bilbao</a> · Skipped</details><small>Dark Ages</small></td>
+<td>$4</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>37.1%<small>89 appearances</small></td><td style="color:#196449"><b>+3.7</b><div class="lift"><i style="left:50.0%;width:5.5%"></i></div></td></tr><tr data-cost="$4" data-n="2">
+<td>90</td>
+<td><details><summary>Workers&#x27; Village</summary><a href="lisbon-strategy-guide.html">Lisbon</a> · Skipped<br><a href="engine-generation.html">Oslo</a> · Selected</details><small>Prosperity</small></td>
+<td>$4</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>37.1%<small>89 appearances</small></td><td style="color:#196449"><b>+3.7</b><div class="lift"><i style="left:50.0%;width:5.5%"></i></div></td></tr><tr data-cost="$6" data-n="2">
+<td>99</td>
+<td><details><summary>Artisan</summary><a href="sentry-artisan-strategy-guide.html">Butcher Sentry</a> · Selected<br><a href="adaptive-refinement.html">Sentry Hunting Party</a> · Skipped</details><small>Base</small></td>
+<td>$6</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>37.5%<small>16 appearances</small></td><td style="color:#196449"><b>+3.6</b><div class="lift"><i style="left:50.0%;width:5.4%"></i></div></td></tr><tr data-cost="$5" data-n="2">
+<td>100</td>
+<td><details><summary>Butcher</summary><a href="sentry-artisan-strategy-guide.html">Butcher Sentry</a> · Skipped<br><a href="soothsayer-ronin-panic.html">Riverboat Panic</a> · Selected</details><small>Cornucopia &amp; Guilds</small></td>
+<td>$5</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>41.9%<small>117 appearances</small></td><td style="color:#196449"><b>+2.3</b><div class="lift"><i style="left:50.0%;width:3.5%"></i></div></td></tr><tr data-cost="$5" data-n="2">
+<td>100</td>
+<td><details><summary>Collection</summary><a href="lisbon-strategy-guide.html">Lisbon</a> · Skipped<br><a href="collection-swindler-strategy-guide.html">Collection Imperial Envoy</a> · Selected · 97.8% vs omission ✓</details><small>Prosperity</small></td>
+<td>$5</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>41.9%<small>117 appearances</small></td><td style="color:#196449"><b>+2.3</b><div class="lift"><i style="left:50.0%;width:3.5%"></i></div></td></tr><tr data-cost="$5" data-n="2">
+<td>100</td>
+<td><details><summary>Groundskeeper</summary><a href="groundskeeper-margrave-strategy-guide.html">Groundskeeper Margrave</a> · Skipped<br><a href="challenger-search-results.html">Suzhou</a> · Selected</details><small>Empires</small></td>
+<td>$5</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>41.9%<small>117 appearances</small></td><td style="color:#196449"><b>+2.3</b><div class="lift"><i style="left:50.0%;width:3.5%"></i></div></td></tr><tr data-cost="$5" data-n="2">
+<td>100</td>
+<td><details><summary>Inn</summary><a href="strategy-retirement-review.html">Torture Campaign</a> · Selected<br><a href="challenger-search-results.html">Stables Highway</a> · Skipped</details><small>Hinterlands</small></td>
+<td>$5</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>41.9%<small>117 appearances</small></td><td style="color:#196449"><b>+2.3</b><div class="lift"><i style="left:50.0%;width:3.5%"></i></div></td></tr><tr data-cost="$5" data-n="2">
+<td>100</td>
+<td><details><summary>Old Witch</summary><a href="old-witch-rabble-strategy-guide.html">Old Witch Rabble</a> · Skipped<br><a href="jerusalem-strategy-guide.html#ablations">Jerusalem</a> · Selected · 52.5% vs omission (uncertain)</details><small>Renaissance</small></td>
+<td>$5</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>41.9%<small>117 appearances</small></td><td style="color:#196449"><b>+2.3</b><div class="lift"><i style="left:50.0%;width:3.5%"></i></div></td></tr><tr data-cost="$5" data-n="2">
+<td>100</td>
+<td><details><summary>Recruiter</summary><a href="old-witch-rabble-strategy-guide.html">Old Witch Rabble</a> · Skipped<br><a href="recruiter-kitsune-strategy-guide.html">Recruiter Kitsune</a> · Selected</details><small>Renaissance</small></td>
+<td>$5</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>41.9%<small>117 appearances</small></td><td style="color:#196449"><b>+2.3</b><div class="lift"><i style="left:50.0%;width:3.5%"></i></div></td></tr><tr data-cost="$3" data-n="3">
+<td>106</td>
+<td><details><summary>Watchtower</summary><a href="lisbon-strategy-guide.html">Lisbon</a> · Skipped<br><a href="engine-generation.html">Oslo</a> · Skipped<br><a href="ninja-watchtower-figurine-strategy-guide.html">Stables Ninja Museum</a> · Selected</details><small>Prosperity</small></td>
+<td>$3</td><td>1 / 3</td><td>33.3%<small>6%–79%</small></td>
+<td>33.3%<small>54 appearances</small></td><td style="color:inherit"><b>+0.0</b><div class="lift"><i style="left:50.0%;width:0.0%"></i></div></td></tr><tr data-cost="$5" data-n="3">
+<td>107</td>
+<td><details><summary>Stables</summary><a href="kolkata-strategy-guide.html">Kolkata</a> · Selected<br><a href="challenger-search-results.html">Stables Highway</a> · Skipped<br><a href="ninja-watchtower-figurine-strategy-guide.html">Stables Ninja Museum</a> · Skipped</details><small>Hinterlands</small></td>
+<td>$5</td><td>1 / 3</td><td>33.3%<small>6%–79%</small></td>
+<td>42.2%<small>116 appearances</small></td><td style="color:#863f2e"><b>-3.3</b><div class="lift"><i style="left:45.0%;width:5.0%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>108</td>
+<td><details><summary>Acting Troupe</summary><a href="strategy-retirement-review.html">Torture Campaign</a> · Skipped</details><small>Renaissance</small></td>
+<td>$3</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>33.9%<small>56 appearances</small></td><td style="color:#863f2e"><b>-5.7</b><div class="lift"><i style="left:41.5%;width:8.5%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>108</td>
+<td><details><summary>Catapult</summary><a href="ninja-watchtower-figurine-strategy-guide.html">Stables Ninja Museum</a> · Skipped</details><small>Empires</small></td>
+<td>$3</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>33.9%<small>56 appearances</small></td><td style="color:#863f2e"><b>-5.7</b><div class="lift"><i style="left:41.5%;width:8.5%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>108</td>
+<td><details><summary>Develop</summary><a href="challenger-search-results.html">Stables Highway</a> · Skipped</details><small>Hinterlands</small></td>
+<td>$3</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>33.9%<small>56 appearances</small></td><td style="color:#863f2e"><b>-5.7</b><div class="lift"><i style="left:41.5%;width:8.5%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>108</td>
+<td><details><summary>Guard Dog</summary><a href="challenger-search-results.html">Stables Highway</a> · Skipped</details><small>Hinterlands</small></td>
+<td>$3</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>33.9%<small>56 appearances</small></td><td style="color:#863f2e"><b>-5.7</b><div class="lift"><i style="left:41.5%;width:8.5%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>108</td>
+<td><details><summary>Hermit</summary><a href="bilbao-strategy-guide.html">Bilbao</a> · Skipped</details><small>Dark Ages</small></td>
+<td>$3</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>33.9%<small>56 appearances</small></td><td style="color:#863f2e"><b>-5.7</b><div class="lift"><i style="left:41.5%;width:8.5%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>108</td>
+<td><details><summary>Menagerie</summary><a href="hunting-grounds-ghost-ship-strategy-guide.html">Hunting Grounds Ghost Ship</a> · Skipped</details><small>Cornucopia &amp; Guilds</small></td>
+<td>$3</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>33.9%<small>56 appearances</small></td><td style="color:#863f2e"><b>-5.7</b><div class="lift"><i style="left:41.5%;width:8.5%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>108</td>
+<td><details><summary>Oasis</summary><a href="groundskeeper-margrave-strategy-guide.html">Groundskeeper Margrave</a> · Skipped</details><small>Hinterlands</small></td>
+<td>$3</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>33.9%<small>56 appearances</small></td><td style="color:#863f2e"><b>-5.7</b><div class="lift"><i style="left:41.5%;width:8.5%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>108</td>
+<td><details><summary>Riverboat</summary><a href="soothsayer-ronin-panic.html">Riverboat Panic</a> · Skipped</details><small>Rising Sun</small></td>
+<td>$3</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>33.9%<small>56 appearances</small></td><td style="color:#863f2e"><b>-5.7</b><div class="lift"><i style="left:41.5%;width:8.5%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>108</td>
+<td><details><summary>Scheme</summary><a href="kolkata-strategy-guide.html">Kolkata</a> · Skipped</details><small>Hinterlands</small></td>
+<td>$3</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>33.9%<small>56 appearances</small></td><td style="color:#863f2e"><b>-5.7</b><div class="lift"><i style="left:41.5%;width:8.5%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>108</td>
+<td><details><summary>Scrap</summary><a href="hyderabad-strategy-guide.html">Hyderabad</a> · Skipped</details><small>Menagerie</small></td>
+<td>$3</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>33.9%<small>56 appearances</small></td><td style="color:#863f2e"><b>-5.7</b><div class="lift"><i style="left:41.5%;width:8.5%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>108</td>
+<td><details><summary>Secluded Shrine</summary><a href="port-moresby-strategy-guide.html">Port Moresby</a> · Skipped</details><small>Plunder</small></td>
+<td>$3</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>33.9%<small>56 appearances</small></td><td style="color:#863f2e"><b>-5.7</b><div class="lift"><i style="left:41.5%;width:8.5%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>108</td>
+<td><details><summary>Secret Cave</summary><a href="cobbler-shepherd-strategy-comparison.html">Shepherd Tragic Hero</a> · Skipped</details><small>Nocturne</small></td>
+<td>$3</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>33.9%<small>56 appearances</small></td><td style="color:#863f2e"><b>-5.7</b><div class="lift"><i style="left:41.5%;width:8.5%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>108</td>
+<td><details><summary>Shanty Town</summary><a href="challenger-search-results.html">Minion Courtier</a> · Skipped</details><small>Intrigue</small></td>
+<td>$3</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>33.9%<small>56 appearances</small></td><td style="color:#863f2e"><b>-5.7</b><div class="lift"><i style="left:41.5%;width:8.5%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>108</td>
+<td><details><summary>Sheepdog</summary><a href="bilbao-strategy-guide.html">Bilbao</a> · Skipped</details><small>Menagerie</small></td>
+<td>$3</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>33.9%<small>56 appearances</small></td><td style="color:#863f2e"><b>-5.7</b><div class="lift"><i style="left:41.5%;width:8.5%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>108</td>
+<td><details><summary>Snowy Village</summary><a href="strategy-retirement-review.html">Torture Campaign</a> · Skipped</details><small>Menagerie</small></td>
+<td>$3</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>33.9%<small>56 appearances</small></td><td style="color:#863f2e"><b>-5.7</b><div class="lift"><i style="left:41.5%;width:8.5%"></i></div></td></tr><tr data-cost="$3" data-n="1">
+<td>108</td>
+<td><details><summary>Steward</summary><a href="albuquerque-strategy-guide.html">Albuquerque</a> · Skipped</details><small>Intrigue</small></td>
+<td>$3</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>33.9%<small>56 appearances</small></td><td style="color:#863f2e"><b>-5.7</b><div class="lift"><i style="left:41.5%;width:8.5%"></i></div></td></tr><tr data-cost="$4" data-n="4">
+<td>124</td>
+<td><details><summary>Smithy</summary><a href="kimberley-mine-engine-strategy-guide.html">Kimberley</a> · Skipped<br><a href="sentry-artisan-strategy-guide.html">Butcher Sentry</a> · Skipped<br><a href="challenger-search-results.html">Smithy Big Money</a> · Selected<br><a href="first-game-strategy-guide.html">First Game</a> · Skipped</details><small>Base</small></td>
+<td>$4</td><td>1 / 4</td><td>25.0%<small>5%–70%</small></td>
+<td>37.9%<small>87 appearances</small></td><td style="color:#863f2e"><b>-5.7</b><div class="lift"><i style="left:41.4%;width:8.6%"></i></div></td></tr><tr data-cost="$2" data-n="1">
+<td>125</td>
+<td><details><summary>Faithful Hound</summary><a href="cobbler-shepherd-strategy-comparison.html">Shepherd Tragic Hero</a> · Skipped</details><small>Nocturne</small></td>
+<td>$2</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.1%<small>35 appearances</small></td><td style="color:#863f2e"><b>-6.2</b><div class="lift"><i style="left:40.7%;width:9.3%"></i></div></td></tr><tr data-cost="$2" data-n="1">
+<td>125</td>
+<td><details><summary>Grotto</summary><a href="bilbao-strategy-guide.html">Bilbao</a> · Skipped</details><small>Plunder</small></td>
+<td>$2</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.1%<small>35 appearances</small></td><td style="color:#863f2e"><b>-6.2</b><div class="lift"><i style="left:40.7%;width:9.3%"></i></div></td></tr><tr data-cost="$2" data-n="1">
+<td>125</td>
+<td><details><summary>Guardian</summary><a href="cobbler-shepherd-strategy-comparison.html">Shepherd Tragic Hero</a> · Skipped</details><small>Nocturne</small></td>
+<td>$2</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.1%<small>35 appearances</small></td><td style="color:#863f2e"><b>-6.2</b><div class="lift"><i style="left:40.7%;width:9.3%"></i></div></td></tr><tr data-cost="$2" data-n="1">
+<td>125</td>
+<td><details><summary>Herbalist</summary><a href="cobbler-shepherd-strategy-comparison.html">Shepherd Tragic Hero</a> · Skipped</details><small>Alchemy</small></td>
+<td>$2</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.1%<small>35 appearances</small></td><td style="color:#863f2e"><b>-6.2</b><div class="lift"><i style="left:40.7%;width:9.3%"></i></div></td></tr><tr data-cost="$2" data-n="1">
+<td>125</td>
+<td><details><summary>Monastery</summary><a href="cobbler-shepherd-strategy-comparison.html">Shepherd Tragic Hero</a> · Skipped</details><small>Nocturne</small></td>
+<td>$2</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.1%<small>35 appearances</small></td><td style="color:#863f2e"><b>-6.2</b><div class="lift"><i style="left:40.7%;width:9.3%"></i></div></td></tr><tr data-cost="$2" data-n="1">
+<td>125</td>
+<td><details><summary>Native Village</summary><a href="challenger-search-results.html">Minion Courtier</a> · Skipped</details><small>Seaside</small></td>
+<td>$2</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.1%<small>35 appearances</small></td><td style="color:#863f2e"><b>-6.2</b><div class="lift"><i style="left:40.7%;width:9.3%"></i></div></td></tr><tr data-cost="$2" data-n="1">
+<td>125</td>
+<td><details><summary>Peasant</summary><a href="albuquerque-strategy-guide.html">Albuquerque</a> · Skipped</details><small>Adventures</small></td>
+<td>$2</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.1%<small>35 appearances</small></td><td style="color:#863f2e"><b>-6.2</b><div class="lift"><i style="left:40.7%;width:9.3%"></i></div></td></tr><tr data-cost="$2" data-n="1">
+<td>125</td>
+<td><details><summary>Shaman</summary><a href="bilbao-strategy-guide.html">Bilbao</a> · Skipped</details><small>Plunder</small></td>
+<td>$2</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.1%<small>35 appearances</small></td><td style="color:#863f2e"><b>-6.2</b><div class="lift"><i style="left:40.7%;width:9.3%"></i></div></td></tr><tr data-cost="$2" data-n="1">
+<td>125</td>
+<td><details><summary>Squire</summary><a href="old-witch-rabble-strategy-guide.html">Old Witch Rabble</a> · Skipped</details><small>Dark Ages</small></td>
+<td>$2</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.1%<small>35 appearances</small></td><td style="color:#863f2e"><b>-6.2</b><div class="lift"><i style="left:40.7%;width:9.3%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Armory</summary><a href="kolkata-strategy-guide.html">Kolkata</a> · Skipped</details><small>Dark Ages</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Baron</summary><a href="challenger-search-results.html">Minion Courtier</a> · Skipped</details><small>Intrigue</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Bishop</summary><a href="hunting-grounds-ghost-ship-strategy-guide.html">Hunting Grounds Ghost Ship</a> · Skipped</details><small>Prosperity</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Carpenter</summary><a href="port-moresby-strategy-guide.html">Port Moresby</a> · Skipped</details><small>Allies</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Conspirator</summary><a href="adaptive-refinement.html">Sentry Hunting Party</a> · Skipped</details><small>Intrigue</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Courier</summary><a href="tea-house-kind-emperor-strategy-guide.html">Tea House Kind Emperor</a> · Skipped</details><small>Allies</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Diplomat</summary><a href="challenger-search-results.html">Minion Courtier</a> · Skipped</details><small>Intrigue</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Exorcist</summary><a href="cobbler-shepherd-strategy-comparison.html">Shepherd Tragic Hero</a> · Skipped</details><small>Nocturne</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Harbor Village</summary><a href="ninja-watchtower-figurine-strategy-guide.html">Stables Ninja Museum</a> · Skipped</details><small>Plunder</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Innkeeper</summary><a href="ninja-watchtower-figurine-strategy-guide.html">Stables Ninja Museum</a> · Skipped</details><small>Allies</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Investment</summary><a href="lisbon-strategy-guide.html">Lisbon</a> · Skipped</details><small>Prosperity</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Moneylender</summary><a href="groundskeeper-margrave-strategy-guide.html">Groundskeeper Margrave</a> · Skipped</details><small>Base</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Patron</summary><a href="hyderabad-strategy-guide.html">Hyderabad</a> · Skipped</details><small>Renaissance</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Poacher</summary><a href="adaptive-refinement.html">Sentry Hunting Party</a> · Skipped</details><small>Base</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Quarry</summary><a href="hunting-grounds-ghost-ship-strategy-guide.html">Hunting Grounds Ghost Ship</a> · Skipped</details><small>Prosperity</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Remake</summary><a href="albuquerque-strategy-guide.html">Albuquerque</a> · Skipped</details><small>Cornucopia &amp; Guilds</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Remodel</summary><a href="first-game-strategy-guide.html">First Game</a> · Skipped</details><small>Base</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Research</summary><a href="kolkata-strategy-guide.html">Kolkata</a> · Skipped</details><small>Renaissance</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Rocks</summary><a href="ninja-watchtower-figurine-strategy-guide.html">Stables Ninja Museum</a> · Skipped</details><small>Empires</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Secret Passage</summary><a href="challenger-search-results.html">Minion Courtier</a> · Skipped</details><small>Intrigue</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Sir Martin</summary><a href="kolkata-strategy-guide.html">Kolkata</a> · Skipped</details><small>Dark Ages</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Spice Merchant</summary><a href="kolkata-strategy-guide.html">Kolkata</a> · Skipped</details><small>Hinterlands</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Swamp Shacks</summary><a href="port-moresby-strategy-guide.html">Port Moresby</a> · Skipped</details><small>Plunder</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Village Green</summary><a href="hyderabad-strategy-guide.html">Hyderabad</a> · Skipped</details><small>Menagerie</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$4" data-n="1">
+<td>134</td>
+<td><details><summary>Weaver</summary><a href="challenger-search-results.html">Stables Highway</a> · Skipped</details><small>Hinterlands</small></td>
+<td>$4</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>37.8%<small>90 appearances</small></td><td style="color:#863f2e"><b>-6.3</b><div class="lift"><i style="left:40.6%;width:9.4%"></i></div></td></tr><tr data-cost="$6" data-n="1">
+<td>159</td>
+<td><details><summary>Fairgrounds</summary><a href="random-unused-card-kingdom-guide.html">Random Unused Card Kingdom</a> · Skipped</details><small>Cornucopia &amp; Guilds</small></td>
+<td>$6</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>41.2%<small>17 appearances</small></td><td style="color:#863f2e"><b>-6.9</b><div class="lift"><i style="left:39.7%;width:10.3%"></i></div></td></tr><tr data-cost="$6" data-n="1">
+<td>159</td>
+<td><details><summary>Nobles</summary><a href="challenger-search-results.html">Suzhou</a> · Skipped</details><small>Intrigue</small></td>
+<td>$6</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>41.2%<small>17 appearances</small></td><td style="color:#863f2e"><b>-6.9</b><div class="lift"><i style="left:39.7%;width:10.3%"></i></div></td></tr><tr data-cost="$6" data-n="1">
+<td>159</td>
+<td><details><summary>Raider</summary><a href="bilbao-strategy-guide.html">Bilbao</a> · Skipped</details><small>Nocturne</small></td>
+<td>$6</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>41.2%<small>17 appearances</small></td><td style="color:#863f2e"><b>-6.9</b><div class="lift"><i style="left:39.7%;width:10.3%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Apprentice</summary><a href="hunting-grounds-ghost-ship-strategy-guide.html">Hunting Grounds Ghost Ship</a> · Skipped</details><small>Alchemy</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Artificer</summary><a href="kolkata-strategy-guide.html">Kolkata</a> · Skipped</details><small>Adventures</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Buried Treasure</summary><a href="tea-house-kind-emperor-strategy-guide.html">Tea House Kind Emperor</a> · Skipped</details><small>Plunder</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Cache</summary><a href="hunting-grounds-ghost-ship-strategy-guide.html">Hunting Grounds Ghost Ship</a> · Skipped</details><small>Hinterlands</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Cartographer</summary><a href="challenger-search-results.html">Stables Highway</a> · Skipped</details><small>Hinterlands</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Catacombs</summary><a href="random-unused-card-kingdom-guide.html">Random Unused Card Kingdom</a> · Skipped</details><small>Dark Ages</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Counterfeit</summary><a href="recruiter-kitsune-strategy-guide.html">Recruiter Kitsune</a> · Skipped</details><small>Dark Ages</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Counting House</summary><a href="random-unused-card-kingdom-guide.html">Random Unused Card Kingdom</a> · Skipped</details><small>Prosperity</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Crypt</summary><a href="cobbler-shepherd-strategy-comparison.html">Shepherd Tragic Hero</a> · Skipped</details><small>Nocturne</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Cultist</summary><a href="albuquerque-strategy-guide.html">Albuquerque</a> · Skipped</details><small>Dark Ages</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Dame Anna</summary><a href="kolkata-strategy-guide.html">Kolkata</a> · Skipped</details><small>Dark Ages</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Dame Josephine</summary><a href="kolkata-strategy-guide.html">Kolkata</a> · Skipped</details><small>Dark Ages</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Dame Molly</summary><a href="kolkata-strategy-guide.html">Kolkata</a> · Skipped</details><small>Dark Ages</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Dame Natalie</summary><a href="kolkata-strategy-guide.html">Kolkata</a> · Skipped</details><small>Dark Ages</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Dame Sylvia</summary><a href="kolkata-strategy-guide.html">Kolkata</a> · Skipped</details><small>Dark Ages</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Duke</summary><a href="tea-house-kind-emperor-strategy-guide.html">Tea House Kind Emperor</a> · Skipped</details><small>Intrigue</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Emporium</summary><a href="strategy-retirement-review.html">Torture Campaign</a> · Skipped</details><small>Empires</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Festival</summary><a href="lisbon-strategy-guide.html">Lisbon</a> · Skipped</details><small>Base</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>First Mate</summary><a href="strategy-retirement-review.html">Torture Campaign</a> · Skipped</details><small>Plunder</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Gatekeeper</summary><a href="displace-gold-or-wayfarer.html">Displace Animal Fair</a> · Skipped</details><small>Menagerie</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Governor</summary><a href="jerusalem-strategy-guide.html#ablations">Jerusalem</a> · Skipped</details><small>Promo</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Highway</summary><a href="challenger-search-results.html">Stables Highway</a> · Skipped</details><small>Hinterlands</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Hunting Lodge</summary><a href="displace-gold-or-wayfarer.html">Displace Animal Fair</a> · Skipped</details><small>Menagerie</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Ill-Gotten Gains</summary><a href="jerusalem-strategy-guide.html#ablations">Jerusalem</a> · Skipped</details><small>Hinterlands</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Mastermind</summary><a href="tea-house-kind-emperor-strategy-guide.html">Tea House Kind Emperor</a> · Skipped</details><small>Menagerie</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Merchant Ship</summary><a href="collection-swindler-strategy-guide.html">Collection Imperial Envoy</a> · Skipped</details><small>Seaside</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Mystic</summary><a href="collection-swindler-strategy-guide.html">Collection Imperial Envoy</a> · Skipped</details><small>Dark Ages</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Paddock</summary><a href="displace-gold-or-wayfarer.html">Displace Animal Fair</a> · Skipped</details><small>Menagerie</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Rabble</summary><a href="old-witch-rabble-strategy-guide.html">Old Witch Rabble</a> · Skipped</details><small>Prosperity</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Replace</summary><a href="challenger-search-results.html">Minion Courtier</a> · Skipped</details><small>Intrigue</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Scepter</summary><a href="hyderabad-strategy-guide.html">Hyderabad</a> · Skipped</details><small>Renaissance</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Sculptor</summary><a href="port-moresby-strategy-guide.html">Port Moresby</a> · Skipped</details><small>Renaissance</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Sir Bailey</summary><a href="kolkata-strategy-guide.html">Kolkata</a> · Skipped</details><small>Dark Ages</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Sir Destry</summary><a href="kolkata-strategy-guide.html">Kolkata</a> · Skipped</details><small>Dark Ages</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Sir Michael</summary><a href="kolkata-strategy-guide.html">Kolkata</a> · Skipped</details><small>Dark Ages</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Sir Vander</summary><a href="kolkata-strategy-guide.html">Kolkata</a> · Skipped</details><small>Dark Ages</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Wheelwright</summary><a href="bilbao-strategy-guide.html">Bilbao</a> · Skipped</details><small>Hinterlands</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="1">
+<td>162</td>
+<td><details><summary>Witch&#x27;s Hut</summary><a href="challenger-search-results.html">Stables Highway</a> · Skipped</details><small>Hinterlands</small></td>
+<td>$5</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>42.4%<small>118 appearances</small></td><td style="color:#863f2e"><b>-7.1</b><div class="lift"><i style="left:39.4%;width:10.6%"></i></div></td></tr><tr data-cost="$5" data-n="4">
+<td>200</td>
+<td><details><summary>Imperial Envoy</summary><a href="collection-swindler-strategy-guide.html">Collection Imperial Envoy</a> · Skipped<br><a href="cursed-band-biding-time-strategy-guide.html">Cursed Band Biding Time</a> · Skipped<br><a href="tea-house-kind-emperor-strategy-guide.html">Tea House Kind Emperor</a> · Selected<br><a href="soothsayer-ronin-panic.html">Riverboat Panic</a> · Skipped</details><small>Rising Sun</small></td>
+<td>$5</td><td>1 / 4</td><td>25.0%<small>5%–70%</small></td>
+<td>42.6%<small>115 appearances</small></td><td style="color:#863f2e"><b>-7.8</b><div class="lift"><i style="left:38.3%;width:11.7%"></i></div></td></tr><tr data-cost="$3" data-n="2">
+<td>201</td>
+<td><details><summary>Ghost Town</summary><a href="collection-swindler-strategy-guide.html">Collection Imperial Envoy</a> · Skipped<br><a href="cursed-band-biding-time-strategy-guide.html">Cursed Band Biding Time</a> · Skipped</details><small>Nocturne</small></td>
+<td>$3</td><td>0 / 2</td><td>0.0%<small>0%–66%</small></td>
+<td>34.5%<small>55 appearances</small></td><td style="color:#863f2e"><b>-9.9</b><div class="lift"><i style="left:35.2%;width:14.8%"></i></div></td></tr><tr data-cost="$3" data-n="2">
+<td>201</td>
+<td><details><summary>Merchant</summary><a href="adaptive-refinement.html">Sentry Hunting Party</a> · Skipped<br><a href="first-game-strategy-guide.html">First Game</a> · Skipped</details><small>Base</small></td>
+<td>$3</td><td>0 / 2</td><td>0.0%<small>0%–66%</small></td>
+<td>34.5%<small>55 appearances</small></td><td style="color:#863f2e"><b>-9.9</b><div class="lift"><i style="left:35.2%;width:14.8%"></i></div></td></tr><tr data-cost="$4" data-n="2">
+<td>203</td>
+<td><details><summary>Conclave</summary><a href="challenger-search-results.html">Minion Courtier</a> · Skipped<br><a href="ninja-watchtower-figurine-strategy-guide.html">Stables Ninja Museum</a> · Skipped</details><small>Nocturne</small></td>
+<td>$4</td><td>0 / 2</td><td>0.0%<small>0%–66%</small></td>
+<td>38.2%<small>89 appearances</small></td><td style="color:#863f2e"><b>-10.9</b><div class="lift"><i style="left:33.6%;width:16.4%"></i></div></td></tr><tr data-cost="$4" data-n="2">
+<td>203</td>
+<td><details><summary>Garrison</summary><a href="collection-swindler-strategy-guide.html">Collection Imperial Envoy</a> · Skipped<br><a href="random-unused-card-kingdom-guide.html">Random Unused Card Kingdom</a> · Skipped</details><small>Allies</small></td>
+<td>$4</td><td>0 / 2</td><td>0.0%<small>0%–66%</small></td>
+<td>38.2%<small>89 appearances</small></td><td style="color:#863f2e"><b>-10.9</b><div class="lift"><i style="left:33.6%;width:16.4%"></i></div></td></tr><tr data-cost="$4" data-n="2">
+<td>203</td>
+<td><details><summary>Trader</summary><a href="cursed-band-biding-time-strategy-guide.html">Cursed Band Biding Time</a> · Skipped<br><a href="strategy-retirement-review.html">Torture Campaign</a> · Skipped</details><small>Hinterlands</small></td>
+<td>$4</td><td>0 / 2</td><td>0.0%<small>0%–66%</small></td>
+<td>38.2%<small>89 appearances</small></td><td style="color:#863f2e"><b>-10.9</b><div class="lift"><i style="left:33.6%;width:16.4%"></i></div></td></tr><tr data-cost="$2" data-n="2">
+<td>206</td>
+<td><details><summary>Chapel</summary><a href="albuquerque-strategy-guide.html">Albuquerque</a> · Skipped<br><a href="challenger-search-results.html">Chapel Witch</a> · Skipped</details><small>Base</small></td>
+<td>$2</td><td>0 / 2</td><td>0.0%<small>0%–66%</small></td>
+<td>38.2%<small>34 appearances</small></td><td style="color:#863f2e"><b>-10.9</b><div class="lift"><i style="left:33.6%;width:16.4%"></i></div></td></tr><tr data-cost="$5" data-n="2">
+<td>207</td>
+<td><details><summary>Cursed Village</summary><a href="cursed-band-biding-time-strategy-guide.html">Cursed Band Biding Time</a> · Skipped<br><a href="random-unused-card-kingdom-guide.html">Random Unused Card Kingdom</a> · Skipped</details><small>Nocturne</small></td>
+<td>$5</td><td>0 / 2</td><td>0.0%<small>0%–66%</small></td>
+<td>42.7%<small>117 appearances</small></td><td style="color:#863f2e"><b>-12.2</b><div class="lift"><i style="left:31.7%;width:18.3%"></i></div></td></tr><tr data-cost="$5" data-n="2">
+<td>207</td>
+<td><details><summary>Falconer</summary><a href="port-moresby-strategy-guide.html">Port Moresby</a> · Skipped<br><a href="displace-gold-or-wayfarer.html">Displace Animal Fair</a> · Skipped</details><small>Menagerie</small></td>
+<td>$5</td><td>0 / 2</td><td>0.0%<small>0%–66%</small></td>
+<td>42.7%<small>117 appearances</small></td><td style="color:#863f2e"><b>-12.2</b><div class="lift"><i style="left:31.7%;width:18.3%"></i></div></td></tr><tr data-cost="$5" data-n="2">
+<td>207</td>
+<td><details><summary>Haggler</summary><a href="old-witch-rabble-strategy-guide.html">Old Witch Rabble</a> · Skipped<br><a href="challenger-search-results.html">Stables Highway</a> · Skipped</details><small>Hinterlands</small></td>
+<td>$5</td><td>0 / 2</td><td>0.0%<small>0%–66%</small></td>
+<td>42.7%<small>117 appearances</small></td><td style="color:#863f2e"><b>-12.2</b><div class="lift"><i style="left:31.7%;width:18.3%"></i></div></td></tr><tr data-cost="$5" data-n="2">
+<td>207</td>
+<td><details><summary>Hill Fort</summary><a href="collection-swindler-strategy-guide.html">Collection Imperial Envoy</a> · Skipped<br><a href="random-unused-card-kingdom-guide.html">Random Unused Card Kingdom</a> · Skipped</details><small>Allies</small></td>
+<td>$5</td><td>0 / 2</td><td>0.0%<small>0%–66%</small></td>
+<td>42.7%<small>117 appearances</small></td><td style="color:#863f2e"><b>-12.2</b><div class="lift"><i style="left:31.7%;width:18.3%"></i></div></td></tr><tr data-cost="$5" data-n="2">
+<td>207</td>
+<td><details><summary>Minion</summary><a href="challenger-search-results.html">Minion Courtier</a> · Skipped<br><a href="jerusalem-strategy-guide.html#ablations">Jerusalem</a> · Skipped</details><small>Intrigue</small></td>
+<td>$5</td><td>0 / 2</td><td>0.0%<small>0%–66%</small></td>
+<td>42.7%<small>117 appearances</small></td><td style="color:#863f2e"><b>-12.2</b><div class="lift"><i style="left:31.7%;width:18.3%"></i></div></td></tr><tr data-cost="$5" data-n="2">
+<td>207</td>
+<td><details><summary>Rice Broker</summary><a href="hyderabad-strategy-guide.html">Hyderabad</a> · Skipped<br><a href="soothsayer-ronin-panic.html">Riverboat Panic</a> · Skipped</details><small>Rising Sun</small></td>
+<td>$5</td><td>0 / 2</td><td>0.0%<small>0%–66%</small></td>
+<td>42.7%<small>117 appearances</small></td><td style="color:#863f2e"><b>-12.2</b><div class="lift"><i style="left:31.7%;width:18.3%"></i></div></td></tr><tr data-cost="$5" data-n="2">
+<td>207</td>
+<td><details><summary>Trading Post</summary><a href="cursed-band-biding-time-strategy-guide.html">Cursed Band Biding Time</a> · Skipped<br><a href="challenger-search-results.html">Minion Courtier</a> · Skipped</details><small>Intrigue</small></td>
+<td>$5</td><td>0 / 2</td><td>0.0%<small>0%–66%</small></td>
+<td>42.7%<small>117 appearances</small></td><td style="color:#863f2e"><b>-12.2</b><div class="lift"><i style="left:31.7%;width:18.3%"></i></div></td></tr><tr data-cost="$6" data-n="2">
+<td>214</td>
+<td><details><summary>Hoard</summary><a href="kimberley-mine-engine-strategy-guide.html">Kimberley</a> · Skipped<br><a href="engine-generation.html">Oslo</a> · Skipped</details><small>Prosperity</small></td>
+<td>$6</td><td>0 / 2</td><td>0.0%<small>0%–66%</small></td>
+<td>43.8%<small>16 appearances</small></td><td style="color:#863f2e"><b>-12.5</b><div class="lift"><i style="left:31.2%;width:18.8%"></i></div></td></tr><tr data-cost="$6" data-n="2">
+<td>214</td>
+<td><details><summary>Stronghold</summary><a href="collection-swindler-strategy-guide.html">Collection Imperial Envoy</a> · Skipped<br><a href="random-unused-card-kingdom-guide.html">Random Unused Card Kingdom</a> · Skipped</details><small>Allies</small></td>
+<td>$6</td><td>0 / 2</td><td>0.0%<small>0%–66%</small></td>
+<td>43.8%<small>16 appearances</small></td><td style="color:#863f2e"><b>-12.5</b><div class="lift"><i style="left:31.2%;width:18.8%"></i></div></td></tr><tr data-cost="$4" data-n="3">
+<td>216</td>
+<td><details><summary>Thief</summary><a href="challenger-search-results.html">Wharf Big Money</a> · Skipped<br><a href="challenger-search-results.html">Smithy Big Money</a> · Skipped<br><a href="challenger-search-results.html">Gardens Workshop</a> · Skipped</details><small>Base</small></td>
+<td>$4</td><td>0 / 3</td><td>0.0%<small>0%–56%</small></td>
+<td>38.6%<small>88 appearances</small></td><td style="color:#863f2e"><b>-14.5</b><div class="lift"><i style="left:28.3%;width:21.7%"></i></div></td></tr><tr data-cost="$3" data-n="4">
+<td>217</td>
+<td><details><summary>Chancellor</summary><a href="challenger-search-results.html">Chapel Witch</a> · Skipped<br><a href="challenger-search-results.html">Wharf Big Money</a> · Skipped<br><a href="challenger-search-results.html">Smithy Big Money</a> · Skipped<br><a href="challenger-search-results.html">Gardens Workshop</a> · Skipped</details><small>Base</small></td>
+<td>$3</td><td>0 / 4</td><td>0.0%<small>0%–49%</small></td>
+<td>35.8%<small>53 appearances</small></td><td style="color:#863f2e"><b>-15.9</b><div class="lift"><i style="left:26.1%;width:23.9%"></i></div></td></tr><tr data-cost="$5" data-n="7">
+<td>218</td>
+<td><details><summary>Mine</summary><a href="kimberley-mine-engine-strategy-guide.html">Kimberley</a> · Selected · 90.5% vs omission ✓<br><a href="tea-house-kind-emperor-strategy-guide.html">Tea House Kind Emperor</a> · Skipped<br><a href="challenger-search-results.html">Chapel Witch</a> · Skipped<br><a href="challenger-search-results.html">Wharf Big Money</a> · Skipped<br><a href="challenger-search-results.html">Smithy Big Money</a> · Skipped<br><a href="challenger-search-results.html">Gardens Workshop</a> · Skipped<br><a href="first-game-strategy-guide.html">First Game</a> · Skipped</details><small>Base</small></td>
+<td>$5</td><td>1 / 7</td><td>14.3%<small>3%–51%</small></td>
+<td>43.8%<small>112 appearances</small></td><td style="color:#863f2e"><b>-17.2</b><div class="lift"><i style="left:24.2%;width:25.8%"></i></div></td></tr><tr data-cost="$4" data-n="4">
+<td>219</td>
+<td><details><summary>Feast</summary><a href="challenger-search-results.html">Chapel Witch</a> · Skipped<br><a href="challenger-search-results.html">Wharf Big Money</a> · Skipped<br><a href="challenger-search-results.html">Smithy Big Money</a> · Skipped<br><a href="challenger-search-results.html">Gardens Workshop</a> · Skipped</details><small>Base</small></td>
+<td>$4</td><td>0 / 4</td><td>0.0%<small>0%–49%</small></td>
+<td>39.1%<small>87 appearances</small></td><td style="color:#863f2e"><b>-17.4</b><div class="lift"><i style="left:23.9%;width:26.1%"></i></div></td></tr><tr data-cost="$6" data-n="3">
+<td>220</td>
+<td><details><summary>Adventurer</summary><a href="challenger-search-results.html">Chapel Witch</a> · Skipped<br><a href="challenger-search-results.html">Wharf Big Money</a> · Skipped<br><a href="challenger-search-results.html">Smithy Big Money</a> · Skipped</details><small>Base</small></td>
+<td>$6</td><td>0 / 3</td><td>0.0%<small>0%–56%</small></td>
+<td>46.7%<small>15 appearances</small></td><td style="color:#863f2e"><b>-17.5</b><div class="lift"><i style="left:23.8%;width:26.2%"></i></div></td></tr><tr data-cost="$3" data-n="5">
+<td>221</td>
+<td><details><summary>Woodcutter</summary><a href="challenger-search-results.html">Chapel Witch</a> · Skipped<br><a href="challenger-search-results.html">Wharf Big Money</a> · Skipped<br><a href="challenger-search-results.html">Smithy Big Money</a> · Skipped<br><a href="challenger-search-results.html">Gardens Workshop</a> · Skipped<br><a href="hunting-grounds-ghost-ship-strategy-guide.html">Hunting Grounds Ghost Ship</a> · Skipped</details><small>Base</small></td>
+<td>$3</td><td>0 / 5</td><td>0.0%<small>0%–43%</small></td>
+<td>36.5%<small>52 appearances</small></td><td style="color:#863f2e"><b>-18.3</b><div class="lift"><i style="left:22.6%;width:27.4%"></i></div></td></tr><tr data-cost="$2" data-n="5">
+<td>222</td>
+<td><details><summary>Moat</summary><a href="challenger-search-results.html">Chapel Witch</a> · Skipped<br><a href="challenger-search-results.html">Wharf Big Money</a> · Skipped<br><a href="challenger-search-results.html">Smithy Big Money</a> · Skipped<br><a href="challenger-search-results.html">Gardens Workshop</a> · Skipped<br><a href="first-game-strategy-guide.html">First Game</a> · Skipped</details><small>Base</small></td>
+<td>$2</td><td>0 / 5</td><td>0.0%<small>0%–43%</small></td>
+<td>41.9%<small>31 appearances</small></td><td style="color:#863f2e"><b>-21.0</b><div class="lift"><i style="left:18.5%;width:31.5%"></i></div></td></tr><tr data-cost="$4" data-n="6">
+<td>223</td>
+<td><details><summary>Bureaucrat</summary><a href="sentry-artisan-strategy-guide.html">Butcher Sentry</a> · Skipped<br><a href="challenger-search-results.html">Chapel Witch</a> · Skipped<br><a href="challenger-search-results.html">Wharf Big Money</a> · Skipped<br><a href="challenger-search-results.html">Smithy Big Money</a> · Skipped<br><a href="challenger-search-results.html">Gardens Workshop</a> · Skipped<br><a href="adaptive-refinement.html">Sentry Hunting Party</a> · Skipped</details><small>Base</small></td>
+<td>$4</td><td>0 / 6</td><td>0.0%<small>0%–39%</small></td>
+<td>40.0%<small>85 appearances</small></td><td style="color:#863f2e"><b>-21.8</b><div class="lift"><i style="left:17.3%;width:32.7%"></i></div></td></tr><tr data-cost="$2" data-n="6">
+<td>224</td>
+<td><details><summary>Cellar</summary><a href="groundskeeper-margrave-strategy-guide.html">Groundskeeper Margrave</a> · Skipped<br><a href="challenger-search-results.html">Chapel Witch</a> · Skipped<br><a href="challenger-search-results.html">Wharf Big Money</a> · Skipped<br><a href="challenger-search-results.html">Smithy Big Money</a> · Skipped<br><a href="challenger-search-results.html">Gardens Workshop</a> · Skipped<br><a href="first-game-strategy-guide.html">First Game</a> · Skipped</details><small>Base</small></td>
+<td>$2</td><td>0 / 6</td><td>0.0%<small>0%–39%</small></td>
+<td>43.3%<small>30 appearances</small></td><td style="color:#863f2e"><b>-23.6</b><div class="lift"><i style="left:14.5%;width:35.5%"></i></div></td></tr><tr data-cost="$7" data-n="3">
+<td>—</td>
+<td><details><summary>King&#x27;s Court</summary><a href="albuquerque-strategy-guide.html">Albuquerque</a> · Selected<br><a href="kimberley-mine-engine-strategy-guide.html">Kimberley</a> · Skipped<br><a href="engine-generation.html">Oslo</a> · Selected</details><small>Prosperity</small></td>
+<td>$7</td><td>2 / 3</td><td>66.7%<small>21%–94%</small></td>
+<td>33.3%<small>6 appearances</small></td><td style="color:inherit"><b>—</b></td></tr><tr data-cost="$7" data-n="2">
+<td>—</td>
+<td><details><summary>Bank</summary><a href="kimberley-mine-engine-strategy-guide.html">Kimberley</a> · Skipped<br><a href="engine-generation.html">Oslo</a> · Selected</details><small>Prosperity</small></td>
+<td>$7</td><td>1 / 2</td><td>50.0%<small>9%–91%</small></td>
+<td>42.9%<small>7 appearances</small></td><td style="color:inherit"><b>—</b></td></tr><tr data-cost="$7" data-n="2">
+<td>—</td>
+<td><details><summary>Expand</summary><a href="lisbon-strategy-guide.html">Lisbon</a> · Skipped<br><a href="engine-generation.html">Oslo</a> · Skipped</details><small>Prosperity</small></td>
+<td>$7</td><td>0 / 2</td><td>0.0%<small>0%–66%</small></td>
+<td>57.1%<small>7 appearances</small></td><td style="color:inherit"><b>—</b></td></tr><tr data-cost="$7" data-n="1">
+<td>—</td>
+<td><details><summary>Animal Fair</summary><a href="displace-gold-or-wayfarer.html">Displace Animal Fair</a> · Skipped</details><small>Menagerie</small></td>
+<td>$7</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>50.0%<small>8 appearances</small></td><td style="color:inherit"><b>—</b></td></tr><tr data-cost="$0 + 8 Debt" data-n="1">
+<td>—</td>
+<td><details><summary>Artist</summary><a href="kolkata-strategy-guide.html">Kolkata</a> · Skipped</details><small>Rising Sun</small></td>
+<td>$0 + 8 Debt</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>0.0%<small>1 appearances</small></td><td style="color:inherit"><b>—</b></td></tr><tr data-cost="$0 + 8 Debt" data-n="1">
+<td>—</td>
+<td><details><summary>City Quarter</summary><a href="tea-house-kind-emperor-strategy-guide.html">Tea House Kind Emperor</a> · Skipped</details><small>Empires</small></td>
+<td>$0 + 8 Debt</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>0.0%<small>1 appearances</small></td><td style="color:inherit"><b>—</b></td></tr><tr data-cost="$0 + 6 Debt" data-n="1">
+<td>—</td>
+<td><details><summary>Daimyo</summary><a href="port-moresby-strategy-guide.html">Port Moresby</a> · Skipped</details><small>Rising Sun</small></td>
+<td>$0 + 6 Debt</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>—<small>0 appearances</small></td><td style="color:inherit"><b>—</b></td></tr><tr data-cost="$0 + 4 Debt" data-n="1">
+<td>—</td>
+<td><details><summary>Engineer</summary><a href="recruiter-kitsune-strategy-guide.html">Recruiter Kitsune</a> · Skipped</details><small>Empires</small></td>
+<td>$0 + 4 Debt</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>—<small>0 appearances</small></td><td style="color:inherit"><b>—</b></td></tr><tr data-cost="$7" data-n="1">
+<td>—</td>
+<td><details><summary>King&#x27;s Cache</summary><a href="cursed-band-biding-time-strategy-guide.html">Cursed Band Biding Time</a> · Selected</details><small>Plunder</small></td>
+<td>$7</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>37.5%<small>8 appearances</small></td><td style="color:inherit"><b>—</b></td></tr><tr data-cost="$8" data-n="1">
+<td>—</td>
+<td><details><summary>Peddler</summary><a href="lisbon-strategy-guide.html">Lisbon</a> · Selected</details><small>Prosperity</small></td>
+<td>$8</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>—<small>0 appearances</small></td><td style="color:inherit"><b>—</b></td></tr><tr data-cost="$2 + Potion" data-n="1">
+<td>—</td>
+<td><details><summary>Scrying Pool</summary><a href="jerusalem-strategy-guide.html#ablations">Jerusalem</a> · Selected · 98.7% vs omission ✓</details><small>Alchemy</small></td>
+<td>$2 + Potion</td><td>1 / 1</td><td>100.0%<small>21%–100%</small></td>
+<td>0.0%<small>1 appearances</small></td><td style="color:inherit"><b>—</b></td></tr><tr data-cost="$2 + Potion" data-n="1">
+<td>—</td>
+<td><details><summary>University</summary><a href="random-unused-card-kingdom-guide.html">Random Unused Card Kingdom</a> · Skipped</details><small>Alchemy</small></td>
+<td>$2 + Potion</td><td>0 / 1</td><td>0.0%<small>0%–79%</small></td>
+<td>100.0%<small>1 appearances</small></td><td style="color:inherit"><b>—</b></td></tr></tbody></table></div>
+<script>
+const form=document.querySelector('form'), [query,price,min]=form.elements;
+const rows=[...document.querySelectorAll('tbody tr')];
+function update(){
+ let count=0;
+ for(const row of rows){
+ const name=row.querySelector('summary').textContent+' '+row.querySelector('small').textContent;
+ row.hidden=!name.toLowerCase().includes(query.value.trim().toLowerCase()) ||
+ (price.value && row.dataset.cost!==price.value) || +row.dataset.n < +min.value;
+ if(!row.hidden) count++;
+ }
+ document.querySelector('[role=status]').textContent=count+' cards shown · ranked by adjusted lift';
+ document.querySelector('.scroll').scrollTop=0;
+}
+form.oninput=update; form.onreset=()=>requestAnimationFrame(update); form.onsubmit=e=>e.preventDefault(); update();
+</script>
+</body>
+</html>

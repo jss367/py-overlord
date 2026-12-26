@@ -394,6 +394,29 @@ Each strategy links to every board that
 contains all of its referenced cards and landscapes, and each board links
 back to those compatible strategies.
 
+The [Kingdom card rankings](reports/strategies/card-rankings.html) compare purchase
+recommendations with other cards at the same printed cost. Expand a card to see
+each board and guide. A card needs ten other same-price appearances for a rank.
+Five observations at the peer rate temper small samples. The 95% Wilson ranges
+describe raw selection frequency and do not correct for curated board selection.
+
+For a separate random sample, run the following from the repository root.
+
+```bash
+PYTHONPATH=. python scripts/search_random_kingdoms.py ~/dominion-random --boards 2000 --seed 20261225 --workers 8
+```
+
+This runs 2.4 million games. Each worker searches one board at a time. The first
+ten results and each subsequent group of ten update `ranking.html` in the output
+folder. Each seed has its own kingdom, runnable recommendation, validation data
+and report. Failed simulations are logged in each seed’s `error.txt` and linked from the
+report. The next seeds replace them, up to 10% extra attempts (at least ten).
+Rerun with the same configuration to resume interrupted boards or add
+`--report-only` to rebuild the report. Keep the same code revision when resuming.
+Unlike the guide ranking, this counts named purchase targets in the strategy
+that passed validation, including conditional choices. A Big Money fallback
+counts as zero Kingdom targets. Neither report measures actual purchase frequency.
+
 The [Optimal Strategy Coverage tracker](reports/strategies/optimal-strategy-coverage.html)
 tracks the goal of finding a board where buying each Kingdom card improves the
 best known plan. The catalog rebuilds the card list and board matches automatically.
