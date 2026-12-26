@@ -11,6 +11,7 @@ import random
 import runpy
 import traceback
 
+from dominion.analysis.card_knowledge import KNOWLEDGE_VERSION
 from dominion.cards.allies._split_base import AlliesSplitCard
 from dominion.cards.base_card import CardType
 from dominion.cards.editions import SECOND_EDITION_REMOVED_CARDS
@@ -100,6 +101,7 @@ def main():
     root.mkdir(parents=True, exist_ok=True)
     manifest = root / "manifest.json"
     config = dict(
+        card_knowledge_version=KNOWLEDGE_VERSION,
         pool=pool(),
         seed=args.seed,
         boards=args.boards,

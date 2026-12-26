@@ -14,6 +14,7 @@ from statistics import fmean
 from dominion.analysis.adaptive_refinement import refine_finalists
 from dominion.analysis.blind_playoff import refinement_parents, select_with_rivals
 from dominion.analysis.challenge_matches import compare_control, play_matches, verdict
+from dominion.analysis.card_knowledge import KNOWLEDGE_VERSION
 from dominion.analysis.challengers import (
     Candidate,
     distinct,
@@ -72,6 +73,7 @@ class Search:
         *,
         blind=False,
         classic=False,
+        card_knowledge=True,
         money_shortlist=False,
         original_plans=False,
         chained_draw=True,
@@ -89,6 +91,7 @@ class Search:
         self.rng = random.Random(seed)
         self.pairs = pairs
         self.classic = classic
+        self.card_knowledge = card_knowledge and not classic
         self.blind_playoff = blind and not classic
         if money_shortlist and not self.blind_playoff:
             raise ValueError("--money-shortlist requires --blind without --classic")
@@ -233,7 +236,8 @@ class Search:
 
     def select(self, reference):
         initial = opening_candidates(
-            self.board, reference.player, self.rng, classic=self.classic
+            self.board, reference.player, self.rng, classic=self.classic,
+            card_knowledge=self.card_knowledge,
         )
         screened = self.rank("Screen", initial, reference, 1)
         expanded = refinements(
@@ -317,6 +321,7 @@ def run(
     workers=4,
     blind=False,
     classic=False,
+    card_knowledge=True,
     money_shortlist=False,
     original_plans=False,
     chained_draw=True,
@@ -344,6 +349,7 @@ def run(
             pairs,
             blind=blind,
             classic=classic,
+            card_knowledge=card_knowledge,
             money_shortlist=money_shortlist,
             original_plans=original_plans,
             chained_draw=chained_draw,
@@ -375,6 +381,7 @@ def run(
             blind=blind,
             classic=classic,
             money_shortlist=money_shortlist,
+            card_knowledge_version=KNOWLEDGE_VERSION if search.card_knowledge else None,
             expanded=search.expanded,
             chained_draw=search.chained_draw,
             scoring=search.scoring,
@@ -486,6 +493,10 @@ def main():
         action="store_true",
         help="Replay the expanded generator without adapting to the finalists",
     )
+    parser.add_argument(
+        "--no-card-knowledge", action="store_false", dest="card_knowledge",
+        help="Compare with the same search without the reusable card hypotheses",
+    )
     # Can be combined with --fixed-refinement to replay earlier expanded searches.
     parser.add_argument(
         "--no-chained-draw",
@@ -534,6 +545,7 @@ def main():
         + ("" if args.diverse_parents else "two-parents-")
         + ("" if args.near_ties else "strict-")
         + ("fixed-" if args.fixed_refinement else "")
+        + ("" if args.card_knowledge else "no-knowledge-")
         + f"seed-{args.seed}"
     )
     run(
@@ -546,6 +558,7 @@ def main():
         workers=args.workers,
         blind=args.blind,
         classic=args.classic,
+        card_knowledge=args.card_knowledge,
         money_shortlist=args.money_shortlist,
         original_plans=args.original_plans,
         chained_draw=args.chained_draw,

@@ -6,6 +6,7 @@ from itertools import islice
 import random
 
 from dominion.analysis.card_capabilities import kingdom_capabilities
+from dominion.analysis.card_knowledge import knowledge_candidates
 from dominion.analysis.deck_plans import DeckPlan, compile_plan, deck_plans, interaction_plans
 from dominion.analysis.draw_plans import draw_plans
 from dominion.analysis.engine_archetypes import build_engine_seeds
@@ -211,6 +212,7 @@ def opening_candidates(
     rng: random.Random,
     *,
     classic=False,
+    card_knowledge=True,
 ):
     """Probe the kingdom directly, without looking up its benchmark's card list."""
     yield Candidate("money", "Late points", money_control(board))
@@ -229,6 +231,9 @@ def opening_candidates(
         yield from _butcher_plans(board, cards)
         for plan in (*deck_plans(board), *interaction_plans(board)):
             yield plan_candidate(board, plan)
+        if card_knowledge:
+            for card, player in knowledge_candidates(board):
+                yield Candidate("Card knowledge", player.description, player, focal=card)
 
 
 def diverse_leaders(ranked, count):

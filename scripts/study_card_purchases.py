@@ -12,6 +12,7 @@ from statistics import fmean
 import traceback
 
 from dominion.ai.genetic_ai import GeneticAI
+from dominion.analysis.card_knowledge import KNOWLEDGE_VERSION
 from dominion.analysis.challengers import (
     Candidate,
     distinct,
@@ -255,6 +256,7 @@ def main():
     )
     base = 41000000 if debt else 51000000
     config = dict(
+        card_knowledge_version=KNOWLEDGE_VERSION,
         mode=args.mode, targets=targets, boards=args.boards, pool=pool(), seed=base
     )
     manifest = root / "manifest.json"
