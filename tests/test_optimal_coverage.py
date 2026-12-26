@@ -5,6 +5,8 @@ from dominion.reporting.catalog_pages import _available_board_cards
 from dominion.reporting.optimal_coverage import (
     EARLIER_TESTS,
     REMOVALS,
+    OTHER_GUIDES,
+    NOTES,
     STUDIES,
     kingdom_cards,
     render_coverage,
@@ -51,7 +53,9 @@ def test_studies_match_catalog_and_only_decisive_current_tests_count():
         assert study.strategy is None or study.strategy in strategies
         assert set(study.purchases) <= available[study.board] & kingdom_cards()
         purchases.update((study.board, name) for name in study.purchases)
-    assert REMOVALS.keys() | EARLIER_TESTS.keys() <= purchases
+        if study.earlier_guide:
+            assert study.earlier_guide in guides
+    assert REMOVALS.keys() | EARLIER_TESTS.keys() | NOTES.keys() <= purchases
     assert not EARLIER_TESTS.keys() & REMOVALS.keys()
 
     html = render_coverage(boards, available, strategies)
@@ -67,3 +71,23 @@ def test_studies_match_catalog_and_only_decisive_current_tests_count():
             assert 'data-status="Candidate"' in row
         else:
             assert 'data-status="Open"' in row
+
+
+def test_every_guide_reviewed_once_as_purchase_source_or_background():
+    sources = {s.guide.split("#")[0] for s in STUDIES}
+    background = [name for group in OTHER_GUIDES.values() for name in group]
+    assert len(background) == len(set(background))
+    assert sources.isdisjoint(background)
+    assert sources.union(background) == {g.filename for g in CURATED_STRATEGY_GUIDES}
+
+
+def test_coverage_uses_current_purchases_and_preserves_earlier_results():
+    studies = {study.board: study for study in STUDIES}
+    assert "City Quarter" not in studies["tea-house-kind-emperor"].purchases
+    assert "Butcher" not in studies["butcher-sentry"].purchases
+    assert studies["minion-courtier"].purchases == ("Courtier",)
+    assert ("suzhou", "Groundskeeper") in EARLIER_TESTS
+    assert ("collection-imperial-envoy", "Swindler") not in REMOVALS
+    assert "still allowed" in NOTES["collection-imperial-envoy", "Swindler"]
+    assert REMOVALS["groundskeeper-margrave", "Monument"] == ("71.3%", 300, True)
+    assert REMOVALS["kimberley", "Market Square"] == ("51.8%", 1000, False)

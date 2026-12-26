@@ -401,7 +401,9 @@ To log evidence, add the guide, board, strategy and deliberate purchases to
 `STUDIES` in `dominion/reporting/optimal_coverage.py`. Record direct comparisons
 against the same plan skipping one card in `REMOVALS`. Mark a result decisive
 only when the guide supports that conclusion. Move prior tests to `EARLIER_TESTS`
-when a revised plan supersedes the tested one. Regenerate the catalog afterward.
+when a revised plan supersedes the tested one. Use `NOTES` to flag other changes
+in a comparison. Group guides that add no current purchase recommendation under
+`OTHER_GUIDES` with the reason. Regenerate the catalog afterward.
 
 The [Card Strategy Usage report](reports/strategies/card-strategy-usage.html)
 lists every registered card, including unused cards, with sortable strategy
