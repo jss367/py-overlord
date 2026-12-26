@@ -436,6 +436,31 @@ Unlike the guide ranking, this counts named purchase targets in the strategy
 that passed validation, including conditional choices. A Big Money fallback
 counts as zero Kingdom targets. Neither report measures actual purchase frequency.
 
+### Reusing card knowledge
+
+The [strategy index](reports/strategies/index.html#card-knowledge) lists the
+hypotheses that ordinary and blind challenger searches and the targeted
+purchase study try alongside their existing candidates. Confidence is a
+human assessment of the evidence. Match results alone determine how the
+search ranks these candidates. Classic searches skip the library.
+For a controlled comparison, repeat a `python -m dominion.search` command
+with `--no-card-knowledge`, keeping the seed and budget fixed and using
+a separate output folder.
+
+To record a finding, add a hypothesis to
+[the card knowledge library](dominion/analysis/card_knowledge.py). Include
+the evidence, confidence, an optional published guide filename and a builder
+that yields fresh strategies using exportable priority rules. Keep proposals
+small because each extra candidate shares the screening budget. Test both
+sides of its decision and the saved strategy, then regenerate the catalog.
+The library is curated. Individual match results never rewrite its rules.
+
+Increment `KNOWLEDGE_VERSION` when changing executable proposals. Random
+kingdom and purchase study manifests check this version before resuming.
+Use a new output folder for a changed search. To reproduce the search just
+before the library was added, use revision `fac58f0a` and the same command.
+For older runs use their original revision and manifest.
+
 ### Debt and targeted purchase experiments
 
 Run each study in its own folder. Each command below schedules 32 completed
