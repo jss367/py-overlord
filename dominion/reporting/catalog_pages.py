@@ -19,6 +19,7 @@ from dominion.reporting.board_pages import (
     render_board_index,
     render_board_page,
 )
+from dominion.reporting.card_rankings import catalog_report
 from dominion.reporting.optimal_coverage import render_coverage
 from dominion.reporting.strategy_links import PageLink
 from dominion.reporting.strategy_pages import (
@@ -186,6 +187,12 @@ def render_catalog_home(
             "compare_all_strategies.py",
         ),
         (
+            "strategies/card-rankings.html",
+            "Kingdom card rankings",
+            "Compare how often each card is recommended with other cards at its price.",
+            "Cost-adjusted selection rates",
+        ),
+        (
             "strategies/optimal-strategy-coverage.html",
             "Optimal strategy coverage",
             "Find a board where buying each Kingdom card makes a measurable difference.",
@@ -280,6 +287,9 @@ def render_catalog_pages(
         boards, available, {item.slug for item in strategies},
     ), encoding="utf-8")
     written.append(coverage)
+    ranking = strategy_dir / "card-rankings.html"
+    ranking.write_text(catalog_report(available), encoding="utf-8")
+    written.append(ranking)
 
     leaderboard = strategy_dir / "leaderboard.html"
     leaderboard.write_text(
