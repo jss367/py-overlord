@@ -6,5 +6,5 @@ Smithy
 Moat
 Gardens
 Distant Lands
-Chancellor
-Counting House
+Vassal
+Merchant

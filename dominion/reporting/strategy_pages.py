@@ -605,7 +605,7 @@ CURATED_STRATEGY_GUIDES = (
         display_name="When to Buy Baron on the Crossroads Board",
         description="Compare Baron openings with money, draw engines and Gardens, including a direct test of skipping Baron.",
         kingdom_cards=("Baron", "Crossroads", "Laboratory", "Village", "Smithy", "Moat",
-                       "Gardens", "Distant Lands", "Chancellor", "Counting House"),
+                       "Gardens", "Distant Lands", "Vassal", "Merchant"),
         source_label="Seat-balanced strategy comparisons",
     ),
     CuratedStrategyGuide(

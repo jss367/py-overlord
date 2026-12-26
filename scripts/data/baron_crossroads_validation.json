@@ -465,16 +465,16 @@
     },
     {
       "plan": "G l B2 S X3",
-      "opponent": "G l h1 S X2",
+      "opponent": "G l m2 S X2",
       "games": 1000,
       "seed": 890000,
-      "share": 0.705,
-      "margin": 0.02808760843316835,
+      "share": 0.775,
+      "margin": 0.02541101807640455,
       "baron_games": [
-        991,
+        984,
         0
       ],
-      "multiple_buy_games": 817
+      "multiple_buy_games": 811
     }
   ],
   "alternatives": [
@@ -558,16 +558,42 @@
     },
     {
       "plan": "G l B2 S X3",
-      "opponent": "G l c1 S X2",
+      "opponent": "G l a1 S X2",
       "games": 500,
       "seed": 892000,
-      "share": 0.666,
-      "margin": 0.04183571188297171,
+      "share": 0.71,
+      "margin": 0.037448837387651264,
       "baron_games": [
-        496,
+        495,
         0
       ],
-      "multiple_buy_games": 405
+      "multiple_buy_games": 417
+    },
+    {
+      "plan": "G l B2 S X3",
+      "opponent": "G l m2 s1 S X2",
+      "games": 500,
+      "seed": 892000,
+      "share": 0.806,
+      "margin": 0.034991952167117854,
+      "baron_games": [
+        497,
+        0
+      ],
+      "multiple_buy_games": 414
+    },
+    {
+      "plan": "G l B2 S X3",
+      "opponent": "G l B2 m2 S X3",
+      "games": 500,
+      "seed": 892000,
+      "share": 0.554,
+      "margin": 0.044104853815883825,
+      "baron_games": [
+        495,
+        493
+      ],
+      "multiple_buy_games": 398
     },
     {
       "plan": "G l B2 S X3",

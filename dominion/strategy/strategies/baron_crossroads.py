@@ -20,6 +20,8 @@ class BaronCrossroads(EnhancedStrategy):
         actions = [
             "Laboratory",
             "Village",
+            "Merchant",
+            "Vassal",
             "Crossroads",
             "Smithy",
             "Moat",

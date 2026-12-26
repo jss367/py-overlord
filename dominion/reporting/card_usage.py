@@ -8,6 +8,7 @@ import re
 from statistics import median
 from typing import Any, Mapping
 
+from dominion.cards.editions import SECOND_EDITION_REMOVED_CARDS
 from dominion.cards.registry import get_all_card_names, get_card
 from dominion.reporting.strategy_pages import (
     RenderedStrategy,
@@ -38,31 +39,6 @@ _EXPANSION_OVERRIDES = {
     "Wandering Minstrel": "Dark Ages",
     "Wealthy Village": "Plunder",
 }
-
-
-# Retired Kingdom cards and Tournament's Prizes; wording/art changes and
-# renames (such as Harem -> Farm) are not edition removals.
-# Lists are published in Temple Gates Games' first-edition packs:
-# https://store.steampowered.com/app/1131620/Dominion/ (Content For This Game).
-_SECOND_EDITION_REMOVED_CARDS = frozenset({
-    # Base
-    "Adventurer", "Chancellor", "Feast", "Spy", "Thief", "Woodcutter",
-    # Intrigue
-    "Coppersmith", "Great Hall", "Saboteur", "Scout", "Secret Chamber", "Tribute",
-    # Seaside
-    "Ambassador", "Embargo", "Explorer", "Ghost Ship", "Navigator", "Pearl Diver",
-    "Pirate Ship", "Sea Hag",
-    # Prosperity
-    "Contraband", "Counting House", "Goons", "Loan", "Mountebank", "Royal Seal",
-    "Talisman", "Trade Route", "Venture",
-    # Hinterlands
-    "Cache", "Duchess", "Embassy", "Ill-Gotten Gains", "Mandarin", "Noble Brigand",
-    "Nomad Camp", "Oracle", "Silk Road",
-    # Cornucopia & Guilds, including Prizes
-    "Farming Village", "Fortune Teller", "Harvest", "Horse Traders", "Tournament",
-    "Bag of Gold", "Diadem", "Followers", "Princess", "Trusty Steed",
-    "Doctor", "Masterpiece", "Taxman",
-})
 
 
 def _card_expansion(name: str) -> str:
@@ -167,7 +143,7 @@ def render_card_usage(
         )
         markup.append(
             f'<tr data-basic="{str(row.name in REPORT_BASIC_CARDS).lower()}" '
-            f'data-removed-second-edition="{str(row.name in _SECOND_EDITION_REMOVED_CARDS).lower()}" '
+            f'data-removed-second-edition="{str(row.name in SECOND_EDITION_REMOVED_CARDS).lower()}" '
             f'data-expansion="{escape(expansions[row.name])}">'
             f'<td data-sort="{escape(row.name)}">{_card_chip(row.name)}</td>'
             f'<td data-sort="{count}"><strong>{count}</strong></td>'

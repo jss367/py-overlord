@@ -1,6 +1,7 @@
 """Paired-seat search on Baron and Crossroads. Run from the repository root."""
 
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 import argparse
 import json
 import multiprocessing
@@ -25,6 +26,8 @@ NAMES = {
     "g": "Gardens",
     "b": "Bureaucrat",
     "d": "Distant Lands",
+    "a": "Vassal",
+    "m": "Merchant",
     "c": "Chancellor",
     "h": "Counting House",
     "G": "Gold",
@@ -83,11 +86,18 @@ def play(task):
     return scores, counts
 
 
-def evaluate(pool, plans, rivals, seed, pairs, *, published=False):
+def evaluate(pool, plans, rivals, seed, pairs, *, published=True):
     kingdom = (
         BOARD.kingdom_cards
         if published
-        else ["Bureaucrat" if n == "Distant Lands" else n for n in BOARD.kingdom_cards]
+        else [
+            {
+                "Distant Lands": "Bureaucrat",
+                "Vassal": "Chancellor",
+                "Merchant": "Counting House",
+            }.get(n, n)
+            for n in BOARD.kingdom_cards
+        ]
     )
     unknown = (
         {name for spec in plans + rivals for name, _ in make(spec).params["order"]}
@@ -202,22 +212,28 @@ if __name__ == "__main__":
             "rematch",
         ),
     )
+    parser.add_argument(
+        "--include-retired",
+        action="store_true",
+        help="Allow historical first-edition experiments",
+    )
     args = parser.parse_args()
+    historical = args.stage not in {"final", "alternatives", "rematch"}
+    if historical and not args.include_retired:
+        parser.error("Historical stages require --include-retired")
     with ProcessPoolExecutor(
         12, mp_context=multiprocessing.get_context("fork")
     ) as pool:
+        run = partial(evaluate, pool, published=not historical)
         if args.stage == "rematch":
-            evaluate(
-                pool,
+            run(
                 ["G l B2 S X3", "G l B3 S X3", "G d B2 S X2"],
                 ["G d s1 S X2", "G l B2 S X3"],
                 893000,
                 500,
-                published=True,
             )
         elif args.stage == "alternatives":
-            evaluate(
-                pool,
+            run(
                 ["G l B2 S X3"],
                 [
                     "G d2 l S X2",
@@ -226,16 +242,16 @@ if __name__ == "__main__":
                     "G l g S X3 C",
                     "G s2 S",
                     "G l M2 S X2",
-                    "G l c1 S X2",
+                    "G l a1 S X2",
+                    "G l m2 s1 S X2",
+                    "G l B2 m2 S X3",
                     "G l s2 S X3/3/1",
                 ],
                 892000,
                 250,
-                published=True,
             )
         elif args.stage == "final":
-            evaluate(
-                pool,
+            run(
                 ["G l B2 S X3"],
                 [
                     "G l S X3",
@@ -247,19 +263,15 @@ if __name__ == "__main__":
                     "G l B1 S X3",
                     "G l B3 S X3",
                     "G l s3 v3 S X2",
-                    "G l h1 S X2",
+                    "G l m2 S X2",
                 ],
                 890000,
                 500,
-                published=True,
             )
         elif args.stage == "confirm":
-            evaluate(
-                pool, ["G l B2 S X3"], ["G l b2 S X2", "G l b1 s1 S X2"], 881000, 1200
-            )
+            run(["G l B2 S X3"], ["G l b2 S X2", "G l b1 s1 S X2"], 881000, 1200)
         elif args.stage == "challenge":
-            evaluate(
-                pool,
+            run(
                 ["G l B2 S X3", "G l b1 S X2"],
                 [
                     "G l b2 S X2",
@@ -273,16 +285,14 @@ if __name__ == "__main__":
                 250,
             )
         elif args.stage == "combine":
-            evaluate(
-                pool,
+            run(
                 ["G l b1 B2 S X2", "G l B2 b1 S X2"],
                 ["G l b1 S X2", "G l B2 S X3"],
                 877000,
                 500,
             )
         elif args.stage == "validate":
-            evaluate(
-                pool,
+            run(
                 ["G l B2 S X3"],
                 [
                     "G l S X3",
@@ -298,6 +308,6 @@ if __name__ == "__main__":
                 800,
             )
         elif args.stage == "screen":
-            evaluate(pool, SCREEN, RIVALS, 871000, 30)
+            run(SCREEN, RIVALS, 871000, 30)
         elif args.stage == "refine":
-            evaluate(pool, REFINE, ["G l B2 S X2", "G l s2 S X2"], 872000, 60)
+            run(REFINE, ["G l B2 S X2", "G l s2 S X2"], 872000, 60)
