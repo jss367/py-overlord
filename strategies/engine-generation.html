@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Dominion Engines from the Cards on the Board</title>
+<style>
+*{box-sizing:border-box}
+body{background:#faf9f5;color:#1a342f;font:16px/1.6 system-ui,sans-serif;margin:0}
+main{max-width:1100px;margin:auto;padding:28px clamp(16px,4vw,52px) 64px}
+nav{display:flex;gap:10px 24px;flex-wrap:wrap;font-size:.9rem}
+a{color:#096552;text-underline-offset:.18em}
+header{margin:48px 0 28px;border-bottom:2px solid #214d43;padding-bottom:15px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.12;font-weight:normal;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6vw,4.6rem);letter-spacing:-.04em;margin:14px 0 24px;max-width:21ch}
+h2{font-size:clamp(1.7rem,4vw,2.35rem);margin:44px 0 14px}h3{font-size:1.5rem;margin:0 0 10px}
+p,li{max-width:78ch}header p{font-size:1.14rem;max-width:68ch}
+.eyebrow,th{font:700 .77rem/1.4 system-ui,sans-serif;letter-spacing:.065em;text-transform:uppercase;color:#49645d}
+.scroll{overflow-x:auto}table{font-size:.94rem;font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse;text-align:right}
+td,th{padding:12px 9px;border-bottom:1px solid #cbd7d1;white-space:nowrap}
+td:first-child,th:first-child{padding-left:0;text-align:left;white-space:normal;min-width:166px}
+td small{display:block;color:#526560;font-size:.84rem}td strong{font-weight:640}
+.positive{color:#006653;font-weight:650}.negative{color:#963f0e;font-weight:650}.note{color:#485f59;font-size:.92rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+article{padding:22px;background:#fff;border:1px solid #d6ded8;border-radius:9px}
+article p{margin:0}article p+p{margin-top:12px}
+code,pre{font:.89rem/1.65 ui-monospace,monospace}code{overflow-wrap:anywhere}pre{padding:18px;color:#eaf3ed;background:#183b35;border-radius:8px;overflow-x:auto}
+@media(max-width:680px){.two{grid-template-columns:1fr}td,th{padding:10px 7px}header{margin-top:36px}}
+.example{padding:20px 24px;background:#eaf2ed;border-left:4px solid #0d6754}
+.example p{margin:0}.example p+p{margin-top:10px}
+td:last-child{font-weight:600}th{white-space:normal;min-width:100px}
+table{font-variant-numeric:tabular-nums}.scroll{margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">Strategy index</a><a href="rival-evaluation.html">Previous study</a><a href="#matches">All ten boards</a><a href="#replay">Reproduce the tests</a><a href="https://raw.githubusercontent.com/jss367/py-overlord/fac58f0aa2942624a5d8ab55442aef86fd2c3304/reports/research/engine-generation.json">Match data</a></nav>
+<header>
+<div class="eyebrow">Strategy search · Ten kingdoms</div>
+<h1>Building Dominion engines from the cards on the board</h1>
+<p>On Oslo the search replaced a two-Monument money deck with an engine that waits to buy four Colonies. Its score against the hidden specialist rose from <strong>16.2% to 76.9%</strong>. Across ten kingdoms, average score rose by 7.19 percentage points. Without Oslo the gain was 1.24 points.</p>
+</header>
+<h2>What the search can build</h2>
+<p>The search looks for combinations of card effects. It can now try a complete engine even if its parts did poorly on their own. A sweep of 49 board files produced 76 distinct new candidates across 20 boards. The examples below show how a decision changes during play.</p>
+<div class="two">
+<article><h3>Turn Treasures into draw and money</h3>
+<p>On <a href="oslo-strategy-guide.html">Oslo</a>, the permanent discount brings Magnate within Anvil’s reach. Use Anvil to gain whichever is further behind its target, Magnate or Workers’ Village. Save buys for Bank, Grand Market and King’s Court. Play Bank after Copper to raise its payout.</p>
+<p>The search tried scoring immediately or waiting for two or four Colonies. The selected deck aims for four, then keeps buying Colonies. Turn 18 releases the restriction even if the deck never gets there.</p></article>
+<article><h3>Keep enough Actions for draw</h3>
+<p>On <a href="groundskeeper-margrave-strategy-guide.html">Groundskeeper and Margrave</a>, the selected deck uses Fishing Village to support Margrave and Monument. When Margraves outnumber Fishing Villages, it stops buying more Margraves. Border Village adds Actions and gains a cheaper card.</p>
+<p>Monument can earn points while the deck is still growing. Other variants try including Junk Dealer or Library.</p></article>
+<article><h3>Get two uses from Squire</h3>
+<p>On <a href="old-witch-rabble-strategy-guide.html">Old Witch and Rabble</a>, Squire can provide the Actions to keep playing attacks. With Recruiter in hand, play Recruiter first and trash Squire for Villagers and a free attack. The deck’s play order determines which attack to gain.</p>
+<p>The search can focus on one attack or add a second. It selected Old Witch with Silk Merchant, Recruiter, Spices and Squire on the first run.</p></article>
+<article><h3>Save discounts for a big turn</h3>
+<p>Combine a cost reducer such as Bridge or Highway with draw and extra Buys. At a cost of $6 per Province, the deck will start scoring with $12 and two Buys, but keep building with only one Buy.</p>
+<p>After the first Province, at four Provinces left, or from turn 15, the deck takes single Provinces too. This option competed on Stables and Highway, where a simpler Margrave deck won selection.</p></article>
+</div>
+<h2 id="matches">How the saved decks played</h2>
+<p class="example">Giving each kingdom equal weight, the previous recommendations scored <strong>53.56%</strong> and the new ones scored <strong>60.75%</strong> against the specialists. The new decks scored <strong>56.50%</strong> against their predecessors.</p>
+<p>Each row compares two searches against the same specialist. Scores count wins plus half of ties. The first two columns show the previous and expanded generators against the specialist. Changes are percentage points. The last column shows how often the new recommendation scored against the previous one directly.</p>
+<div class="scroll"><table><thead><tr><th>Kingdom and hidden opponent</th><th>Previous</th><th>New</th><th>Change</th><th>95% interval for change</th><th>New vs. previous</th></tr></thead><tbody>
+<tr><td><strong>Suzhou</strong><small>Suzhou Groundskeeper Engine</small></td><td>63.70%</td><td>63.70%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>First Game</strong><small>First Game Militia Market</small></td><td>46.70%</td><td>46.70%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Gardens Workshop</strong><small>Workshop First Gardens</small></td><td>91.45%</td><td>91.45%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Chapel Witch</strong><small>Chapel Witch Classic</small></td><td>69.50%</td><td>69.50%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Minion Courtier</strong><small>Minion Courtier Best Found</small></td><td>59.60%</td><td>59.60%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Stables Highway</strong><small>Stables Highway Best Found</small></td><td>53.20%</td><td>59.10%</td><td class="positive">+5.90</td><td>+2.77 to +9.03</td><td>54.30%</td></tr>
+<tr><td><strong>Groundskeeper Margrave</strong><small>Margrave Library Monument Engine</small></td><td>37.90%</td><td>45.70%</td><td class="positive">+7.80</td><td>+3.66 to +11.94</td><td>62.50%</td></tr>
+<tr><td><strong>Old Witch Rabble</strong><small>Old Witch Rabble Best Found</small></td><td>34.40%</td><td>31.90%</td><td>−2.50</td><td>−6.20 to +1.20</td><td>51.10%</td></tr>
+<tr><td><strong>Sentry Hunting Party</strong><small>Sentry Hunting Party Best Found</small></td><td>62.90%</td><td>62.90%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Oslo</strong><small>Oslo Workers Village Magnate Multi Colony Engine</small></td><td>16.20%</td><td>76.90%</td><td class="positive">+60.70</td><td>+57.36 to +64.04</td><td>97.10%</td></tr>
+</tbody></table></div>
+<p class="note">Each matchup used 500 fresh shuffle pairs with starting seats reversed. Intervals use the paired differences between the two scores against the specialist. They describe shuffle uncertainty for these saved players only. They do not account for other search seeds or multiple comparisons.</p>
+<p>Three scores improved, six stayed the same and one fell. On Oslo the new deck also scored 97.1% directly against the old recommendation. Stables and Highway improved even though both searches picked Margrave money decks. The new run took a second Margrave. The Old Witch and Rabble decline was small enough that the interval included no change.</p>
+<h2>Did the search find the same idea again?</h2>
+<p>We ran two additional searches on each of the three boards targeted by the new combinations. All three seeds for each board appear below, including the first run.</p>
+<div class="scroll"><table><thead><tr><th>Kingdom and search seed</th><th>Previous</th><th>New</th><th>Change</th><th>95% interval for change</th><th>New vs. previous</th></tr></thead><tbody>
+<tr><td><strong>Groundskeeper Margrave</strong><small>Seed 2107</small></td><td>37.90%</td><td>45.70%</td><td class="positive">+7.80</td><td>+3.66 to +11.94</td><td>62.50%</td></tr>
+<tr><td><strong>Groundskeeper Margrave</strong><small>Seed 2201</small></td><td>40.60%</td><td>51.00%</td><td class="positive">+10.40</td><td>+6.05 to +14.75</td><td>60.40%</td></tr>
+<tr><td><strong>Groundskeeper Margrave</strong><small>Seed 2301</small></td><td>39.20%</td><td>52.50%</td><td class="positive">+13.30</td><td>+9.20 to +17.40</td><td>61.70%</td></tr>
+<tr><td><strong>Old Witch Rabble</strong><small>Seed 2108</small></td><td>34.40%</td><td>31.90%</td><td>−2.50</td><td>−6.20 to +1.20</td><td>51.10%</td></tr>
+<tr><td><strong>Old Witch Rabble</strong><small>Seed 2202</small></td><td>36.10%</td><td>36.10%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Old Witch Rabble</strong><small>Seed 2302</small></td><td>34.50%</td><td>28.60%</td><td class="negative">−5.90</td><td>−9.64 to −2.16</td><td>45.30%</td></tr>
+<tr><td><strong>Oslo</strong><small>Seed 2110</small></td><td>16.20%</td><td>76.90%</td><td class="positive">+60.70</td><td>+57.36 to +64.04</td><td>97.10%</td></tr>
+<tr><td><strong>Oslo</strong><small>Seed 2203</small></td><td>20.70%</td><td>73.90%</td><td class="positive">+53.20</td><td>+49.48 to +56.92</td><td>94.60%</td></tr>
+<tr><td><strong>Oslo</strong><small>Seed 2303</small></td><td>18.10%</td><td>76.10%</td><td class="positive">+58.00</td><td>+54.43 to +61.57</td><td>97.50%</td></tr>
+</tbody></table></div>
+<p>All three Oslo searches picked the same four-Colony engine and scored between 73.9% and 76.9% against the specialist. On Groundskeeper and Margrave, the larger five-Margrave version won both repeats. All three searches gained at least 7.8 points over the earlier generator.</p>
+<p><strong>Old Witch and Rabble remains a weakness.</strong> The chained attack deck scored 93.25% against Big Money but only 31.9% against the specialist. The second search returned the same Old Witch and Spices deck under both generators. The third expanded search chose Soothsayer and lost 5.9 points relative to the earlier recommendation. Adding choices can make selection less reliable on a fixed budget.</p>
+<h2>What the comparison holds fixed</h2>
+<p>Both searches started with the same candidates and identical opening results. The new generator appended candidates at refinement and divided the same games among them. This can change which earlier candidates advance, even when a new family does not win selection.</p>
+<p>Each search used 3,000 games to choose a challenger, including head-to-head games against rivals found during search, and 400 more to check it against Big Money. The benchmark loaded the specialists only after both methods had saved their recommendations. It then played three 1,000-game matches per board and seed, for 156,800 games across selection, validation and testing.</p>
+<p>The design used familiar boards and known card interactions. These results measure rediscovery on those boards. Testing on previously unseen kingdoms would be needed to measure how often the same rules generalize.</p>
+<h2 id="replay">Reproduce the searches</h2>
+<p>From the repository root, run the ten boards in order. Search seeds start at 2101 and increase by one per board. The repeats use the same ordering within the smaller set.</p>
+<pre>PYTHONPATH=. python scripts/benchmark_blind_search.py \
+  --compare-generators --seed 2101 --workers 8 \
+  --output-dir reports/search/generation-2101
+
+for seed in 2201 2301; do
+  PYTHONPATH=. python scripts/benchmark_blind_search.py \
+    --compare-generators --workers 8 --seed "$seed" \
+    --board groundskeeper_margrave --board old_witch_rabble --board oslo \
+    --output-dir "reports/search/generation-$seed"
+done</pre>
+<p>To try just the new generator on Oslo, run</p>
+<pre>python -m dominion.search --board boards/oslo.txt --blind --fixed-refinement \
+  --no-chained-draw --seed 2110 --search-games 3000 --validation-pairs 200 --workers 8</pre>
+<p>Open <code>reports/search/oslo/blind-previous-fixed-seed-2110/index.html</code> to see how the finalists ranked. The folder also contains <code>strategy.py</code> with the runnable recommendation. Replace <code>--fixed-refinement</code> with <code>--original-plans</code> to replay the previous generator. The <a href="https://raw.githubusercontent.com/jss367/py-overlord/fac58f0aa2942624a5d8ab55442aef86fd2c3304/reports/research/engine-generation.json">saved match data</a> include all 16 comparisons, candidate counts, validation results and intervals.</p>
+</main>
+</body>
+</html>

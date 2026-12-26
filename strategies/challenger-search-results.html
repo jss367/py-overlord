@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding Stronger Strategies on Eight Dominion Boards</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#1c302d;font:16px/1.58 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:32px clamp(16px,4vw,50px) 64px}
+a{color:#006654;text-underline-offset:3px}nav{display:flex;gap:20px;flex-wrap:wrap;font-size:.9rem}
+header{margin:48px 0 30px;border-bottom:2px solid #214d43;padding-bottom:18px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.12;font-weight:normal;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6vw,4.6rem);letter-spacing:-.04em;margin:12px 0 24px;max-width:21ch}
+h2{font-size:clamp(1.7rem,4vw,2.35rem);margin:44px 0 14px}h3{font-size:1.36rem;margin:0 0 10px}
+p,li{max-width:78ch}header p{font-size:1.14rem;max-width:68ch}
+.kicker,th{font:700 .78rem/1.4 system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#49645d}
+.table{overflow-x:auto}table{font-size:.93rem;font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:13px 10px;border-bottom:1px solid #cbd7d1}td:first-child,th:first-child{padding-left:0}
+td small{display:block;color:#526560;font-size:.85rem}td strong{font-size:1.1rem}td.num{text-align:right;white-space:nowrap}
+.good{color:#006653;font-weight:650}.warn{color:#90420c;font-weight:650}.note{color:#485f59;font-size:.92rem}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+article,aside{padding:22px 24px;background:white;border:1px solid #d6ded8;border-radius:9px}
+article p,aside p{margin:0}aside{background:#fcf1df;border-color:#ecd7b6;margin-top:24px}
+.bars{max-width:705px;background:#eaf1ec;padding:15px 21px;border-radius:9px;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:minmax(110px,1fr) 2fr 55px;align-items:center;gap:12px;margin:10px 0}
+.track{background:linear-gradient(to right,#ceded7 49.7%,#52665c 49.7% 50.3%,#ceded7 50.3%);height:16px}
+.track i{display:block;background:#147661;height:8px;position:relative;top:4px}.bar b{text-align:right}
+code,pre{font: .9rem/1.65 ui-monospace,monospace}code{overflow-wrap:anywhere}pre{padding:18px;color:#eaf3ed;background:#183b35;border-radius:8px;overflow-x:auto}
+@media(max-width:680px){.cards{grid-template-columns:1fr}td,th{padding:10px 7px}.bars{padding:9px 12px}.bar{gap:8px;font-size:.87rem}header{margin-top:36px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">Strategy catalog</a><a href="#play">How to play</a><a href="#replay">Reproduce the search</a></nav>
+<header>
+<div class="kicker">Dominion · Two-player simulations</div>
+<h1>Finding stronger strategies on eight boards</h1>
+<p>Switch players on four boards. Save a fifth strategy for a particular opponent. On the other three boards, keep the original player. The clearest lesson came from Suzhou, where the best card to gain with Ironworks differed from the best card to buy.</p>
+</header>
+<h2>One challenger per board</h2>
+<p>Each search chose its challenger before 2,000 fresh games against the named player. A win earns one point and a tie earns half. An even matchup scores 50%. The interval beside each score estimates uncertainty from shuffles and seats.</p>
+<div class="table" tabindex="0" role="region" aria-label="Results of all eight head-to-head matchups">
+<table>
+<thead><tr><th>Board and original player</th><th>Challenger</th><th>Win share</th><th>95% interval</th><th>Decision</th></tr></thead>
+<tbody>
+<tr><td>Suzhou<small>Suzhou Groundskeeper Engine</small></td><td><a href="suzhou-great-hall-engine.html">Great Hall engine</a></td><td class="num"><strong>64.7%</strong></td><td class="num">62.8–66.6%</td><td class="good">Switch</td></tr>
+<tr><td>Chapel and Witch<small>Chapel Witch Classic</small></td><td><a href="double-witch-early-estates.html">Double Witch with early Estates</a></td><td class="num"><strong>70.8%</strong></td><td class="num">68.8–72.8%</td><td class="good">Switch</td></tr>
+<tr><td>Minion and Courtier<small>Minion Courtier Best Found</small></td><td><a href="double-courtier-money.html">Double Courtier money</a></td><td class="num"><strong>58.4%</strong></td><td class="num">56.2–60.6%</td><td class="good">Switch</td></tr>
+<tr><td>Stables and Highway<small>Stables Highway Best Found</small></td><td><a href="gold-before-margrave.html">Gold before Margrave</a></td><td class="num"><strong>59.6%</strong></td><td class="num">57.6–61.5%</td><td class="good">Switch</td></tr>
+<tr><td>Wharf<small>Big Money Wharf</small></td><td>Two Wharves before Gold</td><td class="num"><strong>51.0%</strong></td><td class="num">49.0–52.9%</td><td>Keep</td></tr>
+<tr><td>First Game<small>First Game Militia Market</small></td><td>Two Markets and two Militias after Gold</td><td class="num"><strong>46.2%</strong></td><td class="num">44.3–48.0%</td><td>Keep</td></tr>
+<tr><td>Smithy<small>Double Smithy</small></td><td>Two Smithies after Gold</td><td class="num"><strong>50.0%</strong></td><td class="num">50.0–50.0%</td><td>Keep</td></tr>
+<tr><td>Gardens and Workshop<small>Workshop First Gardens</small></td><td><a href="buy-workshop-gain-gardens.html">Buy Workshop, gain Gardens</a></td><td class="num"><strong>90.1%</strong></td><td class="num">88.9–91.2%</td><td class="warn">Specialist</td></tr>
+</tbody></table></div>
+<p class="note">Smithy split every seat pair evenly. Wharf remained uncertain. First Game lost outright. All five direct wins still clear 50% after widening the intervals for eight comparisons with a Bonferroni correction. None of these games reached the turn limit.</p>
+<aside><h3>Why keep the original after a 90% win?</h3>
+<p>Workshop First Gardens uses Workshop to take more Workshops. The challenger buys Workshops but uses them to claim the contested Gardens, then Estates. In a follow-up against a different rush, Gardens Workshop Rush, the challenger scored 65.8%. Against Big Money Late Points it scored only 28.1%, down from the original’s 87.7%. The new check confirmed the decline in a separate 2,000 games per player, from 87.2% to 27.6%. Keep this counter for an opponent who also races for Gardens.</p></aside>
+<h2 id="play">What to play instead</h2>
+<div class="cards">
+<article><h3>Suzhou</h3><p>Open Ironworks when possible. Buy up to four Groundskeepers, four Crossroads, three Laboratories and two Bridges. Play Groundskeepers before Ironworks for extra points. On a free gain, take the first legal card in this order — Province, Great Hall, Mill, Nobles, Duchy, Estate. Keep buying engine pieces while building the deck.</p></article>
+<article><h3>Chapel and Witch</h3><p>Skip Chapel. Buy up to two Witches ahead of Gold, then buy Gold and Silver. Take Provinces whenever possible, Duchies with four or fewer Provinces left and Estates with three or fewer. The large edge is specific to the Chapel player. Against Double Witch, a closer alternative, the new player scored 52.4% over 1,000 games.</p></article>
+<article><h3>Minion and Courtier</h3><p>Replace the Baron opening with a money deck. Buy Gold before Courtier and Courtier before Silver. Stop at two Courtiers. Take Provinces immediately, Duchies at four Provinces left and Estates at three.</p></article>
+<article><h3>Stables and Highway</h3><p>Both players aim for two Margraves. With enough money for Gold, favor Gold over Margrave. Buy Margrave ahead of Silver until you have two. Take Provinces whenever possible, Duchies at four Provinces left and Estates at two.</p></article>
+</div>
+<h2>Which change mattered on Suzhou?</h2>
+<p>We replayed the same 500 new seed pairs against the original engine for each change. The free-gain rule accounts for most of the improvement on its own. The purchase limits alone came much closer to an even split.</p>
+<div class="bars" aria-label="Win share against the original Suzhou player, on a scale from zero to 100 percent">
+<div class="bar"><span>Purchase limits only</span><div class="track"><i style="width:52.45%"></i></div><b>52.5%</b></div>
+<div class="bar"><span>Free gains only</span><div class="track"><i style="width:63.55%"></i></div><b>63.6%</b></div>
+<div class="bar"><span>Both changes</span><div class="track"><i style="width:67.45%"></i></div><b>67.5%</b></div>
+</div>
+<p class="note">The vertical mark indicates 50%. The combined policy faced different shuffles here than in the primary test. Two further searches from seeds 141 and 241 independently found other improvements, scoring 57.0% and 66.1% in their own 2,000-game tests. The first search remains the reported result.</p>
+<h2>Starting from just a board</h2>
+<p>With no named opponent, a short round robin chooses among compatible library players and Big Money Late Points. A library player must beat Big Money in that screen to qualify as the incumbent. We tried two more boards this way, separately from the eight fixed matchups.</p>
+<ul>
+<li><strong>Old Witch and Rabble.</strong> The search selected Old Witch Rabble Best Found as the opponent. Reducing the Soothsayer target from two to one, raising the Spices limit from five to six and starting Province purchases on turn seven scored 53.6% (51.8–55.3%).</li>
+<li><strong>Bazaar and Council Room.</strong> No compatible player qualified. Buying up to three Bishops ahead of Gold scored 96.4% (95.5–97.2%) against Big Money Late Points. This is a weak benchmark on this board.</li>
+</ul>
+<h2>What the comparisons establish</h2>
+<p>The eight searches spent 40,540 games testing plans built from the kingdom, known interactions and variations of each original player. The search reserved room for different kinds of decks, tried combinations, and played finalists against one another. It exported and reloaded one challenger per board before validation.</p>
+<p>The opponent was visible during search. The test used new random seeds. Each seed supplied two games with starting seats reversed. Each 95% Student’s t interval uses the 1,000 pair averages as observations. It measures uncertainty for that policy and opponent. Changing the search seed, the library, the simulator or the opponent can change the answer.</p>
+<p>The Gardens result prompted a second check. In the exploratory comparison, each original and challenger played 1,000 games against Big Money Late Points. All four recommended players improved there, by 5.0 to 17.3 percentage points. The command now retests direct winners against Big Money on a separate panel, comparing both players on the same shuffles. It keeps the original if the entire 95% interval for the change is below zero or a validation game hits the turn limit. This check can still miss weaknesses against other decks.</p>
+<h2 id="replay">Reproduce the search</h2>
+<p>From the repository root, run the original library tournament, repeat the original Suzhou comparison or reproduce the entire study.</p>
+<pre>python -m dominion.search --classic --board boards/old_witch_rabble.txt \
+  --seed 61 --pairs 10 --validation-pairs 1000 --workers 8
+
+python -m dominion.search --classic --board boards/suzhou.txt \
+  --incumbent "Suzhou Groundskeeper Engine" --seed 41 \
+  --pairs 10 --validation-pairs 1000 --workers 8
+
+PYTHONPATH=. python scripts/benchmark_challengers.py --workers 8</pre>
+<p>Open <code>index.html</code> in the output directory for the recommended player’s rules. Use <code>strategy.py</code> to play the recommendation and <code>challenger.py</code> to try the tested alternative. The benchmark writes its summary under <code>reports/search/benchmark/</code>.</p>
+<p><a href="https://raw.githubusercontent.com/jss367/py-overlord/fac58f0aa2942624a5d8ab55442aef86fd2c3304/reports/research/challenger-search.json">Download the recorded results, seeds and confidence intervals</a></p>
+</main>
+</body>
+</html>

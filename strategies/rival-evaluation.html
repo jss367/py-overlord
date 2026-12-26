@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing a Dominion Deck Against Stronger Rivals</title>
+<style>
+*{box-sizing:border-box}
+body{background:#faf9f5;color:#1a342f;font:16px/1.6 system-ui,sans-serif;margin:0}
+main{max-width:1100px;margin:auto;padding:28px clamp(16px,4vw,52px) 64px}
+nav{display:flex;gap:10px 24px;flex-wrap:wrap;font-size:.9rem}
+a{color:#096552;text-underline-offset:.18em}
+header{margin:48px 0 28px;border-bottom:2px solid #214d43;padding-bottom:15px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.12;font-weight:normal;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6vw,4.6rem);letter-spacing:-.04em;margin:14px 0 24px;max-width:21ch}
+h2{font-size:clamp(1.7rem,4vw,2.35rem);margin:44px 0 14px}h3{font-size:1.5rem;margin:0 0 10px}
+p,li{max-width:78ch}header p{font-size:1.14rem;max-width:68ch}
+.eyebrow,th{font:700 .77rem/1.4 system-ui,sans-serif;letter-spacing:.065em;text-transform:uppercase;color:#49645d}
+.scroll{overflow-x:auto}table{font-size:.94rem;font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse;text-align:right}
+td,th{padding:12px 9px;border-bottom:1px solid #cbd7d1;white-space:nowrap}
+td:first-child,th:first-child{padding-left:0;text-align:left;white-space:normal;min-width:166px}
+td small{display:block;color:#526560;font-size:.84rem}td strong{font-weight:640}
+.positive{color:#006653;font-weight:650}.negative{color:#963f0e;font-weight:650}.note{color:#485f59;font-size:.92rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+article{padding:22px;background:#fff;border:1px solid #d6ded8;border-radius:9px}
+article p{margin:0}article p+p{margin-top:12px}
+code,pre{font:.89rem/1.65 ui-monospace,monospace}code{overflow-wrap:anywhere}pre{padding:18px;color:#eaf3ed;background:#183b35;border-radius:8px;overflow-x:auto}
+@media(max-width:680px){.two{grid-template-columns:1fr}td,th{padding:10px 7px}header{margin-top:36px}}
+.example{padding:20px 24px;background:#eaf2ed;border-left:4px solid #0d6754}
+.example p{margin:0}.example p+p{margin-top:10px}
+td:last-child{font-weight:600}th{white-space:normal;min-width:100px}
+table{font-variant-numeric:tabular-nums}.scroll{margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">Strategy index</a><a href="blind-strategy-search.html">Previous study</a><a href="#replay">Reproduce the tests</a><a href="https://raw.githubusercontent.com/jss367/py-overlord/fac58f0aa2942624a5d8ab55442aef86fd2c3304/reports/research/rival-evaluation.json">Match data</a></nav>
+<header>
+<div class="eyebrow">Strategy search · Ten kingdoms</div>
+<h1>Choosing a Dominion deck against stronger rivals</h1>
+<p>The new search scored <strong>53.62%</strong> against the ten hidden players, up from <strong>49.60%</strong>. Almost all the improvement came from finding a counter on Gardens. Across the other nine boards the average change was <strong>−0.27 percentage points</strong>.</p>
+</header>
+<h2>Where did the recommendation change?</h2>
+<p>Five recommendations changed. The new choices gained ground against the hidden specialists on Gardens and Suzhou, lost ground on Old Witch Rabble, and showed no clear difference on Oslo or Minion Courtier. In direct games against the previous recommendations, the new choices averaged 55.38% across all ten boards.</p>
+<div class="scroll"><table><thead><tr><th>Kingdom and hidden opponent</th><th>Previous</th><th>New</th><th>Change</th><th>95% interval for change</th><th>New vs. previous</th></tr></thead><tbody>
+<tr><td><strong>Suzhou</strong><small>Suzhou Groundskeeper Engine</small></td><td>53.80%</td><td>62.20%</td><td class="positive">+8.40</td><td>+4.57 to +12.23</td><td>65.65%</td></tr>
+<tr><td><strong>First Game</strong><small>First Game Militia Market</small></td><td>46.80%</td><td>46.80%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Gardens Workshop</strong><small>Workshop First Gardens</small></td><td>50.00%</td><td>92.60%</td><td class="positive">+42.60</td><td>+41.13 to +44.07</td><td>92.60%</td></tr>
+<tr><td><strong>Chapel Witch</strong><small>Chapel Witch Classic</small></td><td>70.00%</td><td>70.00%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Minion Courtier</strong><small>Minion Courtier Best Found</small></td><td>55.20%</td><td>55.00%</td><td>−0.20</td><td>−4.26 to +3.86</td><td>47.60%</td></tr>
+<tr><td><strong>Stables Highway</strong><small>Stables Highway Best Found</small></td><td>57.00%</td><td>57.00%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Groundskeeper Margrave</strong><small>Margrave Library Monument Engine</small></td><td>39.50%</td><td>39.50%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Old Witch Rabble</strong><small>Old Witch Rabble Best Found</small></td><td>39.30%</td><td>31.80%</td><td class="negative">−7.50</td><td>−10.72 to −4.28</td><td>45.60%</td></tr>
+<tr><td><strong>Sentry Hunting Party</strong><small>Sentry Hunting Party Best Found</small></td><td>63.20%</td><td>63.20%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Oslo</strong><small>Oslo Workers Village Magnate Multi Colony Engine</small></td><td>21.20%</td><td>18.10%</td><td>−3.10</td><td>−6.73 to +0.53</td><td>52.30%</td></tr>
+</tbody></table></div>
+<p class="note">Previous and New give win share against the same hidden player. Change and its paired interval are in percentage points. The final column shows a separate match between the two recommendations. Identical policies split every paired shuffle.</p>
+<h2>Why a deck can look weak against money</h2>
+<div class="example">
+<h3>When should Workshop gain Gardens?</h3>
+<p>Against Big Money, a Workshop player can spend the early turns gaining more Workshops. The other player leaves the Gardens pile alone. Against a rival Workshop player, every Gardens card you take also denies your opponent a scoring card. That changes the value of an early gain.</p>
+<p>In the <a href="blind-strategy-search.html">previous study</a>, the plan that bought Workshops but gained Gardens immediately ranked tenth after refinement on seed 503. Three variations on the Workshop-first plan ranked above it. It never got a chance to play against them.</p>
+</div>
+<p>In this study’s first Gardens run, both methods reached the Gardens-first plan. The previous ranking picked Workshop first for both buys and gains. Its choice scored 85% against Big Money. The new ranking picked immediate Gardens gains. That deck scored only 69% in the independent money check. Against the hidden Workshop-first player it scored 92.6%, up from 50%.</p>
+<div class="two">
+<article><h3>Suzhou rewarded a smaller engine</h3><p>The new player targeted two Groundskeepers, three Ironworks and two Crossroads, then started aiming for Provinces on turn nine. The older choice targeted five, four and five respectively and aimed for Provinces on turn eleven.</p><p>The earlier search dropped the smaller deck after refinement. The new search let it reach the final. The smaller deck scored 65.65% in fresh games against the older recommendation and 62.2% against the hidden engine.</p></article>
+<article><h3>Old Witch Rabble exposed a close call</h3><p>The new search prioritized two Old Witches ahead of Gold. The previous recommendation put Gold ahead of Old Witch and added two Spices. Both scored over 93% against Big Money.</p><p>Their selection scores were only 0.7 points apart. On fresh shuffles the new choice scored 45.6% against the earlier one and lost 7.5 percentage points against the hidden player. A small lead in the final can reverse on new shuffles.</p></article>
+</div>
+<p>Oslo remains the weakest board. Both finalists chosen by the searches added two cards to a money strategy, Magnate in one case and Monument in the other. Neither reached 22% against the hidden multi-Colony engine. Playing other candidates can only test the threats those candidates actually pose.</p>
+<h2>Does the result survive a different search seed?</h2>
+<p>Four boards received two additional runs each. Each group below starts with the primary run for comparison. These repeats are separate from the ten-board average.</p>
+<div class="scroll"><table><thead><tr><th>Kingdom and search seed</th><th>Previous</th><th>New</th><th>Change</th><th>95% interval for change</th><th>New vs. previous</th></tr></thead><tbody>
+<tr><td><strong>Suzhou</strong><small>Seed 1101</small></td><td>53.80%</td><td>62.20%</td><td class="positive">+8.40</td><td>+4.57 to +12.23</td><td>65.65%</td></tr>
+<tr><td><strong>Suzhou</strong><small>Seed 1201</small></td><td>46.80%</td><td>65.90%</td><td class="positive">+19.10</td><td>+15.33 to +22.87</td><td>67.10%</td></tr>
+<tr><td><strong>Suzhou</strong><small>Seed 1301</small></td><td>41.05%</td><td>42.25%</td><td>+1.20</td><td>−2.58 to +4.98</td><td>52.15%</td></tr>
+<tr><td><strong>Gardens Workshop</strong><small>Seed 1103</small></td><td>50.00%</td><td>92.60%</td><td class="positive">+42.60</td><td>+41.13 to +44.07</td><td>92.60%</td></tr>
+<tr><td><strong>Gardens Workshop</strong><small>Seed 1202</small></td><td>50.00%</td><td>90.75%</td><td class="positive">+40.75</td><td>+39.10 to +42.40</td><td>90.75%</td></tr>
+<tr><td><strong>Gardens Workshop</strong><small>Seed 1302</small></td><td>91.60%</td><td>91.60%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Old Witch Rabble</strong><small>Seed 1108</small></td><td>39.30%</td><td>31.80%</td><td class="negative">−7.50</td><td>−10.72 to −4.28</td><td>45.60%</td></tr>
+<tr><td><strong>Old Witch Rabble</strong><small>Seed 1203</small></td><td>29.40%</td><td>29.40%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Old Witch Rabble</strong><small>Seed 1303</small></td><td>31.80%</td><td>32.70%</td><td>+0.90</td><td>−0.19 to +1.99</td><td>50.70%</td></tr>
+<tr><td><strong>Oslo</strong><small>Seed 1110</small></td><td>21.20%</td><td>18.10%</td><td>−3.10</td><td>−6.73 to +0.53</td><td>52.30%</td></tr>
+<tr><td><strong>Oslo</strong><small>Seed 1204</small></td><td>23.30%</td><td>23.30%</td><td>0.00</td><td>0.00</td><td>50.00%</td></tr>
+<tr><td><strong>Oslo</strong><small>Seed 1304</small></td><td>21.40%</td><td>19.00%</td><td class="negative">−2.40</td><td>−4.36 to −0.44</td><td>49.90%</td></tr>
+</tbody></table></div>
+<p>The new method picked the immediate Gardens gains in all three runs. The previous method found them once. Suzhou improved on all three seeds, though the last change of 1.2 points was too small to distinguish from game variation. Old Witch Rabble showed no clear improvement in either repeat. On Oslo the new player tied the old result once and lost 2.4 points in the other repeat.</p>
+<p><strong>Use the matchup list to judge a close choice.</strong> The selection score rewards a deck that handles its toughest rivals. When the finalists are closely matched or all use a similar approach, check the results against the kind of deck you expect to face. A second search seed can reveal whether another plan is competitive.</p>
+<h2>How the new ranking works</h2>
+<p>Both searches use the same deck generator and the same first 1,620 games against Big Money. The benchmark checks that their candidate lists, seeds and opening match results agree. Each search spends its remaining 1,380 games differently.</p>
+<div class="two">
+<article><h3>Previous ranking</h3><p>Ten candidates play 480 games against Big Money. Five advance and play 300 more games against Big Money, then 600 against one another. The last money result gets 40% weight and the round robin gets 60%.</p></article>
+<article><h3>Early rival matches</h3><p>Up to 14 contenders play 540 games against two leaders from the same search. The five finalists play 240 games against Big Money and 600 against one another. The ranking averages two numbers, the score across all five opponents and the score against the two hardest.</p></article>
+</div>
+<p>The new search keeps the top five from refinement and gives priority to distinct approaches when filling the remaining places. A change in free-gain order can qualify even when a change in the number of copies would repeat an existing plan.</p>
+<p>The first rival is the leader against Big Money. The second is the highest-ranked different approach when one is available. A contender’s qualifying score averages its results against Big Money and both rivals. A rival gets 50% against itself. The leader and its strongest winning counter receive spots in the final when their matches are complete. The qualifying scores fill any remaining spots.</p>
+<p>In the final, complete results take priority, followed by players that at least break even against Big Money. Each method locks one player and checks it against Big Money on 400 fresh games. It keeps Big Money if a game reaches the turn limit or the lower bound of the challenger’s paired 95% interval fails to clear 50%.</p>
+<h2>What the scores measure</h2>
+<p>Each run tests the actual exported recommendations. The search cannot look up the named specialists. Once both methods finish, each recommendation plays the same hidden specialist for 1,000 games. The two recommendations also face one another for 1,000 games. Each shuffle produces two games with starting seats reversed. A tie counts as half a win.</p>
+<p>The 95% intervals for changes use a Student’s t distribution on 500 paired differences against the same specialist. They describe game uncertainty for the selected decks. They do not measure how much a fresh search might change the result. Intervals are individual comparisons without a multiple-testing correction.</p>
+<p>These ten boards were used in earlier work. The evaluator uses no kingdom-specific rules, but the study cannot establish how it will perform on unfamiliar boards. The comparison tests the change in shortlisting, the distribution of games and the final scoring rule together.</p>
+<h2 id="replay">Reproduce the tests</h2>
+<p>Run these commands from the repository root. The full comparison uses seeds 1101 through 1110 in suite order. Each repeat uses four consecutive seeds and the same search and test budgets.</p>
+<pre>PYTHONPATH=. python scripts/benchmark_blind_search.py \
+  --compare-evaluators --seed 1101 --workers 8
+
+for seed in 1201 1301; do
+  PYTHONPATH=. python scripts/benchmark_blind_search.py \
+    --compare-evaluators --workers 8 --seed "$seed" \
+    --board suzhou --board calibration/gardens_workshop \
+    --board old_witch_rabble --board oslo \
+    --output-dir "reports/search/evaluators-$seed"
+done</pre>
+<p>For a single search, run the command below. Replace <code>--original-plans</code> with <code>--money-shortlist</code> to replay the previous ranking. Both approaches keep the same deck generator.</p>
+<pre>python -m dominion.search --board boards/calibration/gardens_workshop.txt \
+  --blind --original-plans --seed 1103 --search-games 3000 --validation-pairs 200 --workers 8</pre>
+<p>Open <code>reports/search/gardens_workshop/blind-original-seed-1103/index.html</code> and expand “How the finalists ranked” for the head-to-head results. The same folder contains the runnable recommendation in <code>strategy.py</code>. The <a href="https://raw.githubusercontent.com/jss367/py-overlord/fac58f0aa2942624a5d8ab55442aef86fd2c3304/reports/research/rival-evaluation.json">recorded data</a> include all searches and repeats, named opponents, validation results and test intervals.</p>
+</main>
+</body>
+</html>
