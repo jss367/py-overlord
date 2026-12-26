@@ -6,6 +6,7 @@ BACKGROUND_GUIDES = {
         "discovering-draw-engines.html",
         "rival-evaluation.html",
         "blind-strategy-search.html",
+        "refinement-benchmark.html",
     ),
     "Earlier recommendations revisited in later guides": (
         "butcher-sentry-smithy-comparison.html",
