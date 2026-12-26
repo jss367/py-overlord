@@ -19,11 +19,11 @@ def test_pages_publish_only_committed_catalog_and_link_evidence(tmp_path, monkey
         path.write_text(contents)
 
     git("init", "-q")
-    write("assets/crowned-raven.svg", "<svg/>")
+    write("assets/crowned-owl.svg", "<svg/>")
     write("assets/apple-touch-icon.png", "icon")
     write(
         "reports/index.html",
-        '<head></head><img src="../assets/crowned-raven.svg"><a href="boards/sample.html">Board</a>',
+        '<head></head><img src="../assets/crowned-owl.svg"><a href="boards/sample.html">Board</a>',
     )
     write(
         "reports/boards/sample.html",
@@ -57,7 +57,7 @@ def test_pages_publish_only_committed_catalog_and_link_evidence(tmp_path, monkey
     assert build_pages.build(site) == 6
     assert {f.relative_to(site).as_posix() for f in site.rglob("*") if f.is_file()} == {
         ".nojekyll",
-        "assets/crowned-raven.svg",
+        "assets/crowned-owl.svg",
         "assets/apple-touch-icon.png",
         "cards/cards.css",
         "cards/index.html",
@@ -69,9 +69,9 @@ def test_pages_publish_only_committed_catalog_and_link_evidence(tmp_path, monkey
     assert "uncommitted" not in (site / "index.html").read_text()
     board = (site / "boards/sample.html").read_text()
     home = (site / "index.html").read_text()
-    assert '<img src="assets/crowned-raven.svg">' in home
-    assert 'href="assets/crowned-raven.svg"' in home
-    assert 'href="../assets/crowned-raven.svg"' in board
+    assert '<img src="assets/crowned-owl.svg">' in home
+    assert 'href="assets/crowned-owl.svg"' in home
+    assert 'href="../assets/crowned-owl.svg"' in board
     assert 'href="../assets/apple-touch-icon.png"' in board
     assert "../strategies/demo.html#buy" in board
     assert (

@@ -9,7 +9,7 @@ import subprocess
 from urllib.parse import quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-ICONS = ("assets/crowned-raven.svg", "assets/apple-touch-icon.png")
+ICONS = ("assets/crowned-owl.svg", "assets/apple-touch-icon.png")
 LINK = re.compile(r"""(\b(?:href|src)\s*=\s*)(["'])(.*?)\2""", re.IGNORECASE)
 
 
