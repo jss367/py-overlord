@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which Decks Should Get More Search Trials?</title>
+<style>
+:root{color-scheme:light;--pine:#153f3c;--line:#d6ded6}body{margin:0;background:#f7f5ee;color:#233937;font:17px/1.58 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:28px 5% 64px}nav{display:flex;flex-wrap:wrap;gap:18px;font-size:.9rem}a{color:#126658}header{margin:26px 0;padding:clamp(24px,5vw,46px);background:var(--pine);color:#fffdf5;border-radius:17px}h1,h2{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(2.2rem,5vw,3.8rem);margin:14px 0}header small{color:#ead498;font-weight:700;letter-spacing:.06em}header p{margin-bottom:0}h2{font-size:2rem;margin-top:36px}table{width:100%;border-collapse:collapse;background:white;font-size:.95rem}th,td{text-align:right;border-bottom:1px solid var(--line);padding:10px;white-space:nowrap;font-variant-numeric:tabular-nums}th:first-child{text-align:left}thead{background:#e0eae2}td.plan{white-space:normal;text-align:left;min-width:240px}.scroll,pre{overflow:auto}pre{font-size:.87rem;padding:16px;background:#ede9de}summary{cursor:pointer;color:#126658;font-weight:650}li{margin-bottom:8px}details{margin-top:16px}strong{font-weight:700}
+</style></head><body><main>
+<nav><a href="index.html">Strategy catalog</a><a href="baron-crossroads-guide.html">Baron and Crossroads</a><a href="adaptive-refinement.html">Earlier refinement study</a></nav>
+<header><small>6 BOARDS · 2 SEEDS · 4 SEARCH METHODS</small>
+<h1>Which decks should get more search trials?</h1>
+<p>The default search found a stronger deck on Butcher and Sentry. It won 65.25% against the other methods’ pick. All four methods agreed in the other eleven runs.</p></header>
+<p>Each method starts with the board alone and uses a budget of 1,000 selection games, followed by 200 independent validation games against Big Money Late Points. We ran each board with seeds 731 and 732. The first three rounds had to match exactly before we compared later decisions.</p>
+<ol>
+<li><strong>Original.</strong> Allow five changes to the leader and three to a second finalist, redistributing unused trials when possible. A cheap support card can take priority over Gold.</li>
+<li><strong>Spare purchases.</strong> Keep the allocation, but let decks with extra Buys try cheap cards after Silver. This preserves higher-priority purchases.</li>
+<li><strong>Default (3/3/2).</strong> Keep the leader, then choose up to two more decks with distinct purchases or planned free gains. When scores are within two percentage points of the best remaining score, favor the deck with the least overlap. Split trials three, three and two.</li>
+<li><strong>New purchases (4/2/2).</strong> Keep the two leaders from the spare purchases method. Among the remaining eligible finalists, pick the one with the largest fraction of purchase targets absent from both leaders. Ignore basic piles and break ties by rival ranking. Split the trials four, two and two. If no finalist adds a target, keep the earlier split.</li>
+</ol>
+<h2>What changed in the search?</h2>
+<p>Each column counts runs out of twelve. A third deck counts only if the search tested one of its variations. A first-round winner can earn a seat by beating its parent again. A follow-up variation can also earn that seat by beating the original parent.</p>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Tried a third deck</th><th>Variation reached final</th><th>Variation won final</th></tr></thead><tbody>
+<tr><th scope="row">Original</th><td>0</td><td>5</td><td>1</td></tr>
+<tr><th scope="row">Spare purchases</th><td>0</td><td>6</td><td>1</td></tr>
+<tr><th scope="row">Default (3/3/2)</th><td>8</td><td>6</td><td>2</td></tr>
+<tr><th scope="row">New purchases (4/2/2)</th><td>3</td><td>6</td><td>1</td></tr>
+</tbody></table></div>
+<p>We compared the exported rules for each pair of methods on each board and seed. On eleven board and seed combinations all four recommendations matched. On Butcher and Sentry with seed 731, three methods chose the same deck. That left one distinct matchup to play.</p>
+<h2>Where the third deck paid off</h2>
+<p>The default search refined a third Laboratory deck. Its plan was to gain a Butcher once the Laboratory pile ran out and use upgrades to get more Provinces. The other methods picked a deck with Candlestick Maker. The Butcher deck scored <strong>65.25% in 400 fresh games</strong> against that choice (95% interval 60.99%–69.51%), averaging 2.84 more points per game. We reversed seats on each of 200 shuffles.</p>
+<p>Against Big Money the Butcher deck actually scored lower, 89% versus 91.5%. Testing the decks against each other showed an advantage the validation scores alone would have missed.</p>
+<p>Counting identical decks as 50% and weighting all twelve cases equally gives the default 51.27% against each alternative. One result accounts for that entire edge. Keep 3/3/2 as the default for now.</p>
+<details><summary>See the recommendations and validation scores</summary>
+<p>Scores show win share against Big Money Late Points over 200 games per run, with seats reversed on each shuffle. Ties count as half. The four methods used the same validation shuffles. The first Butcher Sentry row for seed 731 shows the three alternative methods. The next shows the default.</p>
+<div class="scroll"><table><thead><tr><th>Board and seed</th><th>Recommendation</th><th>Win share</th></tr></thead><tbody>
+<tr><th scope="row">Baron Crossroads · 731</th><td class="plan">2 Distant Lands + 2 Smithy after Gold, Duchy 4, Estate 2</td><td>72.5%</td></tr>
+<tr><th scope="row">Baron Crossroads · 732</th><td class="plan">2 Distant Lands + 2 Baron after Gold, Duchy 4, Estate 2</td><td>73.5%</td></tr>
+<tr><th scope="row">Butcher Sentry · 731 (others)</th><td class="plan">Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.</td><td>91.5%</td></tr>
+<tr><th scope="row">Butcher Sentry · 731 (default)</th><td class="plan">Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.</td><td>89.0%</td></tr>
+<tr><th scope="row">Butcher Sentry · 732</th><td class="plan">Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.</td><td>92.0%</td></tr>
+<tr><th scope="row">First Game · 731</th><td class="plan">Build 4 Market, 3 Militia after Gold, up to 9 Silver. Target Province from turn 3.</td><td>88.0%</td></tr>
+<tr><th scope="row">First Game · 732</th><td class="plan">Build 3 Market, 3 Militia after Gold, up to 10 Silver. Target Province from turn 1.</td><td>87.0%</td></tr>
+<tr><th scope="row">Festival Laboratory · 731</th><td class="plan">2 Witch before Gold, Duchy 4, Estate 3</td><td>96.5%</td></tr>
+<tr><th scope="row">Festival Laboratory · 732</th><td class="plan">2 Witch before Gold, Duchy 3, Estate 2</td><td>94.5%</td></tr>
+<tr><th scope="row">Groundskeeper Margrave · 731</th><td class="plan">Balanced actions. Build 3 Border Village, 5 Margrave, 4 Monument, 7 Fishing Village.</td><td>87.5%</td></tr>
+<tr><th scope="row">Groundskeeper Margrave · 732</th><td class="plan">Balanced actions. Build 3 Border Village, 3 Margrave, 4 Monument, 5 Fishing Village.</td><td>93.0%</td></tr>
+<tr><th scope="row">Old Witch Rabble · 731</th><td class="plan">2 Old Witch + 2 Spices after Gold, Duchy 4, Estate 2</td><td>92.5%</td></tr>
+<tr><th scope="row">Old Witch Rabble · 732</th><td class="plan">Chained attacks. Open with 1 Silk Merchant. Build 1 Recruiter, 1 Old Witch, 2 Spices, 2 Silk Merchant, 5 Squire. Take up to 2 Silver and buy Duchy at 4 Provinces left.</td><td>96.5%</td></tr>
+</tbody></table></div></details>
+<h2>Why the Baron test matters</h2>
+<p>On seed 502, the two highest-ranked approaches both used Smithy. With 10,000 selection games, the 4/2/2 split also tested two Barons and two Laboratories. Adding up to three Crossroads after Silver scored exactly 50% in 62 games against the same deck without Crossroads. Only results above 50% qualify for another round. Two Smithies won the final and scored 70.7% in 2,000 validation games against Big Money.</p>
+<p>The <a href="baron-crossroads-guide.html#parent-selection">separate retest</a> gave the Crossroads variation 55.45% over 2,000 fresh games against its parent (95% interval 53.71%–57.18%). That supports buying Crossroads in this particular Baron deck. Beating its parent does not establish that it would beat the Smithy winner. A useful next experiment would give a tied variation a second chance when no other variation wins.</p>
+<h2>How much to trust the result</h2>
+<p>These boards cover attacks, draw engines, gaining, scoring and simple money decks. They are a small, deliberately selected sample. Two seeds can expose a missed opportunity but cannot establish a reliable ordering for all kingdoms. In the small searches, each initial variation played only six to ten games. The Baron follow-up uses a larger budget and is excluded from the six-board average.</p>
+<details><summary>Reproduce the searches and inspect results</summary>
+<pre>export PYTHONPATH=. PY_OVERLORD_RECORD=0
+python scripts/benchmark_refinement.py --workers 12
+python -m dominion.search --board boards/baron_crossroads.txt --blind \
+  --novel-purchases --seed 502 --workers 5 --search-games 10000 --validation-pairs 1000 \
+  --output-dir .context/diverse-baron-502</pre>
+<p>See the <a href="../../scripts/data/refinement_benchmark.json">twelve matched results</a> and <a href="../../scripts/data/refinement_baron_502.json">Baron follow-up</a> for the selected decks, refinement trials and validation outcomes.</p></details>
+</main></body></html>

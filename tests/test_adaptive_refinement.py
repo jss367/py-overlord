@@ -294,6 +294,49 @@ def test_near_ties_favor_distinct_kingdom_targets():
     assert refinement_parents([]) == []
 
 
+def test_purchase_diversity_keeps_leaders_then_prefers_new_targets():
+    from dominion.analysis.challengers import _money
+
+    board = load_board("boards/baron_crossroads.txt")
+    first = _money(board, "Smithy", 2, False)
+    second = _money(board, "Smithy", 2, False, support="Distant Lands")
+    partial = _money(board, "Smithy", 2, False, support="Village")
+    different = _money(board, "Baron", 2, False, support="Laboratory")
+    later = _money(board, "Merchant", 1, False)
+    candidates = [first, second, partial, different, later]
+    assert adaptive.purchase_parents(candidates) == [first, second, different]
+    assert adaptive.purchase_parents([first, second, first]) == [first, second]
+
+
+def test_third_purchase_plan_gets_two_trials_and_can_advance(monkeypatch):
+    parents = [_candidate(i) for i in (1, 2, 3)]
+    for parent, name in zip(parents, ["Village", "Market", "Laboratory"]):
+        parent.player.gain_priority.append(PriorityRule(name))
+
+    def proposals(board, parent, rng):
+        for i in range(1, 9):
+            yield _candidate(int(parent.label) * 10 + i)
+
+    monkeypatch.setattr(adaptive, "variants", proposals)
+
+    def play(name, matches, pairs):
+        if name == "Explore":
+            assert [p.label for _, p in matches] == list("11112233")
+        return [_match(0.8 if child.label == "31" else 0.4) for child, _ in matches]
+
+    winner, report = adaptive.refine_finalists(
+        BoardConfig([]),
+        parents,
+        parents,
+        play,
+        3,
+        random.Random(1),
+        novel_purchases=True,
+    )
+    assert report["parent"] == "3"
+    assert winner.label == "31"
+
+
 @pytest.mark.parametrize(
     "share, capped, enabled, retry",
     [

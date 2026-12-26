@@ -78,6 +78,7 @@ class Search:
         scoring=True,
         spare_buys=True,
         diverse_parents=True,
+        novel_purchases=False,
         near_ties=True,
         fixed_refinement=False,
         search_games=None,
@@ -98,7 +99,9 @@ class Search:
         self.adaptive = self.expanded and not fixed_refinement
         self.scoring = self.adaptive and self.chained_draw and scoring
         self.spare_buys = self.scoring and spare_buys
-        self.diverse_parents = self.spare_buys and diverse_parents
+        self.novel_purchases = self.spare_buys and novel_purchases
+        self.diverse_parents = self.spare_buys and diverse_parents and not self.novel_purchases
+        # Near-tie retests extend the default three-parent refinement only.
         self.near_ties = self.diverse_parents and near_ties
         self.refinement = None
         self.playoff = None
@@ -248,11 +251,12 @@ class Search:
 
         def adapt(parents):
             previous = [reference, *(c for c, _ in screened), *(c for c, _ in ranked)]
-            if not self.diverse_parents:
+            if not self.diverse_parents and not self.novel_purchases:
                 parents = parents[:2]
             extra, self.refinement = refine_finalists(
                 self.board, parents, previous, self.stage, self.pairs, self.rng,
                 scoring=self.scoring, spare_buys=self.spare_buys,
+                novel_purchases=self.novel_purchases,
                 near_ties=self.near_ties,
             )
             return extra
@@ -323,6 +327,7 @@ def run(
     scoring=True,
     spare_buys=True,
     diverse_parents=True,
+    novel_purchases=False,
     near_ties=True,
     fixed_refinement=False,
     search_games=None,
@@ -350,6 +355,7 @@ def run(
             scoring=scoring,
             spare_buys=spare_buys,
             diverse_parents=diverse_parents,
+            novel_purchases=novel_purchases,
             near_ties=near_ties,
             fixed_refinement=fixed_refinement,
             search_games=search_games,
@@ -380,6 +386,7 @@ def run(
             scoring=search.scoring,
             spare_buys=search.spare_buys,
             diverse_parents=search.diverse_parents,
+            novel_purchases=search.novel_purchases,
             near_ties=search.near_ties,
             adaptive=search.adaptive,
             refinement=search.refinement,
@@ -507,7 +514,12 @@ def main():
         "--strict-retests", action="store_false", dest="near_ties",
         help="Replay refinement that retests only outright winners",
     )
-    parser.add_argument(
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument(
+        "--novel-purchases", action="store_true",
+        help="Try a third rival finalist with new purchase targets and split trials 4/2/2",
+    )
+    selection.add_argument(
         "--two-parents", action="store_false", dest="diverse_parents",
         help="Replay the previous two-parent refinement and 5/3 trial split",
     )
@@ -531,6 +543,7 @@ def main():
         + ("" if args.chained_draw else "previous-")
         + ("" if args.scoring else "no-scoring-")
         + ("" if args.spare_buys else "no-spare-")
+        + ("novel-purchases-" if args.novel_purchases else "")
         + ("" if args.diverse_parents else "two-parents-")
         + ("" if args.near_ties else "strict-")
         + ("fixed-" if args.fixed_refinement else "")
@@ -552,6 +565,7 @@ def main():
         scoring=args.scoring,
         spare_buys=args.spare_buys,
         diverse_parents=args.diverse_parents,
+        novel_purchases=args.novel_purchases,
         near_ties=args.near_ties,
         fixed_refinement=args.fixed_refinement,
         search_games=args.search_games,

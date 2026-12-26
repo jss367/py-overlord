@@ -60,6 +60,11 @@ The eight trials split 3/3/2 across three decks or 5/3 across two. Unused
 trials go to decks with more variations. Use `--two-parents` to replay the
 earlier selection and allocation. See the [comparison on three boards](reports/strategies/baron-crossroads-guide.html#parent-selection).
 
+With rival matches, `--novel-purchases` keeps the first two distinct approaches
+and looks for a third finalist with new Kingdom purchases. It splits the eight
+trials 4/2/2 if one qualifies. It retests only outright winners, as in the
+[six-board comparison](reports/strategies/refinement-benchmark.html).
+
 Each change plays head-to-head against its original deck. Up to two winners
 get a retest. If a slot remains, the best complete result from 48% through
 50% gets one rematch. Only an outright first-round winner can generate two
