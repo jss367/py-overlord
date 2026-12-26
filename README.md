@@ -38,10 +38,12 @@ Choose `--output-dir` to keep separate runs with the same board and seed.
 Read the [eight-board results and reproduction commands](reports/strategies/challenger-search-results.html)
 for the winning policies, failed challenges and limits of the comparison.
 
-### Discover a deck from the board alone
+### Discover a deck without loading registered opponents
 
 `--blind` skips the strategy library. It uses Big Money Late Points as the
-baseline and constructs deck plans from card roles. A plan can specify
+baseline and constructs deck plans from card roles and reusable hypotheses.
+Some hypotheses come from guides to the boards in the benchmark. To run
+without the card knowledge library, add `--no-card-knowledge`. A plan can specify
 opening buys, target counts, free gains, play order and when to switch to
 points. During refinement it also tries complete engines. These can balance
 draw against available Actions, play Treasures in a deliberate order, chain
@@ -454,6 +456,14 @@ that yields fresh strategies using exportable priority rules. Keep proposals
 small because each extra candidate shares the screening budget. Test both
 sides of its decision and the saved strategy, then regenerate the catalog.
 The library is curated. Individual match results never rewrite its rules.
+
+Guide-derived candidates check required piles and any relevant setup before
+they enter the opening screen. The reported evidence belongs to the
+original experiment. A simplified candidate has to earn its place again.
+Each guide is linked to a proposal or listed with a reason in the
+[guide review](dominion/reporting/card_knowledge_review.py). When adding
+a guide, update one of those two records. To replay the four initial
+hypotheses before the guide review, use revision `c8c417b3`.
 
 Increment `KNOWLEDGE_VERSION` when changing executable proposals. Random
 kingdom and purchase study manifests check this version before resuming.

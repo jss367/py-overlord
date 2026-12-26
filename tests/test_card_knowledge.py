@@ -1,8 +1,13 @@
 import random
+from pathlib import Path
 
-from dominion.analysis.card_knowledge import CARD_KNOWLEDGE, knowledge_candidates
+from dominion.analysis.card_knowledge import (
+    CARD_KNOWLEDGE,
+    GUIDE_LESSONS,
+    knowledge_candidates,
+)
 from dominion.analysis.challengers import distinct, money_control, opening_candidates
-from dominion.boards.loader import BoardConfig
+from dominion.boards.loader import BoardConfig, load_board
 from dominion.cards.registry import get_card
 from dominion.reporting.strategy_pages import (
     CURATED_STRATEGY_GUIDES,
@@ -14,7 +19,8 @@ from tests.test_shared_card_tactics import make_state
 
 
 def test_search_compares_alternatives_and_preserves_export(tmp_path):
-    board = BoardConfig([idea.card for idea in CARD_KNOWLEDGE] + ["Village", "Smithy"])
+    originals = {"City Quarter", "Chapel", "King's Court", "Peddler"}
+    board = BoardConfig(sorted(originals) + ["Village", "Smithy"])
     money = money_control(board)
 
     def screen(classic):
@@ -27,7 +33,7 @@ def test_search_compares_alternatives_and_preserves_export(tmp_path):
 
     candidates = screen(False)
     ideas = [c for c in candidates if c.family == "Card knowledge"]
-    assert {c.focal for c in ideas} == {idea.card for idea in CARD_KNOWLEDGE}
+    assert {c.focal for c in ideas} == originals
     assert not any(c.family == "Card knowledge" for c in screen(True))
     baseline = opening_candidates(board, money, random.Random(1), card_knowledge=False)
     assert [c.label for c in distinct(baseline, money)] == [
@@ -133,3 +139,103 @@ def test_batches_reject_mixed_knowledge_versions(monkeypatch, tmp_path):
         with pytest.raises(SystemExit) as exc:
             module.main()
         assert exc.value.code == 2
+
+
+def test_all_guides_reviewed():
+    from dominion.reporting.card_knowledge_review import BACKGROUND_GUIDES
+
+    linked = {idea.guide for idea in CARD_KNOWLEDGE if idea.guide}
+    other = [name for group in BACKGROUND_GUIDES.values() for name in group]
+    assert len(other) == len(set(other))
+    assert linked.isdisjoint(other)
+    assert linked.union(other) == {g.filename for g in CURATED_STRATEGY_GUIDES}
+
+
+def test_every_lesson_reaches_screen_and_exports(tmp_path):
+    from dominion.cards.editions import SECOND_EDITION_REMOVED_CARDS
+
+    remaining = {idea.proposal for idea in GUIDE_LESSONS}
+    for path in sorted(Path("boards").rglob("*.txt")):
+        board = load_board(path)
+        if not any(
+            idea.proposal in remaining
+            and idea.card in board.kingdom_cards
+            and list(idea.build(board))
+            for idea in GUIDE_LESSONS
+        ):
+            continue
+        money = money_control(board)
+        screen = list(
+            distinct(opening_candidates(board, money, random.Random(2)), money)
+        )
+        assert len(screen) <= 90, path
+        for candidate in screen:
+            for proposal in remaining.copy():
+                if not candidate.label.startswith(proposal):
+                    continue
+                remaining.remove(proposal)
+                player = candidate.player
+                rules = (
+                    player.gain_priority
+                    + player.action_priority
+                    + (player.free_gain_priority or [])
+                )
+                assert not SECOND_EDITION_REMOVED_CARDS.intersection(
+                    r.card for r in rules
+                )
+                restored = save_strategy_as_python(
+                    player,
+                    tmp_path / f"policy{len(remaining)}.py",
+                    "Policy",
+                    clean_for_publication=False,
+                )
+                assert genome_signature(restored) == genome_signature(player)
+    assert not remaining
+
+
+def test_guide_rules_require_their_piles_and_setup():
+    for card, name in [
+        ("River Shrine", "riverboat_panic"),
+        ("Tea House", "tea_house_kind_emperor"),
+        ("Magnate", "oslo"),
+        ("Anvil", "bilbao"),
+    ]:
+        idea = next(i for i in GUIDE_LESSONS if i.card == card)
+        board = load_board(f"boards/{name}.txt")
+        assert list(idea.build(board))
+        assert not list(idea.build(BoardConfig(board.kingdom_cards)))
+    baron = next(i for i in GUIDE_LESSONS if i.card == "Baron")
+    assert not list(baron.build(BoardConfig(["Baron", "Laboratory"])))
+    player = next(baron.build(BoardConfig(["Baron", "Crossroads", "Laboratory"])))
+    assert [r.card for r in player.action_priority] == [
+        "Laboratory",
+        "Crossroads",
+        "Baron",
+    ]
+    assert [r.card for r in player.gain_priority][-2:] == ["Silver", "Crossroads"]
+
+
+def test_artisan_gain_switch_is_separate_from_buys():
+    from dominion.ai.gain_context import FreeGainContext
+
+    cards = ["Artisan", "Laboratory", "Sentry", "Butcher"]
+    player = next(i for i in GUIDE_LESSONS if i.card == "Butcher")
+    policy = next(player.build(BoardConfig(cards)))
+    state, me = make_state(policy, names=cards + ["Province"])
+    me.deck += [get_card("Sentry"), get_card("Sentry")]
+    assert "Butcher" not in [r.card for r in policy.gain_priority]
+
+    def gain():
+        context = FreeGainContext.build(state, me, "Artisan", destination="hand")
+        options = [
+            get_card(c)
+            for c in ("Butcher", "Laboratory", "Silver")
+            if state.supply.get(c, 1)
+        ]
+        return policy.choose_free_gain(state, me, options, context).name
+
+    assert gain() == "Laboratory"
+    state.supply["Laboratory"] = 0
+    assert gain() == "Butcher"
+    state.supply["Province"] = 1
+    assert gain() == "Silver"
