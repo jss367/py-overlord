@@ -1,4 +1,4 @@
-"""Check all committed catalog pages, including saved standings and card ranks."""
+"""Check all committed catalog pages, including saved standings."""
 
 import argparse
 from pathlib import Path

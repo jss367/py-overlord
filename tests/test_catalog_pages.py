@@ -238,7 +238,6 @@ def test_catalog_pages_link_compatible_boards_and_strategies_both_ways(tmp_path)
         "strategies/trashing-discard-and-next-turn-card-decisions.html",
         "strategies/supply-action-selection-evaluation.html",
         "strategies/index.html",
-        "strategies/card-strategy-usage.html",
         "strategies/optimal-strategy-coverage.html",
         "strategies/leaderboard.html",
         "strategies/village-smithy-lab.html",
@@ -306,7 +305,7 @@ def test_catalog_home_page_links_every_section(tmp_path):
     assert 'href="strategies/index.html">Strategy catalog</a>' in html
     assert 'href="boards/index.html">Board library</a>' in html
     assert 'href="strategies/leaderboard.html">Leaderboard</a>' in html
-    assert 'href="strategies/card-strategy-usage.html">Card strategy usage</a>' in html
+    assert "card-strategy-usage.html" not in html
     assert 'href="strategies/optimal-strategy-coverage.html"' in html
     assert "1 strategy · " in html
     assert "1 board<" in html

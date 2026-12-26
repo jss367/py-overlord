@@ -302,7 +302,7 @@ small {display:block; color:var(--muted); margin-top:5px}
 <body>
 
 <nav><a href="../index.html">Reports</a><a href="index.html">Strategies</a>
-<a href="card-strategy-usage.html">Card strategy usage</a><a href="../boards/index.html">Boards</a></nav>
+<a href="../boards/index.html">Boards</a></nav>
 <header class="hero">
 <p class="eyebrow">Kingdom card research</p>
 <h1>Optimal Strategy Coverage</h1>
@@ -312,9 +312,15 @@ small {display:block; color:var(--muted); margin-top:5px}
 <p>106 candidates · 422 open</p>
 </header>
 <section class="section">
-<p><strong>Covered</strong> means a published strategy deliberately buys the card and clearly beat a version
-that skipped it on the same board. Rates show how the original performed.
-When an omission also changed an opening or buying rule, the result measures both changes. A stronger alternative may still exist.</p>
+<p><strong>Covered</strong> means a published strategy deliberately buys the card and its score against
+the same plan skipping that card has a lower confidence bound above 50%. Notes flag replacement purchases or other rule changes that may also affect the score. A stronger alternative may still exist.</p>
+<details><summary>How does a card qualify?</summary>
+<p>Choose the plan and sample size before testing. Play each fresh seed twice, swapping seats.
+A win scores 1, a tie ½ and a loss 0. Each pair contributes one independent score.</p>
+<p>We use a one-sided 95% Hoeffding bound with a Bonferroni correction for all comparisons in the study.
+For <var>n</var> seed pairs and <var>m</var> comparisons, subtract √(ln(<var>m</var> / 0.05) / (2<var>n</var>))
+from the average score, with a floor of zero. We compare the unrounded bound to 50%.
+The 95% guarantee applies within each study, not across the entire catalog.</p></details>
 <p><strong>Candidate</strong> means a guide recommends buying it but the tracker lacks a decisive removal test.
 <strong>Open</strong> means no recommendation has been logged here. The tracker links purchase recommendations for 32 boards.
 Tests of earlier versions stay pending until the revised plan is tested.</p>
@@ -339,39 +345,39 @@ Free gains and strategy references alone do not qualify. Board links show where 
 <tr data-status="Covered" data-set="Seaside" data-retired="1" data-boards="1">
 <td><span class="card-chip type-action" aria-label="Ambassador, Action, Attack card"><span>Ambassador</span><span class="type-marker marker-attack" title="Attack" aria-hidden="true"></span></span><small>Seaside · First edition only</small></td>
 <td><span class="badge">Covered</span></td>
-<td><div><a href="../boards/jerusalem.html">Jerusalem</a> · <a href="jerusalem-strategy-guide.html#ablations">Guide</a> · <a href="jerusalem-scrying-pool-goons.html">Strategy</a><br><strong>90.7%</strong> vs. omission · 300 games</div></td><td><a href="../boards/jerusalem.html">Jerusalem</a></td></tr>
+<td><div><a href="../boards/jerusalem.html">Jerusalem</a> · <a href="jerusalem-strategy-guide.html#ablations">Guide</a> · <a href="jerusalem-scrying-pool-goons.html">Strategy</a><br><strong>90.7%</strong> vs. omission · 300 games<br>Lower bound 77.51% · 9 comparisons</div></td><td><a href="../boards/jerusalem.html">Jerusalem</a></td></tr>
 <tr data-status="Covered" data-set="Prosperity" data-retired="0" data-boards="2">
 <td><span class="card-chip type-treasure" aria-label="Collection, Treasure card"><span>Collection</span></span><small>Prosperity</small></td>
 <td><span class="badge">Covered</span></td>
-<td><div><a href="../boards/collection-imperial-envoy.html">Collection Imperial Envoy</a> · <a href="collection-swindler-strategy-guide.html">Guide</a> · <a href="collection-swindler-rush.html">Strategy</a><br><strong>97.8%</strong> vs. omission · 1,000 games<small>The opponent also dropped the token-buying rule and changed its first $5 preference.</small></div></td><td><details><summary>2 boards</summary><a href="../boards/collection-imperial-envoy.html">Collection Imperial Envoy</a><br><a href="../boards/lisbon.html">Lisbon</a></details></td></tr>
+<td><div><a href="../boards/collection-imperial-envoy.html">Collection Imperial Envoy</a> · <a href="collection-swindler-strategy-guide.html">Guide</a> · <a href="collection-swindler-rush.html">Strategy</a><br><strong>97.8%</strong> vs. omission · 1,000 games<br>Lower bound 90.21% · 16 comparisons<small>The opponent also dropped the token-buying rule and changed its first $5 preference.</small></div></td><td><details><summary>2 boards</summary><a href="../boards/collection-imperial-envoy.html">Collection Imperial Envoy</a><br><a href="../boards/lisbon.html">Lisbon</a></details></td></tr>
 <tr data-status="Covered" data-set="Dark Ages" data-retired="0" data-boards="1">
 <td><span class="card-chip type-action" aria-label="Fortress, Action card"><span>Fortress</span></span><small>Dark Ages</small></td>
 <td><span class="badge">Covered</span></td>
-<td><div><a href="../boards/jerusalem.html">Jerusalem</a> · <a href="jerusalem-strategy-guide.html#ablations">Guide</a> · <a href="jerusalem-scrying-pool-goons.html">Strategy</a><br><strong>95.0%</strong> vs. omission · 300 games</div></td><td><a href="../boards/jerusalem.html">Jerusalem</a></td></tr>
+<td><div><a href="../boards/jerusalem.html">Jerusalem</a> · <a href="jerusalem-strategy-guide.html#ablations">Guide</a> · <a href="jerusalem-scrying-pool-goons.html">Strategy</a><br><strong>95.0%</strong> vs. omission · 300 games<br>Lower bound 81.84% · 9 comparisons</div></td><td><a href="../boards/jerusalem.html">Jerusalem</a></td></tr>
 <tr data-status="Covered" data-set="Prosperity" data-retired="1" data-boards="1">
 <td><span class="card-chip type-action" aria-label="Goons, Action, Attack card"><span>Goons</span><span class="type-marker marker-attack" title="Attack" aria-hidden="true"></span></span><small>Prosperity · First edition only</small></td>
 <td><span class="badge">Covered</span></td>
-<td><div><a href="../boards/jerusalem.html">Jerusalem</a> · <a href="jerusalem-strategy-guide.html#ablations">Guide</a> · <a href="jerusalem-scrying-pool-goons.html">Strategy</a><br><strong>71.0%</strong> vs. omission · 300 games</div></td><td><a href="../boards/jerusalem.html">Jerusalem</a></td></tr>
+<td><div><a href="../boards/jerusalem.html">Jerusalem</a> · <a href="jerusalem-strategy-guide.html#ablations">Guide</a> · <a href="jerusalem-scrying-pool-goons.html">Strategy</a><br><strong>71.0%</strong> vs. omission · 300 games<br>Lower bound 57.84% · 9 comparisons</div></td><td><a href="../boards/jerusalem.html">Jerusalem</a></td></tr>
 <tr data-status="Covered" data-set="Rising Sun" data-retired="0" data-boards="1">
 <td><span class="card-chip type-action" aria-label="Kitsune, Action, Attack, Omen card"><span>Kitsune</span><span class="type-marker marker-attack" title="Attack" aria-hidden="true"></span><span class="type-marker marker-omen" title="Omen" aria-hidden="true"></span></span><small>Rising Sun</small></td>
 <td><span class="badge">Covered</span></td>
-<td><div><a href="../boards/recruiter-kitsune.html">Recruiter Kitsune</a> · <a href="recruiter-kitsune-strategy-guide.html">Guide</a> · <a href="recruiter-kitsune-courtyard-engine.html">Strategy</a><br><strong>92.3%</strong> vs. omission · 600 games<small>The opponent took Recruiter first.</small></div></td><td><a href="../boards/recruiter-kitsune.html">Recruiter Kitsune</a></td></tr>
+<td><div><a href="../boards/recruiter-kitsune.html">Recruiter Kitsune</a> · <a href="recruiter-kitsune-strategy-guide.html">Guide</a> · <a href="recruiter-kitsune-courtyard-engine.html">Strategy</a><br><strong>92.3%</strong> vs. omission · 600 games<br>Lower bound 82.78% · 12 comparisons<small>The opponent took Recruiter first.</small></div></td><td><a href="../boards/recruiter-kitsune.html">Recruiter Kitsune</a></td></tr>
 <tr data-status="Covered" data-set="Base" data-retired="0" data-boards="13">
 <td><span class="card-chip type-action" aria-label="Mine, Action card"><span>Mine</span></span><small>Base</small></td>
 <td><span class="badge">Covered</span></td>
-<td><div><a href="../boards/kimberley.html">Kimberley</a> · <a href="kimberley-mine-engine-strategy-guide.html">Guide</a> · <a href="kimberley-mine-engine.html">Strategy</a><br><strong>90.5%</strong> vs. omission · 1,000 games<small>The opponent opened Laboratory instead.</small></div></td><td><details><summary>13 boards</summary><a href="../boards/calibration/chapel-witch.html">Chapel Witch</a><br><a href="../boards/calibration/courtyard-big-money.html">Courtyard Big Money</a><br><a href="../boards/calibration/first-game.html">First Game</a><br><a href="../boards/calibration/gardens-workshop.html">Gardens Workshop</a><br><a href="../boards/calibration/jack-big-money.html">Jack Big Money</a><br><a href="../boards/calibration/mountebank-big-money.html">Mountebank Big Money</a><br><a href="../boards/calibration/rebuild-duchy.html">Rebuild Duchy</a><br><a href="../boards/calibration/smithy-big-money.html">Smithy Big Money</a><br><a href="../boards/calibration/wharf-big-money.html">Wharf Big Money</a><br><a href="../boards/calibration/witch-big-money.html">Witch Big Money</a><br><a href="../boards/festival-laboratory.html">Festival Laboratory</a><br><a href="../boards/kimberley.html">Kimberley</a><br><a href="../boards/tea-house-kind-emperor.html">Tea House Kind Emperor</a></details></td></tr>
+<td><div><a href="../boards/kimberley.html">Kimberley</a> · <a href="kimberley-mine-engine-strategy-guide.html">Guide</a> · <a href="kimberley-mine-engine.html">Strategy</a><br><strong>90.5%</strong> vs. omission · 1,000 games<br>Lower bound 82.55% · 28 comparisons<small>The opponent opened Laboratory instead.</small></div></td><td><details><summary>13 boards</summary><a href="../boards/calibration/chapel-witch.html">Chapel Witch</a><br><a href="../boards/calibration/courtyard-big-money.html">Courtyard Big Money</a><br><a href="../boards/calibration/first-game.html">First Game</a><br><a href="../boards/calibration/gardens-workshop.html">Gardens Workshop</a><br><a href="../boards/calibration/jack-big-money.html">Jack Big Money</a><br><a href="../boards/calibration/mountebank-big-money.html">Mountebank Big Money</a><br><a href="../boards/calibration/rebuild-duchy.html">Rebuild Duchy</a><br><a href="../boards/calibration/smithy-big-money.html">Smithy Big Money</a><br><a href="../boards/calibration/wharf-big-money.html">Wharf Big Money</a><br><a href="../boards/calibration/witch-big-money.html">Witch Big Money</a><br><a href="../boards/festival-laboratory.html">Festival Laboratory</a><br><a href="../boards/kimberley.html">Kimberley</a><br><a href="../boards/tea-house-kind-emperor.html">Tea House Kind Emperor</a></details></td></tr>
 <tr data-status="Covered" data-set="Prosperity" data-retired="0" data-boards="2">
 <td><span class="card-chip type-action" aria-label="Monument, Action card"><span>Monument</span></span><small>Prosperity</small></td>
 <td><span class="badge">Covered</span></td>
-<td><div><a href="../boards/groundskeeper-margrave.html">Groundskeeper Margrave</a> · <a href="groundskeeper-margrave-strategy-guide.html">Guide</a> · <a href="margrave-library-monument-engine.html">Strategy</a><br><strong>71.3%</strong> vs. omission · 300 games</div></td><td><details><summary>2 boards</summary><a href="../boards/groundskeeper-margrave.html">Groundskeeper Margrave</a><br><a href="../boards/oslo.html">Oslo</a></details></td></tr>
+<td><div><a href="../boards/groundskeeper-margrave.html">Groundskeeper Margrave</a> · <a href="groundskeeper-margrave-strategy-guide.html">Guide</a> · <a href="margrave-library-monument-engine.html">Strategy</a><br><strong>71.3%</strong> vs. omission · 300 games<br>Lower bound 58.50% · 7 comparisons</div></td><td><details><summary>2 boards</summary><a href="../boards/groundskeeper-margrave.html">Groundskeeper Margrave</a><br><a href="../boards/oslo.html">Oslo</a></details></td></tr>
 <tr data-status="Covered" data-set="Renaissance" data-retired="0" data-boards="2">
 <td><span class="card-chip type-action" aria-label="Priest, Action card"><span>Priest</span></span><small>Renaissance</small></td>
 <td><span class="badge">Covered</span></td>
-<td><div><a href="../boards/kimberley.html">Kimberley</a> · <a href="kimberley-mine-engine-strategy-guide.html">Guide</a> · <a href="kimberley-mine-engine.html">Strategy</a><br><strong>75.9%</strong> vs. omission · 1,000 games<small>The opponent took Silver second.</small></div></td><td><details><summary>2 boards</summary><a href="../boards/hyderabad.html">Hyderabad</a><br><a href="../boards/kimberley.html">Kimberley</a></details></td></tr>
+<td><div><a href="../boards/kimberley.html">Kimberley</a> · <a href="kimberley-mine-engine-strategy-guide.html">Guide</a> · <a href="kimberley-mine-engine.html">Strategy</a><br><strong>75.9%</strong> vs. omission · 1,000 games<br>Lower bound 67.95% · 28 comparisons<small>The opponent took Silver second.</small></div></td><td><details><summary>2 boards</summary><a href="../boards/hyderabad.html">Hyderabad</a><br><a href="../boards/kimberley.html">Kimberley</a></details></td></tr>
 <tr data-status="Covered" data-set="Alchemy" data-retired="0" data-boards="1">
 <td><span class="card-chip type-action" aria-label="Scrying Pool, Action, Attack card"><span>Scrying Pool</span><span class="type-marker marker-attack" title="Attack" aria-hidden="true"></span></span><small>Alchemy</small></td>
 <td><span class="badge">Covered</span></td>
-<td><div><a href="../boards/jerusalem.html">Jerusalem</a> · <a href="jerusalem-strategy-guide.html#ablations">Guide</a> · <a href="jerusalem-scrying-pool-goons.html">Strategy</a><br><strong>98.7%</strong> vs. omission · 300 games</div></td><td><a href="../boards/jerusalem.html">Jerusalem</a></td></tr>
+<td><div><a href="../boards/jerusalem.html">Jerusalem</a> · <a href="jerusalem-strategy-guide.html#ablations">Guide</a> · <a href="jerusalem-scrying-pool-goons.html">Strategy</a><br><strong>98.7%</strong> vs. omission · 300 games<br>Lower bound 85.51% · 9 comparisons</div></td><td><a href="../boards/jerusalem.html">Jerusalem</a></td></tr>
 <tr data-status="Candidate" data-set="Dark Ages" data-retired="0" data-boards="1">
 <td><span class="card-chip type-action" aria-label="Altar, Action card"><span>Altar</span></span><small>Dark Ages</small></td>
 <td><span class="badge">Candidate</span></td>
@@ -427,7 +433,7 @@ Free gains and strategy references alone do not qualify. Board links show where 
 <tr data-status="Candidate" data-set="Adventures" data-retired="0" data-boards="1">
 <td><span class="card-chip type-action" aria-label="Bridge Troll, Action, Attack, Duration card"><span>Bridge Troll</span><span class="type-marker marker-attack" title="Attack" aria-hidden="true"></span><span class="type-marker marker-duration" title="Duration" aria-hidden="true"></span></span><small>Adventures</small></td>
 <td><span class="badge">Candidate</span></td>
-<td><div><a href="../boards/jerusalem.html">Jerusalem</a> · <a href="jerusalem-strategy-guide.html#ablations">Guide</a> · <a href="jerusalem-scrying-pool-goons.html">Strategy</a><br><strong>57.0%</strong> vs. omission · 300 games · Inconclusive</div></td><td><a href="../boards/jerusalem.html">Jerusalem</a></td></tr>
+<td><div><a href="../boards/jerusalem.html">Jerusalem</a> · <a href="jerusalem-strategy-guide.html#ablations">Guide</a> · <a href="jerusalem-scrying-pool-goons.html">Strategy</a><br><strong>57.0%</strong> vs. omission · 300 games<br>Lower bound 43.84% · 9 comparisons · Inconclusive</div></td><td><a href="../boards/jerusalem.html">Jerusalem</a></td></tr>
 <tr data-status="Candidate" data-set="Cornucopia &amp; Guilds" data-retired="0" data-boards="2">
 <td><span class="card-chip type-action" aria-label="Butcher, Action card"><span>Butcher</span></span><small>Cornucopia &amp; Guilds</small></td>
 <td><span class="badge">Candidate</span></td>
@@ -551,7 +557,7 @@ Free gains and strategy references alone do not qualify. Board links show where 
 <tr data-status="Candidate" data-set="Renaissance" data-retired="0" data-boards="2">
 <td><span class="card-chip type-action" aria-label="Inventor, Action card"><span>Inventor</span></span><small>Renaissance</small></td>
 <td><span class="badge">Candidate</span></td>
-<td><div><a href="../boards/recruiter-kitsune.html">Recruiter Kitsune</a> · <a href="recruiter-kitsune-strategy-guide.html">Guide</a> · <a href="recruiter-kitsune-courtyard-engine.html">Strategy</a><br><strong>54.7%</strong> vs. omission · 600 games · Inconclusive</div></td><td><details><summary>2 boards</summary><a href="../boards/bazaar-council.html">Bazaar Council</a><br><a href="../boards/recruiter-kitsune.html">Recruiter Kitsune</a></details></td></tr>
+<td><div><a href="../boards/recruiter-kitsune.html">Recruiter Kitsune</a> · <a href="recruiter-kitsune-strategy-guide.html">Guide</a> · <a href="recruiter-kitsune-courtyard-engine.html">Strategy</a><br><strong>54.7%</strong> vs. omission · 600 games<br>Lower bound 45.11% · 12 comparisons · Inconclusive</div></td><td><details><summary>2 boards</summary><a href="../boards/bazaar-council.html">Bazaar Council</a><br><a href="../boards/recruiter-kitsune.html">Recruiter Kitsune</a></details></td></tr>
 <tr data-status="Candidate" data-set="Intrigue" data-retired="0" data-boards="3">
 <td><span class="card-chip type-action" aria-label="Ironworks, Action card"><span>Ironworks</span></span><small>Intrigue</small></td>
 <td><span class="badge">Candidate</span></td>
@@ -591,7 +597,7 @@ Free gains and strategy references alone do not qualify. Board links show where 
 <tr data-status="Candidate" data-set="Dark Ages" data-retired="0" data-boards="1">
 <td><span class="card-chip type-action" aria-label="Market Square, Action, Reaction card"><span>Market Square</span><span class="type-marker marker-reaction" title="Reaction" aria-hidden="true"></span></span><small>Dark Ages</small></td>
 <td><span class="badge">Candidate</span></td>
-<td><div><a href="../boards/kimberley.html">Kimberley</a> · <a href="kimberley-mine-engine-strategy-guide.html">Guide</a> · <a href="kimberley-mine-engine.html">Strategy</a><br><strong>51.8%</strong> vs. omission · 1,000 games · Inconclusive</div></td><td><a href="../boards/kimberley.html">Kimberley</a></td></tr>
+<td><div><a href="../boards/kimberley.html">Kimberley</a> · <a href="kimberley-mine-engine-strategy-guide.html">Guide</a> · <a href="kimberley-mine-engine.html">Strategy</a><br><strong>51.8%</strong> vs. omission · 1,000 games<br>Lower bound 43.85% · 28 comparisons · Inconclusive</div></td><td><a href="../boards/kimberley.html">Kimberley</a></td></tr>
 <tr data-status="Candidate" data-set="Intrigue" data-retired="0" data-boards="1">
 <td><span class="card-chip type-action" aria-label="Masquerade, Action card"><span>Masquerade</span></span><small>Intrigue</small></td>
 <td><span class="badge">Candidate</span></td>
@@ -619,7 +625,7 @@ Free gains and strategy references alone do not qualify. Board links show where 
 <tr data-status="Candidate" data-set="Renaissance" data-retired="0" data-boards="2">
 <td><span class="card-chip type-action" aria-label="Old Witch, Action, Attack card"><span>Old Witch</span><span class="type-marker marker-attack" title="Attack" aria-hidden="true"></span></span><small>Renaissance</small></td>
 <td><span class="badge">Candidate</span></td>
-<td><div><a href="../boards/jerusalem.html">Jerusalem</a> · <a href="jerusalem-strategy-guide.html#ablations">Guide</a> · <a href="jerusalem-scrying-pool-goons.html">Strategy</a><br><strong>52.5%</strong> vs. omission · 300 games · Inconclusive</div></td><td><details><summary>2 boards</summary><a href="../boards/jerusalem.html">Jerusalem</a><br><a href="../boards/old-witch-rabble.html">Old Witch Rabble</a></details></td></tr>
+<td><div><a href="../boards/jerusalem.html">Jerusalem</a> · <a href="jerusalem-strategy-guide.html#ablations">Guide</a> · <a href="jerusalem-scrying-pool-goons.html">Strategy</a><br><strong>52.5%</strong> vs. omission · 300 games<br>Lower bound 39.34% · 9 comparisons · Inconclusive</div></td><td><details><summary>2 boards</summary><a href="../boards/jerusalem.html">Jerusalem</a><br><a href="../boards/old-witch-rabble.html">Old Witch Rabble</a></details></td></tr>
 <tr data-status="Candidate" data-set="Empires" data-retired="0" data-boards="1">
 <td><span class="card-chip type-action" aria-label="Patrician, Action card"><span>Patrician</span></span><small>Empires</small></td>
 <td><span class="badge">Candidate</span></td>
@@ -671,7 +677,7 @@ Free gains and strategy references alone do not qualify. Board links show where 
 <tr data-status="Candidate" data-set="Seaside" data-retired="1" data-boards="1">
 <td><span class="card-chip type-action" aria-label="Sea Hag, Action, Attack card"><span>Sea Hag</span><span class="type-marker marker-attack" title="Attack" aria-hidden="true"></span></span><small>Seaside · First edition only</small></td>
 <td><span class="badge">Candidate</span></td>
-<td><div><a href="../boards/jerusalem.html">Jerusalem</a> · <a href="jerusalem-strategy-guide.html#ablations">Guide</a> · <a href="jerusalem-scrying-pool-goons.html">Strategy</a><br><strong>50.2%</strong> vs. omission · 300 games · Inconclusive</div></td><td><a href="../boards/jerusalem.html">Jerusalem</a></td></tr>
+<td><div><a href="../boards/jerusalem.html">Jerusalem</a> · <a href="jerusalem-strategy-guide.html#ablations">Guide</a> · <a href="jerusalem-scrying-pool-goons.html">Strategy</a><br><strong>50.2%</strong> vs. omission · 300 games<br>Lower bound 37.01% · 9 comparisons · Inconclusive</div></td><td><a href="../boards/jerusalem.html">Jerusalem</a></td></tr>
 <tr data-status="Candidate" data-set="Base" data-retired="0" data-boards="2">
 <td><span class="card-chip type-action" aria-label="Sentry, Action card"><span>Sentry</span></span><small>Base</small></td>
 <td><span class="badge">Candidate</span></td>

@@ -46,10 +46,10 @@ def tournament_notice(snapshot: dict | None, fingerprint: str) -> str:
         return ""
     if snapshot["input_fingerprint"] is None:
         return ("These saved tournament results predate input tracking and may be outdated. "
-                "Run a new tournament to verify the standings and card ranks.")
+                "Run a new tournament to verify the standings.")
     if snapshot["input_fingerprint"] != fingerprint:
         return ("Tournament results are outdated: simulation inputs have changed. "
-                "Saved standings and card ranks are retained until you run a new tournament.")
+                "Saved standings are retained until you run a new tournament.")
     return ""
 
 

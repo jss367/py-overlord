@@ -1,12 +1,17 @@
 from html import escape
+import json
+from pathlib import Path
+
+import pytest
 
 from dominion.reporting.board_pages import collect_rendered_boards
 from dominion.reporting.catalog_pages import _available_board_cards
 from dominion.reporting.optimal_coverage import (
     EARLIER_TESTS,
-    REMOVALS,
-    OTHER_GUIDES,
     NOTES,
+    OTHER_GUIDES,
+    REMOVALS,
+    RemovalTest,
     STUDIES,
     kingdom_cards,
     render_coverage,
@@ -31,6 +36,7 @@ def test_individual_kingdom_cards_only():
             "Teacher",
             "Hovel",
             "Lucky Coin",
+            "Abandoned Mine",
             "Ruined Village",
             "Bag of Gold",
             "Prize Goat",
@@ -63,14 +69,42 @@ def test_studies_match_catalog_and_only_decisive_current_tests_count():
     for name in kingdom_cards():
         (row,) = [r for r in rows if f"<span>{escape(name)}</span>" in r]
         if any(
-            card == name and decisive
-            for (_, card), (_, _, decisive) in REMOVALS.items()
+            card == name and result.qualifies
+            for (_, card), result in REMOVALS.items()
         ):
             assert 'data-status="Covered"' in row
         elif any(card == name for _, card in purchases):
             assert 'data-status="Candidate"' in row
         else:
             assert 'data-status="Open"' in row
+
+
+def test_coverage_uses_independent_pairs_and_all_comparisons():
+    assert RemovalTest(150, 189, 1, 9).qualifies
+    assert not RemovalTest(150, 189, 0, 9).qualifies
+    assert RemovalTest(150, 181, 0, 1).qualifies
+    assert not RemovalTest(150, 181, 0, 9).qualifies
+    assert not RemovalTest(150, 0, 300, 1).qualifies
+    with pytest.raises(ValueError):
+        RemovalTest(150, 300, 1, 1)
+
+
+def test_jerusalem_outcomes_match_published_experiment():
+    data = json.loads(Path("scripts/data/jerusalem_ablation_summary.json").read_text())
+    covered = set()
+    for (board, card), result in REMOVALS.items():
+        if board != "jerusalem":
+            continue
+        key = card.lower().replace(" ", "_")
+        row, = [r for r in data["results"] if r["a"][key] and not r["b"][key]
+                and r["a"]["potion"] == r["b"]["potion"]]
+        assert result.games == row["games"]
+        assert result.wins == row["wins"]
+        assert result.ties == row["ties"]
+        assert result.comparisons == len(data["results"])
+        if result.qualifies:
+            covered.add(card)
+    assert covered == {"Scrying Pool", "Fortress", "Ambassador", "Goons"}
 
 
 def test_every_guide_reviewed_once_as_purchase_source_or_background():
@@ -89,5 +123,34 @@ def test_coverage_uses_current_purchases_and_preserves_earlier_results():
     assert ("suzhou", "Groundskeeper") in EARLIER_TESTS
     assert ("collection-imperial-envoy", "Swindler") not in REMOVALS
     assert "still allowed" in NOTES["collection-imperial-envoy", "Swindler"]
-    assert REMOVALS["groundskeeper-margrave", "Monument"] == ("71.3%", 300, True)
-    assert REMOVALS["kimberley", "Market Square"] == ("51.8%", 1000, False)
+    assert REMOVALS["groundskeeper-margrave", "Monument"] == RemovalTest(150, 214, 0, 7)
+    assert REMOVALS["kimberley", "Market Square"] == RemovalTest(500, 518, 0, 28)
+
+
+def test_other_removal_tests_match_final_validation_records():
+    data = Path("scripts/data")
+    monument = json.loads((data / "groundskeeper_margrave_validation.json").read_text())["opponents"]
+    kimberley = json.loads(Path("docs/analysis/kimberley_final.json").read_text())
+    kitsune = json.loads((data / "recruiter_kitsune_validation.json").read_text())["results"]
+    for board, card, rows, index in (
+        ("groundskeeper-margrave", "Monument", monument, 2),
+        ("kimberley", "Mine", kimberley, 8),
+        ("kimberley", "Priest", kimberley, 12),
+        ("kimberley", "Market Square", kimberley, 14),
+        ("recruiter-kitsune", "Inventor", kitsune, 8),
+        ("recruiter-kitsune", "Kitsune", kitsune, 9),
+    ):
+        row = rows[index]
+        totals = row.get("totals", row)
+        result = REMOVALS[board, card]
+        assert result.games == row["games"]
+        assert result.wins == totals["wins"]
+        assert result.ties == totals["ties"]
+        assert result.comparisons == len(rows)
+
+    # The published guide also includes two removal rows beyond the saved JSON.
+    guide = Path("dominion/reporting/curated_strategy_guides/collection-swindler-strategy-guide.html")
+    source = guide.read_text()
+    result = REMOVALS["collection-imperial-envoy", "Collection"]
+    assert f"{result.wins} / {result.ties} / {result.games - result.wins - result.ties}" in source
+    assert result.comparisons == 16
