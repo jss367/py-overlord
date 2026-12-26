@@ -1,4 +1,4 @@
-<img src="assets/crowned-raven.svg" width="96" alt="PyOverlord crowned raven">
+<img src="assets/crowned-owl.svg" width="96" alt="PyOverlord crowned owl">
 
 # py-overlord
 
@@ -400,7 +400,7 @@ Keep baseline opponents and distinct board specialists unless their own
 evaluation supports retirement.
 
 GitHub Pages publishes the committed catalog after pushes to `main`.
-The crowned raven icons, catalog home page and HTML under `reports/boards` and
+The crowned owl icons, catalog home page and HTML under `reports/boards` and
 `reports/strategies` are staged. Links to supporting files point to the
 same revision on GitHub. Preview the published layout locally with
 `python scripts/build_pages.py /tmp/py-overlord-site` using an empty directory.
