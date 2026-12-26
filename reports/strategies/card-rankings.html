@@ -300,7 +300,7 @@ td details[open]{max-height:240px;overflow:auto}
   </style>
 </head>
 <body>
-<nav><a href="../index.html">Reports</a><a href="index.html">Strategies</a></nav><header class="hero"><p class="eyebrow">33 boards · 237 cards observed</p>
+<nav><a href="../index.html">Reports</a><a href="index.html">Strategies</a><a href="simulation-rankings.html">Simulation rankings</a></nav><header class="hero"><p class="eyebrow">33 boards · 237 cards observed</p>
 <h1>Kingdom card rankings</h1><p class="hero-description">Which cards earn a place more often than others at the same price?</p>
 <p>Each reviewed board counts once. A selection means the guide recommends buying
     the card. The kingdoms were hand-picked, sometimes to favor a particular card.
@@ -1274,7 +1274,7 @@ const rows=[...document.querySelectorAll('tbody tr')];
 function update(){
  let count=0;
  for(const row of rows){
- const name=row.querySelector('summary').textContent+' '+row.querySelector('small').textContent;
+ const name=row.querySelector('td:nth-child(2) :is(summary,a)').textContent+' '+row.querySelector('small').textContent;
  row.hidden=!name.toLowerCase().includes(query.value.trim().toLowerCase()) ||
  (price.value && row.dataset.cost!==price.value) || +row.dataset.n < +min.value;
  if(!row.hidden) count++;

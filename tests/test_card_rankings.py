@@ -110,3 +110,22 @@ def test_failed_boards_are_reported_and_replaced_once(tmp_path, monkeypatch):
     assert 'href="5/error.txt"' in report
     assert "1 of 1 random kingdoms" in report
     assert 'href="6/index.html"' in report
+
+
+def test_simulation_report_uses_only_random_counts_and_links_public_evidence():
+    from dominion.reporting.card_rankings import simulation_report
+
+    html = simulation_report({
+        "updated": "2026-12-26",
+        "totals": {"Random": 12, "Debt": 42},
+        "cards": {
+            "Market": {"Random": 10, "Random selected": 3, "Debt": 42},
+            "Laboratory": {"Random": 2, "Random selected": 2},
+            "Daimyo": {"Debt": 42},
+        },
+    })
+    assert "12 boards · 2 cards observed" in html
+    assert "Daimyo" not in html
+    assert 'href="../cards/laboratory.html"' in html
+    assert "2 / 2" in html and "+20.0" in html
+    assert "manifest.json" not in html and "error.txt" not in html

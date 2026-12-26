@@ -27,6 +27,7 @@ def test_public_snapshot_keeps_only_known_aggregates():
     snapshot = aggregate(
         [
             dict(row, kind="Manual"),
+            dict(row, kind="Random", path="file:///notebook-validation-20261226/1/index.html"),
             dict(row, kind="Random"),
             dict(row, kind="Debt", targets=[]),
             dict(

@@ -94,7 +94,7 @@ def index(rows, expansions, snapshot):
         "Cards",
         f"""<header><small>Dominion · {len(rows)} Kingdom cards</small><h1>Cards</h1>
 <p>Explore card costs, strategies and simulator results. Includes historical cards for older kingdoms.</p>
-<a href="#methods">Results updated {escape(snapshot["updated"])} · Methods</a></header>
+<a href="../strategies/simulation-rankings.html">Simulation rankings</a> · <a href="#methods">Results updated {escape(snapshot["updated"])} · Methods</a></header>
 <div class="filters"><input id="query" type="search" aria-label="Search cards" placeholder="Find a card or type">
 <select id="expansion" aria-label="Expansion"><option value="">All expansions</option>{options}</select>
 <select id="evidence" aria-label="Evidence"><option value="">All cards</option><option value="guide">With guides</option>
