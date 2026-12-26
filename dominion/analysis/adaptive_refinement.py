@@ -199,14 +199,12 @@ def refine_finalists(
                 seen.add(key)
                 yield child
 
-    # Give the leader five trials and a distinct approach three. Reuse spare
-    # slots when one family has fewer reachable edits.
-    streams = [(parent, fresh(parent, initial=True)) for parent in parents[:2]]
+    # Preserve the two-parent split when a third distinct deck is unavailable.
+    streams = [(parent, fresh(parent, initial=True)) for parent in parents[:3]]
+    quotas = (3, 3, 2) if len(streams) == 3 else (5, 3)
     probes = []
-    for parent, stream in streams:
-        probes.extend(
-            (child, parent) for child in islice(stream, min(5, 8 - len(probes)))
-        )
+    for (parent, stream), quota in zip(streams, quotas):
+        probes.extend((child, parent) for child in islice(stream, quota))
     for parent, stream in streams:
         probes.extend((child, parent) for child in islice(stream, 8 - len(probes)))
     if not probes:

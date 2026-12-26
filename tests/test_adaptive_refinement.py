@@ -249,3 +249,46 @@ def test_spare_support_requires_an_extra_buy_and_works_on_other_boards():
         parent = _money(board, focus, 1, False)
         proposals = adaptive._support_variants(board, parent, spare=True)
         assert [c.player.gain_priority[-1].card for c in proposals] == expected
+
+
+@pytest.mark.parametrize(
+    "available, expected",
+    [
+        ((10, 10, 10), [3, 3, 2]),
+        ((1, 10, 10), [1, 5, 2]),
+        ((10, 10, 0), [5, 3, 0]),
+    ],
+)
+def test_three_parent_quotas_and_redistribution(monkeypatch, available, expected):
+    parents = [_candidate(i) for i in (1, 2, 3)]
+
+    def propose(board, parent, rng):
+        n = int(parent.label)
+        for i in range(available[n - 1]):
+            yield _candidate(n * 10 + i)
+
+    def play(name, matches, pairs):
+        assert name == "Explore"
+        assert [sum(p is parent for _, p in matches) for parent in parents] == expected
+        return [_match(0.5)] * len(matches)
+
+    monkeypatch.setattr(adaptive, "variants", propose)
+    winner, report = adaptive.refine_finalists(
+        BoardConfig([]), parents, parents, play, 2, random.Random(0)
+    )
+    assert winner is None and report["parents"] == ["1", "2", "3"]
+
+
+def test_near_ties_favor_distinct_kingdom_targets():
+    from dominion.analysis.blind_playoff import refinement_parents
+    from dominion.analysis.challengers import _money
+
+    board = load_board("boards/baron_crossroads.txt")
+    smithy = _money(board, "Smithy", 2, False)
+    similar = _money(board, "Smithy", 2, False, support="Distant Lands")
+    cap_change = _money(board, "Smithy", 1, True)
+    other = _money(board, "Baron", 2, False, support="Laboratory")
+    ranked = [(smithy, 0.5804), (similar, 0.5753), (cap_change, 0.574), (other, 0.5711)]
+    assert refinement_parents(ranked) == [smithy, other, similar]
+    assert refinement_parents(ranked[:-1] + [(other, 0.55)]) == [smithy, similar, other]
+    assert refinement_parents([]) == []

@@ -52,9 +52,15 @@ After the first two rounds the search keeps up to 14 contenders, reserving
 room for different builds and free-gain orders. It plays them against two
 leaders from the same search. Five decks advance to the finals.
 
-Adaptive refinement uses the results against those rivals to choose up to
-two different approaches. It tries up to eight changes head-to-head against
-their original decks. Up to two winners get a retest. The stronger one can
+Adaptive refinement keeps the leader and chooses up to two more finalists.
+Decks with the same Kingdom purchases and planned free gains count once.
+Within two percentage points of the best remaining score, prefer the deck
+with the least overlap with its closest selected deck. Ties keep score order.
+The eight trials split 3/3/2 across three decks or 5/3 across two. Unused
+trials go to decks with more variations. Use `--two-parents` to replay the
+earlier selection and allocation. See the [comparison on three boards](reports/strategies/baron-crossroads-guide.html#parent-selection).
+
+Each change plays head-to-head against its original deck. Up to two winners get a retest. The stronger one can
 also spawn two more variations. One version that beats the original on fresh
 shuffles can join the finals. All five original decks keep their seats.
 

@@ -23,8 +23,30 @@ tbody th{font-weight:400}thead,tr:first-child td,tbody tr:first-child{background
 <li><b>Take a Province at $8.</b> When four or fewer Provinces remain, take Duchy next. With two or fewer, Estate comes next. For everything else buy Gold, Laboratory, up to two Barons, Silver, then up to three Crossroads, in that order. Repeat for each Buy. For example, at $10 early on, buy Province and Crossroads.</li>
 <li><b>Play Baron even if you miss.</b> If you have no Estate, gain one. It can feed a later Crossroads or Baron. There is no trashing here, and Baron is the only source of extra Buys.</li>
 </ol>
+<section id="parent-selection">
+<h2>Which decks get a chance to improve?</h2>
+<p><strong>Baron and Laboratory reached refinement in both runs, up from one of two.</strong> Both runs tried Crossroads. Only seed 501 chose it. All four searches on three boards kept their previous winners.</p>
+<p>On seed 502, Smithy scored 58.04%, Smithy with Distant Lands 57.53%, and Baron with Laboratory 57.11% before refinement. The old rule spent all eight experiments on the two Smithy decks. The new rule gave Baron and Laboratory three trials, including a test of Crossroads after Silver.</p>
+<p><strong>How selection works.</strong> Start with the leader. For each open spot, consider decks within two percentage points of the best remaining score. Compare their Kingdom purchases and planned free gains, ignoring basic cards and copy counts. Favor the deck that shares the smallest fraction of cards with its closest selected deck, counting each different card in either deck once. Break ties by rank. Three distinct decks get three, three and two trials. Two decks get five and three. Spare trials go to decks that still have variations.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Board and seed</th><th scope="col">Winner under both rules</th><th scope="col">New rule vs. previous rule</th></tr></thead>
+<tbody>
+<tr><th scope="row">Baron · 501</th><td>Laboratory, Baron and Crossroads</td><td>50.0%</td></tr>
+<tr><th scope="row">Baron · 502</th><td>Two Smithies</td><td>50.0%</td></tr>
+<tr><th scope="row">First Game · 503</th><td>Militia and Market</td><td>50.0%</td></tr>
+<tr><th scope="row">Butcher and Sentry · 504</th><td>Laboratory engine with Butcher</td><td>50.0%</td></tr>
+</tbody></table></div>
+<p>Each rule used 10,000 selection games on each Baron run and 3,000 on each other board. Both rules used identical opening rounds through rival evaluation. Each final comparison used 500 fresh shuffles played in both seats, counting ties as half a win. Winning plans were fixed before these comparisons.</p>
+<p><strong>A tie stopped Crossroads on seed 502.</strong> The trial scored exactly 50% over 62 games. Only variations above 50% get a retest. A separate check of that same purchase order on 2,000 fresh games scored 55.45% for Crossroads (95% interval 53.7%–57.2%). This check did not change the search result. Seed 502 buys Baron before Laboratory when both are affordable. Seed 501 buys Laboratory first.</p>
+<details><summary>Reproduce the parent comparison</summary>
+<pre>export PY_OVERLORD_RECORD=0 PYTHONPATH=.
+python scripts/compare_refinement_parents.py
+python scripts/retest_crossroads_tie.py</pre>
+<p>Use <code>--two-parents</code> with <code>python -m dominion.search</code> to replay the previous rule.
+<a href="../../scripts/data/refinement_parents.json">Search and matchup records</a> ·
+<a href="../../scripts/data/crossroads_tie.json">Separate retest</a></p></details>
+</section>
 <section id="spare-buys">
-<h2>The revised search found Crossroads</h2>
+<h2>How the earlier two-deck search found Crossroads</h2>
 <p><strong>Buy up to three Crossroads after Silver.</strong> The revised blind search chose this rule on its own, playing Laboratory before Crossroads and Baron afterward. It capped Laboratory and Baron at two each. On a $5/$2 opening it bought Laboratory and Crossroads.</p>
 <p>With the same seed and 10,000 selection games, the two searches produced identical results through the first three rounds. The new search tried spending spare coins on cheap cards when the deck had an extra Buy. Crossroads scored 65.6% over 64 games against the original plan, then 54.5% over 134 new games. It won the six-deck final.</p>
 <p>The new winner scored <strong>56.2% against the old winner</strong> in 2,000 fresh games (95% interval 54.4%–58.0%). Against Big Money Late Points it scored 77.7%, up from 73.0% on the same 1,000 validation pairs.</p>
@@ -33,10 +55,10 @@ tbody th{font-weight:400}thead,tr:first-child td,tbody tr:first-child{background
 <pre>export PY_OVERLORD_RECORD=0 PYTHONPATH=.
 python -m dominion.search --board boards/baron_crossroads.txt --blind \
   --search-games 10000 --validation-pairs 1000 --seed 501 --workers 12 \
-  --output-dir .context/baron-spare-buys
+  --two-parents --output-dir .context/baron-spare-buys
 python -m dominion.search --board boards/baron_crossroads.txt --blind \
   --search-games 10000 --validation-pairs 1000 --seed 502 --workers 12 \
-  --output-dir .context/baron-spare-repeat
+  --two-parents --output-dir .context/baron-spare-repeat
 python scripts/compare_spare_buys.py</pre>
 <p><a href="../../scripts/data/baron_spare_buys.json">Refinement, validation and head-to-head results</a></p></details>
 </section>
