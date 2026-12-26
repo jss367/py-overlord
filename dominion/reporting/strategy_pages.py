@@ -51,6 +51,13 @@ class CuratedStrategyGuide:
 
 CURATED_STRATEGY_GUIDES = (
     CuratedStrategyGuide(
+        filename="city-quarter-and-chapel.html",
+        display_name="Why City Quarter and Chapel scored poorly",
+        description="When to wait on City Quarter, what Chapel trashed, and why the comparison opponent matters.",
+        kingdom_cards=("City Quarter", "Chapel", "Flag Bearer", "Monument", "Bridge", "Smithy"),
+        source_label="Two-player purchase experiments on 64 random kingdoms",
+    ),
+    CuratedStrategyGuide(
         filename="soothsayer-ronin-panic.html",
         display_name="Soothsayer and Ronin on the Riverboat and Panic board",
         description="Open River Shrine and Silver. See when to overpay at $6 or $7, when to feed Stonemason to Rice Broker and how Imperial Envoy compares.",
