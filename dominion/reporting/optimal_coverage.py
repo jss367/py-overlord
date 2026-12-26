@@ -410,6 +410,7 @@ OTHER_GUIDES = {
         "blind-strategy-search.html",
         "capitalism-and-inheritance-rules-and-policy-compatibility.html",
         "card-reactions-investment-and-exile-evaluation.html",
+        "city-quarter-and-chapel.html",
         "free-gains-and-quartermaster-policy-evaluation.html",
         "gain-effect-ordering-and-searchable-card-policies.html",
         "ironworks-and-engineer-contextual-gain-evaluation.html",
