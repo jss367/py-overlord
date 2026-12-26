@@ -23,10 +23,16 @@ class DeckPlan:
     score_turn: int = 1
     gold_first: bool = False
     silver: int = 3
+    copper_floor: int = 7
+    peddler_actions: int = 0
 
     @property
     def label(self) -> str:
         targets = ", ".join(f"{n} {card}" for card, n in self.build)
+        if self.copper_floor != 7:
+            targets += f" (keep at least ${self.copper_floor} in Treasure)"
+        if self.peddler_actions:
+            targets += f" (Peddler after {self.peddler_actions}+ Actions in play)"
         opening = f"Open {self.opening}. " if self.opening else ""
         gain = ", ".join(f"{n} {card}" if n else card for card, n in self.gains)
         gain = f" Free gains in order: {gain}." if gain else ""
@@ -113,7 +119,19 @@ def _purchases(plan: DeckPlan, cards: dict[str, CardCapabilities]) -> list[Rule]
             buys.append(Rule("Estate", Rule.provinces_left("<=", 2)))
         if plan.gold_first:
             buys.append(Rule("Gold"))
-        buys.extend(_cap(*target) for target in plan.build)
+        for name, count in plan.build:
+            if name == "Peddler" and plan.peddler_actions:
+                buys.append(
+                    Rule(
+                        name,
+                        Rule.and_(
+                            Rule.actions_in_play(">=", plan.peddler_actions),
+                            Rule.max_in_deck(name, count),
+                        ),
+                    )
+                )
+            else:
+                buys.append(_cap(name, count))
         for name in plan.points:
             if name == "Estate":
                 bonus = next(
@@ -177,7 +195,11 @@ def compile_plan(board: BoardConfig, plan: DeckPlan) -> EnhancedStrategy:
             player.action_priority.append(
                 Rule(c.name, Rule.resources("crossroads_played", "==", 0))
             )
-    if plan.family == "Draw engine" and not any(c.actions >= 2 for c in actions):
+    if (
+        plan.family == "Repeated actions"
+        or plan.family == "Draw engine"
+        and not any(c.actions >= 2 for c in actions)
+    ):
         # Double the draw card before it leaves the hand.
         actions.sort(key=lambda c: (not c.is_multiplier, _play_order(c)))
     else:
@@ -192,7 +214,7 @@ def compile_plan(board: BoardConfig, plan: DeckPlan) -> EnhancedStrategy:
     player.trash_priority = [
         Rule("Curse"),
         Rule("Estate", Rule.provinces_left(">", 3)),
-        Rule("Copper", Rule.treasure_value_in_deck(">", 7)),
+        Rule("Copper", Rule.treasure_value_in_deck(">", plan.copper_floor)),
     ]
     return player
 
@@ -206,7 +228,9 @@ def _build(*slots):
     return tuple(targets.items())
 
 
-def reachable(gainer: CardCapabilities, target: CardCapabilities, reduction: int) -> bool:
+def reachable(
+    gainer: CardCapabilities, target: CardCapabilities, reduction: int
+) -> bool:
     """Whether a coin-limited gain can reach the target at its setup price."""
     cost = get_card(target.name).cost
     return (
@@ -374,3 +398,54 @@ def deck_plans(board: BoardConfig) -> Iterator[DeckPlan]:
                     gains,
                     score_turn=10 if n == 3 else 14,
                 )
+
+
+def interaction_plans(board: BoardConfig) -> Iterator[DeckPlan]:
+    """Probe live prices, thinning, conditional gains and multiplier partners."""
+    cards = kingdom_capabilities(board.kingdom_cards)
+    actions = [c for c in cards.values() if c.is_action]
+    payloads = sorted(
+        (c for c in actions if not c.is_multiplier),
+        key=lambda c: (-c.draw - c.coins - c.buys - c.is_attack, c.name),
+    )
+    support = next((c for c in payloads if c.actions and c.draw), None)
+    draw = next((c for c in payloads if c.draw >= 2), None)
+    buys = next((c for c in payloads if c.buys), None)
+    if chapel := cards.get("Chapel"):
+        for floor in (3, 5, 7):
+            for partner in (None, draw or support):
+                if partner != chapel:
+                    yield DeckPlan(
+                        "Early thinning",
+                        _build((chapel, 1), (partner, 2)),
+                        opening="Chapel",
+                        copper_floor=floor,
+                        silver=6,
+                    )
+    if haggler := cards.get("Haggler"):
+        for partner in (None, support or draw):
+            yield DeckPlan(
+                "Purchase bonus",
+                _build((haggler, 1), (partner, 3)),
+                gains=_build((partner, 3)) + (("Gold", 0), ("Silver", 0)),
+                silver=6,
+            )
+    for multiplier in (c for c in actions if c.is_multiplier):
+        for target in payloads[:2]:
+            yield DeckPlan(
+                "Repeated actions",
+                ((target.name, 1), (multiplier.name, 2), (target.name, 4)),
+                silver=5,
+            )
+    for name in ("Highway", "Peddler", "City Quarter"):
+        if name not in cards:
+            continue
+        partner = next((c for c in payloads if c.name != name and c.draw), None)
+        for count in (2, 5):
+            yield DeckPlan(
+                "Action density",
+                _build((partner, 1), (cards[name], count), (buys, 2), (support, 3)),
+                score_turn=7,
+                silver=5,
+                peddler_actions=(2 if count == 2 else 3) if name == "Peddler" else 0,
+            )

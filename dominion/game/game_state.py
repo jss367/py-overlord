@@ -2947,11 +2947,20 @@ class GameState:
             if not affordable:
                 break
 
+            # A purchase restriction must not remove the card from the Supply
+            # or block effects that use choose_buy to resolve a free gain.
+            excluded = getattr(player.ai, "excluded_purchase", None)
+            if excluded:
+                affordable = [card for card in affordable if card.name != excluded]
             choice = self._choose_safe_buy(player, affordable)
             if choice is None:
                 break
 
+            if excluded and choice.name == excluded:
+                raise AssertionError("AI returned an excluded purchase")
             self._commit_buy(player, choice)
+            if (audit := getattr(player.ai, "purchase_audit", None)) is not None:
+                audit.append(choice.name)
 
             # Cavalry: "if it's your Buy phase, return to your Action phase."
             # Play the new Action phase (with whatever Actions remain), then a

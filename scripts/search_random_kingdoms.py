@@ -20,7 +20,7 @@ from dominion.reporting.optimal_coverage import kingdom_cards
 from dominion.search import run
 
 
-def pool():
+def pool(*, include_debt=False):
     # Ten standalone piles, normal starts, no required setup choices.
     excluded = {"Black Market", "Young Witch", "Ferryman", "Riverboat"}
     names = []
@@ -28,7 +28,7 @@ def pool():
         card = get_card(name)
         if (
             card.cost.potions
-            or card.cost.debt
+            or (card.cost.debt and not include_debt)
             or card.is_omen
             or card.is_liaison
             or card.heirloom
