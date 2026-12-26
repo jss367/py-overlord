@@ -1,5 +1,7 @@
 # py-overlord
 
+[Browse the strategy guides, boards, and rankings](https://jss367.github.io/py-overlord/).
+
 Requires Python 3.14 or newer.
 
 ## Find a stronger player for a board
@@ -389,6 +391,12 @@ strategy to default discovery. `StrategyLoader.list_strategies(include_retired=T
 lists every strategy; `list_retired_strategies()` lists only archived entries.
 Keep baseline opponents and distinct board specialists unless their own
 evaluation supports retirement.
+
+GitHub Pages publishes the committed catalog after pushes to `main`.
+Only the catalog home page and HTML under `reports/boards` and
+`reports/strategies` are staged. Links to supporting files point to the
+same revision on GitHub. Preview the published layout locally with
+`python scripts/build_pages.py /tmp/py-overlord-site` using an empty directory.
 
 Generate linked HTML pages for every board and registered strategy:
 
