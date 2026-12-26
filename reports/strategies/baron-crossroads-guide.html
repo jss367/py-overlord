@@ -23,9 +23,26 @@ tbody th{font-weight:400}thead,tr:first-child td,tbody tr:first-child{background
 <li><b>Take a Province at $8.</b> When four or fewer Provinces remain, take Duchy next. With two or fewer, Estate comes next. For everything else buy Gold, Laboratory, up to two Barons, Silver, then up to three Crossroads, in that order. Repeat for each Buy. For example, at $10 early on, buy Province and Crossroads.</li>
 <li><b>Play Baron even if you miss.</b> If you have no Estate, gain one. It can feed a later Crossroads or Baron. There is no trashing here, and Baron is the only source of extra Buys.</li>
 </ol>
+<section id="spare-buys">
+<h2>The revised search found Crossroads</h2>
+<p><strong>Buy up to three Crossroads after Silver.</strong> The revised blind search chose this rule on its own, playing Laboratory before Crossroads and Baron afterward. It capped Laboratory and Baron at two each. On a $5/$2 opening it bought Laboratory and Crossroads.</p>
+<p>With the same seed and 10,000 selection games, the two searches produced identical results through the first three rounds. The new search tried spending spare coins on cheap cards when the deck had an extra Buy. Crossroads scored 65.6% over 64 games against the original plan, then 54.5% over 134 new games. It won the six-deck final.</p>
+<p>The new winner scored <strong>56.2% against the old winner</strong> in 2,000 fresh games (95% interval 54.4%–58.0%). Against Big Money Late Points it scored 77.7%, up from 73.0% on the same 1,000 validation pairs.</p>
+<p><strong>A repeat with seed 502 chose two Smithies.</strong> It scored 70.7% against Big Money in 2,000 validation games. A Baron and Laboratory plan reached the finals, but the two decks selected for adaptive refinement both built around Smithy. Neither had an extra Buy, so neither tested Crossroads as a spare purchase. The new rule makes the combination discoverable without guaranteeing it will be tried on every run.</p>
+<details><summary>Reproduce the revised search and direct comparison</summary>
+<pre>export PY_OVERLORD_RECORD=0 PYTHONPATH=.
+python -m dominion.search --board boards/baron_crossroads.txt --blind \
+  --search-games 10000 --validation-pairs 1000 --seed 501 --workers 12 \
+  --output-dir .context/baron-spare-buys
+python -m dominion.search --board boards/baron_crossroads.txt --blind \
+  --search-games 10000 --validation-pairs 1000 --seed 502 --workers 12 \
+  --output-dir .context/baron-spare-repeat
+python scripts/compare_spare_buys.py</pre>
+<p><a href="../../scripts/data/baron_spare_buys.json">Refinement, validation and head-to-head results</a></p></details>
+</section>
 <section id="blind-search">
-<h2>Would the search buy Baron on its own?</h2>
-<p><strong>Yes. It bought two Barons and skipped Crossroads.</strong> Starting from this board alone, the search used 10,000 games to choose a plan. It saw no library strategies. The winner beat all four other finalists head-to-head and scored 73.0% against Big Money Late Points in 2,000 fresh games (95% interval 71.1%–74.9%).</p>
+<h2>What the original search found</h2>
+<p><strong>The original search bought two Barons and skipped Crossroads.</strong> Starting from this board alone, the search used 10,000 games to choose a plan. It saw no library strategies. The winner beat all four other finalists head-to-head and scored 73.0% against Big Money Late Points in 2,000 fresh games (95% interval 71.1%–74.9%).</p>
 <p>The <a href="../../scripts/data/baron_blind_strategy.py">blind winner</a> buys Province, Duchy with four or fewer Provinces left, Estate with two or fewer, Gold, up to two Laboratories, up to two Barons, then Silver. It plays Laboratory before Baron. On a $5/$2 opening it buys Laboratory and passes at $2.</p>
 <div class="scroll"><table><thead><tr><th scope="col">Opponent</th><th scope="col">Blind winner’s share</th><th scope="col">95% interval</th></tr></thead><tbody>
 <tr><th scope="row">Blind plan skipping Baron</th><td>66.1%</td><td>64.1%–68.1%</td></tr>
@@ -39,7 +56,7 @@ tbody th{font-weight:400}thead,tr:first-child td,tbody tr:first-child{background
 <pre>export PY_OVERLORD_RECORD=0 PYTHONPATH=.
 python -m dominion.search --board boards/baron_crossroads.txt --blind \
   --search-games 10000 --validation-pairs 1000 --seed 501 --workers 12 \
-  --output-dir .context/baron-blind
+  --no-spare-buys --output-dir .context/baron-blind
 python scripts/compare_baron_blind.py</pre>
 <p><a href="../../scripts/data/baron_blind_search.json">Search rounds and validation</a> · <a href="../../scripts/data/baron_blind.json">Independent comparisons and removal tests</a></p></details>
 </section>

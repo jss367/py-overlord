@@ -76,6 +76,7 @@ class Search:
         original_plans=False,
         chained_draw=True,
         scoring=True,
+        spare_buys=True,
         fixed_refinement=False,
         search_games=None,
     ):
@@ -94,6 +95,7 @@ class Search:
         self.chained_draw = self.expanded and chained_draw
         self.adaptive = self.expanded and not fixed_refinement
         self.scoring = self.adaptive and self.chained_draw and scoring
+        self.spare_buys = self.scoring and spare_buys
         self.refinement = None
         self.playoff = None
         self.budget = None
@@ -244,7 +246,7 @@ class Search:
             previous = [reference, *(c for c, _ in screened), *(c for c, _ in ranked)]
             extra, self.refinement = refine_finalists(
                 self.board, parents, previous, self.stage, self.pairs, self.rng,
-                scoring=self.scoring,
+                scoring=self.scoring, spare_buys=self.spare_buys,
             )
             return extra
 
@@ -311,6 +313,7 @@ def run(
     original_plans=False,
     chained_draw=True,
     scoring=True,
+    spare_buys=True,
     fixed_refinement=False,
     search_games=None,
 ):
@@ -335,6 +338,7 @@ def run(
             original_plans=original_plans,
             chained_draw=chained_draw,
             scoring=scoring,
+            spare_buys=spare_buys,
             fixed_refinement=fixed_refinement,
             search_games=search_games,
         )
@@ -362,6 +366,7 @@ def run(
             expanded=search.expanded,
             chained_draw=search.chained_draw,
             scoring=search.scoring,
+            spare_buys=search.spare_buys,
             adaptive=search.adaptive,
             refinement=search.refinement,
             playoff=search.playoff,
@@ -481,6 +486,10 @@ def main():
         help="Replay refinement before testing extra purchases and Province upgrades",
     )
     parser.add_argument(
+        "--no-spare-buys", action="store_false", dest="spare_buys",
+        help="Replay refinement before trying cheap support after Silver",
+    )
+    parser.add_argument(
         "--search-games",
         type=int,
         help="Fixed blind selection budget in games, overriding --pairs",
@@ -499,6 +508,7 @@ def main():
         + ("original-" if args.original_plans else "")
         + ("" if args.chained_draw else "previous-")
         + ("" if args.scoring else "no-scoring-")
+        + ("" if args.spare_buys else "no-spare-")
         + ("fixed-" if args.fixed_refinement else "")
         + f"seed-{args.seed}"
     )
@@ -516,6 +526,7 @@ def main():
         original_plans=args.original_plans,
         chained_draw=args.chained_draw,
         scoring=args.scoring,
+        spare_buys=args.spare_buys,
         fixed_refinement=args.fixed_refinement,
         search_games=args.search_games,
     )

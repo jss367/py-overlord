@@ -58,6 +58,11 @@ their original decks. Up to two winners get a retest. The stronger one can
 also spawn two more variations. One version that beats the original on fresh
 shuffles can join the finals. All five original decks keep their seats.
 
+For simple decks with Silver and an extra Buy, refinement can spend up to two
+of those trials on Kingdom cards costing less than Silver. It puts them after
+Silver so they can use leftover coins. Use `--no-spare-buys` to replay the
+earlier search. See the [Baron and Crossroads comparison](reports/strategies/baron-crossroads-guide.html#spare-buys).
+
 The finalists face Big Money and one another on new shuffles. Half of each
 score comes from the average over all opponents and half from the average
 against the two hardest. The results page shows the changes tried, their

@@ -190,3 +190,62 @@ def test_adaptive_seat_keeps_original_field_budget_and_independent_validation(
     assert "This variation won the final round" in page
     assert "Retest" in page
     assert "How the search refined" not in (tmp_path / "old/index.html").read_text()
+
+
+def test_spare_buy_can_win_a_seat_without_displacing_silver(tmp_path):
+    from dominion.analysis.challengers import _money
+
+    board = load_board("boards/baron_crossroads.txt")
+    parent = _money(board, "Laboratory", 2, False, support="Baron")
+    original = genome_signature(parent.player)
+    explored = []
+
+    def stage(name, matches, pairs):
+        if name == "Explore":
+            explored.extend(c.label for c, _ in matches)
+        return [
+            _match(0.75 if "3 Crossroads after Silver" in c.label else 0.4)
+            for c, _ in matches
+        ]
+
+    winner, _ = adaptive.refine_finalists(
+        board, [parent], [parent], stage, 10, random.Random(1)
+    )
+    assert len(explored) == 8
+    assert genome_signature(parent.player) == original
+    player = search.save_strategy_as_python(
+        winner.player, tmp_path / "spare.py", clean_for_publication=False
+    )
+    assert [r.card for r in player.action_priority] == [
+        "Laboratory",
+        "Crossroads",
+        "Baron",
+    ]
+    assert [r.card for r in player.free_gain_priority] == [
+        r.card for r in parent.player.free_gain_priority
+    ]
+    state, me = make_state(player, board.kingdom_cards + ["Province"])
+    crossroads, silver, baron = map(get_card, ("Crossroads", "Silver", "Baron"))
+    assert player.choose_gain(state, me, [crossroads, silver, baron]) is baron
+    assert player.choose_gain(state, me, [crossroads, silver]) is silver
+    assert player.choose_gain(state, me, [crossroads]) is crossroads
+    me.hand = [get_card("Crossroads") for _ in range(3)]
+    assert player.choose_gain(state, me, [crossroads]) is None
+
+    explored.clear()
+    adaptive.refine_finalists(
+        board, [parent], [parent], stage, 10, random.Random(1), spare_buys=False
+    )
+    assert not any("after Silver" in label for label in explored)
+
+
+def test_spare_support_requires_an_extra_buy_and_works_on_other_boards():
+    from dominion.analysis.challengers import _money
+
+    board = BoardConfig(
+        ["Market", "Smithy", "Moat", "Village", "Engineer", "University"]
+    )
+    for focus, expected in (("Market", ["Moat"]), ("Smithy", [])):
+        parent = _money(board, focus, 1, False)
+        proposals = adaptive._support_variants(board, parent, spare=True)
+        assert [c.player.gain_priority[-1].card for c in proposals] == expected

@@ -1,0 +1,612 @@
+{
+  "original_seed": {
+    "seed": 501,
+    "search_games": 10000,
+    "winner": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+    "refinement": {
+      "parents": [
+        "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+        "1 Smithy after Gold, Duchy 4, Estate 2"
+      ],
+      "descendants": [
+        "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver. Add up to 2 Village.",
+        "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver. Add up to 2 Merchant."
+      ],
+      "advanced": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+      "leader": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+      "parent": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2"
+    },
+    "trials": [
+      {
+        "stage": "Explore",
+        "first_seed": 5025000000,
+        "matches": [
+          {
+            "left": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 1 Moat after Silver.",
+            "right": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+            "games": 64,
+            "win_share": 0.453125,
+            "mean_margin": -0.828125,
+            "ties": 0,
+            "capped": 0
+          },
+          {
+            "left": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+            "right": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+            "games": 64,
+            "win_share": 0.65625,
+            "mean_margin": 3.375,
+            "ties": 0,
+            "capped": 0
+          },
+          {
+            "left": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 2 Village.",
+            "right": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+            "games": 62,
+            "win_share": 0.20967741935483872,
+            "mean_margin": -8.64516129032258,
+            "ties": 0,
+            "capped": 0
+          },
+          {
+            "left": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 2 Merchant.",
+            "right": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+            "games": 62,
+            "win_share": 0.3548387096774194,
+            "mean_margin": -5.564516129032258,
+            "ties": 0,
+            "capped": 0
+          },
+          {
+            "left": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 1 Smithy.",
+            "right": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+            "games": 62,
+            "win_share": 0.43548387096774194,
+            "mean_margin": -2.935483870967742,
+            "ties": 0,
+            "capped": 0
+          },
+          {
+            "left": "1 Smithy after Gold, Duchy 4, Estate 2. Add up to 2 Village.",
+            "right": "1 Smithy after Gold, Duchy 4, Estate 2",
+            "games": 62,
+            "win_share": 0.0967741935483871,
+            "mean_margin": -11.112903225806452,
+            "ties": 0,
+            "capped": 0
+          },
+          {
+            "left": "1 Smithy after Gold, Duchy 4, Estate 2. Add up to 2 Laboratory.",
+            "right": "1 Smithy after Gold, Duchy 4, Estate 2",
+            "games": 62,
+            "win_share": 0.24193548387096775,
+            "mean_margin": -5.903225806451613,
+            "ties": 0,
+            "capped": 0
+          },
+          {
+            "left": "1 Smithy after Gold, Duchy 4, Estate 2. Add up to 2 Merchant.",
+            "right": "1 Smithy after Gold, Duchy 4, Estate 2",
+            "games": 62,
+            "win_share": 0.1935483870967742,
+            "mean_margin": -8.548387096774194,
+            "ties": 0,
+            "capped": 0
+          }
+        ]
+      },
+      {
+        "stage": "Develop",
+        "first_seed": 5026000000,
+        "matches": [
+          {
+            "left": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+            "right": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+            "games": 134,
+            "win_share": 0.5447761194029851,
+            "mean_margin": 1.6119402985074627,
+            "ties": 0,
+            "capped": 0
+          },
+          {
+            "left": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver. Add up to 2 Village.",
+            "right": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+            "games": 134,
+            "win_share": 0.2835820895522388,
+            "mean_margin": -6.544776119402985,
+            "ties": 0,
+            "capped": 0
+          },
+          {
+            "left": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver. Add up to 2 Merchant.",
+            "right": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+            "games": 132,
+            "win_share": 0.4621212121212121,
+            "mean_margin": -0.8636363636363636,
+            "ties": 0,
+            "capped": 0
+          }
+        ]
+      }
+    ],
+    "standings": [
+      {
+        "label": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+        "complete": true,
+        "money": 0.7926829268292683,
+        "mean": 0.6442553567533825,
+        "score": 0.6093617209298827,
+        "opponents": [
+          {
+            "label": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+            "share": 0.574468085106383
+          },
+          {
+            "label": "1 Smithy after Gold, Duchy 4, Estate 2",
+            "share": 0.574468085106383
+          },
+          {
+            "label": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+            "share": 0.5869565217391304
+          },
+          {
+            "label": "2 Laboratory + 2 Smithy after Gold, Duchy 4, Estate 2",
+            "share": 0.6304347826086957
+          },
+          {
+            "label": "2 Laboratory + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+            "share": 0.7065217391304348
+          },
+          {
+            "label": "Big Money Late Points",
+            "share": 0.7926829268292683
+          }
+        ]
+      },
+      {
+        "label": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+        "complete": true,
+        "money": 0.8452380952380952,
+        "mean": 0.6054120229652145,
+        "score": 0.5500464370145222,
+        "opponents": [
+          {
+            "label": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+            "share": 0.425531914893617
+          },
+          {
+            "label": "2 Laboratory + 2 Smithy after Gold, Duchy 4, Estate 2",
+            "share": 0.5638297872340425
+          },
+          {
+            "label": "1 Smithy after Gold, Duchy 4, Estate 2",
+            "share": 0.574468085106383
+          },
+          {
+            "label": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+            "share": 0.5851063829787234
+          },
+          {
+            "label": "2 Laboratory + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+            "share": 0.6382978723404256
+          },
+          {
+            "label": "Big Money Late Points",
+            "share": 0.8452380952380952
+          }
+        ]
+      },
+      {
+        "label": "1 Smithy after Gold, Duchy 4, Estate 2",
+        "complete": true,
+        "money": 0.8095238095238095,
+        "mean": 0.5444951030057413,
+        "score": 0.48501350894967915,
+        "opponents": [
+          {
+            "label": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+            "share": 0.42553191489361697
+          },
+          {
+            "label": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+            "share": 0.425531914893617
+          },
+          {
+            "label": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+            "share": 0.48936170212765956
+          },
+          {
+            "label": "2 Laboratory + 2 Smithy after Gold, Duchy 4, Estate 2",
+            "share": 0.5319148936170213
+          },
+          {
+            "label": "2 Laboratory + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+            "share": 0.5851063829787234
+          },
+          {
+            "label": "Big Money Late Points",
+            "share": 0.8095238095238095
+          }
+        ]
+      },
+      {
+        "label": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+        "complete": true,
+        "money": 0.7380952380952381,
+        "mean": 0.5308943805706063,
+        "score": 0.4724314641058397,
+        "opponents": [
+          {
+            "label": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+            "share": 0.41304347826086957
+          },
+          {
+            "label": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+            "share": 0.4148936170212766
+          },
+          {
+            "label": "2 Laboratory + 2 Smithy after Gold, Duchy 4, Estate 2",
+            "share": 0.4782608695652174
+          },
+          {
+            "label": "1 Smithy after Gold, Duchy 4, Estate 2",
+            "share": 0.5106382978723405
+          },
+          {
+            "label": "2 Laboratory + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+            "share": 0.6304347826086957
+          },
+          {
+            "label": "Big Money Late Points",
+            "share": 0.7380952380952381
+          }
+        ]
+      },
+      {
+        "label": "2 Laboratory + 2 Smithy after Gold, Duchy 4, Estate 2",
+        "complete": true,
+        "money": 0.7142857142857143,
+        "mean": 0.499829302673891,
+        "score": 0.45134850887626093,
+        "opponents": [
+          {
+            "label": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+            "share": 0.3695652173913043
+          },
+          {
+            "label": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+            "share": 0.43617021276595747
+          },
+          {
+            "label": "1 Smithy after Gold, Duchy 4, Estate 2",
+            "share": 0.46808510638297873
+          },
+          {
+            "label": "2 Laboratory + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+            "share": 0.48913043478260865
+          },
+          {
+            "label": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+            "share": 0.5217391304347826
+          },
+          {
+            "label": "Big Money Late Points",
+            "share": 0.7142857142857143
+          }
+        ]
+      },
+      {
+        "label": "2 Laboratory + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+        "complete": true,
+        "money": 0.6547619047619048,
+        "mean": 0.43421178215350276,
+        "score": 0.3809009882090363,
+        "opponents": [
+          {
+            "label": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+            "share": 0.29347826086956524
+          },
+          {
+            "label": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+            "share": 0.36170212765957444
+          },
+          {
+            "label": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+            "share": 0.3695652173913043
+          },
+          {
+            "label": "1 Smithy after Gold, Duchy 4, Estate 2",
+            "share": 0.4148936170212766
+          },
+          {
+            "label": "2 Laboratory + 2 Smithy after Gold, Duchy 4, Estate 2",
+            "share": 0.5108695652173914
+          },
+          {
+            "label": "Big Money Late Points",
+            "share": 0.6547619047619048
+          }
+        ]
+      }
+    ],
+    "validation": {
+      "games": 2000,
+      "win_share": 0.777,
+      "mean_margin": 8.125,
+      "ties": 0,
+      "capped": 0,
+      "status": "improved",
+      "interval": [
+        0.7588171451212853,
+        0.7951828548787148
+      ]
+    },
+    "promoted": true
+  },
+  "repeat": {
+    "seed": 502,
+    "search_games": 10000,
+    "winner": "2 Smithy after Gold, Duchy 4, Estate 2",
+    "refinement": {
+      "parents": [
+        "2 Smithy after Gold, Duchy 4, Estate 2",
+        "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2"
+      ],
+      "descendants": [],
+      "advanced": null
+    },
+    "trials": [
+      {
+        "stage": "Explore",
+        "first_seed": 5035000000,
+        "matches": [
+          {
+            "left": "2 Smithy after Gold, Duchy 4, Estate 2. Add up to 2 Village.",
+            "right": "2 Smithy after Gold, Duchy 4, Estate 2",
+            "games": 64,
+            "win_share": 0.140625,
+            "mean_margin": -9.4375,
+            "ties": 0,
+            "capped": 0
+          },
+          {
+            "left": "2 Smithy after Gold, Duchy 4, Estate 2. Add up to 2 Laboratory.",
+            "right": "2 Smithy after Gold, Duchy 4, Estate 2",
+            "games": 64,
+            "win_share": 0.265625,
+            "mean_margin": -5.421875,
+            "ties": 0,
+            "capped": 0
+          },
+          {
+            "left": "2 Smithy after Gold, Duchy 4, Estate 2. Add up to 2 Merchant.",
+            "right": "2 Smithy after Gold, Duchy 4, Estate 2",
+            "games": 62,
+            "win_share": 0.25806451612903225,
+            "mean_margin": -6.580645161290323,
+            "ties": 0,
+            "capped": 0
+          },
+          {
+            "left": "2 Smithy after Gold, Duchy 4, Estate 2. Add up to 1 Moat.",
+            "right": "2 Smithy after Gold, Duchy 4, Estate 2",
+            "games": 62,
+            "win_share": 0.22580645161290322,
+            "mean_margin": -7.967741935483871,
+            "ties": 0,
+            "capped": 0
+          },
+          {
+            "left": "2 Smithy after Gold, Duchy 4, Estate 2. Add up to 1 Crossroads.",
+            "right": "2 Smithy after Gold, Duchy 4, Estate 2",
+            "games": 62,
+            "win_share": 0.24193548387096775,
+            "mean_margin": -7.17741935483871,
+            "ties": 0,
+            "capped": 0
+          },
+          {
+            "left": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2. Add up to 2 Village.",
+            "right": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+            "games": 62,
+            "win_share": 0.1774193548387097,
+            "mean_margin": -9.064516129032258,
+            "ties": 0,
+            "capped": 0
+          },
+          {
+            "left": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2. Add up to 2 Laboratory.",
+            "right": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+            "games": 62,
+            "win_share": 0.27419354838709675,
+            "mean_margin": -5.806451612903226,
+            "ties": 0,
+            "capped": 0
+          },
+          {
+            "left": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2. Add up to 2 Merchant.",
+            "right": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+            "games": 62,
+            "win_share": 0.25806451612903225,
+            "mean_margin": -6.983870967741935,
+            "ties": 0,
+            "capped": 0
+          }
+        ]
+      }
+    ],
+    "standings": [
+      {
+        "label": "2 Smithy after Gold, Duchy 4, Estate 2",
+        "complete": true,
+        "money": 0.7109375,
+        "mean": 0.5588971959265634,
+        "score": 0.5295023845381526,
+        "opponents": [
+          {
+            "label": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2",
+            "share": 0.48214285714285715
+          },
+          {
+            "label": "1 Smithy after Gold, Duchy 4, Estate 2",
+            "share": 0.5180722891566265
+          },
+          {
+            "label": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+            "share": 0.5357142857142857
+          },
+          {
+            "label": "2 Smithy after Gold, Duchy 4, Estate 3",
+            "share": 0.5476190476190477
+          },
+          {
+            "label": "Big Money Late Points",
+            "share": 0.7109375
+          }
+        ]
+      },
+      {
+        "label": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2",
+        "complete": true,
+        "money": 0.6746031746031746,
+        "mean": 0.5493354369860394,
+        "score": 0.5261199560145342,
+        "opponents": [
+          {
+            "label": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+            "share": 0.4879518072289156
+          },
+          {
+            "label": "2 Smithy after Gold, Duchy 4, Estate 2",
+            "share": 0.5178571428571428
+          },
+          {
+            "label": "1 Smithy after Gold, Duchy 4, Estate 2",
+            "share": 0.5301204819277109
+          },
+          {
+            "label": "2 Smithy after Gold, Duchy 4, Estate 3",
+            "share": 0.536144578313253
+          },
+          {
+            "label": "Big Money Late Points",
+            "share": 0.6746031746031746
+          }
+        ]
+      },
+      {
+        "label": "1 Smithy after Gold, Duchy 4, Estate 2",
+        "complete": true,
+        "money": 0.8253968253968254,
+        "mean": 0.5554408108624976,
+        "score": 0.5156722126601645,
+        "opponents": [
+          {
+            "label": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2",
+            "share": 0.4698795180722891
+          },
+          {
+            "label": "2 Smithy after Gold, Duchy 4, Estate 2",
+            "share": 0.4819277108433735
+          },
+          {
+            "label": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+            "share": 0.4879518072289156
+          },
+          {
+            "label": "2 Smithy after Gold, Duchy 4, Estate 3",
+            "share": 0.5120481927710843
+          },
+          {
+            "label": "Big Money Late Points",
+            "share": 0.8253968253968254
+          }
+        ]
+      },
+      {
+        "label": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+        "complete": true,
+        "money": 0.7421875,
+        "mean": 0.5461139199655766,
+        "score": 0.5141283885542168,
+        "opponents": [
+          {
+            "label": "2 Smithy after Gold, Duchy 4, Estate 2",
+            "share": 0.4642857142857143
+          },
+          {
+            "label": "2 Smithy after Gold, Duchy 4, Estate 3",
+            "share": 0.5
+          },
+          {
+            "label": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2",
+            "share": 0.5120481927710844
+          },
+          {
+            "label": "1 Smithy after Gold, Duchy 4, Estate 2",
+            "share": 0.5120481927710844
+          },
+          {
+            "label": "Big Money Late Points",
+            "share": 0.7421875
+          }
+        ]
+      },
+      {
+        "label": "2 Smithy after Gold, Duchy 4, Estate 3",
+        "complete": true,
+        "money": 0.6825396825396826,
+        "mean": 0.5173455727672595,
+        "score": 0.48773187990055455,
+        "opponents": [
+          {
+            "label": "2 Smithy after Gold, Duchy 4, Estate 2",
+            "share": 0.45238095238095233
+          },
+          {
+            "label": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2",
+            "share": 0.463855421686747
+          },
+          {
+            "label": "1 Smithy after Gold, Duchy 4, Estate 2",
+            "share": 0.4879518072289157
+          },
+          {
+            "label": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+            "share": 0.5
+          },
+          {
+            "label": "Big Money Late Points",
+            "share": 0.6825396825396826
+          }
+        ]
+      }
+    ],
+    "validation": {
+      "games": 2000,
+      "win_share": 0.707,
+      "mean_margin": 5.5235,
+      "ties": 0,
+      "capped": 0,
+      "status": "improved",
+      "interval": [
+        0.6877483153798365,
+        0.7262516846201634
+      ]
+    },
+    "promoted": true
+  },
+  "against_previous": {
+    "first_seed": 5027800000,
+    "games": 2000,
+    "win_share": 0.562,
+    "mean_margin": 1.6275,
+    "ties": 0,
+    "capped": 0,
+    "status": "improved",
+    "interval": [
+      0.5436709278448446,
+      0.5803290721551555
+    ]
+  }
+}
