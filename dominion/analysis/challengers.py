@@ -30,6 +30,7 @@ class Candidate:
     focal: str | None = None
     plan: DeckPlan | None = None
     engine: StrategicGenome | None = None
+    idea: str | None = None
 
 
 def distinct(candidates, incumbent):
@@ -233,7 +234,7 @@ def opening_candidates(
             yield plan_candidate(board, plan)
         if card_knowledge:
             for card, player in knowledge_candidates(board):
-                yield Candidate("Card knowledge", player.description, player, focal=card)
+                yield Candidate("Card knowledge", player.description, player, focal=card, idea=player.knowledge_proposal)
 
 
 def diverse_leaders(ranked, count):

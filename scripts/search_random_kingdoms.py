@@ -41,7 +41,7 @@ def pool(*, include_debt=False):
     return names
 
 
-def search(folder, cards, seed):
+def search(folder, cards, seed, *, sample="Random"):
     folder.mkdir(parents=True, exist_ok=True)
     board = folder / "kingdom.txt"
     board.write_text("\n".join(cards) + "\n")
@@ -51,6 +51,7 @@ def search(folder, cards, seed):
             board,
             folder,
             blind=True,
+            sample=sample,
             seed=seed,
             search_games=1000,
             validation_pairs=100,
