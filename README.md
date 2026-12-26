@@ -1,3 +1,5 @@
+<img src="assets/crowned-raven.svg" width="96" alt="PyOverlord crowned raven">
+
 # py-overlord
 
 [Browse the strategy guides, boards, and rankings](https://jss367.github.io/py-overlord/).
@@ -398,7 +400,7 @@ Keep baseline opponents and distinct board specialists unless their own
 evaluation supports retirement.
 
 GitHub Pages publishes the committed catalog after pushes to `main`.
-Only the catalog home page and HTML under `reports/boards` and
+The crowned raven icons, catalog home page and HTML under `reports/boards` and
 `reports/strategies` are staged. Links to supporting files point to the
 same revision on GitHub. Preview the published layout locally with
 `python scripts/build_pages.py /tmp/py-overlord-site` using an empty directory.
