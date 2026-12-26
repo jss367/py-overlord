@@ -12,6 +12,7 @@ from dominion.analysis.challengers import (
 )
 from dominion.analysis.scoring_plans import scoring_plans
 from dominion.analysis.strategy_library import BASE_SUPPLY_CARDS
+from dominion.cards.registry import get_card
 from dominion.simulation.adversarial_league import genome_signature
 from dominion.strategy.enhanced_strategy import EnhancedStrategy, PriorityRule as Rule
 from dominion.strategy.strategies.big_money import BigMoneyStrategy
@@ -56,7 +57,7 @@ def _engine_variants(parent):
         yield child
 
 
-def _support_variants(board, parent):
+def _support_variants(board, parent, *, spare=False):
     """Add a complementary pile to a money, interaction or simple engine deck."""
     cards = kingdom_capabilities(board.kingdom_cards)
     owned = {r.card for r in parent.player.gain_priority}
@@ -72,6 +73,18 @@ def _support_variants(board, parent):
         and c.name not in BASE_SUPPLY_CARDS
         and (c.is_action or c.is_treasure)
     ]
+    if spare:
+        # An extra Buy often leaves less than Silver's price. Preserve the
+        # parent's opening and payload instead of forcing a cheap card first.
+        if "Silver" not in owned or not any(
+            c.buys for c in cards.values() if c.name in owned
+        ):
+            return
+        options = [
+            c
+            for c in options
+            if c.cost < 3 and get_card(c.name).cost.comparison_tuple()[1:] == (0, 0)
+        ]
     options.sort(
         key=lambda c: (
             not c.is_trasher,
@@ -85,24 +98,49 @@ def _support_variants(board, parent):
     for card in options:
         player = deepcopy(parent.player)
         copies = 1 if card.is_trasher or not card.actions else 2
+        if spare and not card.is_trasher and (card.actions or card.draws_per_victory):
+            copies = 3
         target = Rule(card.name, Rule.max_in_deck(card.name, copies))
-        index = next(
-            (
-                i
-                for i, r in enumerate(player.gain_priority)
-                if r.card in (parent.focal, "Gold", "Silver")
-            ),
-            len(player.gain_priority),
-        )
+        if spare:
+            index = (
+                next(
+                    i for i, r in enumerate(player.gain_priority) if r.card == "Silver"
+                )
+                + 1
+            )
+        else:
+            index = next(
+                (
+                    i
+                    for i, r in enumerate(player.gain_priority)
+                    if r.card in (parent.focal, "Gold", "Silver")
+                ),
+                len(player.gain_priority),
+            )
         player.gain_priority.insert(index, target)
         if card.is_action:
-            if card.actions or card.is_trasher:
+            if spare and card.draws_per_victory:
+                # Draw with cantrips before revealing, then play terminals.
+                actions = player.action_priority
+                position = next(
+                    (
+                        i
+                        for i, r in enumerate(actions)
+                        if r.card in cards and not cards[r.card].actions
+                    ),
+                    len(actions),
+                )
+                actions.insert(position, Rule(card.name))
+            elif card.actions or card.is_trasher:
                 player.action_priority.insert(0, Rule(card.name))
             else:
                 player.action_priority.append(Rule(card.name))
         if card.is_treasure:
             player.treasure_priority.append(Rule(card.name))
-        label = f"{parent.label.rstrip('.')}. Add up to {copies} {card.name}."
+        placement = " after Silver" if spare else ""
+        label = (
+            f"{parent.label.rstrip('.')}. Add up to {copies} {card.name}{placement}."
+        )
         player.description = label
         yield replace(parent, label=label, player=player)
 
@@ -137,42 +175,67 @@ def variants(board, parent, rng):
         yield from _support_variants(board, parent)
 
 
-def refine_finalists(board, parents, previous, stage, pairs, rng, *, scoring=True):
+def refine_finalists(
+    board,
+    parents,
+    previous,
+    stage,
+    pairs,
+    rng,
+    *,
+    scoring=True,
+    spare_buys=True,
+    near_ties=True,
+):
     """Let one new deck earn an extra seat. Never displace an original finalist."""
     seen = {genome_signature(c.player) for c in previous}
 
     def fresh(parent, *, initial=False):
         trials = scoring_plans(board, parent) if scoring and initial else ()
-        for child in chain(trials, variants(board, parent, rng)):
+        spare = ()
+        if (
+            spare_buys
+            and initial
+            and parent.focal
+            and not parent.engine
+            and not parent.plan
+            and type(parent.player) in (EnhancedStrategy, BigMoneyStrategy)
+        ):
+            spare = islice(_support_variants(board, parent, spare=True), 2)
+        for child in chain(trials, spare, variants(board, parent, rng)):
             key = genome_signature(child.player)
             if key not in seen:
                 seen.add(key)
                 yield child
 
-    # Give the leader five trials and a distinct approach three. Reuse spare
-    # slots when one family has fewer reachable edits.
-    streams = [(parent, fresh(parent, initial=True)) for parent in parents[:2]]
+    # Preserve the two-parent split when a third distinct deck is unavailable.
+    streams = [(parent, fresh(parent, initial=True)) for parent in parents[:3]]
+    quotas = (3, 3, 2) if len(streams) == 3 else (5, 3)
     probes = []
-    for parent, stream in streams:
-        probes.extend(
-            (child, parent) for child in islice(stream, min(5, 8 - len(probes)))
-        )
+    for (parent, stream), quota in zip(streams, quotas):
+        probes.extend((child, parent) for child in islice(stream, quota))
     for parent, stream in streams:
         probes.extend((child, parent) for child in islice(stream, 8 - len(probes)))
     if not probes:
         return None, None
 
-    def winners(name, matches):
+    def ranked(name, matches):
         scores = stage(name, matches, pairs)
         ordered = sorted(
             zip(matches, scores, strict=True), key=lambda row: row[1].rank, reverse=True
         )
-        return [
-            match for match, score in ordered if not score.capped and score.share > 0.5
-        ]
+        return [(match, score.share) for match, score in ordered if not score.capped]
 
     report = dict(parents=[p.label for p, _ in streams], descendants=[], advanced=None)
-    leaders = winners("Explore", probes)[:2]
+    results = ranked("Explore", probes)
+    leaders = [match for match, share in results if share > 0.5][:2]
+    has_winner = bool(leaders)
+    if near_ties and len(leaders) < 2:
+        for match, share in results:
+            if 0.48 <= share <= 0.5:
+                report["near_tie"] = match[0].label
+                leaders.append(match)
+                break
     if not leaders:
         return None, report
 
@@ -180,11 +243,14 @@ def refine_finalists(board, parents, previous, stage, pairs, rng, *, scoring=Tru
     # further edits, measured against its original parent for comparability.
     leader, root = leaders[0]
     report["leader"] = leader.label
-    followups = [(child, root) for child in islice(fresh(leader), 2)]
+    followups = []
+    # A near-tie alone earns a rematch, without spawning untested descendants.
+    if has_winner:
+        followups = [(child, root) for child in islice(fresh(leader), 2)]
     report["descendants"] = [child.label for child, _ in followups]
-    promoted = winners("Develop", leaders + followups)
-    if not promoted:
+    promoted = ranked("Develop", leaders + followups)
+    if not promoted or promoted[0][1] <= 0.5:
         return None, report
-    child, parent = promoted[0]
+    (child, parent), _ = promoted[0]
     report.update(advanced=child.label, parent=parent.label)
     return child, report

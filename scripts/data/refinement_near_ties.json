@@ -1,0 +1,1155 @@
+[
+  {
+    "board": "calibration/first_game",
+    "seed": 503,
+    "search_games": 3000,
+    "three": {
+      "refinement": {
+        "parents": [
+          "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+          "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2"
+        ],
+        "descendants": [
+          "Build 2 Market, 1 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+          "Build 4 Market, 3 Militia after Gold, up to 8 Silver. Target Province from turn 5."
+        ],
+        "advanced": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2. Add up to 2 Market.",
+        "leader": "Build 3 Market, 2 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+        "parent": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2"
+      },
+      "selected": "2 Militia + 2 Market after Gold, Duchy 4, Estate 2",
+      "promoted": true,
+      "validation": {
+        "games": 500,
+        "win_share": 0.854,
+        "mean_margin": 10.852,
+        "ties": 0,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.8215281187866363,
+          0.8864718812133636
+        ]
+      },
+      "trials": [
+        {
+          "stage": "Explore",
+          "first_seed": 5045000000,
+          "matches": [
+            {
+              "left": "Build 1 Market, 2 Militia after Gold, up to 11 Silver. Target Province from turn 1.",
+              "right": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+              "games": 20,
+              "win_share": 0.45,
+              "mean_margin": -2.15,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Build 3 Market, 2 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+              "right": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+              "games": 20,
+              "win_share": 0.6,
+              "mean_margin": 2.95,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Build 2 Market, 2 Militia before Gold, up to 10 Silver. Target Province from turn 1.",
+              "right": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+              "games": 20,
+              "win_share": 0.3,
+              "mean_margin": -6.0,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 3.",
+              "right": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+              "games": 18,
+              "win_share": 0.5,
+              "mean_margin": 0.0,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2. Add up to 1 Remodel.",
+              "right": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2",
+              "games": 18,
+              "win_share": 0.0,
+              "mean_margin": -15.88888888888889,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2. Add up to 1 Mine.",
+              "right": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2",
+              "games": 18,
+              "win_share": 0.16666666666666666,
+              "mean_margin": -11.333333333333334,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2. Add up to 2 Village.",
+              "right": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2",
+              "games": 18,
+              "win_share": 0.1111111111111111,
+              "mean_margin": -13.833333333333334,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2. Add up to 2 Market.",
+              "right": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2",
+              "games": 18,
+              "win_share": 0.5555555555555556,
+              "mean_margin": -2.4444444444444446,
+              "ties": 0,
+              "capped": 0
+            }
+          ]
+        },
+        {
+          "stage": "Develop",
+          "first_seed": 5046000000,
+          "matches": [
+            {
+              "left": "Build 3 Market, 2 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+              "right": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+              "games": 30,
+              "win_share": 0.5333333333333333,
+              "mean_margin": 1.4333333333333333,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2. Add up to 2 Market.",
+              "right": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2",
+              "games": 30,
+              "win_share": 0.5666666666666667,
+              "mean_margin": -0.03333333333333333,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Build 2 Market, 1 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+              "right": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+              "games": 30,
+              "win_share": 0.26666666666666666,
+              "mean_margin": -4.366666666666666,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Build 4 Market, 3 Militia after Gold, up to 8 Silver. Target Province from turn 5.",
+              "right": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+              "games": 30,
+              "win_share": 0.5,
+              "mean_margin": 0.3333333333333333,
+              "ties": 0,
+              "capped": 0
+            }
+          ]
+        }
+      ]
+    },
+    "near": {
+      "refinement": {
+        "parents": [
+          "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+          "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2"
+        ],
+        "descendants": [
+          "Build 2 Market, 1 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+          "Build 4 Market, 3 Militia after Gold, up to 8 Silver. Target Province from turn 5."
+        ],
+        "advanced": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2. Add up to 2 Market.",
+        "leader": "Build 3 Market, 2 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+        "parent": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2"
+      },
+      "selected": "2 Militia + 2 Market after Gold, Duchy 4, Estate 2",
+      "promoted": true,
+      "validation": {
+        "games": 500,
+        "win_share": 0.854,
+        "mean_margin": 10.852,
+        "ties": 0,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.8215281187866363,
+          0.8864718812133636
+        ]
+      },
+      "trials": [
+        {
+          "stage": "Explore",
+          "first_seed": 5045000000,
+          "matches": [
+            {
+              "left": "Build 1 Market, 2 Militia after Gold, up to 11 Silver. Target Province from turn 1.",
+              "right": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+              "games": 20,
+              "win_share": 0.45,
+              "mean_margin": -2.15,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Build 3 Market, 2 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+              "right": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+              "games": 20,
+              "win_share": 0.6,
+              "mean_margin": 2.95,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Build 2 Market, 2 Militia before Gold, up to 10 Silver. Target Province from turn 1.",
+              "right": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+              "games": 20,
+              "win_share": 0.3,
+              "mean_margin": -6.0,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 3.",
+              "right": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+              "games": 18,
+              "win_share": 0.5,
+              "mean_margin": 0.0,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2. Add up to 1 Remodel.",
+              "right": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2",
+              "games": 18,
+              "win_share": 0.0,
+              "mean_margin": -15.88888888888889,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2. Add up to 1 Mine.",
+              "right": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2",
+              "games": 18,
+              "win_share": 0.16666666666666666,
+              "mean_margin": -11.333333333333334,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2. Add up to 2 Village.",
+              "right": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2",
+              "games": 18,
+              "win_share": 0.1111111111111111,
+              "mean_margin": -13.833333333333334,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2. Add up to 2 Market.",
+              "right": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2",
+              "games": 18,
+              "win_share": 0.5555555555555556,
+              "mean_margin": -2.4444444444444446,
+              "ties": 0,
+              "capped": 0
+            }
+          ]
+        },
+        {
+          "stage": "Develop",
+          "first_seed": 5046000000,
+          "matches": [
+            {
+              "left": "Build 3 Market, 2 Militia after Gold, up to 9 Silver. Target Province from turn 3.",
+              "right": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+              "games": 30,
+              "win_share": 0.5333333333333333,
+              "mean_margin": 1.4333333333333333,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2. Add up to 2 Market.",
+              "right": "2 Militia + 2 Merchant after Gold, Duchy 4, Estate 2",
+              "games": 30,
+              "win_share": 0.5666666666666667,
+              "mean_margin": -0.03333333333333333,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Build 2 Market, 1 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+              "right": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+              "games": 30,
+              "win_share": 0.26666666666666666,
+              "mean_margin": -4.366666666666666,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Build 4 Market, 3 Militia after Gold, up to 8 Silver. Target Province from turn 5.",
+              "right": "Build 2 Market, 2 Militia after Gold, up to 10 Silver. Target Province from turn 1.",
+              "games": 30,
+              "win_share": 0.5,
+              "mean_margin": 0.3333333333333333,
+              "ties": 0,
+              "capped": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "board": "butcher_sentry",
+    "seed": 504,
+    "search_games": 3000,
+    "three": {
+      "refinement": {
+        "parents": [
+          "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+          "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room. Score sooner if piles run low.",
+          "2 Smithy after Gold, Duchy 3, Estate 2"
+        ],
+        "descendants": [
+          "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces. Add up to 1 Bureaucrat.",
+          "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces. Add up to 1 Smithy."
+        ],
+        "advanced": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+        "leader": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+        "parent": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low."
+      },
+      "selected": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+      "promoted": true,
+      "validation": {
+        "games": 500,
+        "win_share": 0.946,
+        "mean_margin": 17.156,
+        "ties": 0,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.9266300388138795,
+          0.9653699611861204
+        ]
+      },
+      "trials": [
+        {
+          "stage": "Explore",
+          "first_seed": 5055000000,
+          "matches": [
+            {
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "games": 20,
+              "win_share": 0.7,
+              "mean_margin": 4.6,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Use Candlestick Maker and Gold to buy two Provinces.",
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "games": 20,
+              "win_share": 0.35,
+              "mean_margin": -5.4,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "games": 20,
+              "win_share": 0.7,
+              "mean_margin": 2.75,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room. Score sooner if piles run low.",
+              "games": 18,
+              "win_share": 0.6666666666666666,
+              "mean_margin": 2.888888888888889,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room. Score sooner if piles run low. Gain one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room. Score sooner if piles run low.",
+              "games": 18,
+              "win_share": 0.6111111111111112,
+              "mean_margin": 2.5555555555555554,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room. Score sooner if piles run low. Buy one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room. Score sooner if piles run low.",
+              "games": 18,
+              "win_share": 0.5,
+              "mean_margin": 1.1111111111111112,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Smithy after Gold, Duchy 3, Estate 2. Add up to 1 Sentry.",
+              "right": "2 Smithy after Gold, Duchy 3, Estate 2",
+              "games": 18,
+              "win_share": 0.3333333333333333,
+              "mean_margin": -2.5555555555555554,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Smithy after Gold, Duchy 3, Estate 2. Add up to 1 Butcher.",
+              "right": "2 Smithy after Gold, Duchy 3, Estate 2",
+              "games": 18,
+              "win_share": 0.4444444444444444,
+              "mean_margin": -5.444444444444445,
+              "ties": 0,
+              "capped": 0
+            }
+          ]
+        },
+        {
+          "stage": "Develop",
+          "first_seed": 5056000000,
+          "matches": [
+            {
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "games": 30,
+              "win_share": 0.6666666666666666,
+              "mean_margin": 4.4,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "games": 30,
+              "win_share": 0.6,
+              "mean_margin": 1.9333333333333333,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces. Add up to 1 Bureaucrat.",
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "games": 30,
+              "win_share": 0.5333333333333333,
+              "mean_margin": -2.7333333333333334,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces. Add up to 1 Smithy.",
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "games": 30,
+              "win_share": 0.6333333333333333,
+              "mean_margin": 0.8333333333333334,
+              "ties": 0,
+              "capped": 0
+            }
+          ]
+        }
+      ]
+    },
+    "near": {
+      "refinement": {
+        "parents": [
+          "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+          "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room. Score sooner if piles run low.",
+          "2 Smithy after Gold, Duchy 3, Estate 2"
+        ],
+        "descendants": [
+          "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces. Add up to 1 Bureaucrat.",
+          "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces. Add up to 1 Smithy."
+        ],
+        "advanced": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+        "leader": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+        "parent": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low."
+      },
+      "selected": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+      "promoted": true,
+      "validation": {
+        "games": 500,
+        "win_share": 0.946,
+        "mean_margin": 17.156,
+        "ties": 0,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.9266300388138795,
+          0.9653699611861204
+        ]
+      },
+      "trials": [
+        {
+          "stage": "Explore",
+          "first_seed": 5055000000,
+          "matches": [
+            {
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "games": 20,
+              "win_share": 0.7,
+              "mean_margin": 4.6,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Use Candlestick Maker and Gold to buy two Provinces.",
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "games": 20,
+              "win_share": 0.35,
+              "mean_margin": -5.4,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "games": 20,
+              "win_share": 0.7,
+              "mean_margin": 2.75,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room. Score sooner if piles run low.",
+              "games": 18,
+              "win_share": 0.6666666666666666,
+              "mean_margin": 2.888888888888889,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room. Score sooner if piles run low. Gain one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room. Score sooner if piles run low.",
+              "games": 18,
+              "win_share": 0.6111111111111112,
+              "mean_margin": 2.5555555555555554,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room. Score sooner if piles run low. Buy one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room. Score sooner if piles run low.",
+              "games": 18,
+              "win_share": 0.5,
+              "mean_margin": 1.1111111111111112,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Smithy after Gold, Duchy 3, Estate 2. Add up to 1 Sentry.",
+              "right": "2 Smithy after Gold, Duchy 3, Estate 2",
+              "games": 18,
+              "win_share": 0.3333333333333333,
+              "mean_margin": -2.5555555555555554,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Smithy after Gold, Duchy 3, Estate 2. Add up to 1 Butcher.",
+              "right": "2 Smithy after Gold, Duchy 3, Estate 2",
+              "games": 18,
+              "win_share": 0.4444444444444444,
+              "mean_margin": -5.444444444444445,
+              "ties": 0,
+              "capped": 0
+            }
+          ]
+        },
+        {
+          "stage": "Develop",
+          "first_seed": 5056000000,
+          "matches": [
+            {
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces.",
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "games": 30,
+              "win_share": 0.6666666666666666,
+              "mean_margin": 4.4,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the Laboratory pile has at most 2 cards. Upgrade for extra Provinces.",
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "games": 30,
+              "win_share": 0.6,
+              "mean_margin": 1.9333333333333333,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces. Add up to 1 Bureaucrat.",
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "games": 30,
+              "win_share": 0.5333333333333333,
+              "mean_margin": -2.7333333333333334,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low. Gain one Butcher when the contested Laboratory pile empties. Upgrade for extra Provinces. Add up to 1 Smithy.",
+              "right": "Chained draw. 8 Laboratory, 3 Artisan, 2 Sentry, 2 Throne Room, 1 Candlestick Maker. Score sooner if piles run low.",
+              "games": 30,
+              "win_share": 0.6333333333333333,
+              "mean_margin": 0.8333333333333334,
+              "ties": 0,
+              "capped": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "board": "baron_crossroads",
+    "seed": 502,
+    "search_games": 10000,
+    "three": {
+      "refinement": {
+        "parents": [
+          "2 Smithy after Gold, Duchy 4, Estate 2",
+          "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2",
+          "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2"
+        ],
+        "descendants": [],
+        "advanced": null
+      },
+      "selected": "2 Smithy after Gold, Duchy 4, Estate 2",
+      "promoted": true,
+      "validation": {
+        "games": 2000,
+        "win_share": 0.707,
+        "mean_margin": 5.5235,
+        "ties": 0,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.6877483153798365,
+          0.7262516846201634
+        ]
+      },
+      "trials": [
+        {
+          "stage": "Explore",
+          "first_seed": 5035000000,
+          "matches": [
+            {
+              "left": "2 Smithy after Gold, Duchy 4, Estate 2. Add up to 2 Village.",
+              "right": "2 Smithy after Gold, Duchy 4, Estate 2",
+              "games": 64,
+              "win_share": 0.140625,
+              "mean_margin": -9.4375,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Smithy after Gold, Duchy 4, Estate 2. Add up to 2 Laboratory.",
+              "right": "2 Smithy after Gold, Duchy 4, Estate 2",
+              "games": 64,
+              "win_share": 0.265625,
+              "mean_margin": -5.421875,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Smithy after Gold, Duchy 4, Estate 2. Add up to 2 Merchant.",
+              "right": "2 Smithy after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.25806451612903225,
+              "mean_margin": -6.580645161290323,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2. Add up to 1 Moat after Silver.",
+              "right": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.43548387096774194,
+              "mean_margin": -1.2903225806451613,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+              "right": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.5,
+              "mean_margin": 0.7903225806451613,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2. Add up to 2 Village.",
+              "right": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.2903225806451613,
+              "mean_margin": -6.870967741935484,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2. Add up to 2 Village.",
+              "right": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.1774193548387097,
+              "mean_margin": -9.064516129032258,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2. Add up to 2 Laboratory.",
+              "right": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.27419354838709675,
+              "mean_margin": -5.806451612903226,
+              "ties": 0,
+              "capped": 0
+            }
+          ]
+        }
+      ]
+    },
+    "near": {
+      "refinement": {
+        "parents": [
+          "2 Smithy after Gold, Duchy 4, Estate 2",
+          "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2",
+          "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2"
+        ],
+        "descendants": [],
+        "advanced": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+        "near_tie": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+        "leader": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+        "parent": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2"
+      },
+      "selected": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+      "promoted": true,
+      "validation": {
+        "games": 2000,
+        "win_share": 0.732,
+        "mean_margin": 6.8005,
+        "ties": 0,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.7128461730186438,
+          0.7511538269813561
+        ]
+      },
+      "trials": [
+        {
+          "stage": "Explore",
+          "first_seed": 5035000000,
+          "matches": [
+            {
+              "left": "2 Smithy after Gold, Duchy 4, Estate 2. Add up to 2 Village.",
+              "right": "2 Smithy after Gold, Duchy 4, Estate 2",
+              "games": 64,
+              "win_share": 0.140625,
+              "mean_margin": -9.4375,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Smithy after Gold, Duchy 4, Estate 2. Add up to 2 Laboratory.",
+              "right": "2 Smithy after Gold, Duchy 4, Estate 2",
+              "games": 64,
+              "win_share": 0.265625,
+              "mean_margin": -5.421875,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Smithy after Gold, Duchy 4, Estate 2. Add up to 2 Merchant.",
+              "right": "2 Smithy after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.25806451612903225,
+              "mean_margin": -6.580645161290323,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2. Add up to 1 Moat after Silver.",
+              "right": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.43548387096774194,
+              "mean_margin": -1.2903225806451613,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+              "right": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.5,
+              "mean_margin": 0.7903225806451613,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2. Add up to 2 Village.",
+              "right": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.2903225806451613,
+              "mean_margin": -6.870967741935484,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2. Add up to 2 Village.",
+              "right": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.1774193548387097,
+              "mean_margin": -9.064516129032258,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2. Add up to 2 Laboratory.",
+              "right": "2 Smithy + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.27419354838709675,
+              "mean_margin": -5.806451612903226,
+              "ties": 0,
+              "capped": 0
+            }
+          ]
+        },
+        {
+          "stage": "Develop",
+          "first_seed": 5036000000,
+          "matches": [
+            {
+              "left": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+              "right": "2 Baron + 2 Laboratory after Gold, Duchy 4, Estate 2",
+              "games": 400,
+              "win_share": 0.515,
+              "mean_margin": 0.6375,
+              "ties": 0,
+              "capped": 0
+            }
+          ]
+        }
+      ]
+    },
+    "first_seed": 5037980000,
+    "near_vs_three": {
+      "games": 1000,
+      "win_share": 0.553,
+      "mean_margin": 1.505,
+      "ties": 0,
+      "capped": 0,
+      "status": "improved",
+      "interval": [
+        0.5229550732224298,
+        0.5830449267775702
+      ]
+    }
+  },
+  {
+    "board": "baron_crossroads",
+    "seed": 501,
+    "search_games": 10000,
+    "three": {
+      "refinement": {
+        "parents": [
+          "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+          "1 Smithy after Gold, Duchy 4, Estate 2",
+          "2 Laboratory + 2 Distant Lands after Gold, Duchy 4, Estate 2"
+        ],
+        "descendants": [
+          "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver. Add up to 2 Village.",
+          "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver. Add up to 2 Merchant."
+        ],
+        "advanced": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+        "leader": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+        "parent": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2"
+      },
+      "selected": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+      "promoted": true,
+      "validation": {
+        "games": 2000,
+        "win_share": 0.777,
+        "mean_margin": 8.125,
+        "ties": 0,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.7588171451212853,
+          0.7951828548787148
+        ]
+      },
+      "trials": [
+        {
+          "stage": "Explore",
+          "first_seed": 5025000000,
+          "matches": [
+            {
+              "left": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 1 Moat after Silver.",
+              "right": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+              "games": 64,
+              "win_share": 0.453125,
+              "mean_margin": -0.828125,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+              "right": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+              "games": 64,
+              "win_share": 0.65625,
+              "mean_margin": 3.375,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 2 Village.",
+              "right": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.20967741935483872,
+              "mean_margin": -8.64516129032258,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "1 Smithy after Gold, Duchy 4, Estate 2. Add up to 2 Village.",
+              "right": "1 Smithy after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.0967741935483871,
+              "mean_margin": -11.112903225806452,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "1 Smithy after Gold, Duchy 4, Estate 2. Add up to 2 Laboratory.",
+              "right": "1 Smithy after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.24193548387096775,
+              "mean_margin": -5.903225806451613,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "1 Smithy after Gold, Duchy 4, Estate 2. Add up to 2 Merchant.",
+              "right": "1 Smithy after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.1935483870967742,
+              "mean_margin": -8.548387096774194,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Laboratory + 2 Distant Lands after Gold, Duchy 4, Estate 2. Add up to 2 Village.",
+              "right": "2 Laboratory + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.16129032258064516,
+              "mean_margin": -8.758064516129032,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Laboratory + 2 Distant Lands after Gold, Duchy 4, Estate 2. Add up to 2 Merchant.",
+              "right": "2 Laboratory + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.25806451612903225,
+              "mean_margin": -6.419354838709677,
+              "ties": 0,
+              "capped": 0
+            }
+          ]
+        },
+        {
+          "stage": "Develop",
+          "first_seed": 5026000000,
+          "matches": [
+            {
+              "left": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+              "right": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+              "games": 134,
+              "win_share": 0.5447761194029851,
+              "mean_margin": 1.6119402985074627,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver. Add up to 2 Village.",
+              "right": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+              "games": 134,
+              "win_share": 0.2835820895522388,
+              "mean_margin": -6.544776119402985,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver. Add up to 2 Merchant.",
+              "right": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+              "games": 132,
+              "win_share": 0.4621212121212121,
+              "mean_margin": -0.8636363636363636,
+              "ties": 0,
+              "capped": 0
+            }
+          ]
+        }
+      ]
+    },
+    "near": {
+      "refinement": {
+        "parents": [
+          "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+          "1 Smithy after Gold, Duchy 4, Estate 2",
+          "2 Laboratory + 2 Distant Lands after Gold, Duchy 4, Estate 2"
+        ],
+        "descendants": [
+          "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver. Add up to 2 Village.",
+          "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver. Add up to 2 Merchant."
+        ],
+        "advanced": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+        "leader": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+        "parent": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2"
+      },
+      "selected": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+      "promoted": true,
+      "validation": {
+        "games": 2000,
+        "win_share": 0.777,
+        "mean_margin": 8.125,
+        "ties": 0,
+        "capped": 0,
+        "status": "improved",
+        "interval": [
+          0.7588171451212853,
+          0.7951828548787148
+        ]
+      },
+      "trials": [
+        {
+          "stage": "Explore",
+          "first_seed": 5025000000,
+          "matches": [
+            {
+              "left": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 1 Moat after Silver.",
+              "right": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+              "games": 64,
+              "win_share": 0.453125,
+              "mean_margin": -0.828125,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+              "right": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+              "games": 64,
+              "win_share": 0.65625,
+              "mean_margin": 3.375,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 2 Village.",
+              "right": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.20967741935483872,
+              "mean_margin": -8.64516129032258,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "1 Smithy after Gold, Duchy 4, Estate 2. Add up to 2 Village.",
+              "right": "1 Smithy after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.0967741935483871,
+              "mean_margin": -11.112903225806452,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "1 Smithy after Gold, Duchy 4, Estate 2. Add up to 2 Laboratory.",
+              "right": "1 Smithy after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.24193548387096775,
+              "mean_margin": -5.903225806451613,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "1 Smithy after Gold, Duchy 4, Estate 2. Add up to 2 Merchant.",
+              "right": "1 Smithy after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.1935483870967742,
+              "mean_margin": -8.548387096774194,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Laboratory + 2 Distant Lands after Gold, Duchy 4, Estate 2. Add up to 2 Village.",
+              "right": "2 Laboratory + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.16129032258064516,
+              "mean_margin": -8.758064516129032,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Laboratory + 2 Distant Lands after Gold, Duchy 4, Estate 2. Add up to 2 Merchant.",
+              "right": "2 Laboratory + 2 Distant Lands after Gold, Duchy 4, Estate 2",
+              "games": 62,
+              "win_share": 0.25806451612903225,
+              "mean_margin": -6.419354838709677,
+              "ties": 0,
+              "capped": 0
+            }
+          ]
+        },
+        {
+          "stage": "Develop",
+          "first_seed": 5026000000,
+          "matches": [
+            {
+              "left": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver.",
+              "right": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+              "games": 134,
+              "win_share": 0.5447761194029851,
+              "mean_margin": 1.6119402985074627,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver. Add up to 2 Village.",
+              "right": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+              "games": 134,
+              "win_share": 0.2835820895522388,
+              "mean_margin": -6.544776119402985,
+              "ties": 0,
+              "capped": 0
+            },
+            {
+              "left": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2. Add up to 3 Crossroads after Silver. Add up to 2 Merchant.",
+              "right": "2 Laboratory + 2 Baron after Gold, Duchy 4, Estate 2",
+              "games": 132,
+              "win_share": 0.4621212121212121,
+              "mean_margin": -0.8636363636363636,
+              "ties": 0,
+              "capped": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -3,6 +3,7 @@
 from itertools import combinations
 from statistics import fmean
 
+from dominion.analysis.strategy_library import BASE_SUPPLY_CARDS
 from dominion.simulation.adversarial_league import aggregate_fitness
 
 
@@ -44,7 +45,53 @@ def _play(candidates, indices, stage, name, pairs):
     return scores, incomplete
 
 
-def _qualify(ranked, stage, pairs):
+def _core(candidate):
+    """Kingdom purchases and planned free gains, ignoring caps and green timing."""
+    player = candidate.player
+    return (
+        frozenset(
+            rule.card
+            for attr in ("gain_priority", "free_gain_priority")
+            for rule in getattr(player, attr, None) or ()
+        )
+        - BASE_SUPPLY_CARDS
+        - {"Potion"}
+    )
+
+
+def refinement_parents(ranked):
+    """Keep the leader. Among near ties prefer the least overlapping core."""
+    remaining = []
+    seen = set()
+    for candidate, score in ranked:
+        core = _core(candidate)
+        key = core or _approach(candidate)
+        if key not in seen:
+            remaining.append((candidate, score, core))
+            seen.add(key)
+
+    chosen = []
+    while remaining and len(chosen) < 3:
+        # Compare with the best remaining score, never chain near ties.
+        threshold = remaining[0][1] - 0.02
+
+        def novelty(index):
+            core = remaining[index][2]
+            return min(
+                (len(core ^ other) / len(core | other) if core and other else 0.0)
+                for _, _, other in chosen
+            )
+
+        eligible = [
+            i for i, (_, score, _) in enumerate(remaining) if score >= threshold
+        ]
+        # max keeps the higher-ranked candidate when distances tie.
+        index = max(eligible, key=novelty) if chosen else 0
+        chosen.append(remaining.pop(index))
+    return [candidate for candidate, _, _ in chosen]
+
+
+def _qualify(ranked, stage, pairs, *, diverse=True):
     slate = contenders(ranked)
     candidates = [c for c, _ in slate]
     first = _approach(candidates[0])
@@ -89,6 +136,13 @@ def _qualify(ranked, stage, pairs):
             for i in order
         ],
     )
+    if diverse:
+        parents = refinement_parents(
+            (candidates[i], averages[i])
+            for i in order
+            if complete[i] and i in finalists
+        )
+        return [candidates[i] for i in finalists], report, parents
     parents = {}
     for i in order:
         if complete[i] and i in finalists:
@@ -96,9 +150,9 @@ def _qualify(ranked, stage, pairs):
     return [candidates[i] for i in finalists], report, list(parents.values())
 
 
-def select_with_rivals(ranked, reference, stage, pairs, *, adapt=None):
+def select_with_rivals(ranked, reference, stage, pairs, *, adapt=None, diverse=True):
     """Play all finalists against money and each other on two fresh panels."""
-    finalists, report, parents = _qualify(ranked, stage, pairs * 2)
+    finalists, report, parents = _qualify(ranked, stage, pairs * 2, diverse=diverse)
     if adapt and (extra := adapt(parents)) is not None:
         finalists.append(extra)
     money = stage("Final", [(c, reference) for c in finalists], pairs * 8)

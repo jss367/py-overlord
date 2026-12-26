@@ -3,6 +3,15 @@
 Read [CLAUDE.md](CLAUDE.md) for strategy discovery, catalog regeneration, and
 validation instructions.
 
+## Use current-edition cards on new boards
+
+Exclude cards removed in later editions when designing, sampling, or revising
+kingdoms unless the user explicitly requests them. This includes extra setup
+cards such as Riverboat targets. Use the shared list in
+`dominion/cards/editions.py`. Preserve historical boards for reproducibility.
+Only add a board-specific exception in `tests/test_board_editions.py` for a
+retired card the user explicitly requests.
+
 ## Publish strategy guides as HTML
 
 Write user-facing strategy recommendations, board guides, and strategy search

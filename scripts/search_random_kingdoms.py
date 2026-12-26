@@ -13,9 +13,9 @@ import traceback
 
 from dominion.cards.allies._split_base import AlliesSplitCard
 from dominion.cards.base_card import CardType
+from dominion.cards.editions import SECOND_EDITION_REMOVED_CARDS
 from dominion.cards.registry import get_card
 from dominion.cards.split_pile import SplitPileMixin
-from dominion.reporting.card_metadata import _SECOND_EDITION_REMOVED_CARDS
 from dominion.reporting.optimal_coverage import kingdom_cards
 from dominion.search import run
 
@@ -24,7 +24,7 @@ def pool(*, include_debt=False):
     # Ten standalone piles, normal starts, no required setup choices.
     excluded = {"Black Market", "Young Witch", "Ferryman", "Riverboat"}
     names = []
-    for name in sorted(kingdom_cards() - _SECOND_EDITION_REMOVED_CARDS - excluded):
+    for name in sorted(kingdom_cards() - SECOND_EDITION_REMOVED_CARDS - excluded):
         card = get_card(name)
         if (
             card.cost.potions

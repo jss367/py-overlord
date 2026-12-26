@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from dominion.cards.editions import SECOND_EDITION_REMOVED_CARDS
 from dominion.reporting.board_pages import collect_rendered_boards
 from dominion.reporting.catalog_pages import _available_board_cards
 from dominion.reporting.optimal_coverage import (
@@ -65,9 +66,17 @@ def test_studies_match_catalog_and_only_decisive_current_tests_count():
     assert not EARLIER_TESTS.keys() & REMOVALS.keys()
 
     html = render_coverage(boards, available, strategies)
+    assert "checked> Hide retired cards" in html
+    assert (
+        f"of {len(kingdom_cards() - SECOND_EDITION_REMOVED_CARDS)} current cards covered"
+        in html
+    )
     rows = html.split("<tbody>")[1].split("</tbody>")[0].split("</tr>")
     for name in kingdom_cards():
         (row,) = [r for r in rows if f"<span>{escape(name)}</span>" in r]
+        assert (" hidden" in row.split(">")[0]) == (
+            name in SECOND_EDITION_REMOVED_CARDS
+        )
         if any(
             card == name and result.qualifies
             for (_, card), result in REMOVALS.items()

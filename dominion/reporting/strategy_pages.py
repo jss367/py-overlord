@@ -601,6 +601,14 @@ CURATED_STRATEGY_GUIDES = (
         source_label="Repository simulation and card rules",
     ),
     CuratedStrategyGuide(
+        filename="baron-crossroads-guide.html",
+        display_name="When to Buy Baron on the Crossroads Board",
+        description="Compare Baron openings with money, draw engines and Gardens, including a direct test of skipping Baron.",
+        kingdom_cards=("Baron", "Crossroads", "Laboratory", "Village", "Smithy", "Moat",
+                       "Gardens", "Distant Lands", "Vassal", "Merchant"),
+        source_label="Seat-balanced strategy comparisons",
+    ),
+    CuratedStrategyGuide(
         filename="first-game-strategy-guide.html",
         display_name="First Game Strategy Search Guide",
         description=(

@@ -21,6 +21,11 @@ To add a strategy, drop a module in one of those directories with a
 `create_<name>() -> EnhancedStrategy` factory (the return annotation is required;
 that is how the loader finds it). Do not add a lookup table anywhere else.
 
+## Board selection
+
+Follow the [current-edition board rule](AGENTS.md#use-current-edition-cards-on-new-boards).
+Use retired cards only on explicit user request.
+
 ## Strategy search coverage
 
 Search results are limited by the decisions the policy can express. When a
