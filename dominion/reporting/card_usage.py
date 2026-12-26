@@ -29,11 +29,13 @@ _EXPANSION_OVERRIDES = {
     "Astrolabe": "Seaside",
     "Collection": "Prosperity",
     "Fisherman": "Menagerie",
+    "Highwayman": "Allies",
     "Mill": "Intrigue",
     "Pilgrim": "Plunder",
     "Snowy Village": "Menagerie",
     "Taskmaster": "Plunder",
     "Trading Post": "Intrigue",
+    "Wandering Minstrel": "Dark Ages",
     "Wealthy Village": "Plunder",
 }
 

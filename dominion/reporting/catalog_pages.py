@@ -20,6 +20,7 @@ from dominion.reporting.board_pages import (
     render_board_page,
 )
 from dominion.reporting.card_usage import render_card_usage
+from dominion.reporting.optimal_coverage import render_coverage
 from dominion.reporting.strategy_links import PageLink
 from dominion.reporting.strategy_pages import (
     CURATED_STRATEGY_GUIDES,
@@ -187,6 +188,12 @@ def render_catalog_home(
             "compare_all_strategies.py",
         ),
         (
+            "strategies/optimal-strategy-coverage.html",
+            "Optimal strategy coverage",
+            "Find a board where buying each Kingdom card makes a measurable difference.",
+            "Purchase evidence by card",
+        ),
+        (
             card_usage_href,
             "Card strategy usage",
             "Which cards the strategies lean on, ranked by how the strategies place in the tournament.",
@@ -254,6 +261,7 @@ def render_catalog_pages(
             strategies,
             curated_guides=CURATED_STRATEGY_GUIDES,
             card_usage_href="card-strategy-usage.html",
+            coverage_href="optimal-strategy-coverage.html",
             board_index_href="../boards/index.html",
             leaderboard_href="leaderboard.html",
             home_href="../index.html",
@@ -280,6 +288,13 @@ def render_catalog_pages(
         strategies, results, context_label=context_label, results_notice=notice, loader=loader,
     ), encoding="utf-8")
     written.append(usage)
+
+    coverage = strategy_dir / "optimal-strategy-coverage.html"
+    available = {board.page_path.with_suffix("").as_posix(): _available_board_cards(board) for board in boards}
+    coverage.write_text(render_coverage(
+        boards, available, {item.slug for item in strategies},
+    ), encoding="utf-8")
+    written.append(coverage)
 
     leaderboard = strategy_dir / "leaderboard.html"
     leaderboard.write_text(
