@@ -176,7 +176,16 @@ def variants(board, parent, rng):
 
 
 def refine_finalists(
-    board, parents, previous, stage, pairs, rng, *, scoring=True, spare_buys=True
+    board,
+    parents,
+    previous,
+    stage,
+    pairs,
+    rng,
+    *,
+    scoring=True,
+    spare_buys=True,
+    near_ties=True,
 ):
     """Let one new deck earn an extra seat. Never displace an original finalist."""
     seen = {genome_signature(c.player) for c in previous}
@@ -210,17 +219,23 @@ def refine_finalists(
     if not probes:
         return None, None
 
-    def winners(name, matches):
+    def ranked(name, matches):
         scores = stage(name, matches, pairs)
         ordered = sorted(
             zip(matches, scores, strict=True), key=lambda row: row[1].rank, reverse=True
         )
-        return [
-            match for match, score in ordered if not score.capped and score.share > 0.5
-        ]
+        return [(match, score.share) for match, score in ordered if not score.capped]
 
     report = dict(parents=[p.label for p, _ in streams], descendants=[], advanced=None)
-    leaders = winners("Explore", probes)[:2]
+    results = ranked("Explore", probes)
+    leaders = [match for match, share in results if share > 0.5][:2]
+    has_winner = bool(leaders)
+    if near_ties and len(leaders) < 2:
+        for match, share in results:
+            if 0.48 <= share <= 0.5:
+                report["near_tie"] = match[0].label
+                leaders.append(match)
+                break
     if not leaders:
         return None, report
 
@@ -228,11 +243,14 @@ def refine_finalists(
     # further edits, measured against its original parent for comparability.
     leader, root = leaders[0]
     report["leader"] = leader.label
-    followups = [(child, root) for child in islice(fresh(leader), 2)]
+    followups = []
+    # A near-tie alone earns a rematch, without spawning untested descendants.
+    if has_winner:
+        followups = [(child, root) for child in islice(fresh(leader), 2)]
     report["descendants"] = [child.label for child, _ in followups]
-    promoted = winners("Develop", leaders + followups)
-    if not promoted:
+    promoted = ranked("Develop", leaders + followups)
+    if not promoted or promoted[0][1] <= 0.5:
         return None, report
-    child, parent = promoted[0]
+    (child, parent), _ = promoted[0]
     report.update(advanced=child.label, parent=parent.label)
     return child, report

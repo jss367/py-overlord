@@ -60,9 +60,12 @@ The eight trials split 3/3/2 across three decks or 5/3 across two. Unused
 trials go to decks with more variations. Use `--two-parents` to replay the
 earlier selection and allocation. See the [comparison on three boards](reports/strategies/baron-crossroads-guide.html#parent-selection).
 
-Each change plays head-to-head against its original deck. Up to two winners get a retest. The stronger one can
-also spawn two more variations. One version that beats the original on fresh
-shuffles can join the finals. All five original decks keep their seats.
+Each change plays head-to-head against its original deck. Up to two winners
+get a retest. If a slot remains, the best complete result from 48% through
+50% gets one rematch. Only an outright first-round winner can generate two
+more variations. A deck must beat its original on fresh shuffles to join
+the finals. All five original decks keep their seats. Use `--strict-retests`
+to replay the previous rule. See the [near-tie experiment](reports/strategies/baron-crossroads-guide.html#near-ties).
 
 For simple decks with Silver and an extra Buy, refinement can spend up to two
 of those trials on Kingdom cards costing less than Silver. It puts them after
