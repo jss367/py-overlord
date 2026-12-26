@@ -129,20 +129,20 @@ def locusts(game_state: "GameState", player: "PlayerState") -> None:
         game_state.give_curse_to_player(player)
         return
 
-    trashed_types = set(trashed.types)
-    trashed_cost = trashed.cost.coins
-    candidates = []
-    for name, count in game_state.supply.items():
-        if count <= 0:
-            continue
-        card = get_card(name)
-        if card.cost.coins < trashed_cost and trashed_types.intersection(card.types):
-            candidates.append(card)
+    from dominion.cards.allies._rules import candidates, cheaper, effective_cost
 
-    if candidates:
-        gain = max(candidates, key=lambda c: (c.cost.coins, c.stats.cards, c.name))
-        game_state.supply[gain.name] -= 1
-        game_state.gain_card(player, gain)
+    # Ruins and Knights share one count across differently named cards.
+    # Select the exposed card and let the gain path remove it from its pile.
+    trashed_types = set(trashed.types)
+    trashed_cost = effective_cost(game_state, trashed)
+    choices = candidates(
+        game_state,
+        predicate=lambda card: bool(trashed_types.intersection(card.types))
+        and cheaper(effective_cost(game_state, card), trashed_cost),
+    )
+    if choices:
+        gain = max(choices, key=lambda c: (c.cost.coins, c.stats.cards, c.name))
+        game_state.gain_from_supply(player, gain.name)
 
 
 def misery(game_state: "GameState", player: "PlayerState") -> None:
