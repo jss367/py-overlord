@@ -23,6 +23,7 @@ where = ["."]
 include = ["dominion*", "generated_strategies"]
 
 [tool.setuptools.package-data]
+"dominion.reporting" = ["cards.css"]
 "dominion.reporting.curated_strategy_guides" = ["*.html"]
 
 [project.scripts]
