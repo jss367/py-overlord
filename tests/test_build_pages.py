@@ -1,0 +1,77 @@
+import subprocess
+
+import pytest
+
+from scripts import build_pages
+
+
+def test_pages_publish_only_committed_catalog_and_link_evidence(tmp_path, monkeypatch):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    monkeypatch.setattr(build_pages, "ROOT", repo)
+
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=repo).decode().strip()
+
+    def write(name, contents):
+        path = repo / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(contents)
+
+    git("init", "-q")
+    write("reports/index.html", '<a href="boards/sample.html">Board</a>')
+    write(
+        "reports/boards/sample.html",
+        """<a href="../strategies/demo.html#buy">Plan</a>
+<a href="../../boards/my%20board.txt">Download</a>
+<a href='../../README.md#notes'>Notes</a>
+<a href="https://example.org/">External</a>""",
+    )
+    write("reports/strategies/demo.html", '<h1 id="buy">Buy</h1>')
+    write("reports/private.html", "local report")
+    write("boards/my board.txt", "Village")
+    write("README.md", "# Notes")
+    git("add", ".")
+    git(
+        "-c",
+        "user.name=Test",
+        "-c",
+        "user.email=test@example.org",
+        "commit",
+        "-qm",
+        "Seed",
+    )
+    sha = git("rev-parse", "HEAD")
+    write("reports/boards/untracked.html", "local")
+    write("reports/index.html", "uncommitted")
+    site = tmp_path / "public"
+    assert build_pages.build(site) == 3
+    assert {f.relative_to(site).as_posix() for f in site.rglob("*") if f.is_file()} == {
+        ".nojekyll",
+        "index.html",
+        "boards/sample.html",
+        "strategies/demo.html",
+    }
+    assert "uncommitted" not in (site / "index.html").read_text()
+    board = (site / "boards/sample.html").read_text()
+    assert "../strategies/demo.html#buy" in board
+    assert (
+        f"raw.githubusercontent.com/jss367/py-overlord/{sha}/boards/my%20board.txt"
+        in board
+    )
+    assert f"github.com/jss367/py-overlord/blob/{sha}/README.md#notes" in board
+    assert "https://example.org/" in board
+    with pytest.raises(ValueError, match="empty"):
+        build_pages.build(site)
+    git("rm", "boards/my board.txt")
+    git(
+        "-c",
+        "user.name=Test",
+        "-c",
+        "user.email=test@example.org",
+        "commit",
+        "-qm",
+        "Remove",
+    )
+    with pytest.raises(ValueError, match="Broken link"):
+        build_pages.build(tmp_path / "broken")
