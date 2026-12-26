@@ -90,7 +90,7 @@ def test_no_seat_without_a_complete_followup_win(monkeypatch, first):
 
     winner, report = adaptive.refine_finalists(None, [parent], [parent], play, 1, None)
     assert winner is None and report["advanced"] is None
-    assert stages == (["Explore"] if first == 0.5 else ["Explore", "Develop"])
+    assert stages == ["Explore", "Develop"]
     assert adaptive.refine_finalists(
         None, [parent], [parent, _candidate(2)], None, 1, None
     ) == (None, None)
@@ -270,7 +270,7 @@ def test_three_parent_quotas_and_redistribution(monkeypatch, available, expected
     def play(name, matches, pairs):
         assert name == "Explore"
         assert [sum(p is parent for _, p in matches) for parent in parents] == expected
-        return [_match(0.5)] * len(matches)
+        return [_match(0.4)] * len(matches)
 
     monkeypatch.setattr(adaptive, "variants", propose)
     winner, report = adaptive.refine_finalists(
@@ -335,3 +335,55 @@ def test_third_purchase_plan_gets_two_trials_and_can_advance(monkeypatch):
     )
     assert report["parent"] == "3"
     assert winner.label == "31"
+
+
+@pytest.mark.parametrize(
+    "share, capped, enabled, retry",
+    [
+        (0.48, 0, True, True),
+        (0.479, 0, True, False),
+        (0.5, 1, True, False),
+        (0.5, 0, False, False),
+    ],
+)
+def test_only_best_complete_near_tie_can_earn_a_seat(
+    monkeypatch, share, capped, enabled, retry
+):
+    parent = _candidate(1)
+
+    def propose(board, root, rng):
+        assert root is parent
+        yield _candidate(2)
+        yield _candidate(3)
+
+    def play(name, matches, pairs):
+        if name == "Explore":
+            return [_match(share, capped), _match(0.47)]
+        assert [(c.label, p.label) for c, p in matches] == [("2", "1")]
+        return [_match(0.55)]
+
+    monkeypatch.setattr(adaptive, "variants", propose)
+    winner, report = adaptive.refine_finalists(
+        None, [parent], [parent], play, 2, None, near_ties=enabled
+    )
+    assert (winner is not None) == retry
+    assert report.get("near_tie") == ("2" if retry else None)
+    assert report["descendants"] == []
+
+
+def test_near_tie_fills_only_one_open_retest_slot(monkeypatch):
+    parent = _candidate(1)
+
+    def propose(board, root, rng):
+        if root is parent:
+            yield from map(_candidate, (2, 3, 4))
+
+    def play(name, matches, pairs):
+        if name == "Explore":
+            return [_match(0.49), _match(0.5), _match(0.6)]
+        assert [c.label for c, _ in matches] == ["4", "3"]
+        return [_match(0.5), _match(0.6)]
+
+    monkeypatch.setattr(adaptive, "variants", propose)
+    winner, report = adaptive.refine_finalists(None, [parent], [parent], play, 2, None)
+    assert winner.label == report["near_tie"] == "3"

@@ -1,4 +1,4 @@
-"""Run the same blind search with two and three parents, then compare on fresh pairs."""
+"""Run the same blind search with two refinement rules, then compare on fresh pairs."""
 
 import argparse
 import json
@@ -18,13 +18,14 @@ CASES = [
 ]
 
 
-def compare(root, case, workers, reuse):
+def compare(root, case, workers, reuse, near_ties=False):
     name, seed, games, pairs = case
     board = f"boards/{name}.txt"
     row = dict(board=name, seed=seed, search_games=games)
     openings = None
     players = []
-    for mode in ("two", "three"):
+    modes = ("three", "near") if near_ties else ("two", "three")
+    for mode in modes:
         folder = root / f"{mode}-{seed}"
         if not reuse or not (folder / "result.json").exists():
             run(
@@ -35,7 +36,8 @@ def compare(root, case, workers, reuse):
                 workers=workers,
                 search_games=games,
                 validation_pairs=pairs,
-                diverse_parents=mode == "three",
+                diverse_parents=mode != "two",
+                near_ties=mode == "near",
             )
         record = json.loads((folder / "result.json").read_text())
         if not (
@@ -45,12 +47,14 @@ def compare(root, case, workers, reuse):
             and record["search_games"] == games
             and record["validation_pairs"] == pairs
             and record["spare_buys"]
-            and record.get("diverse_parents", False) == (mode == "three")
+            and record.get("near_ties", False) == (mode == "near")
+            and record.get("diverse_parents", False) == (mode != "two")
         ):
             raise ValueError(f"Unexpected configuration in {folder}")
-        if openings is not None and openings != record["stages"][:3]:
-            raise ValueError("Searches diverged before parent selection")
-        openings = record["stages"][:3]
+        initial = record["stages"][: 4 if near_ties else 3]
+        if openings is not None and openings != initial:
+            raise ValueError("Searches diverged before the rule under test")
+        openings = initial
         row[mode] = dict(
             refinement=record["refinement"],
             selected=record["challenger"],
@@ -63,7 +67,12 @@ def compare(root, case, workers, reuse):
         players.append(
             runpy.run_path(str(folder / "strategy.py"))["create_recommendation"]()
         )
-    row["first_seed"] = run_seed_base(seed) + 7_900_000
+    if near_ties and row["three"]["trials"] == row["near"]["trials"]:
+        if row["three"] != row["near"]:
+            raise ValueError("Unchanged trials produced different results")
+        print(name, seed, "unchanged", flush=True)
+        return row
+    row["first_seed"] = run_seed_base(seed) + (7_980_000 if near_ties else 7_900_000)
     with StrategyBattle(
         board_config=load_board(board), workers=workers, log_frequency=0
     ) as battle:
@@ -72,8 +81,9 @@ def compare(root, case, workers, reuse):
         )
     if match.capped:
         raise RuntimeError("Incomplete head-to-head")
-    row["three_vs_two"] = verdict(match)
-    print(name, seed, row["three_vs_two"], flush=True)
+    key = f"{modes[1]}_vs_{modes[0]}"
+    row[key] = verdict(match)
+    print(name, seed, row[key], flush=True)
     return row
 
 
@@ -83,11 +93,15 @@ if __name__ == "__main__":
     parser.add_argument(
         "--reuse", action="store_true", help="Reuse saved searches from this experiment"
     )
+    parser.add_argument(
+        "--near-ties", action="store_true", help="Compare strict and near-tie retests"
+    )
     args = parser.parse_args()
     rows = [
-        compare(Path(".context/parents"), case, args.workers, args.reuse)
+        compare(
+            Path(".context/parents"), case, args.workers, args.reuse, args.near_ties
+        )
         for case in CASES
     ]
-    Path("scripts/data/refinement_parents.json").write_text(
-        json.dumps(rows, indent=2) + "\n"
-    )
+    filename = "refinement_near_ties" if args.near_ties else "refinement_parents"
+    Path(f"scripts/data/{filename}.json").write_text(json.dumps(rows, indent=2) + "\n")

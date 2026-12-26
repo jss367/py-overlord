@@ -46,6 +46,8 @@ def case(args):
                 spare_buys=method != "original",
                 diverse_parents=method == "default",
                 novel_purchases=method == "diverse",
+                # The benchmark predates near-tie retests.
+                near_ties=False,
             )
         print(board, seed, method, result["challenger"], flush=True)
     return compare(args)

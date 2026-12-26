@@ -79,6 +79,7 @@ class Search:
         spare_buys=True,
         diverse_parents=True,
         novel_purchases=False,
+        near_ties=True,
         fixed_refinement=False,
         search_games=None,
     ):
@@ -100,6 +101,8 @@ class Search:
         self.spare_buys = self.scoring and spare_buys
         self.novel_purchases = self.spare_buys and novel_purchases
         self.diverse_parents = self.spare_buys and diverse_parents and not self.novel_purchases
+        # Near-tie retests extend the default three-parent refinement only.
+        self.near_ties = self.diverse_parents and near_ties
         self.refinement = None
         self.playoff = None
         self.budget = None
@@ -254,6 +257,7 @@ class Search:
                 self.board, parents, previous, self.stage, self.pairs, self.rng,
                 scoring=self.scoring, spare_buys=self.spare_buys,
                 novel_purchases=self.novel_purchases,
+                near_ties=self.near_ties,
             )
             return extra
 
@@ -324,6 +328,7 @@ def run(
     spare_buys=True,
     diverse_parents=True,
     novel_purchases=False,
+    near_ties=True,
     fixed_refinement=False,
     search_games=None,
 ):
@@ -351,6 +356,7 @@ def run(
             spare_buys=spare_buys,
             diverse_parents=diverse_parents,
             novel_purchases=novel_purchases,
+            near_ties=near_ties,
             fixed_refinement=fixed_refinement,
             search_games=search_games,
         )
@@ -381,6 +387,7 @@ def run(
             spare_buys=search.spare_buys,
             diverse_parents=search.diverse_parents,
             novel_purchases=search.novel_purchases,
+            near_ties=search.near_ties,
             adaptive=search.adaptive,
             refinement=search.refinement,
             playoff=search.playoff,
@@ -503,6 +510,10 @@ def main():
         "--no-spare-buys", action="store_false", dest="spare_buys",
         help="Replay refinement before trying cheap support after Silver",
     )
+    parser.add_argument(
+        "--strict-retests", action="store_false", dest="near_ties",
+        help="Replay refinement that retests only outright winners",
+    )
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument(
         "--novel-purchases", action="store_true",
@@ -534,6 +545,7 @@ def main():
         + ("" if args.spare_buys else "no-spare-")
         + ("novel-purchases-" if args.novel_purchases else "")
         + ("" if args.diverse_parents else "two-parents-")
+        + ("" if args.near_ties else "strict-")
         + ("fixed-" if args.fixed_refinement else "")
         + f"seed-{args.seed}"
     )
@@ -554,6 +566,7 @@ def main():
         spare_buys=args.spare_buys,
         diverse_parents=args.diverse_parents,
         novel_purchases=args.novel_purchases,
+        near_ties=args.near_ties,
         fixed_refinement=args.fixed_refinement,
         search_games=args.search_games,
     )

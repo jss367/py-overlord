@@ -62,11 +62,15 @@ earlier selection and allocation. See the [comparison on three boards](reports/s
 
 With rival matches, `--novel-purchases` keeps the first two distinct approaches
 and looks for a third finalist with new Kingdom purchases. It splits the eight
-trials 4/2/2 if one qualifies. See the [six-board comparison](reports/strategies/refinement-benchmark.html).
+trials 4/2/2 if one qualifies. It retests only outright winners, as in the
+[six-board comparison](reports/strategies/refinement-benchmark.html).
 
-Each change plays head-to-head against its original deck. Up to two winners get a retest. The stronger one can
-also spawn two more variations. One version that beats the original on fresh
-shuffles can join the finals. All five original decks keep their seats.
+Each change plays head-to-head against its original deck. Up to two winners
+get a retest. If a slot remains, the best complete result from 48% through
+50% gets one rematch. Only an outright first-round winner can generate two
+more variations. A deck must beat its original on fresh shuffles to join
+the finals. All five original decks keep their seats. Use `--strict-retests`
+to replay the previous rule. See the [near-tie experiment](reports/strategies/baron-crossroads-guide.html#near-ties).
 
 For simple decks with Silver and an extra Buy, refinement can spend up to two
 of those trials on Kingdom cards costing less than Silver. It puts them after
