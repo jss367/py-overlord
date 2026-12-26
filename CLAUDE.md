@@ -49,8 +49,7 @@ changes. These catalog directories are renderer-owned; regeneration removes
 obsolete HTML pages. Put custom reports elsewhere under `reports/`.
 
 Catalog regeneration preserves tournament standings and their embedded result
-data in `reports/strategies/leaderboard.html`, and rebuilds card usage ranks from
-those results. Do not restore the old leaderboard after rendering: that would
+data in `reports/strategies/leaderboard.html`. Do not restore the old leaderboard after rendering: that would
 discard updated presentation and freshness notices. Simulation input changes
 mark results as outdated; guide and presentation edits do not. Legacy standings
 are migrated with unknown freshness, never silently treated as a new tournament.
@@ -63,7 +62,7 @@ also cover other worktrees whose branches contain the hook script.
 
 `python scripts/check_catalog.py` compares a clean regeneration seeded with saved
 tournament results against every committed catalog page, including standings
-and card ranks. CI runs the same check and rejects stale catalogs.
+and strategy coverage. CI runs the same check and rejects stale catalogs.
 
 ## Checks before opening a PR
 

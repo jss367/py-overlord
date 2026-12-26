@@ -35,3 +35,17 @@ def test_paired_baron_experiment_replays_saved_opening_seeds(monkeypatch):
     assert all(score in (0, 0.25, 0.5, 0.75, 1) for score in scores)
     assert 0 < extra <= bought <= 6
     assert skipped == 0
+
+
+def test_coverage_matches_fresh_baron_comparisons():
+    import json
+    from pathlib import Path
+    from dominion.reporting.optimal_coverage import REMOVALS, RemovalTest
+
+    results = json.loads(Path("scripts/data/baron_blind.json").read_text())
+    comparisons = len(results["blind"]) + len(results["omissions"])
+    for card, row in results["omissions"].items():
+        assert row["capped"] == 0
+        assert REMOVALS["baron-crossroads", card] == RemovalTest(
+            row["games"] // 2, row["wins"], row["ties"], comparisons
+        )

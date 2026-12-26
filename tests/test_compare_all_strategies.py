@@ -56,9 +56,7 @@ def test_failed_pairing_preserves_existing_reports(tmp_path, monkeypatch):
     from compare_all_strategies import main
 
     output = tmp_path / "leaderboard.html"
-    usage = tmp_path / "card-strategy-usage.html"
     output.write_text("previous standings")
-    usage.write_text("previous card ranks")
     monkeypatch.setattr(sys, "argv", ["compare_all_strategies.py", "--output", str(output)])
     monkeypatch.setattr(
         "dominion.strategy.strategy_loader.StrategyLoader.list_strategies",
@@ -72,7 +70,6 @@ def test_failed_pairing_preserves_existing_reports(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError, match="Incomplete results cannot be ranked"):
         main()
     assert output.read_text() == "previous standings"
-    assert usage.read_text() == "previous card ranks"
 
 
 def test_landscape_names_flattens_every_landscape_kind_canonically():

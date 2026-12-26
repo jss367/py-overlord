@@ -21,7 +21,7 @@ def main() -> None:
     print(f"Home page: {args.output_dir / 'index.html'}")
     print(f"Board index: {args.output_dir / 'boards' / 'index.html'}")
     print(f"Strategy index: {args.output_dir / 'strategies' / 'index.html'}")
-    print(f"Card strategy usage: {args.output_dir / 'strategies' / 'card-strategy-usage.html'}")
+    print(f"Optimal strategy coverage: {args.output_dir / 'strategies' / 'optimal-strategy-coverage.html'}")
     print(f"Strategy leaderboard: {args.output_dir / 'strategies' / 'leaderboard.html'}")
 
 

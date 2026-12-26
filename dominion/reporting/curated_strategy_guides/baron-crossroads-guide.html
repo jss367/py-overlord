@@ -23,7 +23,29 @@ tbody th{font-weight:400}thead,tr:first-child td,tbody tr:first-child{background
 <li><b>Take a Province at $8.</b> When four or fewer Provinces remain, take Duchy next. With two or fewer, Estate comes next. For everything else buy Gold, Laboratory, up to two Barons, Silver, then up to three Crossroads, in that order. Repeat for each Buy. For example, at $10 early on, buy Province and Crossroads.</li>
 <li><b>Play Baron even if you miss.</b> If you have no Estate, gain one. It can feed a later Crossroads or Baron. There is no trashing here, and Baron is the only source of extra Buys.</li>
 </ol>
-<h2>What happens if you skip Baron?</h2>
+<section id="blind-search">
+<h2>Would the search buy Baron on its own?</h2>
+<p><strong>Yes. It bought two Barons and skipped Crossroads.</strong> Starting from this board alone, the search used 10,000 games to choose a plan. It saw no library strategies. The winner beat all four other finalists head-to-head and scored 73.0% against Big Money Late Points in 2,000 fresh games (95% interval 71.1%–74.9%).</p>
+<p>The <a href="../../scripts/data/baron_blind_strategy.py">blind winner</a> buys Province, Duchy with four or fewer Provinces left, Estate with two or fewer, Gold, up to two Laboratories, up to two Barons, then Silver. It plays Laboratory before Baron. On a $5/$2 opening it buys Laboratory and passes at $2.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Opponent</th><th scope="col">Blind winner’s share</th><th scope="col">95% interval</th></tr></thead><tbody>
+<tr><th scope="row">Blind plan skipping Baron</th><td>66.1%</td><td>64.1%–68.1%</td></tr>
+<tr><th scope="row">Blind plan adding up to three Crossroads after Silver</th><td>42.6%</td><td>40.8%–44.4%</td></tr>
+<tr><th scope="row">Recommended Baron and Crossroads plan</th><td>41.5%</td><td>39.7%–43.3%</td></tr>
+<tr><th scope="row">Distant Lands and one Smithy</th><td>39.15%</td><td>37.1%–41.2%</td></tr>
+</tbody></table></div>
+<p>Each matchup used the same 1,000 fresh shuffle pairs, reversing seats. Ties count as half. The intervals describe individual comparisons. The earlier plan remains the recommendation.</p>
+<p><strong>When you buy Crossroads matters.</strong> During refinement the search tried one Crossroads ahead of Gold. That version scored 38.7% in just 62 games against its parent and did not advance. A late purchase has a different cost. With $4 you still buy Baron, and at $2 you can use a spare Buy that would otherwise go unused. The test adding Crossroads after Silver kept the two-Laboratory cap, so the advantage survives without buying more Laboratories.</p>
+<details><summary>Reproduce the blind search and follow-up tests</summary>
+<pre>export PY_OVERLORD_RECORD=0 PYTHONPATH=.
+python -m dominion.search --board boards/baron_crossroads.txt --blind \
+  --search-games 10000 --validation-pairs 1000 --seed 501 --workers 12 \
+  --output-dir .context/baron-blind
+python scripts/compare_baron_blind.py</pre>
+<p><a href="../../scripts/data/baron_blind_search.json">Search rounds and validation</a> · <a href="../../scripts/data/baron_blind.json">Independent comparisons and removal tests</a></p></details>
+</section>
+<h2>Which purchases qualify for coverage?</h2>
+<p>We also tested the recommended Baron and Crossroads plan on a separate 1,000 fresh shuffle pairs per card. It scored <strong>69.0% without Baron on the opposing side</strong> (1,380 wins), 58.05% against the version skipping Crossroads (1,161 wins), and 61.9% against the version skipping Laboratory (1,238 wins). No games tied or reached the turn limit. All three clear the tracker’s 50% lower-bound requirement after correcting for seven follow-up comparisons.</p>
+<h2>Earlier comparisons on this board</h2>
 <p>We carried the two-Baron plan over from an earlier kingdom and fixed its purchase order before testing the new board. Each row shows its share of 1,000 games, counting ties as half. Except where noted, replacement plans keep Gold and Laboratory ahead of the $4 cards, then Silver and up to two Crossroads.</p>
 
 <div class="scroll"><table><thead><tr><th scope="col">Opponent</th><th scope="col">Plan’s share</th><th scope="col">Approx. 95% interval</th></tr></thead>

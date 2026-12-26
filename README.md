@@ -384,7 +384,7 @@ Open the [reports home page](reports/index.html) directly in your browser; no
 server or internet connection is needed. It links to the
 [board library](reports/boards/index.html), the
 [strategy catalog](reports/strategies/index.html), the leaderboard, and the
-card usage report. Board pages show a responsive grid of
+optimal strategy coverage tracker. Board pages show a responsive grid of
 cards with printed coin, debt, and potion costs, card types, landscape setup,
 trait assignments, and any board-wide discount. Explicit basic piles such as
 Colony and Platinum appear separately from the Kingdom. Search the board library
@@ -404,30 +404,23 @@ tracks the goal of finding a board where buying each Kingdom card improves the
 best known plan. The catalog rebuilds the card list and board matches automatically.
 To log evidence, add the guide, board, strategy and deliberate purchases to
 `STUDIES` in `dominion/reporting/optimal_coverage.py`. Record direct comparisons
-against the same plan skipping one card in `REMOVALS`. Mark a result decisive
-only when the guide supports that conclusion. Move prior tests to `EARLIER_TESTS`
-when a revised plan supersedes the tested one. Use `NOTES` to flag other changes
-in a comparison. Group guides that add no current purchase recommendation under
-`OTHER_GUIDES` with the reason. Regenerate the catalog afterward.
+against the same plan skipping one card in `REMOVALS`. Choose the plan and
+sample size before testing on fresh seeds. Record the number of independent
+seat-swapped seed pairs, wins and ties across both seats for the recommended
+plan, and the full number of comparisons in that study, including unpublished
+or inconclusive comparisons. Keep the raw results available for verification.
 
-The [Card Strategy Usage report](reports/strategies/card-strategy-usage.html)
-lists every registered card, including unused cards, with sortable strategy
-counts, percentage of strategies, median leaderboard rank, and ranked-strategy
-counts. Search by card or strategy, expand a row for strategy links, or filter to
-unused cards. Basic supply and starting cards are hidden by default and can be included.
-Counts cover explicit priority and Way-rule references, once per strategy;
-they do not measure cards actually played or purchased.
+Coverage requires a one-sided 95% lower confidence bound strictly above 50%.
+Each pair averages two game scores (win 1, tie 0.5, loss 0). For n pairs and
+m comparisons, the Hoeffding lower bound is the mean score minus
+`sqrt(log(m / 0.05) / (2 * n))`, floored at zero. The Bonferroni correction
+controls false positives within a study. It does not cover repeated searches
+across studies. Move prior tests to `EARLIER_TESTS` when a revised plan
+supersedes the tested one. Use `NOTES` to flag other changes in a comparison.
+Group guides that add no current purchase recommendation under `OTHER_GUIDES`
+with the reason. Regenerate the catalog afterward.
 
-Running a tournament whose entrants all resolve to registered strategies also
-writes a companion card usage report with median ranks from that tournament
-(linked from its leaderboard). Tournaments containing unregistered, in-memory
-entrants omit the companion because their card usage cannot be reconstructed
-from the catalog. Unranked strategies
-are excluded from medians but still count toward catalog usage. The default
-cross-board tournament updates the catalog's card usage page; board-specific
-or custom output files get a separate companion beside their leaderboard.
-Regenerating the catalog preserves saved tournament results and rebuilds card
-usage ranks from them. New strategies remain unranked until they participate in
+Regenerating the catalog preserves saved tournament results. New strategies remain unranked until they participate in
 a tournament. Reports show an outdated-results notice when strategies, boards,
 simulation code, or dependency declarations change. Guide and presentation
 changes do not invalidate standings. Older standings are recovered from their
@@ -470,7 +463,7 @@ python scripts/check_catalog.py
 
 Continuous integration runs this same check against a clean regeneration seeded
 with the saved tournament results. It checks every generated page, including
-the leaderboard and card ranks, and fails if the committed catalog is stale.
+the leaderboard and coverage tracker, and fails if the committed catalog is stale.
 
 The check also warns about custom decision methods that have neither readable
 instructions nor a docstring. Use `python scripts/check_catalog.py --strict-descriptions`

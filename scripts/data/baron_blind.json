@@ -1,0 +1,119 @@
+{
+  "seed": 501,
+  "search_games": 10000,
+  "recommended": "Baron Crossroads Challenger",
+  "validation": {
+    "games": 2000,
+    "win_share": 0.73,
+    "mean_margin": 6.6315,
+    "ties": 0,
+    "capped": 0,
+    "status": "improved",
+    "interval": [
+      0.7114676417150426,
+      0.7485323582849573
+    ]
+  },
+  "blind": {
+    "Earlier Baron plan": {
+      "games": 2000,
+      "win_share": 0.415,
+      "mean_margin": -2.0925,
+      "ties": 0,
+      "capped": 0,
+      "status": "worse",
+      "interval": [
+        0.39665841915024513,
+        0.4333415808497548
+      ],
+      "seed": 5027500000,
+      "wins": 830
+    },
+    "Skip Baron": {
+      "games": 2000,
+      "win_share": 0.661,
+      "mean_margin": 4.698,
+      "ties": 0,
+      "capped": 0,
+      "status": "improved",
+      "interval": [
+        0.6407788177096676,
+        0.6812211822903325
+      ],
+      "seed": 5027500000,
+      "wins": 1322
+    },
+    "Add Crossroads": {
+      "games": 2000,
+      "win_share": 0.426,
+      "mean_margin": -1.7525,
+      "ties": 0,
+      "capped": 0,
+      "status": "worse",
+      "interval": [
+        0.4078964976739362,
+        0.44410350232606377
+      ],
+      "seed": 5027500000,
+      "wins": 852
+    },
+    "Distant Lands and Smithy": {
+      "games": 2000,
+      "win_share": 0.3915,
+      "mean_margin": -3.3505,
+      "ties": 0,
+      "capped": 0,
+      "status": "worse",
+      "interval": [
+        0.37105146636852665,
+        0.4119485336314734
+      ],
+      "seed": 5027500000,
+      "wins": 783
+    }
+  },
+  "omissions": {
+    "Baron": {
+      "games": 2000,
+      "win_share": 0.69,
+      "mean_margin": 5.423,
+      "ties": 0,
+      "capped": 0,
+      "status": "improved",
+      "interval": [
+        0.6705244655263266,
+        0.7094755344736733
+      ],
+      "seed": 5028500000,
+      "wins": 1380
+    },
+    "Crossroads": {
+      "games": 2000,
+      "win_share": 0.5805,
+      "mean_margin": 1.792,
+      "ties": 0,
+      "capped": 0,
+      "status": "improved",
+      "interval": [
+        0.562584230504378,
+        0.598415769495622
+      ],
+      "seed": 5028500000,
+      "wins": 1161
+    },
+    "Laboratory": {
+      "games": 2000,
+      "win_share": 0.619,
+      "mean_margin": 3.372,
+      "ties": 0,
+      "capped": 0,
+      "status": "improved",
+      "interval": [
+        0.5990416808492968,
+        0.6389583191507032
+      ],
+      "seed": 5028500000,
+      "wins": 1238
+    }
+  }
+}
