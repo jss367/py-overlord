@@ -230,6 +230,7 @@ def test_catalog_pages_link_compatible_boards_and_strategies_both_ways(tmp_path)
         "strategies/port-moresby-strategy-guide.html",
         "strategies/kolkata-strategy-guide.html",
         "strategies/first-game-strategy-guide.html",
+        "strategies/baron-crossroads-guide.html",
         "strategies/jerusalem-strategy-guide.html",
         "strategies/hunting-grounds-ghost-ship-strategy-guide.html",
         "strategies/collection-swindler-strategy-guide.html",

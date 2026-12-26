@@ -29,6 +29,12 @@ class Study:
 
 STUDIES = (
     Study(
+        "baron-crossroads",
+        "baron-crossroads-guide.html",
+        "baron-and-crossroads",
+        ("Baron", "Crossroads", "Laboratory"),
+    ),
+    Study(
         "riverboat-panic",
         "soothsayer-ronin-panic.html",
         "soothsayer-ronin-double-plaza",
@@ -83,6 +89,8 @@ STUDIES = (
 # Follow the guide's interpretation of each comparison, including inconclusive results.
 # Key by board as well as card so a finding never transfers to another kingdom.
 REMOVALS = {
+    ("baron-crossroads", "Baron"): ("70.5%", 1000, True),
+    ("baron-crossroads", "Crossroads"): ("56.5%", 1000, True),
     ("jerusalem", "Scrying Pool"): ("98.7%", 300, True),
     ("jerusalem", "Fortress"): ("95.0%", 300, True),
     ("jerusalem", "Ambassador"): ("90.7%", 300, True),
