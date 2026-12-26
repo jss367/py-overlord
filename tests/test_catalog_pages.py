@@ -223,6 +223,7 @@ def test_catalog_pages_link_compatible_boards_and_strategies_both_ways(tmp_path)
         "strategies/sentry-artisan-strategy-guide.html",
         "strategies/butcher-sentry-smithy-comparison.html",
         "strategies/blind-strategy-search.html",
+        "strategies/refinement-benchmark.html",
         "strategies/challenger-search-results.html",
         "strategies/albuquerque-strategy-guide.html",
         "strategies/bilbao-strategy-guide.html",

@@ -175,8 +175,40 @@ def variants(board, parent, rng):
         yield from _support_variants(board, parent)
 
 
+def purchase_parents(parents):
+    """Keep the two leaders and look for a different purchase plan among finalists."""
+    selected = list(parents[:2])
+    if len(parents) <= 2:
+        return selected
+
+    def targets(candidate):
+        rules = candidate.player.gain_priority
+        return {r.card for r in rules} - BASE_SUPPLY_CARDS - {"Potion"}
+
+    used = set().union(*(targets(p) for p in selected))
+
+    def novelty(candidate):
+        cards = targets(candidate)
+        return len(cards - used) / max(1, len(cards))
+
+    # max preserves the ranking on ties. Do not spend a slot on a subset.
+    third = max(parents[2:], key=novelty)
+    if novelty(third):
+        selected.append(third)
+    return selected
+
+
 def refine_finalists(
-    board, parents, previous, stage, pairs, rng, *, scoring=True, spare_buys=True
+    board,
+    parents,
+    previous,
+    stage,
+    pairs,
+    rng,
+    *,
+    scoring=True,
+    spare_buys=True,
+    novel_purchases=False,
 ):
     """Let one new deck earn an extra seat. Never displace an original finalist."""
     seen = {genome_signature(c.player) for c in previous}
@@ -200,8 +232,12 @@ def refine_finalists(
                 yield child
 
     # Preserve the two-parent split when a third distinct deck is unavailable.
+    if novel_purchases:
+        parents = purchase_parents(parents)
     streams = [(parent, fresh(parent, initial=True)) for parent in parents[:3]]
-    quotas = (3, 3, 2) if len(streams) == 3 else (5, 3)
+    quotas = (5, 3)
+    if len(streams) == 3:
+        quotas = (4, 2, 2) if novel_purchases else (3, 3, 2)
     probes = []
     for (parent, stream), quota in zip(streams, quotas):
         probes.extend((child, parent) for child in islice(stream, quota))

@@ -137,6 +137,13 @@ CURATED_STRATEGY_GUIDES = (
         strategy_slugs=("double-smithy",),
     ),
     CuratedStrategyGuide(
+        filename="refinement-benchmark.html",
+        display_name="Which Decks Should Get More Search Trials?",
+        description="A six-board comparison of cheap purchases and a third refinement candidate on matched blind searches.",
+        kingdom_cards=(),
+        source_label="Matched searches and seat-balanced games",
+    ),
+    CuratedStrategyGuide(
         filename="blind-strategy-search.html",
         display_name="Finding Dominion Strategies from the Board Alone",
         description="Ten kingdoms, two searches with equal game budgets and a final test against hidden opponents. Includes repeat runs on Suzhou and Workshop with Gardens.",
