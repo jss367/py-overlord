@@ -1521,7 +1521,6 @@ def render_strategy_leaderboard(
     index_href: str = "index.html",
     board_index_href: str | None = None,
     context_label: str = "a cross-board round robin",
-    card_usage_href: str | None = None,
     loader: StrategyLoader | None = None,
     saved_tournament: dict | None = None,
     results_notice: str = "",
@@ -1620,9 +1619,8 @@ def render_strategy_leaderboard(
         if board_index_href
         else ""
     )
-    card_nav = f'<a href="{escape(card_usage_href)}">Card strategy usage</a>' if card_usage_href else ""
     body = f"""
-<nav><a href="{escape(index_href)}">Strategy index</a>{board_nav}{card_nav}</nav>
+<nav><a href="{escape(index_href)}">Strategy index</a>{board_nav}</nav>
 <header class="hero leaderboard-hero">
   <p class="eyebrow">Tournament standings</p>
   <h1>Strategy Leaderboard</h1>
@@ -2714,7 +2712,6 @@ def render_strategy_index(
     *,
     curated_guides: Iterable[CuratedStrategyGuide] = (),
     coverage_href: str | None = None,
-    card_usage_href: str | None = None,
     board_index_href: str | None = None,
     leaderboard_href: str | None = None,
     home_href: str | None = None,
@@ -2762,12 +2759,11 @@ def render_strategy_index(
         else ""
     )
     coverage_nav = f'<a href="{escape(coverage_href)}">Optimal strategy coverage</a>' if coverage_href else ""
-    card_nav = f'<a href="{escape(card_usage_href)}">Card strategy usage</a>' if card_usage_href else ""
     home_nav = f'<a href="{escape(home_href)}">Home</a>' if home_href else ""
     archive_nav = f'<a href="{escape(archive_href)}">Archived strategies</a>' if archive_href else ""
     navigation = (
-        f"<nav>{home_nav}{board_nav}{leaderboard_nav}{card_nav}{coverage_nav}{archive_nav}</nav>"
-        if home_nav or board_nav or leaderboard_nav or card_nav or coverage_nav or archive_nav
+        f"<nav>{home_nav}{board_nav}{leaderboard_nav}{coverage_nav}{archive_nav}</nav>"
+        if home_nav or board_nav or leaderboard_nav or coverage_nav or archive_nav
         else ""
     )
     body = f"""
@@ -2850,7 +2846,6 @@ def render_strategy_pages(
     """Write strategy HTML pages and return created paths."""
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    from dominion.reporting.card_usage import render_card_usage
 
     loader = loader or StrategyLoader()
     items = collect_rendered_strategies(loader, names=names)
@@ -2859,16 +2854,12 @@ def render_strategy_pages(
     index_path = output_dir / "index.html"
     index_path.write_text(
         render_strategy_index(
-            items, curated_guides=CURATED_STRATEGY_GUIDES, card_usage_href="card-strategy-usage.html",
+            items, curated_guides=CURATED_STRATEGY_GUIDES,
             archive_href="archived-strategies.html" if names is None and loader.list_retired_strategies() else None,
         ),
         encoding="utf-8",
     )
     written.append(index_path)
-    usage_path = output_dir / "card-strategy-usage.html"
-    usage_path.write_text(render_card_usage(items, leaderboard_href=None), encoding="utf-8")
-    written.append(usage_path)
-
     for item in items:
         path = output_dir / f"{item.slug}.html"
         path.write_text(render_strategy_page(item), encoding="utf-8")

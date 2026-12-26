@@ -2,11 +2,12 @@
 
 from dataclasses import dataclass
 from html import escape
+from math import log, sqrt
 
 from dominion.cards.base_card import CardType
 from dominion.cards.registry import get_all_card_names, get_card
 from dominion.reporting.board_pages import RenderedBoard
-from dominion.reporting.card_usage import (
+from dominion.reporting.card_metadata import (
     REPORT_BASIC_CARDS,
     _card_expansion,
     _SECOND_EDITION_REMOVED_CARDS,
@@ -261,23 +262,59 @@ STUDIES = (
     ),
 )
 
-# Follow the guide's interpretation of each comparison, including inconclusive results.
-# Key by board as well as card so a finding never transfers to another kingdom.
+
+@dataclass(frozen=True)
+class RemovalTest:
+    """Fixed sample of independent seeds, each played once per seat."""
+
+    pairs: int
+    wins: int
+    ties: int
+    comparisons: int
+
+    def __post_init__(self):
+        if self.pairs < 1 or self.comparisons < 1:
+            raise ValueError("Expected positive seed and comparison counts")
+        if min(self.wins, self.ties) < 0 or self.wins + self.ties > self.games:
+            raise ValueError("Invalid game outcomes")
+
+    @property
+    def games(self) -> int:
+        return 2 * self.pairs
+
+    @property
+    def score(self) -> float:
+        return (self.wins + self.ties / 2) / self.games
+
+    @property
+    def lower_bound(self) -> float:
+        # Pair means are bounded in [0, 1]. Bonferroni needs no independence
+        # between the different comparisons made in the same study.
+        margin = sqrt(log(self.comparisons / 0.05) / (2 * self.pairs))
+        return max(0.0, self.score - margin)
+
+    @property
+    def qualifies(self) -> bool:
+        return self.lower_bound > 0.5
+
+
+# scripts/data/jerusalem_ablation_summary.json includes two additional
+# comparisons beyond the seven single-card omissions.
 REMOVALS = {
-    ("groundskeeper-margrave", "Monument"): ("71.3%", 300, True),
-    ("kimberley", "Mine"): ("90.5%", 1000, True),
-    ("kimberley", "Priest"): ("75.9%", 1000, True),
-    ("kimberley", "Market Square"): ("51.8%", 1000, False),
-    ("recruiter-kitsune", "Inventor"): ("54.7%", 600, False),
-    ("recruiter-kitsune", "Kitsune"): ("92.3%", 600, True),
-    ("collection-imperial-envoy", "Collection"): ("97.8%", 1000, True),
-    ("jerusalem", "Scrying Pool"): ("98.7%", 300, True),
-    ("jerusalem", "Fortress"): ("95.0%", 300, True),
-    ("jerusalem", "Ambassador"): ("90.7%", 300, True),
-    ("jerusalem", "Goons"): ("71.0%", 300, True),
-    ("jerusalem", "Bridge Troll"): ("57.0%", 300, False),
-    ("jerusalem", "Old Witch"): ("52.5%", 300, False),
-    ("jerusalem", "Sea Hag"): ("50.2%", 300, False),
+    ("groundskeeper-margrave", "Monument"): RemovalTest(150, 214, 0, 7),
+    ("kimberley", "Mine"): RemovalTest(500, 905, 0, 28),
+    ("kimberley", "Priest"): RemovalTest(500, 759, 0, 28),
+    ("kimberley", "Market Square"): RemovalTest(500, 518, 0, 28),
+    ("recruiter-kitsune", "Inventor"): RemovalTest(300, 328, 0, 12),
+    ("recruiter-kitsune", "Kitsune"): RemovalTest(300, 554, 0, 12),
+    ("collection-imperial-envoy", "Collection"): RemovalTest(500, 978, 0, 16),
+    ("jerusalem", "Scrying Pool"): RemovalTest(150, 296, 0, 9),
+    ("jerusalem", "Fortress"): RemovalTest(150, 285, 0, 9),
+    ("jerusalem", "Ambassador"): RemovalTest(150, 272, 0, 9),
+    ("jerusalem", "Goons"): RemovalTest(150, 213, 0, 9),
+    ("jerusalem", "Bridge Troll"): RemovalTest(150, 170, 2, 9),
+    ("jerusalem", "Old Witch"): RemovalTest(150, 157, 1, 9),
+    ("jerusalem", "Sea Hag"): RemovalTest(150, 149, 3, 9),
 }
 
 
@@ -437,10 +474,12 @@ def render_coverage(
             result = REMOVALS.get((study.board, name))
             detail = escape(study.context) or "Recommended purchase"
             if result:
-                rate, games, decisive = result
-                covered |= decisive
-                detail = f"<strong>{rate}</strong> vs. omission · {games:,} games"
-                if not decisive:
+                covered |= result.qualifies
+                detail = (
+                    f"<strong>{result.score:.1%}</strong> vs. omission · {result.games:,} games"
+                    f"<br>Lower bound {result.lower_bound:.2%} · {result.comparisons} comparisons"
+                )
+                if not result.qualifies:
                     detail += " · Inconclusive"
             elif earlier := EARLIER_TESTS.get((study.board, name)):
                 detail = (
@@ -485,7 +524,7 @@ def render_coverage(
     sets = "".join(f"<option>{escape(s)}</option>" for s in sorted(expansions))
     body = f"""
 <nav><a href="../index.html">Reports</a><a href="index.html">Strategies</a>
-<a href="card-strategy-usage.html">Card strategy usage</a><a href="../boards/index.html">Boards</a></nav>
+<a href="../boards/index.html">Boards</a></nav>
 <header class="hero">
 <p class="eyebrow">Kingdom card research</p>
 <h1>Optimal Strategy Coverage</h1>
@@ -495,9 +534,15 @@ def render_coverage(
 <p>{counts["Candidate"]} candidates · {counts["Open"]} open</p>
 </header>
 <section class="section">
-<p><strong>Covered</strong> means a published strategy deliberately buys the card and clearly beat a version
-that skipped it on the same board. Rates show how the original performed.
-When an omission also changed an opening or buying rule, the result measures both changes. A stronger alternative may still exist.</p>
+<p><strong>Covered</strong> means a published strategy deliberately buys the card and its score against
+the same plan skipping that card has a lower confidence bound above 50%. Notes flag replacement purchases or other rule changes that may also affect the score. A stronger alternative may still exist.</p>
+<details><summary>How does a card qualify?</summary>
+<p>Choose the plan and sample size before testing. Play each fresh seed twice, swapping seats.
+A win scores 1, a tie ½ and a loss 0. Each pair contributes one independent score.</p>
+<p>We use a one-sided 95% Hoeffding bound with a Bonferroni correction for all comparisons in the study.
+For <var>n</var> seed pairs and <var>m</var> comparisons, subtract √(ln(<var>m</var> / 0.05) / (2<var>n</var>))
+from the average score, with a floor of zero. We compare the unrounded bound to 50%.
+The 95% guarantee applies within each study, not across the entire catalog.</p></details>
 <p><strong>Candidate</strong> means a guide recommends buying it but the tracker lacks a decisive removal test.
 <strong>Open</strong> means no recommendation has been logged here. The tracker links purchase recommendations for {len({study.board for study in STUDIES})} boards.
 Tests of earlier versions stay pending until the revised plan is tested.</p>

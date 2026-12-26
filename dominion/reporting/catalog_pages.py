@@ -19,7 +19,6 @@ from dominion.reporting.board_pages import (
     render_board_index,
     render_board_page,
 )
-from dominion.reporting.card_usage import render_card_usage
 from dominion.reporting.optimal_coverage import render_coverage
 from dominion.reporting.strategy_links import PageLink
 from dominion.reporting.strategy_pages import (
@@ -159,7 +158,6 @@ def render_catalog_home(
     strategy_index_href: str = "strategies/index.html",
     board_index_href: str = "boards/index.html",
     leaderboard_href: str = "strategies/leaderboard.html",
-    card_usage_href: str = "strategies/card-strategy-usage.html",
 ) -> str:
     """Render the landing page that ties the catalog's sections together."""
 
@@ -193,12 +191,6 @@ def render_catalog_home(
             "Find a board where buying each Kingdom card makes a measurable difference.",
             "Purchase evidence by card",
         ),
-        (
-            card_usage_href,
-            "Card strategy usage",
-            "Which cards the strategies lean on, ranked by how the strategies place in the tournament.",
-            "Derived from the catalog",
-        ),
     ]
     cards = "".join(
         '<article class="strategy-card">'
@@ -213,7 +205,7 @@ def render_catalog_home(
 <header class="hero">
   <p class="eyebrow">Dominion simulator</p>
   <h1>py-overlord</h1>
-  <p class="hero-description">Static reports from the Dominion strategy simulator: the strategy catalog, the board library, tournament standings, and card usage.</p>
+  <p class="hero-description">Static reports from the Dominion strategy simulator: the strategy catalog, the board library, tournament standings, and optimal strategy coverage.</p>
   <div class="hero-links">
     <strong>Jump to</strong>
     <a href="{escape(strategy_index_href)}">Strategies</a>
@@ -260,7 +252,6 @@ def render_catalog_pages(
         render_strategy_index(
             strategies,
             curated_guides=CURATED_STRATEGY_GUIDES,
-            card_usage_href="card-strategy-usage.html",
             coverage_href="optimal-strategy-coverage.html",
             board_index_href="../boards/index.html",
             leaderboard_href="leaderboard.html",
@@ -283,12 +274,6 @@ def render_catalog_pages(
         )
         written.append(path)
 
-    usage = strategy_dir / "card-strategy-usage.html"
-    usage.write_text(render_card_usage(
-        strategies, results, context_label=context_label, results_notice=notice, loader=loader,
-    ), encoding="utf-8")
-    written.append(usage)
-
     coverage = strategy_dir / "optimal-strategy-coverage.html"
     available = {board.page_path.with_suffix("").as_posix(): _available_board_cards(board) for board in boards}
     coverage.write_text(render_coverage(
@@ -300,7 +285,6 @@ def render_catalog_pages(
     leaderboard.write_text(
         render_strategy_leaderboard(
             results,
-            card_usage_href="card-strategy-usage.html",
             index_href="index.html",
             board_index_href="../boards/index.html",
             context_label=context_label,

@@ -17,7 +17,7 @@ h1,h2,h3{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(38px,6vw,
 </style>
 </head>
 <body><main>
-<nav><a href="index.html">Strategy catalog</a><a href="../boards/groundskeeper-margrave.html">View the board</a><a href="margrave-library-monument-engine.html">The winning strategy</a><a href="card-strategy-usage.html">Card usage report</a></nav>
+<nav><a href="index.html">Strategy catalog</a><a href="../boards/groundskeeper-margrave.html">View the board</a><a href="margrave-library-monument-engine.html">The winning strategy</a><a href="optimal-strategy-coverage.html">Optimal strategy coverage</a></nav>
 <header>
 <p class="eyebrow">A kingdom of unused cards · September 16, 2026</p>
 <h1>Ten unused piles.<br>One of them is a trap.</h1>
@@ -108,7 +108,7 @@ h1,h2,h3{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(38px,6vw,
 
 <section aria-labelledby="method"><h2 id="method">How the board was chosen</h2>
 <p>At the time of the draw the catalog held 134 registered strategies and 410 kingdom cards with no explicit strategy-priority or Way-rule reference, excluding basic and starting cards. The ten piles were selected from that pool by hand to give a complete cost curve and two genuinely competing payloads, then fixed before any strategy for the board was written.</p>
-<p>&ldquo;Unused&rdquo; means no explicit references in the catalog before this work. It does not establish that a card was absent from shared tactical defaults, automatic gains, or written guides. Registering the strategy on this page necessarily makes six of the ten piles used; the <a href="card-strategy-usage.html">card usage report</a> shows the current state.</p>
+<p>&ldquo;Unused&rdquo; means no explicit references in the catalog before this work. It does not establish that a card was absent from shared tactical defaults, automatic gains, or written guides. Registering the strategy on this page necessarily makes six of the ten piles used.</p>
 <h3>Simulator work done for this board</h3>
 <p>Three per-card decisions on this board had a hook on the base AI that <code>GeneticAI</code> never forwarded to the strategy, so no strategy could override them. All three are now forwarded, with tests: <code>should_trash_copper_for_moneylender</code>, <code>should_keep_library_action</code>, and <code>choose_card_to_trash_with_junk_dealer</code>. The last of these is listed as &ldquo;needs forwarding&rdquo; in the repository's <a href="../../docs/card-tactical-defaults.md">shared card decisions inventory</a>. Strategies that define no hook keep the previous defaults unchanged.</p>
 </section>

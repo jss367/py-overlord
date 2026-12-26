@@ -50,23 +50,22 @@ def test_fingerprint_tracks_simulation_inputs_but_not_presentation(tmp_path):
     assert tournament_fingerprint(tmp_path) != original
 
 
-def test_refresh_preserves_tournament_and_ranks_and_marks_changed_inputs(tmp_path, monkeypatch):
+def test_refresh_preserves_tournament_and_marks_changed_inputs(tmp_path, monkeypatch):
     output = tmp_path / "reports"
     leaderboard = output / "strategies/leaderboard.html"
     leaderboard.parent.mkdir(parents=True)
     results = {"BigMoney": {"wins": 7, "losses": 3, "games": 10, "win_rate": 70}}
     generate_leaderboard_html(results, leaderboard, context_label="a saved test tournament")
     saved = read_snapshot(leaderboard)
+    assert not leaderboard.with_name("card-strategy-usage.html").exists()
+    leaderboard.with_name("card-strategy-usage.html").write_text("Retired report")
     obsolete = leaderboard.with_name("removed-strategy.html")
     obsolete.write_text("Old generated page")
     monkeypatch.setattr("dominion.reporting.catalog_pages.tournament_fingerprint", lambda: "changed")
     render_catalog_pages(output, board_paths=[], strategy_names=["Big Money", "Village Smithy Lab"])
     assert read_snapshot(leaderboard) == saved
     assert "Tournament results are outdated" in leaderboard.read_text()
-    usage = leaderboard.with_name("card-strategy-usage.html").read_text()
-    assert "a saved test tournament" in usage
-    assert "Tournament results are outdated" in usage
-    assert 'data-label="Median strategy rank" data-sort="1">1</td>' in usage
+    assert not leaderboard.with_name("card-strategy-usage.html").exists()
     assert not obsolete.exists()
     first = {p: p.read_bytes() for p in output.rglob("*.html")}
     render_catalog_pages(output, board_paths=[], strategy_names=["Big Money", "Village Smithy Lab"])
@@ -254,3 +253,10 @@ def test_hook_replays_only_from_staged_rules(staged_repo, monkeypatch):
     monkeypatch.setenv("PY_OVERLORD_REPLAY", "0")
     assert refresh_staged_catalog(root) == 0
     assert not result.exists()
+
+
+def test_custom_tournament_only_writes_leaderboard(tmp_path):
+    output = tmp_path / "sample-tournament.html"
+    generate_leaderboard_html({"Chapel Witch": {"win_rate": 100}}, output)
+    assert list(tmp_path.iterdir()) == [output]
+    assert "card-strategy-usage.html" not in output.read_text()
