@@ -38,7 +38,7 @@ tbody th{font-weight:400}thead,tr:first-child td,tbody tr:first-child{background
 <p>These four runs test a rule prompted by seed 502. The other three runs had no qualifying near-tie with an open slot and produced identical results. More boards and new seeds would be needed to measure how often the rule helps.</p>
 <details><summary>Reproduce the near-tie comparison</summary>
 <pre>PY_OVERLORD_RECORD=0 PYTHONPATH=. python scripts/compare_refinement_parents.py --near-ties</pre>
-<p>Use <code>--strict-retests</code> with <code>python -m dominion.search</code> to require a first-round win. Each Baron search used 10,000 selection games and 2,000 validation games. First Game and Butcher and Sentry each used 3,000 selection games and 500 validation games. Both rules used the same shuffles for validation against Big Money Late Points. <a href="https://raw.githubusercontent.com/jss367/py-overlord/fac58f0aa2942624a5d8ab55442aef86fd2c3304/scripts/data/refinement_near_ties.json">Trial, validation and matchup records</a></p></details>
+<p>Use <code>--strict-retests</code> with <code>python -m dominion.search</code> to require a first-round win. Each Baron search used 10,000 selection games and 2,000 validation games. First Game and Butcher and Sentry each used 3,000 selection games and 500 validation games. Both rules used the same shuffles for validation against Big Money Late Points. <a href="https://raw.githubusercontent.com/jss367/py-overlord/c7d7fda1461a47b1064f282ffef7c32790e7945d/scripts/data/refinement_near_ties.json">Trial, validation and matchup records</a></p></details>
 </section>
 <section id="parent-selection">
 <h2>Earlier experiment with three decks and strict retests</h2>
@@ -59,8 +59,8 @@ tbody th{font-weight:400}thead,tr:first-child td,tbody tr:first-child{background
 python scripts/compare_refinement_parents.py
 python scripts/retest_crossroads_tie.py</pre>
 <p>Use <code>--two-parents</code> with <code>python -m dominion.search</code> to replay the previous rule.
-<a href="https://raw.githubusercontent.com/jss367/py-overlord/fac58f0aa2942624a5d8ab55442aef86fd2c3304/scripts/data/refinement_parents.json">Search and matchup records</a> ·
-<a href="https://raw.githubusercontent.com/jss367/py-overlord/fac58f0aa2942624a5d8ab55442aef86fd2c3304/scripts/data/crossroads_tie.json">Separate retest</a></p></details>
+<a href="https://raw.githubusercontent.com/jss367/py-overlord/c7d7fda1461a47b1064f282ffef7c32790e7945d/scripts/data/refinement_parents.json">Search and matchup records</a> ·
+<a href="https://raw.githubusercontent.com/jss367/py-overlord/c7d7fda1461a47b1064f282ffef7c32790e7945d/scripts/data/crossroads_tie.json">Separate retest</a></p></details>
 </section>
 <section id="spare-buys">
 <h2>How the earlier two-deck search found Crossroads</h2>
@@ -77,12 +77,12 @@ python -m dominion.search --board boards/baron_crossroads.txt --blind \
   --search-games 10000 --validation-pairs 1000 --seed 502 --workers 12 \
   --two-parents --output-dir .context/baron-spare-repeat
 python scripts/compare_spare_buys.py</pre>
-<p><a href="https://raw.githubusercontent.com/jss367/py-overlord/fac58f0aa2942624a5d8ab55442aef86fd2c3304/scripts/data/baron_spare_buys.json">Refinement, validation and head-to-head results</a></p></details>
+<p><a href="https://raw.githubusercontent.com/jss367/py-overlord/c7d7fda1461a47b1064f282ffef7c32790e7945d/scripts/data/baron_spare_buys.json">Refinement, validation and head-to-head results</a></p></details>
 </section>
 <section id="blind-search">
 <h2>What the original search found</h2>
 <p><strong>The original search bought two Barons and skipped Crossroads.</strong> Starting from this board alone, the search used 10,000 games to choose a plan. It saw no library strategies. The winner beat all four other finalists head-to-head and scored 73.0% against Big Money Late Points in 2,000 fresh games (95% interval 71.1%–74.9%).</p>
-<p>The <a href="https://github.com/jss367/py-overlord/blob/fac58f0aa2942624a5d8ab55442aef86fd2c3304/scripts/data/baron_blind_strategy.py">blind winner</a> buys Province, Duchy with four or fewer Provinces left, Estate with two or fewer, Gold, up to two Laboratories, up to two Barons, then Silver. It plays Laboratory before Baron. On a $5/$2 opening it buys Laboratory and passes at $2.</p>
+<p>The <a href="https://github.com/jss367/py-overlord/blob/c7d7fda1461a47b1064f282ffef7c32790e7945d/scripts/data/baron_blind_strategy.py">blind winner</a> buys Province, Duchy with four or fewer Provinces left, Estate with two or fewer, Gold, up to two Laboratories, up to two Barons, then Silver. It plays Laboratory before Baron. On a $5/$2 opening it buys Laboratory and passes at $2.</p>
 <div class="scroll"><table><thead><tr><th scope="col">Opponent</th><th scope="col">Blind winner’s share</th><th scope="col">95% interval</th></tr></thead><tbody>
 <tr><th scope="row">Blind plan skipping Baron</th><td>66.1%</td><td>64.1%–68.1%</td></tr>
 <tr><th scope="row">Blind plan adding up to three Crossroads after Silver</th><td>42.6%</td><td>40.8%–44.4%</td></tr>
@@ -97,7 +97,7 @@ python -m dominion.search --board boards/baron_crossroads.txt --blind \
   --search-games 10000 --validation-pairs 1000 --seed 501 --workers 12 \
   --no-spare-buys --output-dir .context/baron-blind
 python scripts/compare_baron_blind.py</pre>
-<p><a href="https://raw.githubusercontent.com/jss367/py-overlord/fac58f0aa2942624a5d8ab55442aef86fd2c3304/scripts/data/baron_blind_search.json">Search rounds and validation</a> · <a href="https://raw.githubusercontent.com/jss367/py-overlord/fac58f0aa2942624a5d8ab55442aef86fd2c3304/scripts/data/baron_blind.json">Independent comparisons and removal tests</a></p></details>
+<p><a href="https://raw.githubusercontent.com/jss367/py-overlord/c7d7fda1461a47b1064f282ffef7c32790e7945d/scripts/data/baron_blind_search.json">Search rounds and validation</a> · <a href="https://raw.githubusercontent.com/jss367/py-overlord/c7d7fda1461a47b1064f282ffef7c32790e7945d/scripts/data/baron_blind.json">Independent comparisons and removal tests</a></p></details>
 </section>
 <h2>Which purchases qualify for coverage?</h2>
 <p>We also tested the recommended Baron and Crossroads plan on a separate 1,000 fresh shuffle pairs per card. It scored <strong>69.0% without Baron on the opposing side</strong> (1,380 wins), 58.05% against the version skipping Crossroads (1,161 wins), and 61.9% against the version skipping Laboratory (1,238 wins). No games tied or reached the turn limit. All three clear the tracker’s 50% lower-bound requirement after correcting for seven follow-up comparisons.</p>
@@ -165,5 +165,5 @@ python scripts/search_baron.py validate --include-retired
 python scripts/search_baron.py combine --include-retired
 python scripts/search_baron.py challenge --include-retired
 python scripts/search_baron.py confirm --include-retired</pre>
-<p>See the <a href="https://github.com/jss367/py-overlord/blob/fac58f0aa2942624a5d8ab55442aef86fd2c3304/scripts/search_baron.py">search script</a> for purchase orders and the <a href="https://raw.githubusercontent.com/jss367/py-overlord/fac58f0aa2942624a5d8ab55442aef86fd2c3304/scripts/data/baron_crossroads_validation.json">validation results</a> for exact shares and purchase counts.</p></details>
+<p>See the <a href="https://github.com/jss367/py-overlord/blob/c7d7fda1461a47b1064f282ffef7c32790e7945d/scripts/search_baron.py">search script</a> for purchase orders and the <a href="https://raw.githubusercontent.com/jss367/py-overlord/c7d7fda1461a47b1064f282ffef7c32790e7945d/scripts/data/baron_crossroads_validation.json">validation results</a> for exact shares and purchase counts.</p></details>
 </main></body></html>

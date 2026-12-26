@@ -34,7 +34,7 @@ table{font-variant-numeric:tabular-nums}.scroll{margin-top:24px}
 </head>
 <body>
 <main>
-<nav><a href="index.html">Strategy index</a><a href="engine-generation.html">Previous study</a><a href="#results">All ten boards</a><a href="https://raw.githubusercontent.com/jss367/py-overlord/fac58f0aa2942624a5d8ab55442aef86fd2c3304/reports/research/adaptive-refinement.json">Match data</a><a href="#replay">Reproduce the tests</a></nav>
+<nav><a href="index.html">Strategy index</a><a href="engine-generation.html">Previous study</a><a href="#results">All ten boards</a><a href="https://raw.githubusercontent.com/jss367/py-overlord/c7d7fda1461a47b1064f282ffef7c32790e7945d/reports/research/adaptive-refinement.json">Match data</a><a href="#replay">Reproduce the tests</a></nav>
 <header>
 <div class="eyebrow">Adaptive refinement · Ten kingdoms</div>
 <h1>Can small changes improve a winning Dominion deck?</h1>
@@ -95,7 +95,7 @@ table{font-variant-numeric:tabular-nums}.scroll{margin-top:24px}
 </tbody></table></div>
 <p>The first repeat chose the same Militia opening under both methods. In the second, the adaptive search improved a plan twice. Starting from two Markets, it tried three and scored 60% against the original over 20 games. It then tried four Markets, cut the Silver cap to eight and delayed Provinces to turn five. This version scored 55% against the starting plan over 40 fresh games and won the final.</p>
 <p>The fixed search on that seed chose a different deck with two Militias and two Markets. The four-Market deck scored 56.7% directly against that recommendation. Against the specialist it raised the score from 42.0% to 51.4%. This is the clearest example of a second change paying off. The extra trials were on a board chosen after seeing the first results, so they cannot establish a typical gain across boards.</p>
-<p>Each comparison took 9,800 games including selection, validation, two matches against a specialist and one direct match. The <a href="https://raw.githubusercontent.com/jss367/py-overlord/fac58f0aa2942624a5d8ab55442aef86fd2c3304/reports/research/adaptive-refinement.json">match data</a> cover 176,400 games across all 18 comparisons, with the changes, parent decks and individual trial results. These are familiar boards with one specialist apiece. The small sample gives limited evidence about other kingdoms.</p>
+<p>Each comparison took 9,800 games including selection, validation, two matches against a specialist and one direct match. The <a href="https://raw.githubusercontent.com/jss367/py-overlord/c7d7fda1461a47b1064f282ffef7c32790e7945d/reports/research/adaptive-refinement.json">match data</a> cover 176,400 games across all 18 comparisons, with the changes, parent decks and individual trial results. These are familiar boards with one specialist apiece. The small sample gives limited evidence about other kingdoms.</p>
 <h2 id="replay">Reproduce the comparison</h2>
 <p>Run the ten-board comparison and two smaller repeats from the repository root. The benchmark saves each fixed and adaptive player, including its complete search history. The search seed increases by one per board within each group.</p>
 <pre>PYTHONPATH=. python scripts/benchmark_blind_search.py \

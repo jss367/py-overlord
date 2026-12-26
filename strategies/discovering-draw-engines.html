@@ -32,7 +32,7 @@ pre,code{font:.89rem/1.55 ui-monospace,monospace}
 </head>
 <body>
 <main>
-<nav><a href="index.html">Strategy index</a><a href="../boards/butcher-sentry.html">The ten piles</a><a href="sentry-artisan-strategy-guide.html">Hand-built engine</a><a href="#draw">Earlier draw experiments</a><a href="https://raw.githubusercontent.com/jss367/py-overlord/fac58f0aa2942624a5d8ab55442aef86fd2c3304/reports/research/discovering-draw-engines.json">Earlier match data</a></nav>
+<nav><a href="index.html">Strategy index</a><a href="../boards/butcher-sentry.html">The ten piles</a><a href="sentry-artisan-strategy-guide.html">Hand-built engine</a><a href="#draw">Earlier draw experiments</a><a href="https://raw.githubusercontent.com/jss367/py-overlord/c7d7fda1461a47b1064f282ffef7c32790e7945d/reports/research/discovering-draw-engines.json">Earlier match data</a></nav>
 <header>
 <div class="kicker">Blind strategy search · Two-Province turns</div>
 <h1>Finding the Sentry and Artisan engine from the board alone</h1>
@@ -59,7 +59,7 @@ pre,code{font:.89rem/1.55 ui-monospace,monospace}
 <tr><td><strong>Shared pile empty</strong><small>Seed 703 · No Throne Room</small></td><td>64.60%<small>61.77–67.43%</small></td><td>59.50%</td><td>41.20%</td></tr>
 </tbody></table>
 </div>
-<p class="note">Each matchup used 500 fresh shuffles, each played from both seats. A tie counts half. The ranges are 95% intervals over the seat-pair scores for each direct matchup. Three runs tell us little about other search seeds. <a href="https://raw.githubusercontent.com/jss367/py-overlord/fac58f0aa2942624a5d8ab55442aef86fd2c3304/reports/research/scoring-plans.json">Selection trials, intervals and turn counts</a></p>
+<p class="note">Each matchup used 500 fresh shuffles, each played from both seats. A tie counts half. The ranges are 95% intervals over the seat-pair scores for each direct matchup. Three runs tell us little about other search seeds. <a href="https://raw.githubusercontent.com/jss367/py-overlord/c7d7fda1461a47b1064f282ffef7c32790e7945d/reports/research/scoring-plans.json">Selection trials, intervals and turn counts</a></p>
 <p>The earlier selections averaged 46.87% against the original guide and 32.10% against the Butcher guide. With the new choices those scores rose to 58.57% and 40.32%. For play on this kingdom, the <a href="multiple-provinces-with-butcher.html">hand-built guide and calculator</a> remain the stronger recommendation.</p>
 <h3>What was supplied to the search?</h3>
 <p>The earlier experiments on this kingdom informed the options. The program knows that Butcher and Remodel can upgrade cards and tries specific timings, including a shared draw pile running out. It receives no saved deck or opponent strategy during blind selection. It selects among these options by playing games. Its estimate uses current Buys and printed Treasure income and does not look ahead through later Actions or resolve every endgame consequence.</p>

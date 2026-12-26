@@ -56,7 +56,7 @@ footer { color:var(--muted); padding-top:28px; font-size:.85rem; }
 <nav class="contents" aria-label="On this page"><a href="#simulator-fixes-made-before-searching">Simulator fixes made before searching</a><a href="#board-texture">Board texture</a><a href="#recommendation">Recommendation</a><a href="#why-this-strategy-wins">Why This Strategy Wins</a><a href="#method">Method</a><a href="#validation">Validation</a><a href="#search-notes">Search notes</a></nav>
 <article>
 <section class="section">
-<p>Board: <a href="https://raw.githubusercontent.com/jss367/py-overlord/fac58f0aa2942624a5d8ab55442aef86fd2c3304/boards/bilbao.txt"><code>boards/bilbao.txt</code></a></p>
+<p>Board: <a href="https://raw.githubusercontent.com/jss367/py-overlord/c7d7fda1461a47b1064f282ffef7c32790e7945d/boards/bilbao.txt"><code>boards/bilbao.txt</code></a></p>
 <p>Kingdom:</p>
 <ul>
 <li>Fool's Gold (Rich trait: gaining one also gains a Silver)</li>
@@ -147,7 +147,7 @@ gain choices, which now follow the strategy's trash and gain lists.</p>
 </section>
 <section class="section"><h2 id="recommendation">Recommendation</h2>
 <p>The best strategy found is published as <code>Bilbao Best Found</code>, defined in
-<a href="https://github.com/jss367/py-overlord/blob/fac58f0aa2942624a5d8ab55442aef86fd2c3304/generated_strategies/bilbao_best_found.py"><code>generated_strategies/bilbao_best_found.py</code></a>.</p>
+<a href="https://github.com/jss367/py-overlord/blob/c7d7fda1461a47b1064f282ffef7c32790e7945d/generated_strategies/bilbao_best_found.py"><code>generated_strategies/bilbao_best_found.py</code></a>.</p>
 <p>This is not a formal proof of optimal play. It is the best strategy found
 by the current simulator, hand-written seeds, focused local search around
 the leader, and island-model genetic evolution.</p>
@@ -188,7 +188,7 @@ the leader, and island-model genetic evolution.</p>
 <ol>
 <li><strong>Audit</strong> of the twelve implementations (fixes above).</li>
 <li><strong>Archetype seeds</strong> — six hand-written theories of the kingdom in
-   <a href="https://github.com/jss367/py-overlord/blob/fac58f0aa2942624a5d8ab55442aef86fd2c3304/dominion/strategy/strategies/bilbao_seeds.py"><code>dominion/strategy/strategies/bilbao_seeds.py</code></a>: Fool's Gold rush,
+   <a href="https://github.com/jss367/py-overlord/blob/c7d7fda1461a47b1064f282ffef7c32790e7945d/dominion/strategy/strategies/bilbao_seeds.py"><code>dominion/strategy/strategies/bilbao_seeds.py</code></a>: Fool's Gold rush,
    Anvil/Feodum slog, Raider money, Hermit/Madman engine, Shaman peddler,
    Sheepdog/Anvil money. The board-derived island roster had no library
    reuse and only two weak Wandering Minstrel engine seeds.</li>
@@ -280,7 +280,7 @@ validation table below.</p>
 <p>Three islands (Anvil/Feodum slog, Fool's Gold rush, Sheepdog/Anvil money),
 population 20, 12 generations, 16 games per evaluation, panel of the three
 seeds plus Big Money, re-measured after the review fixes. The Anvil/Feodum island's champion is committed as
-<a href="https://github.com/jss367/py-overlord/blob/fac58f0aa2942624a5d8ab55442aef86fd2c3304/generated_strategies/bilbao_anvil_feodum_slog_champion.py"><code>generated_strategies/bilbao_anvil_feodum_slog_champion.py</code></a>.</p>
+<a href="https://github.com/jss367/py-overlord/blob/c7d7fda1461a47b1064f282ffef7c32790e7945d/generated_strategies/bilbao_anvil_feodum_slog_champion.py"><code>generated_strategies/bilbao_anvil_feodum_slog_champion.py</code></a>.</p>
 <div aria-label="Champion tournament" class="table-wrap" role="region" tabindex="0"><table>
 <thead><tr><th scope="col">Strategy</th><th scope="col" style="text-align: right;">vs Best Found</th><th scope="col" style="text-align: right;">Average win rate</th></tr></thead>
 <tbody>
@@ -302,7 +302,7 @@ seeds plus Big Money, re-measured after the review fixes. The Anvil/Feodum islan
 <li><strong>Reproduce</strong> with <code>PYTHONPATH=. python scripts/search_bilbao.py --games 400
   --strategies "Bilbao Best Found" "Bilbao Anvil Feodum Slog" "Bilbao Fools Gold Rush" BigMoney</code>.
   The five hand-search sweeps are committed as JSON under
-  <a href="https://github.com/jss367/py-overlord/blob/fac58f0aa2942624a5d8ab55442aef86fd2c3304/scripts/bilbao_sweeps/README.md"><code>scripts/bilbao_sweeps/</code></a> with the exact
+  <a href="https://github.com/jss367/py-overlord/blob/c7d7fda1461a47b1064f282ffef7c32790e7945d/scripts/bilbao_sweeps/README.md"><code>scripts/bilbao_sweeps/</code></a> with the exact
   <code>scripts/bilbao_variants.py</code> command for each; the GA islands ran
   <code>scripts/island_evolve.py --board boards/bilbao.txt --population 20 --generations 12
   --games-per-eval 16 --workers 1 --only "&lt;seed&gt;" --seeds "&lt;seed&gt;" --panel "Bilbao Anvil Feodum Slog"

@@ -56,13 +56,13 @@ footer { color:var(--muted); padding-top:28px; font-size:.85rem; }
 <nav class="contents" aria-label="On this page"><a href="#recommendation">Recommendation</a><a href="#kings-court-target-preservation">King&#x27;s Court Target Preservation</a><a href="#multi-colony-greening-gate">Multi-Colony Greening Gate</a><a href="#previous-recommendation">Previous Recommendation</a><a href="#recommended-engine-policy">Recommended Engine Policy</a><a href="#validation">Validation</a><a href="#previous-baseline-validation">Previous Baseline Validation</a></nav>
 <article>
 <section class="section">
-<p>Board: <a href="https://raw.githubusercontent.com/jss367/py-overlord/fac58f0aa2942624a5d8ab55442aef86fd2c3304/boards/oslo.txt"><code>boards/oslo.txt</code></a></p>
+<p>Board: <a href="https://raw.githubusercontent.com/jss367/py-overlord/c7d7fda1461a47b1064f282ffef7c32790e7945d/boards/oslo.txt"><code>boards/oslo.txt</code></a></p>
 <p>Every card costs $1 less for the entire game. Colony and Platinum are in the
 Supply.</p>
 </section>
 <section class="section"><h2 id="recommendation">Recommendation</h2>
 <p>The best strategy found is <code>Oslo Workers' Village Magnate Multi Colony Engine</code>,
-defined in <a href="https://github.com/jss367/py-overlord/blob/fac58f0aa2942624a5d8ab55442aef86fd2c3304/generated_strategies/oslo_workers_village_magnate_engine.py"><code>generated_strategies/oslo_workers_village_magnate_engine.py</code></a>. It
+defined in <a href="https://github.com/jss367/py-overlord/blob/c7d7fda1461a47b1064f282ffef7c32790e7945d/generated_strategies/oslo_workers_village_magnate_engine.py"><code>generated_strategies/oslo_workers_village_magnate_engine.py</code></a>. It
 adds two policies to the refined engine below: it preserves a payload for
 King's Court, and it does not buy its first Colony until a single turn can
 afford four Colonies at once, then greens normally.</p>
@@ -107,12 +107,12 @@ configurations were statistically indistinguishable head-to-head, and the
 four-Colony turn-20 gate was chosen for its balance of win rate and score
 margin. Delaying the Province fallback to match did not help.</p>
 <p>Validation: a fresh 3,000-game confirmation against the refined engine
-(<a href="https://github.com/jss367/py-overlord/blob/fac58f0aa2942624a5d8ab55442aef86fd2c3304/docs/oslo_multi_colony_vs_refined_engine.html">HTML report</a>) won 1,786 games
+(<a href="https://github.com/jss367/py-overlord/blob/c7d7fda1461a47b1064f282ffef7c32790e7945d/docs/oslo_multi_colony_vs_refined_engine.html">HTML report</a>) won 1,786 games
 (59.5%) and averaged 56.5 points versus 54.5.</p>
 </section>
 <section class="section"><h2 id="previous-recommendation">Previous Recommendation</h2>
 <p>The previous best strategy was <code>Oslo Workers' Village Magnate Refined Engine</code>,
-defined in <a href="https://github.com/jss367/py-overlord/blob/fac58f0aa2942624a5d8ab55442aef86fd2c3304/generated_strategies/oslo_workers_village_magnate_engine.py"><code>generated_strategies/oslo_workers_village_magnate_engine.py</code></a>.</p>
+defined in <a href="https://github.com/jss367/py-overlord/blob/c7d7fda1461a47b1064f282ffef7c32790e7945d/generated_strategies/oslo_workers_village_magnate_engine.py"><code>generated_strategies/oslo_workers_village_magnate_engine.py</code></a>.</p>
 <p>This strategy evolved from a Workers' Village/Magnate engine proposal. The
 search required Workers' Village, Magnate, Anvil, Bank, and King's Court to
 remain in every candidate, while it evolved copy limits, build order, scoring
@@ -156,7 +156,7 @@ Monument.</p>
 </section>
 <section class="section"><h2 id="validation">Validation</h2>
 <p>The direct comparison used two-player games with alternating first player.</p>
-<p>The committed <a href="https://github.com/jss367/py-overlord/blob/fac58f0aa2942624a5d8ab55442aef86fd2c3304/docs/oslo_refined_engine_vs_previous_best_strategy.html">HTML comparison report</a>
+<p>The committed <a href="https://github.com/jss367/py-overlord/blob/c7d7fda1461a47b1064f282ffef7c32790e7945d/docs/oslo_refined_engine_vs_previous_best_strategy.html">HTML comparison report</a>
 provides charts, decision-firing counts, and linked strategy details from a
 fresh 3,000-game confirmation against <code>Oslo Best Found</code>. The refined engine
 won 2,035 games (67.8%) and averaged 70.9 points versus 60.2.</p>
