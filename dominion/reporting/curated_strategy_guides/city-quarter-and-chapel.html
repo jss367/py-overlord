@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why City Quarter and Chapel scored poorly</title>
+<style>
+body{margin:0;background:#f8f6ef;color:#182e32;font:17px/1.6 system-ui}
+main{max-width:760px;margin:auto;padding:3rem 5%}a,strong{color:#116350}h1,h2{font-family:Georgia,serif;line-height:1.12}
+h1{font-size:clamp(2rem,6vw,3.4rem)}h2{margin-top:2em}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:.65em;text-align:right;border-bottom:1px solid #c7d3cc}th:first-child{text-align:left}thead{background:#174d45;color:white}
+aside,details{background:#e5efe8;padding:1.2em;margin-top:1.5em}summary{cursor:pointer;font-weight:bold}
+</style></head><body><main>
+<a href="index.html">Strategy catalog</a>
+<h1>Why City Quarter and Chapel scored poorly</h1>
+<p>City Quarter often arrived before it had anything to draw. Chapel cleared the starting deck, but the resulting decks bought fewer Provinces than their opponents. Neither score establishes how well an expert could use the card.</p>
+<table><caption>Score against the same plan with purchases of the card disabled</caption>
+<thead><tr><th scope="col">Card</th><th scope="col">Original study</th><th scope="col">Fresh games</th></tr></thead>
+<tbody><tr><th scope="row">City Quarter</th><td>6.3%</td><td>5.8%</td></tr>
+<tr><th scope="row">Chapel</th><td>34.4%</td><td>33.8%</td></tr></tbody></table>
+<p>Each card had 32 different kingdoms, with 6,400 original games and 640 fresh games per card. A tie counts as half a win. Free gains stayed legal.</p>
+<h2>City Quarter needs other Actions</h2>
+<p>The search treated an 8 Debt purchase as available even on a weak opening hand. On one $3/$4 opening, the player took City Quarter, paid $3 immediately and spent all $4 next turn paying Debt. The player still owed $1 on turn three. With no other Actions in that deck, City Quarter could draw nothing.</p>
+<p>In 582 of 640 fresh games the first purchase of City Quarter came by turn two. In 475 games the buyer owned no other Action at purchase. Across 12,508 plays, 6,132 left the hand no larger.</p>
+<p>Requiring two other Action cards in the deck before buying City Quarter raised the score to <strong>38.8%</strong>. That includes 14 kingdoms where the modified plan never bought it. Across all 640 games it bought City Quarter only 335 times. Much of the improvement came from avoiding a bad purchase.</p>
+<aside><strong>A board where timing mattered</strong>
+<p>On the Bridge and Flag Bearer board, the engine bought City Quarter in every game with either rule. Against the same engine barred from buying City Quarter, the original scored 36% and the delayed version scored 71% on identical shuffles.</p>
+<p>The opponent still waited for two City Quarters or turn 14 before prioritizing Province. Letting that opponent prioritize Province whenever affordable cut the delayed plan’s score to <strong>59%</strong> on the same shuffles. Against the independently selected plan buying up to two Flag Bearers after Gold, delayed City Quarter scored only <strong>23.5%</strong>. Each comparison used 200 games. Prefer the Flag Bearer plan among these choices.</p></aside>
+<h2>Chapel cleared the deck but lost the Province race</h2>
+<p>Per game, Chapel removed about 6.3 Coppers and 2.7 Estates. The player bought 0.36 fewer Provinces on average and lost by 5.16 points. Losing the Estate points explains only part of that gap. Disabling Estate trashing in the plans made the score worse, dropping it to <strong>9.4%</strong>.</p>
+<p>In 2,743 of 5,421 plays, Chapel removed nothing. A fixed play order can waste the only Action. In one replay, the player held Chapel, Smithy and three Coppers. The deck had reached its minimum Treasure value. Chapel trashed nothing and Smithy went unplayed.</p>
+<p>Another test protected Copper whenever trashing it would drop the hand below $3, $6 or $8. The score moved from 38.4% to 37.8% across 320 games per version. That small difference gives little reason to adopt the rule. A better next test would let Chapel yield to useful draw once thinning is complete.</p>
+<details><summary>How to reproduce the comparisons</summary>
+<p>Use the December 25 purchase study at revision <code>0c6ea745</code>. Run the targeted study with 32 boards per card. Keep the winning plans fixed. Use the saved kingdom lists, tournament seed and candidate scores to recover each finalist. Verify the chosen labels against the saved results.</p>
+<p>Multiply each board seed by 100,000. Add 60,000 for ten new shuffles in both seats for the baseline, the two-Action requirement and the disabled Estate trash rule. Count actual purchases, hand changes across card effects, and final scores. Add 30,000 instead for five paired shuffles testing Copper preservation. Count available coins plus printed Treasure in hand before each Copper decision. The two samples have separate baselines.</p>
+<p>Board 51000350 contains Bridge, City Quarter, Council Room, Cultist, Flag Bearer, Inventor, Monument, Patrol, Patron and Soothsayer. Use the City Quarter engine from the opening candidates. Preserve its existing copy limit when adding the two-Action requirement. Add 70,000 for the engine comparisons, including the opponent with its Province condition removed and 71,000 for Flag Bearer, using 100 paired shuffles each. This board was chosen after exploratory testing. The follow-up shuffles were fresh.</p>
+<p>The Smithy example uses board 51000610, shuffle 5100061020000, first seat, one Chapel before one Smithy before Gold, and a $7 Treasure minimum. The City Quarter opening uses board 51000030, shuffle 5100003020000, first seat, one City Quarter after Gold. These illustrative plans were tested separately from the finalists.</p>
+</details></main></body></html>

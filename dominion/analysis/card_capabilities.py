@@ -130,6 +130,9 @@ _PLAN_ROLES = {
     "Recruiter": dict(trash_for_villagers=True),
     "Silk Merchant": dict(gain_villager=True),
     "Border Village": dict(gain_cheaper_card=True),
+    "Haggler": dict(is_gainer=True, gain_cheaper_card=True),
+    "Mastermind": dict(is_multiplier=True),
+    "City Quarter": dict(draw=2.0),  # Heuristic for Action-heavy decks.
     "Ironworks": dict(is_gainer=True, gain_limit=4),
     "Workshop": dict(gain_limit=4),
     "Anvil": dict(gain_limit=4),

@@ -11,6 +11,7 @@ import random
 import runpy
 import traceback
 
+from dominion.analysis.card_knowledge import KNOWLEDGE_VERSION
 from dominion.cards.allies._split_base import AlliesSplitCard
 from dominion.cards.base_card import CardType
 from dominion.cards.editions import SECOND_EDITION_REMOVED_CARDS
@@ -20,7 +21,7 @@ from dominion.reporting.optimal_coverage import kingdom_cards
 from dominion.search import run
 
 
-def pool():
+def pool(*, include_debt=False):
     # Ten standalone piles, normal starts, no required setup choices.
     excluded = {"Black Market", "Young Witch", "Ferryman", "Riverboat"}
     names = []
@@ -28,7 +29,7 @@ def pool():
         card = get_card(name)
         if (
             card.cost.potions
-            or card.cost.debt
+            or (card.cost.debt and not include_debt)
             or card.is_omen
             or card.is_liaison
             or card.heirloom
@@ -100,6 +101,7 @@ def main():
     root.mkdir(parents=True, exist_ok=True)
     manifest = root / "manifest.json"
     config = dict(
+        card_knowledge_version=KNOWLEDGE_VERSION,
         pool=pool(),
         seed=args.seed,
         boards=args.boards,

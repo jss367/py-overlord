@@ -51,6 +51,13 @@ class CuratedStrategyGuide:
 
 CURATED_STRATEGY_GUIDES = (
     CuratedStrategyGuide(
+        filename="city-quarter-and-chapel.html",
+        display_name="Why City Quarter and Chapel scored poorly",
+        description="When to wait on City Quarter, what Chapel trashed, and why the comparison opponent matters.",
+        kingdom_cards=("City Quarter", "Chapel", "Flag Bearer", "Monument", "Bridge", "Smithy"),
+        source_label="Two-player purchase experiments on 64 random kingdoms",
+    ),
+    CuratedStrategyGuide(
         filename="soothsayer-ronin-panic.html",
         display_name="Soothsayer and Ronin on the Riverboat and Panic board",
         description="Open River Shrine and Silver. See when to overpay at $6 or $7, when to feed Stonemason to Rice Broker and how Imperial Envoy compares.",
@@ -2610,8 +2617,12 @@ def render_search_page(strategy, board, record) -> str:
     opponent = escape(record["incumbent_name"])
     discovery = ""
     if record.get("blind"):
+        knowledge = (
+            "The search could test reusable card hypotheses, including ideas from published guides. "
+            if record.get("card_knowledge_version") else ""
+        )
         discovery = (
-            "<p>The search used the board alone and skipped the strategy library. "
+            f"<p>The search skipped the strategy library. {knowledge}"
             "The final check measures performance against a money strategy. "
             "Other decks can pose a different challenge.</p>"
             f"<p><strong>Tested plan</strong> · {escape(record['challenger'])}</p>"
@@ -2722,6 +2733,45 @@ def render_strategy_page(
     return _page_shell(f"{display_name} Strategy", body + _strategy_sections(strategy, item.references))
 
 
+def _card_knowledge_html(guides):
+    from dominion.analysis.card_knowledge import CARD_KNOWLEDGE
+    from dominion.reporting.card_knowledge_review import BACKGROUND_GUIDES
+
+    titles = {g.filename: g.display_name for g in guides}
+    if not titles:
+        return ""
+    entries = []
+    for idea in sorted(CARD_KNOWLEDGE, key=lambda item: item.card):
+        evidence = escape(idea.evidence)
+        if idea.guide and idea.guide in titles:
+            evidence += f' <a href="{escape(idea.guide)}">Read the experiment</a>'
+        entries.append(
+            f"<details><summary>{escape(idea.card)} · {escape(idea.proposal)}</summary>"
+            f"<p><strong>{escape(idea.confidence)} confidence.</strong> {evidence}</p></details>"
+        )
+    background = []
+    for reason, names in BACKGROUND_GUIDES.items():
+        links = [
+            f'<li><a href="{escape(name)}">{escape(titles[name])}</a></li>'
+            for name in names if name in titles
+        ]
+        if links:
+            background.append(f"<h3>{escape(reason)}</h3><ul>{''.join(links)}</ul>")
+    return (
+        '<style>#card-knowledge details{padding:.7rem 0;border-top:1px solid var(--border)}'
+        '#card-knowledge summary{cursor:pointer;font-weight:600}</style>'
+        '<details id="card-knowledge" class="technical-details">'
+        f'<summary>Card knowledge · {len(entries)} ideas used in strategy searches</summary>'
+        '<p>These ideas adapt published strategies to other kingdoms. The evidence describes '
+        'the original experiments. Each adaptation needs its own test.</p>'
+        '<p>When the kingdom supports an idea, the search tests it alongside existing plans. '
+        'Confidence describes the evidence and gives no scoring bonus.</p>'
+        + "".join(entries)
+        + '<details><summary>Why other guides have no separate candidate</summary>'
+        + "".join(background) + "</details></details>"
+    )
+
+
 def render_strategy_index(
     items: list[RenderedStrategy],
     *,
@@ -2733,6 +2783,7 @@ def render_strategy_index(
     archive_href: str | None = None,
 ) -> str:
     rows = []
+    curated_guides = tuple(curated_guides)
     for guide in curated_guides:
         rows.append(
             '<article class="strategy-card strategy-row">'
@@ -2788,6 +2839,7 @@ def render_strategy_index(
   <h1>Strategy Index</h1>
   <p class="hero-description">Browse registered strategies and curated board guides, their defining cards, and the boards they support.</p>
 </header>
+{_card_knowledge_html(curated_guides)}
 <label for="strategy-search" class="eyebrow">Find a strategy</label><br>
 <input class="search" id="strategy-search" type="search" placeholder="Search by name, description, card, or style">
 <div class="catalog-grid" id="strategy-grid">

@@ -38,10 +38,12 @@ Choose `--output-dir` to keep separate runs with the same board and seed.
 Read the [eight-board results and reproduction commands](reports/strategies/challenger-search-results.html)
 for the winning policies, failed challenges and limits of the comparison.
 
-### Discover a deck from the board alone
+### Discover a deck without loading registered opponents
 
 `--blind` skips the strategy library. It uses Big Money Late Points as the
-baseline and constructs deck plans from card roles. A plan can specify
+baseline and constructs deck plans from card roles and reusable hypotheses.
+Some hypotheses come from guides to the boards in the benchmark. To run
+without the card knowledge library, add `--no-card-knowledge`. A plan can specify
 opening buys, target counts, free gains, play order and when to switch to
 points. During refinement it also tries complete engines. These can balance
 draw against available Actions, play Treasures in a deliberate order, chain
@@ -440,6 +442,74 @@ Rerun with the same configuration to resume interrupted boards or add
 Unlike the guide ranking, this counts named purchase targets in the strategy
 that passed validation, including conditional choices. A Big Money fallback
 counts as zero Kingdom targets. Neither report measures actual purchase frequency.
+
+### Reusing card knowledge
+
+The [strategy index](reports/strategies/index.html#card-knowledge) lists the
+hypotheses that ordinary and blind challenger searches and the targeted
+purchase study try alongside their existing candidates. Confidence is a
+human assessment of the evidence. Match results alone determine how the
+search ranks these candidates. Classic searches skip the library.
+For a controlled comparison, repeat a `python -m dominion.search` command
+with `--no-card-knowledge`, keeping the seed and budget fixed and using
+a separate output folder.
+
+To record a finding, add a hypothesis to
+[the card knowledge library](dominion/analysis/card_knowledge.py). Include
+the evidence, confidence, an optional published guide filename and a builder
+that yields fresh strategies using exportable priority rules. Keep proposals
+small because each extra candidate shares the screening budget. Test both
+sides of its decision and the saved strategy, then regenerate the catalog.
+The library is curated. Individual match results never rewrite its rules.
+
+Guide-derived candidates check required piles and any relevant setup before
+they enter the opening screen. The reported evidence belongs to the
+original experiment. A simplified candidate has to earn its place again.
+Each guide is linked to a proposal or listed with a reason in the
+[guide review](dominion/reporting/card_knowledge_review.py). When adding
+a guide, update one of those two records. To replay the four initial
+hypotheses before the guide review, use revision `c8c417b3`.
+
+Increment `KNOWLEDGE_VERSION` when changing executable proposals. Random
+kingdom and purchase study manifests check this version before resuming.
+Use a new output folder for a changed search. To reproduce the search just
+before the library was added, use revision `fac58f0a` and the same command.
+For older runs use their original revision and manifest.
+
+### Debt and targeted purchase experiments
+
+Run each study in its own folder. Each command below schedules 32 completed
+boards per focal card. Use the same command and code revision to resume.
+
+```bash
+PYTHONPATH=. python scripts/study_card_purchases.py debt ~/dominion-debt --boards 32 --workers 2
+PYTHONPATH=. python scripts/study_card_purchases.py targeted ~/dominion-targets --boards 32 --workers 2
+```
+
+Open each output folder's `index.html` for progress and per-board evidence.
+Both studies draw nine other piles from the regular coin pool. The Debt study
+adds exactly one eligible Debt pile and runs the ordinary blind search and
+Big Money validation. It excludes Fortune (shared pile) and Mountain Shrine
+(requires a Prophecy). The sample is balanced across six cards and measures
+selection of a purchase target. Keep it separate from the coin-only rankings.
+
+The targeted study tests Peddler, King's Court, Daimyo, City Quarter, Haggler,
+Chapel, Mastermind and Highway. Each has its own random kingdoms. Candidates
+are grouped by whether they target the purchase. Plans with observed buys
+take precedence within the targeting group. Both groups screen against Big
+Money for three shuffle pairs, refine for four more, and compare up to three
+finalists per group against Big Money and the leading alternative for twelve
+pairs per opponent. The two selected plans are fixed before validation.
+
+For each board, the targeting plan plays 100 fresh paired shuffles against
+the selected alternative and 100 different pairs against itself with the
+purchase disabled. Both opponents can gain the card for free. The simulator
+counts actual purchases in the Buy phase. A score of 50% is even, with
+ties split. Aggregate rates weight each board equally. The intervals describe
+variation across boards, without multiple-comparison correction. The search
+can miss better strategies. A capped targeted game invalidates that attempt.
+Failed attempts are linked and replaced with the next reserved seed, up to
+ten attempts per board. Check for systematic exclusions before drawing conclusions.
 
 The [Optimal Strategy Coverage tracker](reports/strategies/optimal-strategy-coverage.html)
 tracks the goal of finding a board where buying each Kingdom card improves the

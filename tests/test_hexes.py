@@ -112,3 +112,42 @@ def test_skulk_hexes_all_targets_with_same_hex():
     assert state.supply["Copper"] == 9
     assert state.hex_deck == []
     assert state.hex_discard == ["Greed"]
+
+
+def test_locusts_gains_exposed_ruins_and_exhausts_the_pile():
+    state, player = make_state_with_player()
+    state.supply = {"Ruins": 2}
+    state.pile_order["Ruins"] = ["Survivors", "Ruined Village"]
+    player.deck = [get_card("Smithy") for _ in range(3)]
+
+    for remaining in (1, 0, 0):
+        resolve_hex("Locusts", state, player)
+        assert state.supply["Ruins"] == len(state.pile_order["Ruins"]) == remaining
+
+    assert [card.name for card in player.discard] == ["Ruined Village", "Survivors"]
+
+
+def test_locusts_skips_non_supply_and_potion_cost_cards():
+    state, player = make_state_with_player()
+    state.supply = {"Horse": 10, "Alchemist": 10, "Village": 10}
+    state.non_supply_pile_names.add("Horse")
+    player.deck = [get_card("Smithy")]
+
+    resolve_hex("Locusts", state, player)
+
+    assert [card.name for card in player.discard] == ["Village"]
+    assert state.supply == {"Horse": 10, "Alchemist": 10, "Village": 9}
+
+
+def test_locusts_uses_exposed_knight_cost_and_name():
+    state, player = make_state_with_player()
+    state.supply = {"Knights": 2}
+    state.pile_order["Knights"] = ["Dame Anna", "Sir Martin"]
+    player.deck = [get_card("Market"), get_card("Market")]
+
+    resolve_hex("Locusts", state, player)
+    resolve_hex("Locusts", state, player)
+
+    assert [card.name for card in player.discard] == ["Sir Martin"]
+    assert state.pile_order["Knights"] == ["Dame Anna"]
+    assert state.supply["Knights"] == 1
