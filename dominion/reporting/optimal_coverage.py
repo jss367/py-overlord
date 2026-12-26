@@ -12,6 +12,7 @@ from dominion.reporting.card_metadata import (
     REPORT_BASIC_CARDS,
     _card_expansion,
 )
+from dominion.reporting.strategy_links import card_filename
 from dominion.reporting.strategy_pages import (
     CURATED_STRATEGY_GUIDES,
     _card_chip,
@@ -466,6 +467,7 @@ def render_coverage(
     boards: list[RenderedBoard],
     available: dict[str, set[str]],
     strategy_slugs: set[str],
+    *, card_links=False,
 ) -> str:
     cards = kingdom_cards()
     by_path = {board.page_path.with_suffix("").as_posix(): board for board in boards}
@@ -521,12 +523,15 @@ def render_coverage(
         retired = name in SECOND_EDITION_REMOVED_CARDS
         if not retired:
             counts[status] += 1
+        chip = _card_chip(name)
+        if card_links:
+            chip = f'<a href="../cards/{card_filename(name)}">{chip}</a>'
         rows.append(
             (
                 list(counts).index(status),
                 f"""
 <tr data-status="{status}"{" hidden" if retired else ""} data-set="{escape(expansion)}" data-retired="{int(retired)}" data-boards="{len(options)}">
-<td>{_card_chip(name)}<small>{escape(expansion)}{" · First edition only" if retired else ""}</small></td>
+<td>{chip}<small>{escape(expansion)}{" · First edition only" if retired else ""}</small></td>
 <td><span class="badge">{status}</span></td>
 <td>{"".join(evidence) or "No purchase study logged"}</td><td>{choices}</td></tr>""",
             )

@@ -393,8 +393,8 @@ Keep baseline opponents and distinct board specialists unless their own
 evaluation supports retirement.
 
 GitHub Pages publishes the committed catalog after pushes to `main`.
-Only the catalog home page and HTML under `reports/boards` and
-`reports/strategies` are staged. Links to supporting files point to the
+The site includes the home page, HTML under `reports/boards`,
+`reports/strategies` and `reports/cards`, and the card stylesheet. Links to supporting files point to the
 same revision on GitHub. Preview the published layout locally with
 `python scripts/build_pages.py /tmp/py-overlord-site` using an empty directory.
 
@@ -406,7 +406,7 @@ PYTHONPATH=. python scripts/render_catalog.py
 
 Open the [reports home page](reports/index.html) directly in your browser; no
 server or internet connection is needed. It links to the
-[board library](reports/boards/index.html), the
+[card directory](reports/cards/index.html), the [board library](reports/boards/index.html), the
 [strategy catalog](reports/strategies/index.html), the leaderboard, and the
 optimal strategy coverage tracker. Board pages show a responsive grid of
 cards with printed coin, debt, and potion costs, card types, landscape setup,
@@ -478,6 +478,25 @@ kingdom and purchase study manifests check this version before resuming.
 Use a new output folder for a changed search. To reproduce the search just
 before the library was added, use revision `fac58f0a` and the same command.
 For older runs use their original revision and manifest.
+
+### Public card results
+
+The [Cards section](reports/cards/index.html) includes one page per Kingdom
+card. Catalog builds read the reviewed aggregate snapshot in
+`scripts/data/card_results.json`. They never open a private notebook.
+To update the snapshot on the machine that collects results, run
+
+```bash
+PYTHONPATH=. python scripts/export_card_results.py
+PYTHONPATH=. python scripts/render_catalog.py
+python scripts/check_catalog.py
+```
+
+Review the snapshot and generated changes before opening a pull request.
+The exporter omits manual boards, individual games, file locations, seeds
+and plan descriptions. It preserves the snapshot date when results are
+unchanged and refuses to replace a larger sample. A weekly refresh proposes
+updates for review. Merging the changes publishes the new totals.
 
 ### Local card notebook
 

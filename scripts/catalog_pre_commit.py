@@ -8,7 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 
-CATALOG_DIRS = ("reports/boards", "reports/strategies")
+CATALOG_DIRS = ("reports/boards", "reports/strategies", "reports/cards")
 
 
 def git(root: Path, *args: str) -> bytes:
@@ -17,13 +17,13 @@ def git(root: Path, *args: str) -> bytes:
 
 def relevant(path: str) -> bool:
     return path.startswith(("dominion/", "boards/", "generated_strategies/", "reports/")) or path in {
-        "compare_all_strategies.py", "requirements.txt", "pyproject.toml",
+        "scripts/data/card_results.json", "compare_all_strategies.py", "requirements.txt", "pyproject.toml",
         "scripts/render_catalog.py", "scripts/catalog_pre_commit.py",
     }
 
 
 def catalog_files(root: Path) -> dict[str, bytes]:
-    paths = [root / "reports/index.html"]
+    paths = [root / "reports/index.html", root / "reports/cards/cards.css"]
     for directory in CATALOG_DIRS:
         paths.extend((root / directory).rglob("*.html"))
     if any(path.is_symlink() for path in paths):

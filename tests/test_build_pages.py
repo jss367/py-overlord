@@ -29,6 +29,10 @@ def test_pages_publish_only_committed_catalog_and_link_evidence(tmp_path, monkey
     )
     write("reports/strategies/demo.html", '<h1 id="buy">Buy</h1>')
     write("reports/private.html", "local report")
+    write("reports/cards/cards.css", "body {}")
+    write("reports/cards/index.html", '<link href="cards.css"><a href="witch.html">Witch</a>')
+    write("reports/cards/witch.html", "Witch")
+    write("reports/cards/private.json", "excluded")
     write("boards/my board.txt", "Village")
     write("README.md", "# Notes")
     git("add", ".")
@@ -45,9 +49,12 @@ def test_pages_publish_only_committed_catalog_and_link_evidence(tmp_path, monkey
     write("reports/boards/untracked.html", "local")
     write("reports/index.html", "uncommitted")
     site = tmp_path / "public"
-    assert build_pages.build(site) == 3
+    assert build_pages.build(site) == 6
     assert {f.relative_to(site).as_posix() for f in site.rglob("*") if f.is_file()} == {
         ".nojekyll",
+        "cards/cards.css",
+        "cards/index.html",
+        "cards/witch.html",
         "index.html",
         "boards/sample.html",
         "strategies/demo.html",

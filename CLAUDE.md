@@ -43,7 +43,7 @@ commands for earlier results when changing the search space.
 `reports/strategies/index.html`, `reports/boards/index.html`, and one page per
 strategy and board. It runs in a couple of seconds.
 
-The generated pages under `reports/strategies/` and `reports/boards/`, plus
+The generated pages under `reports/strategies/`, `reports/boards/` and `reports/cards/`, plus
 `reports/index.html`, are committed. Regenerate them whenever a strategy or board
 changes. These catalog directories are renderer-owned; regeneration removes
 obsolete HTML pages. Put custom reports elsewhere under `reports/`.

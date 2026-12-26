@@ -156,6 +156,7 @@ def render_catalog_home(
     strategy_count: int,
     board_count: int,
     guide_count: int,
+    card_count: int = 0,
     strategy_index_href: str = "strategies/index.html",
     board_index_href: str = "boards/index.html",
     leaderboard_href: str = "strategies/leaderboard.html",
@@ -199,6 +200,12 @@ def render_catalog_home(
             "Purchase evidence by card",
         ),
     ]
+    card_nav = ""
+    if card_count:
+        card_nav = '<a href="cards/index.html">Cards</a>'
+        sections.insert(1, ("cards/index.html", "Cards",
+                           "Browse costs, types, strategy guides and experimental results by Kingdom card.",
+                           f"{card_count} Kingdom cards"))
     cards = "".join(
         '<article class="strategy-card">'
         f'<h2><a href="{escape(href)}">{escape(title)}</a></h2>'
@@ -216,6 +223,7 @@ def render_catalog_home(
   <div class="hero-links">
     <strong>Jump to</strong>
     <a href="{escape(strategy_index_href)}">Strategies</a>
+    {card_nav}
     <a href="{escape(board_index_href)}">Boards</a>
     <a href="{escape(leaderboard_href)}">Leaderboard</a>
   </div>
@@ -247,6 +255,13 @@ def render_catalog_pages(
     boards = collect_rendered_boards(boards_root, paths=board_paths)
     strategies, boards = _link_catalog(strategies, boards)
     written: list[Path] = []
+    full = board_paths is None and strategy_names is None
+    card_count = 0
+    if full:
+        from dominion.reporting.optimal_coverage import kingdom_cards
+        from dominion.reporting.card_pages import render_cards
+        card_count = len(kingdom_cards())
+        written.extend(render_cards(output_dir / "cards", boards))
 
     strategy_dir = output_dir / "strategies"
     board_dir = output_dir / "boards"
@@ -260,6 +275,7 @@ def render_catalog_pages(
             strategies,
             curated_guides=CURATED_STRATEGY_GUIDES,
             coverage_href="optimal-strategy-coverage.html",
+            cards_href="../cards/index.html" if full else None,
             board_index_href="../boards/index.html",
             leaderboard_href="leaderboard.html",
             home_href="../index.html",
@@ -284,11 +300,11 @@ def render_catalog_pages(
     coverage = strategy_dir / "optimal-strategy-coverage.html"
     available = {board.page_path.with_suffix("").as_posix(): _available_board_cards(board) for board in boards}
     coverage.write_text(render_coverage(
-        boards, available, {item.slug for item in strategies},
+        boards, available, {item.slug for item in strategies}, card_links=full,
     ), encoding="utf-8")
     written.append(coverage)
     ranking = strategy_dir / "card-rankings.html"
-    ranking.write_text(catalog_report(available), encoding="utf-8")
+    ranking.write_text(catalog_report(available, card_links=full), encoding="utf-8")
     written.append(ranking)
 
     leaderboard = strategy_dir / "leaderboard.html"
@@ -329,6 +345,7 @@ def render_catalog_pages(
             strategy_count=len(strategies),
             board_count=len(boards),
             guide_count=len(CURATED_STRATEGY_GUIDES),
+            card_count=card_count,
         ),
         encoding="utf-8",
     )
@@ -337,7 +354,7 @@ def render_catalog_pages(
     # These directories are the published catalog. Remove pages for deleted or
     # renamed strategies, boards, and guides so clean and in-place builds agree.
     expected = set(written)
-    for directory in (strategy_dir, board_dir):
+    for directory in [strategy_dir, board_dir] + ([output_dir / "cards"] if full else []):
         for path in directory.rglob("*.html"):
             if path not in expected:
                 path.unlink()
