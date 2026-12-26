@@ -6,7 +6,7 @@ from itertools import islice
 import random
 
 from dominion.analysis.card_capabilities import kingdom_capabilities
-from dominion.analysis.deck_plans import DeckPlan, compile_plan, deck_plans
+from dominion.analysis.deck_plans import DeckPlan, compile_plan, deck_plans, interaction_plans
 from dominion.analysis.draw_plans import draw_plans
 from dominion.analysis.engine_archetypes import build_engine_seeds
 from dominion.analysis.engine_plans import compile_engine, engine_plans
@@ -227,7 +227,7 @@ def opening_candidates(
     yield from parameter_variants(Candidate("seed", incumbent.name, incumbent), rng, 16)
     if not classic:
         yield from _butcher_plans(board, cards)
-        for plan in deck_plans(board):
+        for plan in (*deck_plans(board), *interaction_plans(board)):
             yield plan_candidate(board, plan)
 
 

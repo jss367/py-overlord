@@ -417,6 +417,41 @@ Unlike the guide ranking, this counts named purchase targets in the strategy
 that passed validation, including conditional choices. A Big Money fallback
 counts as zero Kingdom targets. Neither report measures actual purchase frequency.
 
+### Debt and targeted purchase experiments
+
+Run each study in its own folder. Each command below schedules 32 completed
+boards per focal card. Use the same command and code revision to resume.
+
+```bash
+PYTHONPATH=. python scripts/study_card_purchases.py debt ~/dominion-debt --boards 32 --workers 2
+PYTHONPATH=. python scripts/study_card_purchases.py targeted ~/dominion-targets --boards 32 --workers 2
+```
+
+Open each output folder's `index.html` for progress and per-board evidence.
+Both studies draw nine other piles from the regular coin pool. The Debt study
+adds exactly one eligible Debt pile and runs the ordinary blind search and
+Big Money validation. It excludes Fortune (shared pile) and Mountain Shrine
+(requires a Prophecy). The sample is balanced across six cards and measures
+selection of a purchase target. Keep it separate from the coin-only rankings.
+
+The targeted study tests Peddler, King's Court, Daimyo, City Quarter, Haggler,
+Chapel, Mastermind and Highway. Each has its own random kingdoms. Candidates
+are grouped by whether they target the purchase. Plans with observed buys
+take precedence within the targeting group. Both groups screen against Big
+Money for three shuffle pairs, refine for four more, and compare up to three
+finalists per group against Big Money and the leading alternative for twelve
+pairs per opponent. The two selected plans are fixed before validation.
+
+For each board, the targeting plan plays 100 fresh paired shuffles against
+the selected alternative and 100 different pairs against itself with the
+purchase disabled. Both opponents can gain the card for free. The simulator
+counts actual purchases in the Buy phase. A score of 50% is even, with
+ties split. Aggregate rates weight each board equally. The intervals describe
+variation across boards, without multiple-comparison correction. The search
+can miss better strategies. A capped targeted game invalidates that attempt.
+Failed attempts are linked and replaced with the next reserved seed, up to
+ten attempts per board. Check for systematic exclusions before drawing conclusions.
+
 The [Optimal Strategy Coverage tracker](reports/strategies/optimal-strategy-coverage.html)
 tracks the goal of finding a board where buying each Kingdom card improves the
 best known plan. The catalog rebuilds the card list and board matches automatically.
