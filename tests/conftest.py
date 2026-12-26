@@ -17,3 +17,4 @@ def seed_rng(request):
 def isolate_simulations(monkeypatch):
     """Unit tests never append to the operator's experiment archive."""
     monkeypatch.setenv("PY_OVERLORD_RECORD", "0")
+    monkeypatch.setenv("PY_OVERLORD_NOTEBOOK", "off")

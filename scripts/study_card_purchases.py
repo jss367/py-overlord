@@ -12,6 +12,7 @@ from statistics import fmean
 import traceback
 
 from dominion.ai.genetic_ai import GeneticAI
+from dominion.analysis.card_evidence import collect
 from dominion.analysis.card_knowledge import KNOWLEDGE_VERSION
 from dominion.analysis.challengers import (
     Candidate,
@@ -100,6 +101,7 @@ def tournament(battle, target, seed, pairs=100):
             history.append(
                 dict(
                     plan=c.label,
+                    idea=c.idea,
                     stage=offset,
                     target=uses,
                     score=score,
@@ -135,9 +137,12 @@ def tournament(battle, target, seed, pairs=100):
     )
     return dict(
         cards=board.kingdom_cards,
+        card_knowledge_version=KNOWLEDGE_VERSION,
         target=target,
         seed=seed,
         with_card=with_card.label,
+        winner_idea=with_card.idea,
+        without_idea=without.idea,
         without=without.label,
         direct=verdict(direct),
         omission=verdict(omission),
@@ -151,12 +156,13 @@ def tournament(battle, target, seed, pairs=100):
 def simulate(folder, mode, target, cards, seed):
     folder.mkdir(exist_ok=True)
     if mode == "debt":
-        return search(folder, cards, seed)
+        return search(folder, cards, seed, sample="Debt")
     with StrategyBattle(
         board_config=BoardConfig(cards), record=False, log_frequency=0
     ) as battle:
         result = tournament(battle, target, seed)
     write_json(folder / "summary.json", result)
+    collect(folder / "summary.json", BoardConfig(cards), result)
     return result
 
 

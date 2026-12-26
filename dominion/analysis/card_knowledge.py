@@ -572,5 +572,6 @@ def knowledge_candidates(board):
     for idea in CARD_KNOWLEDGE:
         if idea.card in board.kingdom_cards:
             for player in idea.build(board):
+                player.knowledge_proposal = idea.proposal
                 player.description = f"{idea.proposal} {player.description}"
                 yield idea.card, player

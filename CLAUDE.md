@@ -70,3 +70,8 @@ and strategy coverage. CI runs the same check and rejects stale catalogs.
 pytest -q
 python -m ruff check .
 ```
+
+## Record reusable card findings
+
+Follow the [card evidence workflow](AGENTS.md#carry-card-findings-into-future-searches)
+for strategy investigations, including negative results and setup restrictions.

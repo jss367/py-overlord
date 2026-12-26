@@ -5,6 +5,7 @@ Run with python -m dominion.search --board boards/suzhou.txt --workers 8
 
 import argparse
 from copy import deepcopy
+from dataclasses import asdict
 from itertools import combinations
 import json
 from pathlib import Path
@@ -14,6 +15,7 @@ from statistics import fmean
 from dominion.analysis.adaptive_refinement import refine_finalists
 from dominion.analysis.blind_playoff import refinement_parents, select_with_rivals
 from dominion.analysis.challenge_matches import compare_control, play_matches, verdict
+from dominion.analysis.card_evidence import collect
 from dominion.analysis.card_knowledge import KNOWLEDGE_VERSION
 from dominion.analysis.challengers import (
     Candidate,
@@ -178,7 +180,10 @@ class Search:
                 stage=name,
                 first_seed=first_seed,
                 matches=[
-                    dict(left=a.label, right=b.label, **score.summary())
+                    dict(
+                        left=a.label, right=b.label,
+                        left_idea=a.idea, right_idea=b.idea, **score.summary()
+                    )
                     for (a, b), score in zip(matches, scores, strict=True)
                 ],
             )
@@ -331,6 +336,7 @@ def run(
     near_ties=True,
     fixed_refinement=False,
     search_games=None,
+    sample="Manual",
 ):
     """Write a runnable challenger, full selection record and promotion decision."""
     if not 1 <= validation_pairs <= 1_000_000:
@@ -378,6 +384,8 @@ def run(
         )
         record = dict(
             board=str(board_path),
+            setup=asdict(board),
+            sample=sample if blind else "Manual",
             blind=blind,
             classic=classic,
             money_shortlist=money_shortlist,
@@ -397,6 +405,7 @@ def run(
             incumbent=reference.label,
             incumbent_name=reference.player.name,
             challenger=winner.label,
+            winner_idea=winner.idea,
             family=winner.family,
             stages=search.history,
             search_games=sum(
@@ -446,6 +455,9 @@ def run(
             clean_for_publication=False,
             description=selected.description,
         )
+        record["targets"] = sorted(
+            {r.card_name for r in selected.gain_priority}.intersection(board.kingdom_cards)
+        )
         (output / "result.json").write_text(json.dumps(record, indent=2) + "\n")
         (output / "index.html").write_text(
             render_search_page(selected, board, record), encoding="utf-8"
@@ -456,6 +468,7 @@ def run(
             f"against {reference.player.name}. Recommended: {selected.name}",
             flush=True,
         )
+        collect(output / "index.html", board, record)
         return record
 
 

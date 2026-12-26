@@ -44,3 +44,24 @@ See [documentation formats and migration status](README.md#documentation-formats
 for the converted guides and retained developer documentation. Generated strategy
 detail pages do not automatically include or replace separately written research
 narratives.
+
+## Carry card findings into future searches
+
+Before investigating a card, check its entry in the local card notebook
+(`PYTHONPATH=. python scripts/card_notebook.py` prints the path), its linked
+guides and the hypotheses in `dominion/analysis/card_knowledge.py`.
+
+For each investigation, record what transferred, what failed and which
+kingdom features or opponents mattered. Publish the evidence in the HTML
+guide. Add or revise a tested, exportable candidate for each reusable idea.
+If no new candidate is warranted, record the reason in
+`dominion/reporting/card_knowledge_review.py`. Include the relevant cards in
+the guide metadata. Check that the notebook links the evidence.
+
+Keep alternatives in the search. Separate original guide judgments from
+automatic screen scores. Review conflicting or weakened evidence before
+changing the guide, scoring rules or candidate. Increment KNOWLEDGE_VERSION
+for executable changes, retain the original reproduction command and
+revision, and rerun the notebook and catalog checks. Use a temporary
+PY_OVERLORD_NOTEBOOK directory for synthetic or diagnostic experiments.
+Keep local run data out of Git.

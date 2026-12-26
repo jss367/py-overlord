@@ -471,6 +471,41 @@ Use a new output folder for a changed search. To reproduce the search just
 before the library was added, use revision `fac58f0a` and the same command.
 For older runs use their original revision and manifest.
 
+### Local card notebook
+
+Regular challenger searches, random kingdoms, Debt batches and targeted
+experiments update a private SQLite archive and searchable HTML notebook
+automatically after each completed search. Open
+`~/.local/share/py-overlord/card-notebook/index.html` and refresh to see
+new results. Use the following command to rebuild it or supply directories
+containing completed searches or batch manifests to import them.
+
+```bash
+PYTHONPATH=. python scripts/card_notebook.py
+PYTHONPATH=. python scripts/card_notebook.py ~/dominion-random ~/dominion-debt ~/dominion-targets
+```
+
+The notebook links local results and copies the published guide sources
+for offline reading. Keep the original output folders for detailed match
+links. Set `PY_OVERLORD_NOTEBOOK` to another directory for a separate
+archive or to `off` to disable automatic updates. This is independent of
+full game recording. Repeating a board, seed, study type, reference and
+library version replaces the prior observation. Earlier batches without
+hypothesis identifiers provide purchase context only.
+
+Live confidence asks how a plan performs against Big Money. It uses the
+opening screen, including losers. Within each version and random sample
+type, average variants within a run, runs within a kingdom, and kingdoms
+equally. A capped comparison disqualifies that screen for the idea.
+Manual searches, targeted matches and finalist comparisons remain visible
+but do not update confidence. Before ten kingdoms the result is preliminary.
+After that a two-sided 95% Hoeffding bound above or below 50% marks the idea
+supported or weakened. Overlapping ranges are inconclusive. This assumes
+independent sampled kingdoms and gives no simultaneous guarantee across
+ideas or repeated checks. Guide confidence and search selection stay
+independent of this measure. See [agent instructions](AGENTS.md#carry-card-findings-into-future-searches)
+for how to record new lessons.
+
 ### Debt and targeted purchase experiments
 
 Run each study in its own folder. Each command below schedules 32 completed
