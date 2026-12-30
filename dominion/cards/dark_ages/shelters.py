@@ -17,7 +17,7 @@ class Necropolis(Card):
 
 
 class Hovel(Card):
-    """Hovel shelter: when you buy a Victory card, you may trash this."""
+    """Hovel shelter: when you gain a Victory card, you may trash this from hand."""
 
     def __init__(self):
         super().__init__(

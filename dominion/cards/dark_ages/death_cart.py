@@ -4,8 +4,7 @@ from ..base_card import Card, CardCost, CardStats, CardType
 
 
 class DeathCart(Card):
-    """You may trash an Action card from your hand. If you do (or if you
-    trashed Death Cart instead), +$5.
+    """You may trash this or an Action card from your hand, for +$5.
 
     When you gain Death Cart, gain 2 Ruins.
     """
@@ -32,17 +31,16 @@ class DeathCart(Card):
         player = game_state.current_player
 
         actions_in_hand = [c for c in player.hand if game_state.is_action(c)]
-        choice = player.ai.should_trash_action_for_death_cart(
-            game_state, player, actions_in_hand
+        # The hook may return this Death Cart, an Action in hand, or None to
+        # keep both and take no coins.
+        choice = player.ai.choose_card_to_trash_for_death_cart(
+            game_state, player, self, actions_in_hand
         )
-        if choice and choice in player.hand:
-            player.hand.remove(choice)
-            game_state.trash_card(player, choice)
-            player.coins += 5
-            return
-
-        # No Action trashed; player may trash Death Cart itself for +$5.
-        if self in player.in_play:
+        if choice is self and self in player.in_play:
             player.in_play.remove(self)
-            game_state.trash_card(player, self)
-            player.coins += 5
+        elif choice is not self and choice in actions_in_hand:
+            player.hand.remove(choice)
+        else:
+            return
+        game_state.trash_card(player, choice)
+        player.coins += 5

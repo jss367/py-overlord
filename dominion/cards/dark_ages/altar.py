@@ -23,9 +23,10 @@ class Altar(Card):
             choice = player.ai.choose_card_to_trash_for_altar(
                 game_state, player, list(player.hand)
             )
-            if choice and choice in player.hand:
-                player.hand.remove(choice)
-                game_state.trash_card(player, choice)
+            if choice not in player.hand:
+                choice = min(player.hand, key=lambda c: (c.cost.coins, c.name))
+            player.hand.remove(choice)
+            game_state.trash_card(player, choice)
 
         # Gain a card costing up to $5
         candidates: list[Card] = []

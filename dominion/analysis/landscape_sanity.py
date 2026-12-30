@@ -118,6 +118,7 @@ def without_landscape_piece(board: BoardConfig, piece: LandscapePiece) -> BoardC
         traits=dict(board.traits),
         prophecy=board.prophecy,
         riverboat=board.riverboat,
+        shelters=board.shelters,
         card_cost_reduction=board.card_cost_reduction,
     )
 

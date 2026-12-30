@@ -326,6 +326,88 @@ class GeneticAI(AI):
                 return target
         return super().choose_attack_to_gain_from_squire(state, player, choices)
 
+    # Dark Ages decisions, with the shared tactics as fallback.
+    def choose_card_to_trash_for_forager(self, state, player, choices):
+        hook = getattr(self.strategy, "choose_card_to_trash_for_forager", None)
+        if hook is not None:
+            return hook(state, player, choices)
+        return super().choose_card_to_trash_for_forager(state, player, choices)
+
+    def choose_storeroom_first_discards(self, state, player, hand):
+        hook = getattr(self.strategy, "choose_storeroom_first_discards", None)
+        if hook is not None:
+            return hook(state, player, hand)
+        return super().choose_storeroom_first_discards(state, player, hand)
+
+    def choose_storeroom_second_discards(self, state, player, hand):
+        hook = getattr(self.strategy, "choose_storeroom_second_discards", None)
+        if hook is not None:
+            return hook(state, player, hand)
+        return super().choose_storeroom_second_discards(state, player, hand)
+
+    def choose_card_to_trash_for_death_cart(self, state, player, cart, actions):
+        hook = getattr(self.strategy, "choose_card_to_trash_for_death_cart", None)
+        if hook is not None:
+            return hook(state, player, cart, actions)
+        return super().choose_card_to_trash_for_death_cart(state, player, cart, actions)
+
+    def choose_graverobber_mode(self, state, player, options):
+        hook = getattr(self.strategy, "choose_graverobber_mode", None)
+        if hook is not None:
+            return hook(state, player, options)
+        return super().choose_graverobber_mode(state, player, options)
+
+    def choose_card_to_trash_for_graverobber(self, state, player, choices):
+        hook = getattr(self.strategy, "choose_card_to_trash_for_graverobber", None)
+        if hook is not None:
+            return hook(state, player, choices)
+        return super().choose_card_to_trash_for_graverobber(state, player, choices)
+
+    def choose_card_to_gain_with_graverobber(self, state, player, choices, mode):
+        hook = getattr(self.strategy, "choose_card_to_gain_with_graverobber", None)
+        if hook is not None:
+            return hook(state, player, choices, mode)
+        return super().choose_card_to_gain_with_graverobber(state, player, choices, mode)
+
+    def choose_card_to_discard_for_pillage(self, state, player, target, hand):
+        hook = getattr(self.strategy, "choose_card_to_discard_for_pillage", None)
+        if hook is not None:
+            return hook(state, player, target, hand)
+        return super().choose_card_to_discard_for_pillage(state, player, target, hand)
+
+    def choose_card_to_trash_for_altar(self, state, player, choices):
+        hook = getattr(self.strategy, "choose_card_to_trash_for_altar", None)
+        if hook is not None:
+            return hook(state, player, choices)
+        return super().choose_card_to_trash_for_altar(state, player, choices)
+
+    def choose_card_to_gain_with_altar(self, state, player, choices):
+        hook = getattr(self.strategy, "choose_card_to_gain_with_altar", None)
+        if hook is not None:
+            return hook(state, player, choices)
+        return super().choose_card_to_gain_with_altar(state, player, choices)
+
+    def should_discard_survivors_reveal(self, state, player, revealed):
+        hook = getattr(self.strategy, "should_discard_survivors_reveal", None)
+        if hook is not None:
+            return hook(state, player, revealed)
+        return super().should_discard_survivors_reveal(state, player, revealed)
+
+    def choose_hunting_grounds_reward(self, state, player):
+        hook = getattr(self.strategy, "choose_hunting_grounds_reward", None)
+        if hook is not None:
+            return hook(state, player)
+        return super().choose_hunting_grounds_reward(state, player)
+
+    def choose_count_first_mode(self, state, player, options):
+        """None leaves the choice to Count's own default."""
+        hook = getattr(self.strategy, "choose_count_first_mode", None)
+        return hook(state, player, options) if hook is not None else None
+
+    def choose_count_second_mode(self, state, player, options):
+        hook = getattr(self.strategy, "choose_count_second_mode", None)
+        return hook(state, player, options) if hook is not None else None
+
     def choose_mine_treasure(self, state, player, choices):
         hook = getattr(self.strategy, "choose_mine_treasure", None)
         if hook is not None:
