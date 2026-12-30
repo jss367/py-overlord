@@ -116,6 +116,12 @@ class GainEvent:
                     if can_move and answer in ('hand', 'deck'):
                         self.move(player.hand if answer == 'hand' else player.deck)
                 self.add(owner, 'sleigh', sleigh, source=card, priority=50, eligible=eligible, dynamic=True)
+            elif owner is player and card.name == 'Hovel' and gained.is_victory:
+                def hovel(c=card):
+                    if player.ai.should_trash_hovel_on_victory(state, player):
+                        player.hand.remove(c)
+                        state.trash_card(player, c)
+                self.add(owner, 'hovel', hovel, source=card, priority=55, eligible=eligible, dynamic=True)
             elif owner is player and card.name == 'Sheepdog':
                 self.add(owner, 'sheepdog', lambda c=card: c.react_to_own_gain(state, player, gained),
                          source=card, priority=51, eligible=eligible, dynamic=True)

@@ -3029,8 +3029,6 @@ class GameState:
 
             self._handle_on_buy_in_play_effects(player, card, gained_card)
             self._apply_embargo_tokens(player, pile_name)
-            if card.is_victory:
-                self._handle_hovel_reaction(player)
             self._apply_tax_tokens(player, pile_name)
 
             for landmark in self.landmarks:
@@ -5003,18 +5001,6 @@ class GameState:
         self._handle_pious_trash(player, card)
 
         self._handle_market_square_reaction(player, card)
-
-    def _handle_hovel_reaction(self, player: PlayerState) -> None:
-        """Offer Hovels in hand the chance to trash themselves on Victory buys."""
-        while True:
-            hovels = [card for card in player.hand if card.name == "Hovel"]
-            if not hovels:
-                return
-            if not player.ai.should_trash_hovel_on_victory(self, player):
-                return
-            hovel = hovels[0]
-            player.hand.remove(hovel)
-            self.trash_card(player, hovel)
 
     def _handle_pious_trash(self, trasher: PlayerState, trashed_card: Card) -> None:
         if getattr(self, "_pious_processing", False):

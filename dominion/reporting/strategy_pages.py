@@ -623,6 +623,17 @@ CURATED_STRATEGY_GUIDES = (
         source_label="Seat-balanced strategy comparisons",
     ),
     CuratedStrategyGuide(
+        filename="poor-house-shelters-strategy-guide.html",
+        display_name="Poor House, Squire and Shelters Strategy Guide",
+        description=(
+            "How to play the Poor House and Squire engine, with comparisons "
+            "against Pillage money, Graverobber and Hunting Grounds decks."
+        ),
+        kingdom_cards=("Poor House", "Squire", "Forager", "Storeroom", "Death Cart",
+                       "Count", "Graverobber", "Pillage", "Altar", "Hunting Grounds"),
+        source_label="Seat-balanced strategy comparisons",
+    ),
+    CuratedStrategyGuide(
         filename="first-game-strategy-guide.html",
         display_name="First Game Strategy Search Guide",
         description=(

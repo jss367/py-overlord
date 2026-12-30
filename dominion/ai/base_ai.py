@@ -2524,7 +2524,7 @@ class AI(ABC):
     def should_trash_hovel_on_victory(
         self, state: GameState, player: PlayerState
     ) -> bool:
-        """Hovel reaction: trash self when Victory bought. Default: always."""
+        """Hovel reaction: trash self when gaining a Victory card. Default: always."""
         return True
 
     def should_discard_survivors_reveal(
@@ -2604,6 +2604,23 @@ class AI(ABC):
     ) -> list[Card]:
         """Storeroom: pick cards to discard for +$1 each."""
         return [c for c in hand if c.name in {"Curse", "Estate", "Copper"} or c.is_ruins]
+
+    def choose_card_to_trash_for_forager(self, state, player, choices):
+        """Forager: pick the mandatory trash from hand."""
+        return self.choose_card_to_trash(state, choices)
+
+    def choose_card_to_trash_for_graverobber(self, state, player, choices):
+        """Graverobber: pick the Action to upgrade by up to $3."""
+        return self.choose_card_to_trash(state, choices)
+
+    def choose_card_to_gain_with_graverobber(self, state, player, choices, mode):
+        """Graverobber: pick the gain; ``mode`` tells the trash from the Supply."""
+        return self.choose_buy(state, choices + [None])
+
+    def choose_card_to_trash_for_death_cart(self, state, player, cart, actions):
+        """Death Cart: an Action from hand, the cart itself, or None for neither."""
+        choice = self.should_trash_action_for_death_cart(state, player, actions)
+        return cart if choice is None else choice
 
     def should_trash_action_for_death_cart(
         self, state: GameState, player: PlayerState, choices: list[Card]
@@ -2687,10 +2704,15 @@ class AI(ABC):
         self, state: GameState, attacker: PlayerState, target: PlayerState,
         hand: list[Card],
     ) -> Card | None:
-        """Pillage: attacker chooses a card from target's hand to discard."""
+        """Pillage: attacker chooses a card from target's hand to discard.
+
+        A plain Victory card does nothing in hand, so hit a useful card first.
+        """
         if not hand:
             return None
-        return max(hand, key=lambda c: (c.cost.coins, c.is_action, c.name))
+        return max(hand, key=lambda c: (
+            state.is_action(c) or state.is_treasure(c), c.cost.coins, c.is_action, c.name
+        ))
 
     def should_gain_from_trash_with_rogue(
         self, state: GameState, player: PlayerState, choices: list[Card]

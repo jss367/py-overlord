@@ -148,7 +148,7 @@ class StrategyBattle:
 
         self.kingdom_cards = board_config.kingdom_cards if board_config else kingdom_cards
         self.logger = GameLogger(log_folder=log_folder, log_frequency=log_frequency)
-        self.use_shelters = use_shelters
+        self.use_shelters = use_shelters or bool(board_config and board_config.shelters)
         self.verbose = verbose
         self.record = os.getenv("PY_OVERLORD_RECORD", "1") != "0" if record is None else record
         self.checks = checks or os.getenv("PY_OVERLORD_CHECKS", "basic")

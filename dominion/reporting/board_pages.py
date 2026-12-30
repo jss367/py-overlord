@@ -183,6 +183,11 @@ def render_board_page(item: RenderedBoard, *, index_href: str) -> str:
         f'<p class="setup-note">Set aside <strong>{escape(config.riverboat)}</strong> for Riverboat.</p>'
         if config.riverboat else ""
     )
+    shelters_html = (
+        '<p class="setup-note"><strong>Shelters.</strong> Each player starts with Necropolis, '
+        'Hovel and Overgrown Estate instead of three Estates.</p>'
+        if config.shelters else ""
+    )
     discount_html = (
         f'<p class="setup-note"><strong>Card cost reduction: {config.card_cost_reduction} coin{ "s" if config.card_cost_reduction != 1 else ""}.</strong> '
         'Every card costs this much less, to a minimum of zero coins. Debt and potion costs are unchanged. Tiles show printed costs.</p>'
@@ -201,7 +206,7 @@ def render_board_page(item: RenderedBoard, *, index_href: str) -> str:
     <span><strong>{len(item.compatible_strategies)}</strong> compatible {"strategy" if len(item.compatible_strategies) == 1 else "strategies"}</span>
   </div>
 </header>
-{discount_html}{riverboat_html}
+{discount_html}{riverboat_html}{shelters_html}
 <section class="section" aria-labelledby="kingdom-heading">
   <div class="section-heading"><h2 id="kingdom-heading">Kingdom Cards</h2></div>
   <p class="section-note">Printed costs and card types. In-game effects may change costs.</p>

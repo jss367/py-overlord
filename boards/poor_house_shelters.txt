@@ -1,0 +1,12 @@
+# Two players. Dark Ages kingdom with Shelters in place of the starting Estates.
+Poor House
+Squire
+Forager
+Storeroom
+Death Cart
+Count
+Graverobber
+Pillage
+Altar
+Hunting Grounds
+Shelters: yes

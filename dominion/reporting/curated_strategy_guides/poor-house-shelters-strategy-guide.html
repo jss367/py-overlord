@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poor House, Squire and Shelters Strategy Guide</title>
+<style>
+body{margin:0;background:#f8f5ed;color:#203733;font:17px/1.55 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:28px 5% 60px}nav{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}
+a{color:#186353}header{background:#153c36;color:#fff9e9;padding:clamp(22px,5vw,48px);border-radius:18px;margin:26px 0}
+h1,h2{font-family:Georgia,serif;line-height:1.1}h1{font-size:clamp(2.3rem,6vw,4rem);margin:12px 0}h2{font-size:2rem;margin-top:40px}
+header strong{color:#f1ce83}header p:last-child{margin-bottom:0}.scroll,pre{overflow:auto}table{border-collapse:collapse;width:100%;background:white}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #dad9cc}td{font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody th{font-weight:400}thead{background:#d9ebdf}pre{background:#eee9dc;padding:16px;font-size:.88rem}li{margin-bottom:10px}
+</style></head><body><main>
+<nav><a href="index.html">Strategy catalog</a><a href="../boards/poor-house-shelters.html">Board</a>
+<a href="poor-house-and-squire-engine.html">Runnable strategy</a><a href="pillage-and-gold.html">Pillage and Gold</a><a href="graverobber-and-hunting-grounds.html">Graverobber deck</a></nav>
+<header><strong>Two players · Shelters replace Estates</strong>
+<h1>Open two Foragers, then build on Squires and Poor Houses</h1>
+<p>This engine never buys Silver or Gold. It scored <strong>75.0%</strong> against Big Money and had the best average of the plans we compared. The best simple deck here, Gold with repeated Pillages, holds it to <strong>51.1%</strong>, which is too close to call.</p></header>
+<p><b>Kingdom</b> · Poor House, Squire, Forager, Storeroom, Death Cart, Count, Graverobber, Pillage, Altar and Hunting Grounds. Each player starts with seven Coppers, Necropolis, Hovel and Overgrown Estate. Use eight Provinces, no Colony or Platinum, and no landscapes.</p>
+<h2>How to play</h2>
+<ol>
+<li><b>Buy a Forager on each of your first two turns.</b> With only $2 on a turn, take Poor House and pick up the second Forager next time.</li>
+<li><b>Trash a Copper first, then Overgrown Estate and Hovel, then the other Coppers.</b> Forager pays $1 for each different Treasure in the trash, so the first Copper makes every later Forager worth $1. Overgrown Estate draws a card when you trash it.</li>
+<li><b>Buy one Poor House, then Squires.</b> Whenever you have $6, buy Hunting Grounds. After that, add Poor Houses with your spare Buys. Aim for about seven Squires, six or seven Poor Houses and two Hunting Grounds. Stop adding Poor Houses and Hunting Grounds while they outnumber your Squires and Necropolis by three.</li>
+<li><b>Play Hunting Grounds first, then Forager, then Squires, then Poor Houses.</b> Take +2 Actions from Squire when you hold more than one Poor House. Otherwise take +2 Buys. Play Poor House before your Treasures. It pays $4 minus $1 for each Treasure still in your hand.</li>
+<li><b>Start buying Provinces on turn 9.</b> Before then, spend $8 on Hunting Grounds and cheap cards. Two Poor Houses with no Treasures in hand make $8. When five or fewer Provinces remain, Duchy comes next. With two or fewer, buy Estates too.</li>
+<li><b>Once the Shelters and Coppers are gone, let Forager trash a Squire.</b> Squire gives you an Attack card when it is trashed, and Pillage is the only one here. That Pillage brings two Spoils and discards your opponent’s best card. This step is optional.</li>
+</ol>
+<p>For example, take a hand of Squire, two Poor Houses, a Province and a Copper on turn 10. Play Squire for +2 Actions and $1. The first Poor House pays $3, the second pays $3, and the Copper brings you to $8 for a Province.</p>
+<h2>Results against other plans</h2>
+<p>We fixed the plan before playing these games. Each row is 2,000 new games, using 1,000 shuffles with both players taking each seat. Ties count as half a win.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Opponent</th><th scope="col">Engine’s share</th><th scope="col">95% interval</th></tr></thead><tbody>
+<tr><th scope="row">Same engine, first Poor House after Squires</th><td>50.0%</td><td>47.9%–52.0%</td></tr>
+<tr><th scope="row">Pillage and Gold</th><td>51.1%</td><td>49.0%–53.2%</td></tr>
+<tr><th scope="row">Graverobber and Hunting Grounds</th><td>53.6%</td><td>51.5%–55.8%</td></tr>
+<tr><th scope="row">Altar in the engine</th><td>53.8%</td><td>52.5%–55.0%</td></tr>
+<tr><th scope="row">Graverobber, three Hunting Grounds, one Count</th><td>55.9%</td><td>53.7%–58.0%</td></tr>
+<tr><th scope="row">One Hunting Grounds and Gold (blind search 11)</th><td>56.8%</td><td>54.7%–58.8%</td></tr>
+<tr><th scope="row">Storeroom money</th><td>60.1%</td><td>58.0%–62.3%</td></tr>
+<tr><th scope="row">Count money</th><td>60.5%</td><td>58.4%–62.5%</td></tr>
+<tr><th scope="row">Altar money</th><td>72.5%</td><td>70.5%–74.4%</td></tr>
+<tr><th scope="row">Two Death Carts, two Pillages and Gold (blind search 12)</th><td>73.7%</td><td>71.7%–75.7%</td></tr>
+<tr><th scope="row">Gold and Silver only</th><td>74.3%</td><td>72.4%–76.2%</td></tr>
+<tr><th scope="row">Big Money Late Points</th><td>75.0%</td><td>73.1%–76.8%</td></tr>
+<tr><th scope="row">Death Cart money</th><td>75.0%</td><td>73.2%–76.9%</td></tr></tbody></table></div>
+<p><b>Three kinds of deck are close here.</b> Buying the first Poor House before or after the Squires made no difference. The engine beat the best Graverobber deck 53.6% to 46.4%. Pillage and Gold scored 45.5% against that Graverobber deck. If you prefer a simpler game, buy one Hunting Grounds, then Gold, up to two Pillages at a time, and Silver.</p>
+<h2>What each part of the engine adds</h2>
+<p>Here the engine plays 1,000 games against a copy of itself with one change. Above 50% means the change hurts.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Change to the engine</th><th scope="col">Engine’s share</th><th scope="col">95% interval</th></tr></thead><tbody>
+<tr><th scope="row">Skip Poor House</th><td>99.2%</td><td>98.8%–99.7%</td></tr>
+<tr><th scope="row">Skip Squire</th><td>98.0%</td><td>97.1%–98.9%</td></tr>
+<tr><th scope="row">Keep Coppers</th><td>89.3%</td><td>87.4%–91.2%</td></tr>
+<tr><th scope="row">Skip Forager</th><td>79.2%</td><td>76.7%–81.7%</td></tr>
+<tr><th scope="row">Skip Poor House, buy Gold and Silver</th><td>73.7%</td><td>71.0%–76.4%</td></tr>
+<tr><th scope="row">Three Foragers</th><td>68.1%</td><td>65.3%–71.0%</td></tr>
+<tr><th scope="row">Add one Graverobber</th><td>66.5%</td><td>63.8%–69.2%</td></tr>
+<tr><th scope="row">One Forager</th><td>62.9%</td><td>60.0%–65.8%</td></tr>
+<tr><th scope="row">Skip Hunting Grounds</th><td>61.6%</td><td>58.8%–64.4%</td></tr>
+<tr><th scope="row">Add one Pillage</th><td>57.4%</td><td>54.7%–60.1%</td></tr>
+<tr><th scope="row">Buy Provinces from turn 11</th><td>55.9%</td><td>53.6%–58.2%</td></tr>
+<tr><th scope="row">Buy Provinces from the start</th><td>49.5%</td><td>47.9%–51.1%</td></tr>
+<tr><th scope="row">Never trash Squires for Pillage</th><td>46.9%</td><td>44.5%–49.3%</td></tr></tbody></table></div>
+<p><b>Poor House, Squire and Forager carry the deck.</b> The first Skip Poor House row leaves the engine with almost no coins, so the version that buys Gold and Silver instead is the fairer test. Two Foragers beat one or three. Hunting Grounds helps, but you only need about two.</p>
+<p><b>Two choices barely matter.</b> Buying Provinces as soon as you can did about as well as waiting for turn 9. Waiting until turn 11 was worse. Never trashing Squires for Pillage won the direct match, so we tried it on another 1,000 games against each of five opponents. It averaged 54.8%, and the recommended plan averaged 54.5%. Trashing Squires did slightly better against Pillage and Gold (51.5% to 49.5%), and skipping it did better against the same engine.</p>
+<h2>The Graverobber trick</h2>
+<p>Graverobber can trash Hunting Grounds to gain a Province. Trashing Hunting Grounds also gains a Duchy, so one Action is worth 9 points. It turns any $5 Action into a Province as well. Buy two Hunting Grounds, two Golds and three Graverobbers, then more Gold, one Pillage and Silver. Watch for this from your opponent once they own both cards.</p>
+<h2>How we found it</h2>
+<p>We checked all ten Kingdom cards and the Shelters against their current card text and fixed seven simulator mistakes first. The search then compared Treasure decks, Graverobber decks and trashing engines, evolved purchase orders within each group, and refined the leaders against each other. We picked the plan that averaged highest across nine finalists, with 600 games per matchup.</p>
+<p>The built-in blind search ran twice on 12,000 games each. One run chose a single Hunting Grounds with Gold and Silver. The other chose two Death Carts, two Pillages and Gold. Neither bought Squire or Poor House.</p>
+<p>The players follow fixed purchase priorities. They adjust to the number of Provinces left and end the game when they can win on the spot, but they do not react to an opponent’s deck. A strong human could do better with any of these decks. The intervals cover each matchup on its own.</p>
+<details><summary>Reproduce the comparisons</summary>
+<pre>export PYTHONPATH=. PY_OVERLORD_RECORD=0
+python scripts/search_poor_house.py validate
+python scripts/search_poor_house.py variants
+python scripts/search_poor_house.py screen
+python scripts/search_poor_house.py refine
+
+python -m dominion.search --board boards/poor_house_shelters.txt --blind \
+  --search-games 12000 --validation-pairs 200 --seed 11
+python -m dominion.search --board boards/poor_house_shelters.txt --blind \
+  --search-games 12000 --validation-pairs 200 --seed 12</pre>
+<p>The screen and refine stages are short versions of the search. The variants stage repeats the test of skipping Pillage. Five games in the first Skip Poor House row hit the simulator’s turn limit and count as ties. See the <a href="../../scripts/search_poor_house.py">search script</a> for every purchase order and the <a href="../../scripts/data/poor_house_shelters_validation.json">validation results</a> for exact shares.</p></details>
+</main></body></html>

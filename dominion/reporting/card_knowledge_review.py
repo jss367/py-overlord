@@ -33,6 +33,7 @@ BACKGROUND_GUIDES = {
         "free-gains-and-quartermaster-policy-evaluation.html",
         "trashing-discard-and-next-turn-card-decisions.html",
         "supply-action-selection-evaluation.html",
+        "poor-house-shelters-strategy-guide.html",
     ),
     "Hand-aware Cobbler gains require a separate gain-to-hand policy": (
         "cobbler-shepherd-strategy-comparison.html",

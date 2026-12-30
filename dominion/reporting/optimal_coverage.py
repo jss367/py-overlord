@@ -40,6 +40,13 @@ STUDIES = (
         ("Baron", "Crossroads", "Laboratory"),
     ),
     Study(
+        "poor-house-shelters",
+        "poor-house-shelters-strategy-guide.html",
+        "poor-house-and-squire-engine",
+        ("Forager", "Squire", "Poor House", "Hunting Grounds"),
+        context="Both players start with Shelters.",
+    ),
+    Study(
         "albuquerque",
         "albuquerque-strategy-guide.html",
         "albuquerque-best-found",
@@ -312,6 +319,11 @@ REMOVALS = {
     ("baron-crossroads", "Baron"): RemovalTest(1000, 1380, 0, 7),
     ("baron-crossroads", "Crossroads"): RemovalTest(1000, 1161, 0, 7),
     ("baron-crossroads", "Laboratory"): RemovalTest(1000, 1238, 0, 7),
+    # scripts/data/poor_house_shelters_validation.json, counting all of its comparisons.
+    ("poor-house-shelters", "Forager"): RemovalTest(500, 792, 0, 27),
+    ("poor-house-shelters", "Squire"): RemovalTest(500, 980, 0, 27),
+    ("poor-house-shelters", "Poor House"): RemovalTest(500, 990, 5, 27),
+    ("poor-house-shelters", "Hunting Grounds"): RemovalTest(500, 616, 0, 27),
     ("groundskeeper-margrave", "Monument"): RemovalTest(150, 214, 0, 7),
     ("kimberley", "Mine"): RemovalTest(500, 905, 0, 28),
     ("kimberley", "Priest"): RemovalTest(500, 759, 0, 28),
@@ -346,6 +358,10 @@ EARLIER_TESTS = {
 
 
 NOTES = {
+    (
+        "poor-house-shelters",
+        "Poor House",
+    ): "Without it the engine has almost no coins. Against a copy that buys Gold and Silver instead it scored 73.7% in 1,000 games.",
     ("kimberley", "Mine"): "The opponent opened Laboratory instead.",
     ("kimberley", "Priest"): "The opponent took Silver second.",
     ("recruiter-kitsune", "Kitsune"): "The opponent took Recruiter first.",

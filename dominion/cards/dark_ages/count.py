@@ -46,9 +46,9 @@ class Count(Card):
             if choice == "coins":
                 player.coins += 3
             elif choice == "trash":
-                for card in list(player.hand):
-                    player.hand.remove(card)
-                    game_state.trash_card(player, card)
+                # Everything leaves the hand before any on-trash effect.
+                trashed, player.hand[:] = list(player.hand), []
+                game_state.trash_cards_together(player, trashed)
             elif choice == "duchy":
                 self._gain_from_supply(game_state, player, "Duchy")
 

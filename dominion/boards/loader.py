@@ -25,6 +25,8 @@ class BoardConfig:
     # otherwise change the scenario being simulated.
     card_cost_reduction: int = 0
     riverboat: str | None = None
+    # Dark Ages: start with Necropolis, Hovel and Overgrown Estate, not Estates.
+    shelters: bool = False
 
 
 def _normalise_entry(entry: str) -> str:
@@ -100,6 +102,10 @@ def _parse_special_line(line: str, config: BoardConfig) -> bool:
         config.riverboat = value
     elif key == "prophecy":
         config.prophecy = value
+    elif key == "shelters":
+        if value.lower() not in {"yes", "no"}:
+            raise ValueError(f"Shelters must be yes or no, got {value!r}")
+        config.shelters = value.lower() == "yes"
     elif key in {"card cost reduction", "cost reduction"}:
         try:
             reduction = int(value)
@@ -130,6 +136,7 @@ def load_board(path: Path | str) -> BoardConfig:
     beginning with recognised prefixes (``Event:``, ``Project:``, ``Way:``,
     ``Landmark:``, ``Ally:``, ``Prophecy:``, ``Trait:``) populate the
     corresponding collections. ``Riverboat: Name`` pins its set-aside Action.
+    ``Shelters: yes`` replaces the starting Estates with the three Shelters.
     ``Card cost reduction: N`` applies a permanent
     scenario-level discount to every card. Comments (``#``) and blank lines
     are ignored.

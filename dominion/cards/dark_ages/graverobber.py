@@ -42,18 +42,20 @@ class Graverobber(Card):
     def _gain_from_trash(self, game_state, player, candidates):
         if not candidates:
             return
-        choice = player.ai.choose_buy(game_state, candidates + [None])
+        choice = player.ai.choose_card_to_gain_with_graverobber(
+            game_state, player, candidates, "gain_from_trash"
+        )
         if not choice or choice not in candidates:
             choice = candidates[0]
         game_state.trash.remove(choice)
         game_state.gain_card(player, choice, to_deck=True, from_supply=False)
 
     def _upgrade(self, game_state, player, action_cards):
-        from ..registry import get_card
-
         if not action_cards:
             return
-        choice = player.ai.choose_card_to_trash(game_state, action_cards)
+        choice = player.ai.choose_card_to_trash_for_graverobber(
+            game_state, player, action_cards
+        )
         if not choice or choice not in action_cards:
             choice = action_cards[0]
         trashed_cost = game_state.get_card_cost(player, choice)
@@ -61,16 +63,17 @@ class Graverobber(Card):
         game_state.trash_card(player, choice)
         max_cost = trashed_cost + 3
         gain_options = []
-        for name, count in game_state.supply.items():
-            if count <= 0:
+        # Spoils and other non-Supply piles are never legal gains.
+        for _, card, _ in game_state._iter_gainable_supply_cards():
+            if card.cost.potions or card.cost.debt:
                 continue
-            card = get_card(name)
             if game_state.get_card_cost(player, card) <= max_cost:
                 gain_options.append(card)
         if not gain_options:
             return
-        gain_choice = player.ai.choose_buy(game_state, gain_options + [None])
+        gain_choice = player.ai.choose_card_to_gain_with_graverobber(
+            game_state, player, gain_options, "upgrade"
+        )
         if not gain_choice or gain_choice not in gain_options:
             gain_choice = max(gain_options, key=lambda c: (c.cost.coins, c.name))
-        game_state.supply[gain_choice.name] -= 1
-        game_state.gain_card(player, gain_choice)
+        game_state.gain_from_supply(player, gain_choice.name)
