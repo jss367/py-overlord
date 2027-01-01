@@ -51,6 +51,14 @@ class CuratedStrategyGuide:
 
 CURATED_STRATEGY_GUIDES = (
     CuratedStrategyGuide(
+        filename="patrol-and-mill.html",
+        display_name="Patrol and Mill against Bridge engines",
+        description="How to open on either split, time Gold and Duchy purchases, and use Patrol to keep scoring as the deck fills with green cards.",
+        kingdom_cards=("Patrol", "Laboratory", "Library", "Upgrade", "Courtier",
+                       "Trading Post", "Bridge", "Mill", "Shanty Town", "Pawn"),
+        source_label="Two-player simulations with standard starting decks",
+    ),
+    CuratedStrategyGuide(
         filename="city-quarter-and-chapel.html",
         display_name="Why City Quarter and Chapel scored poorly",
         description="When to wait on City Quarter, what Chapel trashed, and why the comparison opponent matters.",
