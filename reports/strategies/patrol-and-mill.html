@@ -51,6 +51,27 @@ It bought two Provinces in one turn in 15 games and never bought three. Building
 <p>These policies use fixed priorities. They skip Upgrade after a discount and do not calculate the best possible action sequence. The result measures how often these builds paid off against Patrol, not the ceiling for expert play.</p>
 <details><summary>Reproduce the Library comparison</summary>
 <p>Run <code>PYTHONPATH=. python scripts/search_library_bridge.py screen</code>, then repeat with <code>refine</code> and <code>validate</code>. The first two rounds tested 120 and 80 settings. The five validation plans share 800 new seeds, each played from both seats. H stands for Shanty Town, R for Library, U for Upgrade, B for Bridge and s for Silver.</p></details>
+<h2 id="early-doubles">How early can Library buy two Provinces?</h2>
+<p>We picked the plan that most often bought at least two Provinces in one turn by its own turn 12. All games count, including losses and games with no double. To separate the effect of waiting from the effect of changing cards, we also played the same purchase order with two earlier scoring rules.</p>
+<p><strong>Try this sequence for an early double.</strong> Open Mill and Silver on $4/$3 or Upgrade and a pass on $5/$2. Buy the first affordable missing copy in this order, counting cards gained with Upgrade too.</p>
+<p>Upgrade → Mill → Silver → Library → three Golds → Bridge → Shanty Town → Bridge → Mill → Shanty Town.</p>
+<p>This lets you buy a Bridge at $4 while you are still building toward three Golds. Upgrade Estates into Shanty Towns once you have one Silver. Trash Coppers before playing Bridge. If Library is ready, discard even two Coppers to Mill. Play Shanty Towns and Bridges before Library, then skip Actions during the refill if you have no Actions left.</p>
+<p>Take a double whenever possible. The turn target applies to single Provinces. Buy one earlier if four or fewer remain or you run out of affordable build targets. The same endgame safeguards apply as above.</p>
+<p><strong>Earlier doubles improved, but remain rare.</strong> The selected plan doubled by turn 12 in 116 of 2,000 games (5.8%). It won 64 of those 116 games. That subset favors good draws. Across all games it won 19.2%, well below the earlier Gold plan that takes Provinces immediately.</p>
+<table>
+<thead><tr><th>Build and first routine single Province</th><th>By 10</th><th>By 12</th><th>By 14</th><th>Wins</th></tr></thead>
+<tbody>
+<tr><td>Three Golds, turn 13</td><td>29</td><td>116</td><td>218</td><td>384</td></tr>
+<tr><td>Three Golds, turn 10</td><td>29</td><td>79</td><td>119</td><td>450</td></tr>
+<tr><td>Three Golds, immediately</td><td>8</td><td>25</td><td>42</td><td>467</td></tr>
+<tr><td>Second Library, turn 13</td><td>23</td><td>101</td><td>171</td><td>227</td></tr>
+<tr><td>Earlier Gold plan, turn 12</td><td>10</td><td>41</td><td>74</td><td>181</td></tr>
+<tr><td>Earlier Shanty Town plan, turn 12</td><td>6</td><td>29</td><td>62</td><td>85</td></tr>
+<tr><td>Earlier Gold plan, immediately</td><td>4</td><td>11</td><td>17</td><td>605</td></tr>
+</tbody></table>
+<p>Each row uses the same 1,000 fresh seeds in both seats against Patrol. The three timing columns count games with a double by that turn. The last column counts wins over the full game.</p>
+<p><strong>Money is the constraint.</strong> By turn 12 the selected build had played a Bridge in 1,977 games. Only 350 games had a turn with two or more Buys and enough cash to come within $2 of a double or better. The earlier Shanty Town build played multiple Bridges in a turn more often (696 games versus 394) but bought two Provinces by turn 12 just 29 times.</p>
+<details><summary>Reproduce the timing search</summary><p>Run <code>PYTHONPATH=. python scripts/search_early_doubles.py screen</code>, then repeat with <code>refine</code>, <code>gold</code> and <code>validate</code>. The first three stages compared 352, 58 and 60 settings with 40, 240 and 240 games per setting. They stop at a double or turn 12. Validation plays to the end. The selected order is <code>UMsRgggBHBMH</code>, with turn 13, one Silver and Bridge before Library.</p></details>
 <h2>Patrol against the original field</h2>
 <p>The selected plan played each opponent 800 times, switching seats on each of 400 fresh seeds. The closest comparison was effectively even. Opening two Silvers instead of Mill and Silver is a strong alternative.</p>
 <table>
