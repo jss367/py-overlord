@@ -397,6 +397,7 @@ NOTES = {
 
 
 OTHER_GUIDES = {
+    "This custom kingdom has no separate board page": ("patrol-and-mill.html",),
     "Later searches found a stronger plan on the same board": (
         "butcher-sentry-smithy-comparison.html",
         "minion-courtier-strategy-guide.html",
