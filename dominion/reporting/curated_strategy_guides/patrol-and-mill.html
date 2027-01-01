@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrol and Mill against Bridge engines</title>
+<style>
+body{margin:3rem auto;padding:0 1rem;max-width:46rem;background:#faf8f1;color:#202d2d;font:1.1rem/1.55 Georgia,serif}
+h1,h2,th,nav{font-family:system-ui,sans-serif;line-height:1.2;color:#165554}
+h1{font-size:clamp(2rem,6vw,3rem)}h2{margin-top:2rem}a{color:inherit}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:.5rem;text-align:left;border-bottom:1px solid #b4c7bc}
+code{overflow-wrap:anywhere}summary{cursor:pointer}strong{color:#174e49}
+</style>
+<nav><a href="index.html">Strategy guides</a> / Two players</nav>
+<h1>Patrol and Mill against Bridge engines</h1>
+<p><strong>Open Mill and Silver on $4/$3. On $5/$2, buy Patrol and pass on $2.</strong>
+Take the first Province you can afford. Patrol draws three cards now and pulls Victory cards out of the next four, so those Provinces are less likely to clog your next hand.</p>
+<h2>What to buy</h2>
+<p>Read down the list and take the first affordable card. Count copies you already own. A $5 hand can buy your second Patrol even if you have no Gold yet.</p>
+<ol>
+<li><strong>Province</strong> whenever you have $8.</li>
+<li><strong>Duchy</strong> at $5–$7 once four or fewer Provinces remain. With two or fewer left, take Mill at $4 even if you have one. With one left, take Estate at $2–$3.</li>
+<li><strong>First Patrol</strong> even at $6 or $7.</li>
+<li><strong>Gold</strong> up to two copies, then <strong>second Patrol</strong>, then a third Gold.</li>
+<li><strong>First Mill</strong> if you missed it in the opening. Otherwise buy Silver with spare money.</li>
+</ol>
+<h2>Play Mill first</h2>
+<p>Mill replaces its Action. Patrol spends it. If you hold both, playing Mill first lets you use both cards. Discard two green cards for $2, or a green card and a Copper for a net $1. Two Coppers alone already pay $2.</p>
+<p>For example, start with Mill, Patrol, Estate and two Coppers. If Mill draws another Estate, discard both Estates. You have $4 before Patrol draws three. Silver and two Coppers in those draws get you to a Province.</p>
+<p>Patrol also picks up a revealed Mill because it counts as Victory. Without another Action you cannot play that Mill this turn. Its point still counts, and the other revealed cards go back on top for your next hand.</p>
+<h2>Why skip Bridge?</h2>
+<p>Two Bridges let you buy two Provinces with $10 in treasure. Getting there takes an extra Action, both Bridges and substantial draw in the same turn. Shanty Town supplies the Action but misses its bonus draw when you hold Bridge. The tested Bridge decks often gave the faster deck time to score.</p>
+<h2 id="library">Can Mill and Library set up three Provinces?</h2>
+<p><strong>Yes, but the strongest Library plan won 506 of 1,600 games (31.6%) against Patrol.</strong>
+It bought two Provinces in one turn in 15 games and never bought three. Building longer led to more big turns and fewer wins.</p>
+<p>For this comparison, every engine aims to buy Upgrade, Mill, Library, Shanty Town and Bridge. Open Mill and Silver or Upgrade and a pass. Take Upgrade first at $5, then Library. Trash Estates into Silver or Shanty Town and trash Copper for no gain before playing Bridge. With Library in hand, Mill can discard two Coppers for $2 and open two more spaces for Library to fill.</p>
+<p>Play Shanty Town to supply extra Actions. Each Bridge played before Library makes another space in hand. Save an Action for Library if the refill can help. Two Bridges bring the total cost of two Provinces down to $12, leaving $10 to find after the Bridges pay $2. Three Bridges bring three Provinces down to $15, leaving $12 to find. Playing three Bridges and Library also requires four Actions.</p>
+<table>
+<thead><tr><th>Library plan</th><th>Wins</th><th>2+ in a turn</th><th>3+ in a turn</th></tr></thead>
+<tbody>
+<tr><td>Prioritize Gold, score immediately</td><td>506 (31.6%)</td><td>15</td><td>0</td></tr>
+<tr><td>Prioritize Shanty Town and Mill, score immediately</td><td>325 (20.3%)</td><td>12</td><td>0</td></tr>
+<tr><td>Prioritize Gold, wait until turn 12</td><td>158 (9.9%)</td><td>64</td><td>0</td></tr>
+<tr><td>Prioritize Shanty Town and Mill, wait until turn 12</td><td>70 (4.4%)</td><td>81</td><td>2</td></tr>
+<tr><td>Two Upgrades, wait until turn 15</td><td>25 (1.6%)</td><td>75</td><td>2</td></tr>
+</tbody></table>
+<p>Each row counts games out of 1,600 against the same Patrol plan. The last two columns count games with at least one such turn. Delayed plans can score early if a double is affordable, four or fewer Provinces remain, or the build has no affordable target. The simulator vetoes purchases that immediately lose the game.</p>
+<p>The Gold plan converted Estates to Silver up to four Silvers and prioritized two Golds after Library. It owned all five engine cards in 1,513 games and finished with 4.9 Coppers on average. Its first Province came on turn 8.4 on average versus 8.0 for Patrol, among games where each respective player scored a Province. The two-Upgrade plan cut Copper to 2.3 on average but did not buy its first Province until turn 13.9 on average.</p>
+<h3>A triple that won the game</h3>
+<p>On turn 17 the Shanty Town plan that waited until turn 12 started with three Shanty Towns, Copper and Estate. The third Shanty Town saw no Actions left in hand and drew two cards. By the Buy phase the player had played five Shanty Towns, two Mills, two Libraries and three Bridges. Both Mills paid out. The $4 from Mills, $3 from Bridges and $8 from treasures made exactly $15 for three $5 Provinces. Five Provinces had been available. The engine went on to win 49–31 on turn 21 (seed 600343, first seat).</p>
+<p>These policies use fixed priorities. They skip Upgrade after a discount and do not calculate the best possible action sequence. The result measures how often these builds paid off against Patrol, not the ceiling for expert play.</p>
+<details><summary>Reproduce the Library comparison</summary>
+<p>Run <code>PYTHONPATH=. python scripts/search_library_bridge.py screen</code>, then repeat with <code>refine</code> and <code>validate</code>. The first two rounds tested 120 and 80 settings. The five validation plans share 800 new seeds, each played from both seats. H stands for Shanty Town, R for Library, U for Upgrade, B for Bridge and s for Silver.</p></details>
+<h2>Patrol against the original field</h2>
+<p>The selected plan played each opponent 800 times, switching seats on each of 400 fresh seeds. The closest comparison was effectively even. Opening two Silvers instead of Mill and Silver is a strong alternative.</p>
+<table>
+<thead><tr><th>Opponent</th><th>Plan wins</th><th>Win rate</th></tr></thead>
+<tbody>
+<tr><td>Same treasure and Patrol targets, Mill only late</td><td>397</td><td>49.6%</td></tr>
+<tr><td>Start Duchies at five Provinces</td><td>409</td><td>51.1%</td></tr>
+<tr><td>Two Mills and two Golds</td><td>430</td><td>53.8%</td></tr>
+<tr><td>Silver first, two Patrols and two Golds</td><td>451</td><td>56.4%</td></tr>
+<tr><td>Trading Post and Patrol</td><td>572</td><td>71.5%</td></tr>
+<tr><td>Courtier and Mill</td><td>575</td><td>71.9%</td></tr>
+<tr><td>Library and treasure</td><td>624</td><td>78.0%</td></tr>
+<tr><td>Trading Post, Laboratory and Bridge</td><td>668</td><td>83.5%</td></tr>
+<tr><td>Treasure with late scoring cards</td><td>680</td><td>85.0%</td></tr>
+<tr><td>Upgrade, Shanty Town and Bridge with delayed Provinces</td><td>763</td><td>95.4%</td></tr>
+</tbody></table>
+<p>These results compare fixed buying and play rules. The opponents use the same late Mill and Estate rules. They do not plan multi-turn pile endings or adjust to the score. The evidence favors the Patrol approach but cannot establish an optimal opening or rule out a better Bridge player.</p>
+<details><summary>Kingdom and reproduction</summary>
+<p>Two players, standard Estates and Coppers, eight Provinces. Patrol, Laboratory, Library, Upgrade, Courtier, Trading Post, Bridge, Mill, Shanty Town and Pawn.</p>
+<p>From the repository root run <code>PYTHONPATH=. python scripts/search_patrol_mill.py screen</code>. Repeat with <code>refine</code>, <code>finalists</code> and <code>validate</code> in place of <code>screen</code>. The search compared 38 initial plans, 66 variations and 20 finalists. The selected plan scored 62.7% across 480 finalist games before validation.</p>
+<p>In the script, <code>PggPgM/0/4</code> gives the purchase order (P for Patrol, g for Gold, M for Mill), no Province delay and a four-Province Duchy threshold. Silver is the fallback.</p>
+</details>
+</html>
